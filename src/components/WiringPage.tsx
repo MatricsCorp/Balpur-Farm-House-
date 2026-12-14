@@ -76,8 +76,8 @@ export function WiringPage({
         </h1>
         <p className="max-w-3xl text-[14.5px] text-[#4B5563] leading-relaxed">
           {lang === 'en'
-            ? 'Walk through every room at 5′4″ eye height with see-through X-Ray walls to inspect conduits, switchboards, and C01–C20 circuits — synced with Boundary Meter → Store S0 MDB/ELDB (3 kVA), 1.5 HP Borewell, 1.5T Bedroom AC @ +8′9″, Kitchen wall fan, E17 jali switches, V7 pump, and Fired Brick bath pavilion.'
-            : '5′4″ ऊँचाई से हर कमरे में घूमकर पारदर्शी X-Ray दीवारों के आर-पार पाइप, स्विचबोर्ड और C01–C20 सर्किट देखें — बाउंड्री मीटर → स्टोर S0 MDB/ELDB (3 kVA), 1.5 HP बोरवेल, +8′9″ पर 1.5T AC, किचन वॉल फैन, E17 जाली स्विचबोर्ड, V7 पंप और पक्की ईंट बाथरूम से सिंक।'}
+            ? 'Walk through every room at 5′4″ eye height with see-through X-Ray walls to inspect conduits, switchboards, and C01–C20 circuits — synced with Boundary Meter → Store S0 MDB/ELDB (3 kVA), 1.5 HP Borewell, 1.5T Bedroom AC @ +8′9″, cast-in S2 kitchen profile lighting (no kitchen fan), E17 jali switches, V7 pump, and Fired Brick bath pavilion.'
+            : '5′4″ ऊँचाई से हर कमरे में घूमकर पारदर्शी X-Ray दीवारों के आर-पार पाइप, स्विचबोर्ड और C01–C20 सर्किट देखें — बाउंड्री मीटर → स्टोर S0 MDB/ELDB (3 kVA), 1.5 HP बोरवेल, +8′9″ पर 1.5T AC, S2 किचन प्रोफ़ाइल लाइट (बिना पंखा), E17 जाली स्विचबोर्ड, V7 पंप और पक्की ईंट बाथरूम से सिंक।'}
         </p>
       </header>
 
@@ -185,8 +185,8 @@ export function WiringPage({
           </div>
           <p className="text-[13px] text-[#4B5563] leading-relaxed">
             {lang === 'en'
-              ? 'No ceiling fan under the flat +7′0″ Kitchen soffit — install wall fan KT-F1 at +5′10″. Sleeve the 1.5T Bedroom AC through E25 brick at +8′9″ (strictly below B6 soffit at +10′0″).'
-              : '+7′0″ किचन छत में सीलिंग फैन न लगाएं — +5′10″ पर वॉल फैन KT-F1 लगाएं। 1.5T AC स्लीव E25 ईंट में +8′9″ पर निकालें (B6 +10′0″ के नीचे)।'}
+              ? 'No fan in the flat +7′0″ Kitchen — cast the 6′5″ × 12′7″ / 4′1″ × 9′6″ recessed profile-light grooves + 6 COB spots directly into S2 shuttering (24V driver high on E12). Sleeve the 1.5T Bedroom AC through E25 brick at +8′9″ (below B6 at +10′0″).'
+              : '+7′0″ किचन में कोई पंखा नहीं — S2 शटरिंग में सीधे प्रोफ़ाइल लाइट खांचे (6′5″ × 12′7″ व 4′1″ × 9′6″) और 6 COB स्पॉट डालें (24V ड्राइवर E12 पर)। 1.5T AC स्लीव E25 ईंट में +8′9″ पर निकालें (B6 +10′0″ के नीचे)।'}
           </p>
         </div>
 

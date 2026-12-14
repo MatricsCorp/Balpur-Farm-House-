@@ -387,8 +387,8 @@ export function HomeLandingPage({
                   title: { en: 'Audited Electrical Basis (C01–C20)', hi: 'ऑडिटेड इलेक्ट्रिकल प्लान (C01–C20)' },
                   locked: true,
                   detail: {
-                    en: 'Boundary Meter → Store S0 MDB/ELDB (3 kVA), 1.5 HP Borewell, 1.5T AC @ +8′9″, Kitchen wall fan, E17 jali S0/S15 switches, 0.5 HP V7 pump, No Geyser, Solar conduit.',
-                    hi: 'बाउंड्री मीटर → स्टोर S0 MDB/ELDB (3 kVA), 1.5 HP बोरवेल, +8′9″ पर 1.5T AC, किचन वॉल फैन, S0/S15 स्विचबोर्ड, V7 पंप, बिना गीज़र, सोलर पाइप।',
+                    en: 'Boundary Meter → Store S0 MDB/ELDB (3 kVA), 1.5 HP Borewell, 1.5T AC @ +8′9″, S2 cast-in kitchen profile lights + 6 COB spots (no kitchen fan), E17 jali S0/S15 switches, 0.5 HP V7 pump, No Geyser, Solar conduit.',
+                    hi: 'बाउंड्री मीटर → स्टोर S0 MDB/ELDB (3 kVA), 1.5 HP बोरवेल, +8′9″ पर 1.5T AC, S2 किचन प्रोफ़ाइल लाइट + 6 COB स्पॉट (बिना पंखा), S0/S15 स्विचबोर्ड, V7 पंप, बिना गीज़र, सोलर पाइप।',
                   },
                   pov: 'wiring' as PovId,
                   mod: 'wiring-walk' as EmbeddedModuleId,

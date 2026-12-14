@@ -101,8 +101,12 @@ export function InteriorPage({
               <span className="font-mono text-[#4B5563] text-right">2′11″ (below 3′0″ window sill)</span>
             </div>
             <div className="py-2.5 flex justify-between gap-4">
-              <span className="font-medium text-[#141619]">{lang === 'en' ? 'Ceiling Clear Height' : 'छत की ऊँचाई'}</span>
-              <span className="font-mono text-[#4B5563] text-right">Flat 7′0″ (T1 is now an upstand)</span>
+              <span className="font-medium text-[#141619]">{lang === 'en' ? 'Ceiling & Profile Lights' : 'छत व प्रोफ़ाइल लाइट'}</span>
+              <span className="text-[#4B5563] text-right">
+                {lang === 'en'
+                  ? 'Flat 7′0″ S2 slab · Cast-in recessed LED profile (6′5″×12′7″ outer + 4′1″×9′6″ inner) + 6 COB spots, no kitchen fan'
+                  : 'सीधी 7′0″ S2 छत · स्लैब में कंसील्ड LED प्रोफ़ाइल (बाहरी + भीतरी फ्रेम) + 6 COB स्पॉट, किचन में पंखा नहीं'}
+              </span>
             </div>
             <div className="py-2.5 flex justify-between gap-4">
               <span className="font-medium text-[#141619]">{lang === 'en' ? 'Improved Stove Bay' : 'बेहतर स्टोव कोना'}</span>

@@ -93,7 +93,7 @@ export const ELECTRICAL_STAGES: ElectricalStage[] = [
 
 export const ELECTRICAL_CIRCUITS: ElectricalCircuit[] = [
   { id: 'C01', desc: { en: 'Entrance 20′ Lights, Under-S3a/S4 & Fan', hi: 'प्रवेश 20′ लाइट, S3a/S4 व पंखा' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
-  { id: 'C02', desc: { en: 'Kitchen Lights, Counter Task & Wall Fan (KT-F1)', hi: 'किचन लाइट, काउंटर व वॉल फैन (KT-F1)' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
+  { id: 'C02', desc: { en: 'Kitchen S2 Cast-in Profile Lights, 6 COB Spots & Bar Pendant (No Fan)', hi: 'किचन S2 प्रोफ़ाइल लाइट, 6 COB स्पॉट व बार पेंडेंट (बिना पंखा)' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
   { id: 'C03', desc: { en: 'Bedroom Lights, Bedside Sconces & Ceiling Fan', hi: 'बेडरूम लाइट, बेडसाइड व सीलिंग फैन' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
   { id: 'C04', desc: { en: 'Store & Passage 2-Way Lights (ST-L1, PS-L1/L2)', hi: 'स्टोर व पैसेज टू-वे लाइट' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
   { id: 'C05', desc: { en: 'Porch 8 Ceiling Lights, 3 Pillar Lights & 2 Fans', hi: 'बरामदा 8 लाइट, 3 पिलर लाइट व 2 पंखे' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
@@ -157,12 +157,12 @@ export const WIRING_ZONES: WiringZone[] = [
     ceiling: '+7′0″ (Flat)',
     timing: 'pre-slab',
     preSlabConduit: {
-      en: 'Stage 1: 3 flush LED drops (KT-L1–L3) in S2 before Lot 1 pour (stay clear of T1 upstand at X=3.125–3.875). NO ceiling fan box under flat +7′0″ soffit!',
-      hi: 'स्टेज 1: S2 स्लैब में 3 फ्लश LED (T1 अपस्टैंड से दूर)। +7′0″ सीधी छत में सीलिंग फैन बॉक्स बिल्कुल न डालें!',
+      en: 'Stage 1: Cast 18 mm shuttering profile-light grooves (6′5″ × 12′7″ outer frame w/ side bridges + 4′1″ × 9′6″ floating inner frame) + 6 COB spot boxes (1 N, 1 S, 2 W, 2 E) & bar pendant in S2 slab before Pour 1 (clear of T1 & B3). NO fan in kitchen!',
+      hi: 'स्टेज 1: ढलाई से पहले S2 शटरिंग में 18 mm प्रोफ़ाइल लाइट खांचे (6′5″ × 12′7″ बाहरी + 4′1″ × 9′6″ भीतरी फ्रेम) और 6 COB स्पॉट (T1 व B3 से दूर) डालें। किचन में कोई पंखा नहीं!',
     },
     circuitsAndPoints: {
-      en: 'C02 (ELDB): Lights + Wall-Mounted Fan KT-F1 at +5′10″ (audit fix); C09: 3 counter sockets clear of WK window (X=3–8.5); C10: Fridge on E12; C11: Microwave; C12: 20A Induction (4 mm²); C13: Chimney.',
-      hi: 'C02: लाइट व वॉल फैन KT-F1 (+5′10″ पर); C09: WK खिड़की से दूर 3 काउंटर सॉकेट; C10: फ्रिज (E12); C11: माइक्रोवेव; C12: 20A इंडक्शन (4 mm²); C13: चिमनी।',
+      en: 'C02 (ELDB): S2 recessed profile lights + 6 COB spots + 24V SMPS driver (KT-DRV1 on E12) + bar pendant (no kitchen fan); C09: counter & bar sockets; C10: SE corner fridge; C11: microwave; C12: 20A hob/induction (4 mm²); C13: chimney.',
+      hi: 'C02: S2 प्रोफ़ाइल लाइट + 6 COB स्पॉट + 24V ड्राइवर (KT-DRV1) + बार पेंडेंट (कोई पंखा नहीं); C09: काउंटर सॉकेट; C10: SE कोना फ्रिज; C11: माइक्रोवेव; C12: 20A हॉब/इंडक्शन (4 mm²); C13: चिमनी।',
     },
     caution: {
       en: 'Stagger KT-SW1 and Bedroom BR-SW1 by ≥6″ on opposite faces of E12 wall. Keep Chimney point (KT-CH1) below +6′8″ B5 band.',

@@ -233,7 +233,9 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
             <rect x="290" y="293" width="56" height="168" fill="#e5e7eb" stroke="#9ca3af"/>
             <text x="318" y="382" font-size="9" font-weight="700" fill="#374151" text-anchor="middle" transform="rotate(-90 318,382)">Internal Stair → +8'0"</text>
             <text x="414" y="340" font-size="12" font-weight="800" fill="#6b4e22" text-anchor="middle">KITCHEN (12×15')</text>
-            <text x="414" y="355" font-size="9.5" fill="#991b1b" text-anchor="middle">Flat +7'0" ceiling (NO ceiling fan!)</text>
+            <text x="414" y="354" font-size="9" fill="#92400e" text-anchor="middle">Flat +7'0" S2 · Cast-in Profile + 6 Spots (No Fan)</text>
+            <!-- S2 Cast-in-Slab Recessed LED Profile Pattern (6'5" x 12'7" in 8'6" x 15'0" S2; scale 16px/ft from X=290, Z=45) -->
+            <path d="M402.8,304.2 H362.8 V382.6 H381.2 M381.2,427.4 H362.8 V505.8 H402.8 M425.2,304.2 H465.2 V382.6 H446.8 M446.8,427.4 H465.2 V505.8 H425.2 M381.2,340.2 V469.8 M446.8,340.2 V469.8 M390.8,329 H437.2 M390.8,481 H437.2" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
 
             <!-- Bedroom 12..25, 15..30 -->
             <rect x="482" y="285" width="208" height="240" fill="#dff4ee" stroke="#2d7a67"/>
@@ -278,7 +280,11 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
               <circle cx="98" cy="349" r="6"/><circle cx="218" cy="349" r="6"/><circle cx="98" cy="461" r="6"/><circle cx="218" cy="461" r="6"/>
               <circle cx="158" cy="165" r="8"/><circle cx="158" cy="405" r="8"/>
               <circle cx="522" cy="117" r="6"/><circle cx="522" cy="221" r="6"/><circle cx="386" cy="258" r="6"/>
-              <circle cx="394" cy="349" r="6"/><circle cx="442" cy="437" r="6"/><circle cx="378" cy="469" r="6"/>
+              <!-- Kitchen S2: 6 COB Spots + Breakfast Pendant KT-L2 -->
+              <circle cx="414" cy="304.2" r="4.5"/><circle cx="414" cy="505.8" r="4.5"/>
+              <circle cx="362.8" cy="393.8" r="4.5"/><circle cx="362.8" cy="416.2" r="4.5"/>
+              <circle cx="465.2" cy="393.8" r="4.5"/><circle cx="465.2" cy="416.2" r="4.5"/>
+              <circle cx="438.8" cy="401" r="5"/>
               <circle cx="626" cy="109" r="6"/><circle cx="618" cy="213" r="6"/><circle cx="658" cy="245" r="6"/>
             </g>
             <g font-size="8.5" font-weight="700" fill="#1e3a8a">
@@ -289,7 +295,7 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
               <text x="98" y="451" text-anchor="middle">PC-L7</text><text x="218" y="451" text-anchor="middle">PC-L8</text>
               <text x="522" y="107" text-anchor="middle">EN-L3</text><text x="522" y="236" text-anchor="middle">EN-L4</text>
               <text x="386" y="248" text-anchor="middle">EN-L5</text>
-              <text x="394" y="370" text-anchor="middle">KT-L1</text><text x="442" y="454" text-anchor="middle">KT-L2</text><text x="378" y="485" text-anchor="middle">KT-L3</text>
+              <text x="414" y="297" text-anchor="middle">SP1</text><text x="414" y="497" text-anchor="middle">SP2</text><text x="414" y="408" text-anchor="middle">S2 Profile + 6 Spots</text>
               <text x="626" y="126" text-anchor="middle">ST-L1</text><text x="618" y="203" text-anchor="middle">PS-L1</text><text x="658" y="261" text-anchor="middle">PS-L2</text>
             </g>
 
@@ -309,7 +315,6 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
               <circle cx="472" cy="397" r="5"/> <!-- KT-R1 -->
               <circle cx="472" cy="437" r="5"/> <!-- KT-MW1 -->
               <circle cx="458" cy="518" r="5"/> <!-- KT-IN1 -->
-              <circle cx="472" cy="469" r="5"/> <!-- KT-F1 wall fan -->
               <circle cx="326" cy="518" r="5"/> <!-- KT-S1 -->
               <circle cx="434" cy="518" r="5"/> <!-- KT-S2 -->
               <circle cx="530" cy="518" r="5"/><circle cx="650" cy="518" r="5"/> <!-- BR-S1/S2 -->
@@ -325,7 +330,6 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
               <text x="466" y="400" text-anchor="end">KT-R1</text>
               <text x="466" y="440" text-anchor="end">KT-MW1</text>
               <text x="458" y="510" text-anchor="middle">KT-IN1 (20A)</text>
-              <text x="466" y="472" text-anchor="end">KT-F1 (Wall Fan)</text>
               <text x="322" y="510" text-anchor="middle">KT-S1</text>
               <text x="428" y="510" text-anchor="middle">KT-S2</text>
               <text x="530" y="509" text-anchor="middle">BR-S1</text>
@@ -372,7 +376,7 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
         <div class="callout">
           <strong>Ground-Floor Catch Points to Tell Your Electrician Today:</strong>
           (1) <b>MDB + ELDB + Inverter are on the Store North Wall (`S0`, `X=20.5–22.6`):</b> keep 3 ft clear floor in front (no storage) and use a sealed LiFePO4 battery or exhaust/louver above `WS`.
-          (2) Do <b>not</b> hang a ceiling fan in the Kitchen (`+7'0"` flat soffit) — use wall fan `KT-F1` at `Y = +5'10"`.
+          (2) <b>No fan in Kitchen (`+7'0"` flat S2 soffit):</b> cast 18 mm shuttering profile-light grooves (`6'5" × 12'7"` outer + `4'1" × 9'6"` inner frame) + 6 COB spots directly in S2 slab before Pour 1 (stay clear of `T1` & `B3`); mount serviceable 24V SMPS driver (`KT-DRV1`) high on `E12`.
           (3) Pass Bedroom `1.5T AC` (`BR-AC1`) pipe/cable through `E25` brick wall at **`Y = +8'9"`** (never cut `B6` beam at `+10'0"`).
           (4) <b>E17 is a locked terracotta jali screen:</b> mount `ST-SW1` on solid `S0` wall (`X=18.2`) and `PS-SW1` on solid `S15` wall (`X=18.2`), never on jali panels.
           (5) `PS-P1` (`X = 24.9, Z = 12.5`) powers the locked <b>0.5 HP Old-Tank Garden Pump via V7</b> (confirm motor nameplate before setting final breaker).
@@ -639,7 +643,7 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
             <thead><tr><th>Ckt ID</th><th>Description</th><th>Board</th><th>Cable (FRLSH Cu)</th><th>Protection (30mA)</th><th>Inverter?</th></tr></thead>
             <tbody>
               <tr><th>C01</th><td>Entrance Lights &amp; 20ft Fan</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
-              <tr><th>C02</th><td>Kitchen Lights, Counter &amp; Wall Fan</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C02</th><td>Kitchen S2 Profile Lights, 6 COB Spots &amp; Bar Pendant (No Fan)</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
               <tr><th>C03</th><td>Bedroom Lights, Bedside &amp; Fan</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
               <tr><th>C04</th><td>Store &amp; Passage Lights</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
               <tr><th>C05</th><td>Porch Ceiling Lights, Pillar Lights &amp; Fans</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
@@ -777,7 +781,8 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
     ['PC-F1–F2','Porch Ceiling Fans (2)','1','Porch','X=-8.25, Z=7.5 & 22.5, Y=+7.58\'','C05','Anchor fan hooks before Pour 1.'],
     ['EN-L3–L4','Entrance Under-S3a Lights (2)','1','Entrance','X=14.5, Z=4.5 & 11.0, Y=+7.0\'','C01','In S3a soffit, ≥1.5\' east of B4.'],
     ['EN-L5','Under-S4 Gallery Light','1','Entrance','X=6.0, Z=13.3, Y=+7.58\'','C01','Avoid top tension bars S4-T.'],
-    ['KT-L1–L3','Kitchen Ceiling Lights (3)','1','Kitchen','X=6.5/9.5/5.5, Z=19/24.5/26.5, Y=+7.0\'','C02','Flush panel LEDs; avoid T1 upstand.'],
+    ['KT-PL1–PL2','Kitchen S2 Cast-in Profile Lights','1','Kitchen','Outer 6\'5"×12\'7" + Inner 4\'1"×9\'6", Y=+7.0\'','C02','Cast 18 mm grooves in S2 shuttering before Pour 1 (clear of T1 & B3); NO kitchen fan.'],
+    ['KT-SP1–SP6','Kitchen Recessed COB Spots (6) + Bar Pendant','1','Kitchen','N/S center + W/E twin pairs, Y=+7.0\'','C02','1 N, 1 S, 2 W, 2 E spots framing profile gaps + KT-L2 over breakfast bar.'],
     ['ST-L1','Store Ceiling Light','1','Store/Passage','X=21.0, Z=4.0, Y=+7.0\'','C04','S3b soffit.'],
     ['PS-L1–L2','Passage Ceiling Lights (2)','1','Store/Passage','X=20.5/23.0, Z=10.5/12.5, Y=+7.0\'','C04','S3c main steel runs N–S; run conduit N–S.'],
     ['MDB','Indoor Main DB (36M)','2','Store/Passage','X=20.5, Z=0.15, Y=+5.0\' (Store S0)','Incomer','Keep 3 ft clear floor in front (no storage)!'],
@@ -786,8 +791,7 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
     ['EN-S1 / CCTV1','Router Socket & Indoor CCTV','2','Entrance','X=1.5–11.0, Z=0.15, Y=+1.5\' / +9.0\'','C07','Separate 20mm Cat6 conduit.'],
     ['PC-SW1 / S1–S2','Porch Control & 2 IP55 Sockets','2','Porch','X=-0.8, Z=9.2 / 4 / 24, Y=+2.5\' / +1.5\'','C05, C18','Outer face of E0 wall.'],
     ['PC-W1–W3','Porch Pillar Lights (P3, P2, P1)','2','Porch','X=-15.6, Z=0 / 15 / 30, Y=+4.5\'','C05','NEVER chase RCC pillars; surface/plaster clip only.'],
-    ['KT-SW1','Kitchen Main Switchboard','2','Kitchen','X=11.9, Z=20.3, Y=+4.5\'','C02, C09','Stagger ≥6" from BR-SW1 on E12.'],
-    ['KT-F1','Kitchen Wall Fan (Audit Fix)','2','Kitchen','X=11.9, Z=26.5, Y=+5.8\'','C02','Wall fan replaces ceiling fan under 7\'0" soffit.'],
+    ['KT-SW1 / DRV1','Kitchen Switchboard & 24V LED Driver','2','Kitchen','X=11.9, Z=20.3, Y=+4.5\' / +6.5\'','C02, C09','Controls S2 profiles, 6 COB spots & pendant (no fan); stagger ≥6" from BR-SW1.'],
     ['KT-S1–S3','Kitchen Counter Sockets (3)','2','Kitchen','X=2.3 / 9.2 / 11.9, Z=29.9 / 28, Y=+3.8\' / +5\'','C09','Keep clear of WK window (X=3–8.5).'],
     ['KT-R1 / MW1 / IN1 / CH1','Fridge, Microwave, Induction, Chimney','2','Kitchen','E12 (Z=22, 24.5) & S30 (X=10.6)','C10–C13','Induction 4mm² 20A; Fridge independent.'],
     ['BR-SW1 / S1–S4 / TV1','Bedroom Switchboard, Bedside & TV','2','Bedroom','E12 (Z=20.3), S30 (X=15,22.5), S15 (18.75)','C03, C08','Separate conduit for Cat6 data.'],

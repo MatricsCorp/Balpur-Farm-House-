@@ -699,6 +699,47 @@ shadeM.position.set(9.3, 6.0, 22.25); gKit.add(shadeM);                     // w
 bar(gKit, V(9.3, 6.7, 22.25), V(9.3, MZS, 22.25), .03, mKick);
 const lamp = new THREE.PointLight(C(0xffd9a0), .45, 14, 2); lamp.position.set(9.3, 6.15, 22.25); gKit.add(lamp);
 
+// --- Cast-in-slab S2 Kitchen Recessed Profile Lights + 6 COB Spotlights (adjusted to 8'6" x 15'0" S2 soffit; NO fan) ---
+{
+  const mProfTrim = M(0x2e2a26, {roughness:.45, metalness:.45});
+  const mProfGlow = new THREE.MeshBasicMaterial({color:C(0xfff1d6)});
+  const addProf = (x1, z1, x2, z2) => {
+    const alongX = Math.abs(x2 - x1) >= Math.abs(z2 - z1);
+    const xa = Math.min(x1, x2), xb = Math.max(x1, x2), za = Math.min(z1, z2), zb = Math.max(z1, z2);
+    const wt = .065, wg = .042;
+    if (alongX) {
+      box(gKit, xa - wt, za - wt, xb + wt, zb + wt, MZS - .018, MZS, mProfTrim, false);
+      box(gKit, xa - wg, za - wg, xb + wg, zb + wg, MZS - .028, MZS - .008, mProfGlow, false);
+    } else {
+      box(gKit, xa - wt, za - wt, xb + wt, zb + wt, MZS - .018, MZS, mProfTrim, false);
+      box(gKit, xa - wg, za - wg, xb + wg, zb + wg, MZS - .028, MZS - .008, mProfGlow, false);
+    }
+  };
+  // Outer frame (6'5" x 12'7", centered in S2 X=3.5..12.0, clear of T1 & B3) with inward bridges framing side twin spots
+  const xOW = 4.55, xOE = 10.95, zON = 16.2, zOS = 28.8;
+  const xIW = 5.70, xIE = 9.80,  zIN = 17.75, zIS = 27.25;
+  // Outer NW, SW, NE, SE C-brackets + inward return bridges
+  addProf(xOW, zON, 7.05, zON); addProf(xOW, zON, xOW, 21.1); addProf(xOW, 21.1, xIW, 21.1);
+  addProf(xOW, 23.9, xIW, 23.9); addProf(xOW, 23.9, xOW, zOS); addProf(xOW, zOS, 7.05, zOS);
+  addProf(8.45, zON, xOE, zON); addProf(xOE, zON, xOE, 21.1); addProf(xIE, 21.1, xOE, 21.1);
+  addProf(xIE, 23.9, xOE, 23.9); addProf(xOE, 23.9, xOE, zOS); addProf(8.45, zOS, xOE, zOS);
+  // Inner floating 4-bar rectangle (open corners)
+  addProf(xIW, 18.45, xIW, 26.55); addProf(xIE, 18.45, xIE, 26.55);
+  addProf(6.30, zIN, 9.20, zIN);   addProf(6.30, zIS, 9.20, zIS);
+  // 6 Recessed COB Spotlights (1 North center, 1 South center, 2 West mid, 2 East mid)
+  [[7.75, zON], [7.75, zOS], [xOW, 21.8], [xOW, 23.2], [xOE, 21.8], [xOE, 23.2]].forEach(([sx, sz]) => {
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .025, 20), mProfTrim);
+    rim.position.set(sx, MZS - .013, sz); gKit.add(rim);
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .03, 20), mProfGlow);
+    lens.position.set(sx, MZS - .02, sz); gKit.add(lens);
+  });
+  // Soft warm profile ceiling wash
+  [[7.75, 19.2], [7.75, 26.2]].forEach(([lx, lz]) => {
+    const pl = new THREE.PointLight(C(0xffe6bd), .28, 12, 2);
+    pl.position.set(lx, MZS - .35, lz); gKit.add(pl);
+  });
+}
+
 // ================= PORCH FRONT: 1 ft base, 4 ft of jali — full continuous front (entrance is from south) =================
 const gPorchJ = G();
 [[.5, 14.5], [15.5, 29.5]].forEach(([a, b]) => {

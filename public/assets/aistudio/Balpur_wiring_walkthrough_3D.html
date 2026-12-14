@@ -922,6 +922,35 @@ select.dockSel{
   pend.position.set(9.3, 6.0, 22.25); gProps.add(pend);
   addBar(gProps, V3(9.3, 6.68, 22.25), V3(9.3, MZS, 22.25), 0.03, matRail);
 
+  // Cast-in-Slab S2 Kitchen Recessed Profile Lights + 6 COB Spotlights (6'5" x 12'7" in 8'6" x 15'0" S2; NO fan in kitchen)
+  (() => {
+    const matProfTrim = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.5 });
+    const matProfGlow = new THREE.MeshBasicMaterial({ color: 0xfff1c9 });
+    const addProf = (x1, z1, x2, z2) => {
+      const xa = Math.min(x1, x2), xb = Math.max(x1, x2), za = Math.min(z1, z2), zb = Math.max(z1, z2);
+      const wt = 0.065, wg = 0.042;
+      addBox(gProps, xa - wt, za - wt, xb + wt, zb + wt, MZS - 0.02, MZS, matProfTrim, false);
+      addBox(gProps, xa - wg, za - wg, xb + wg, zb + wg, MZS - 0.032, MZS - 0.01, matProfGlow, false);
+    };
+    const xOW = 4.55, xOE = 10.95, zON = 16.2, zOS = 28.8;
+    const xIW = 5.70, xIE = 9.80,  zIN = 17.75, zIS = 27.25;
+    // Outer NW, SW, NE, SE C-brackets + inward return bridges around twin spots
+    addProf(xOW, zON, 7.05, zON); addProf(xOW, zON, xOW, 21.1); addProf(xOW, 21.1, xIW, 21.1);
+    addProf(xOW, 23.9, xIW, 23.9); addProf(xOW, 23.9, xOW, zOS); addProf(xOW, zOS, 7.05, zOS);
+    addProf(8.45, zON, xOE, zON); addProf(xOE, zON, xOE, 21.1); addProf(xIE, 21.1, xOE, 21.1);
+    addProf(xIE, 23.9, xOE, 23.9); addProf(xOE, 23.9, xOE, zOS); addProf(8.45, zOS, xOE, zOS);
+    // Inner floating 4-bar rectangle (open corners)
+    addProf(xIW, 18.45, xIW, 26.55); addProf(xIE, 18.45, xIE, 26.55);
+    addProf(6.30, zIN, 9.20, zIN);   addProf(6.30, zIS, 9.20, zIS);
+    // 6 Recessed COB Spotlights (1 N, 1 S, 2 W, 2 E)
+    [[7.75, zON], [7.75, zOS], [xOW, 21.8], [xOW, 23.2], [xOE, 21.8], [xOE, 23.2]].forEach(([sx, sz]) => {
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 18), matProfTrim);
+      rim.position.set(sx, MZS - 0.015, sz); gProps.add(rim);
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.036, 18), matProfGlow);
+      lens.position.set(sx, MZS - 0.022, sz); gProps.add(lens);
+    });
+  })();
+
   // Bedroom Context Props (Queen Bed on windowless S30 + Side Tables + TV Console on S15 + Wardrobe on E12)
   addBox(gProps, 15.6, 23.4, 21.9, 29.8, 0, 1.5, matWood, true);
   addBox(gProps, 15.8, 23.6, 21.7, 29.6, 1.5, 2.0, matBedLin, false);
@@ -987,12 +1016,16 @@ select.dockSel{
     { id:'PS-P1', name:'Old-Tank Garden Pump Isolator (0.5 HP V7)', sys:'site', ckt:'C16', board:'MDB', cable:'2.5 mm² Cu', prot:'16A Type-C RCBO*', stage:2, x:24.88, z:13.8, y:4.5, face:'W', kind:'motor', affl:'4′6″ AFFL on E25 (south of DP)', note:'Powers 0.5 HP Old-Tank Garden Pump via 3-way Valve V7 (Apr–Jun drip backup). Solid brick south of DP jamb.' },
     { id:'PS-CCTV1', name:'Garden Door CCTV (Outside DP)', sys:'data', ckt:'C07', board:'ELDB + Data', cable:'Cat6 + 12V', prot:'16A ELDB', stage:2, x:25.85, z:13.5, y:6.5, face:'E', kind:'cctv', affl:'9′0″ above ground', note:'Sheltered under covered-path canopy.' },
 
-    // Kitchen (C02, C09–C13) — 100% Aligned with Actual Kitchen Blueprint (Hob West L, SE Corner Fridge, Breakfast Counter)
-    { id:'KT-SW1', name:'Kitchen Main Switchboard (8M)', sys:'eldb', ckt:'C02', board:'ELDB / MDB', cable:'1.5 / 2.5 mm² Cu', prot:'10A C02 / 16A C09', stage:2, x:11.88, z:20.3, y:4.5, face:'W', kind:'sw', affl:'4′6″ AFFL on E12', note:'Clear north of breakfast counter (Z=21.0) and staggered ≥6″ from Bedroom BR-SW1 (Z=20.9).' },
-    { id:'KT-L1', name:'Kitchen Flush LED 1 (Entry)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:1, x:6.5, z:19.0, y:7.0, face:'C', kind:'light', affl:'7′0″ flat soffit (S2)', note:'Clear of T1 upstand (X=3.125–3.875).' },
-    { id:'KT-L2', name:'Kitchen Breakfast Pendant Point', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:1, x:9.3, z:22.25, y:7.0, face:'C', kind:'light', affl:'7′0″ soffit (Over Bar)', note:'Centered directly over the 5′6″ breakfast counter & wicker pendant.' },
-    { id:'KT-L3', name:'Kitchen Sink / Hob Work LED', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:1, x:5.75, z:26.5, y:7.0, face:'C', kind:'light', affl:'7′0″ flat soffit (S2)', note:'Centered over the double sink & WK window work triangle, clear of T1.' },
-    { id:'KT-F1', name:'Kitchen Wall-Mounted Fan (Audit Fix)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:2, x:11.88, z:25.6, y:5.8, face:'W', kind:'wallfan', affl:'5′10″ AFFL on E12', note:'AUDIT FIX: Replaces unsafe ceiling fan under flat +7′0″ S2 soffit; placed clear north of SE fridge (Z=27.75).' },
+    // Kitchen (C02, C09–C13) — S2 Cast-in-Slab Recessed LED Profile Pattern + 6 COB Spots; NO Fan in Kitchen
+    { id:'KT-SW1', name:'Kitchen Main Switchboard (8M · No Fan)', sys:'eldb', ckt:'C02', board:'ELDB / MDB', cable:'1.5 / 2.5 mm² Cu', prot:'10A C02 / 16A C09', stage:2, x:11.88, z:20.3, y:4.5, face:'W', kind:'sw', affl:'4′6″ AFFL on E12', note:'Controls Outer Profile, Inner Profile, 6 COB Spots, Bar Pendant & Spice Shelf LEDs (no kitchen fan). Staggered ≥6″ from BR-SW1.' },
+    { id:'KT-DRV1', name:'24V DC Profile LED Driver Box (SMPS)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² AC → 2×1.5 mm² 24V DC', prot:'10A MCB/RCBO', stage:2, x:11.88, z:20.3, y:6.45, face:'W', kind:'sw', affl:'6′5″ AFFL on E12 (Serviceable)', note:'Ventilated recessed driver enclosure high on E12 feeding outer & inner S2 recessed slab profile strips — easy maintenance access.' },
+    { id:'KT-PL1', name:'S2 Outer Recessed Profile Frame (6′5″ × 12′7″)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'24V DC Twin 1.5 mm² via S2 Core', prot:'10A MCB/RCBO', stage:1, x:4.55, z:18.5, y:7.0, face:'C', kind:'light', affl:'7′0″ flat S2 soffit groove', note:'18 mm cast-in-slab shuttering groove (4 C-brackets + inward bridges around side twin spots), clear of T1 (X=3.125–3.875) & B3.' },
+    { id:'KT-PL2', name:'S2 Inner Recessed Profile Frame (4′1″ × 9′6″)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'24V DC Twin 1.5 mm² via S2 Core', prot:'10A MCB/RCBO', stage:1, x:7.75, z:17.75, y:7.0, face:'C', kind:'light', affl:'7′0″ flat S2 soffit groove', note:'4 floating recessed LED bars with open corners in center of S2 soffit (no ceiling or wall fan in kitchen).' },
+    { id:'KT-SP1', name:'Kitchen COB Spot — North Center', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu (S2 Core)', prot:'10A MCB/RCBO', stage:1, x:7.75, z:16.2, y:7.0, face:'C', kind:'light', affl:'7′0″ flat S2 soffit', note:'Centered in 1′5″ north profile gap; Stage 1 cast-in S2 junction box.' },
+    { id:'KT-SP2', name:'Kitchen COB Spot — South Center (Sink)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu (S2 Core)', prot:'10A MCB/RCBO', stage:1, x:7.75, z:28.8, y:7.0, face:'C', kind:'light', affl:'7′0″ flat S2 soffit', note:'Centered in 1′5″ south profile gap illuminating double sink & WK counter.' },
+    { id:'KT-SP3', name:'Kitchen West Twin COB Spots (×2)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu (S2 Core)', prot:'10A MCB/RCBO', stage:1, x:4.55, z:22.5, y:7.0, face:'C', kind:'light', affl:'7′0″ soffit (Z=21.8 & 23.2)', note:'Pair of recessed COB spots framed between the west profile return bridges.' },
+    { id:'KT-SP4', name:'Kitchen East Twin COB Spots (×2)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu (S2 Core)', prot:'10A MCB/RCBO', stage:1, x:10.95, z:22.5, y:7.0, face:'C', kind:'light', affl:'7′0″ soffit (Z=21.8 & 23.2)', note:'Pair of recessed COB spots framed between east profile bridges above breakfast counter.' },
+    { id:'KT-L2', name:'Kitchen Breakfast Pendant Point', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:1, x:9.3, z:22.25, y:7.0, face:'C', kind:'light', affl:'7′0″ soffit (Over Bar)', note:'Centered directly over 5′6″ breakfast counter & wicker pendant, clear inside inner east profile bar (X=9.80).' },
     { id:'KT-S1', name:'Window Counter 6A/16A Socket (Right of WK)', sys:'mdb', ckt:'C09', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:9.05, z:29.88, y:3.8, face:'N', kind:'socket', affl:'3′10″ AFFL on S30', note:'Clear masonry pier between WK window (X=8.5) and SE corner fridge (X=9.72).' },
     { id:'KT-S2', name:'Breakfast Counter Twin 6A/16A Socket', sys:'mdb', ckt:'C09', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:11.88, z:22.3, y:3.8, face:'W', kind:'socket', affl:'3′10″ AFFL on E12', note:'Mounted directly above the 5′6″ breakfast counter (Z=21.0–23.5) for kettle/toaster.' },
     { id:'KT-R1', name:'Refrigerator Dedicated 16A (SE Corner)', sys:'mdb', ckt:'C10', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:11.88, z:28.8, y:1.5, face:'W', kind:'socket', affl:'1′6″ AFFL on E12 (SE Fridge)', note:'Blueprint-matched directly behind the SE corner fridge (X=9.72–11.88, Z=27.75–29.95); dedicated C10 circuit.' },
@@ -1212,15 +1245,15 @@ select.dockSel{
     { id:'C01', sys:'eldb', r:0.065, label:'C01 · +20′ Fan Hook & S0 Sconce Drop (EN-F1 & EN-D1)',
       pts:[[6.0,4.0,19.79],[6.0,6.0,19.79],[6.0,0.12,19.79],[6.0,0.12,10.5]] },
 
-    // C02: Kitchen Lights (Entry, Breakfast Bar Pendant, Sink/Hob) & Wall Fan KT-F1
-    { id:'C02', sys:'eldb', r:0.075, label:'C02 · ELDB → Under-Plinth PCC (West of C1) → KT-SW1',
-      pts:[[22.6,0.12,4.6],[22.6,0.12,-0.22],[22.6,2.1,-0.22],[10.5,2.1,-0.22],[10.5,20.3,-0.22],[11.88,20.3,-0.22],[11.88,20.3,4.5]] },
-    { id:'C02', sys:'eldb', r:0.07, label:'C02 · KT-SW1 → S2 Slab Core Ceiling Lights (Entry & Bar Pendant)',
-      pts:[[11.88,20.3,4.5],[11.88,20.3,7.21],[6.5,20.3,7.21],[6.5,19.0,7.21]] },
-    { id:'C02', sys:'eldb', r:0.07, label:'C02 · S2 Slab Core → Breakfast Pendant (KT-L2) & Sink/Hob LED (KT-L3)',
-      pts:[[9.3,20.3,7.21],[9.3,22.25,7.21],[9.3,26.5,7.21],[5.75,26.5,7.21]] },
-    { id:'C02', sys:'eldb', r:0.065, label:'C02 · Kitchen Wall Fan KT-F1 (+5′10″ Orthogonal on E12, Clear of Fridge)',
-      pts:[[11.88,20.3,4.5],[11.88,20.3,5.8],[11.88,25.6,5.8]] },
+    // C02: Kitchen S2 Recessed Profile Lights, 6 COB Spotlights & Bar Pendant (NO Fan in Kitchen)
+    { id:'C02', sys:'eldb', r:0.075, label:'C02 · ELDB → Under-Plinth PCC (West of C1) → KT-SW1 & 24V Driver',
+      pts:[[22.6,0.12,4.6],[22.6,0.12,-0.22],[22.6,2.1,-0.22],[10.5,2.1,-0.22],[10.5,20.3,-0.22],[11.88,20.3,-0.22],[11.88,20.3,4.5],[11.88,20.3,6.45],[11.88,20.3,7.21]] },
+    { id:'C02', sys:'eldb', r:0.068, label:'C02 · S2 Slab Core → Outer/Inner Profile Feeds & North/West COB Spots',
+      pts:[[11.88,20.3,7.21],[7.75,20.3,7.21],[7.75,16.2,7.21],[4.55,16.2,7.21],[4.55,21.8,7.21],[4.55,23.2,7.21],[4.55,28.8,7.21],[7.75,28.8,7.21]] },
+    { id:'C02', sys:'eldb', r:0.068, label:'C02 · S2 Slab Core → East Twin COB Spots & Breakfast Pendant (KT-L2)',
+      pts:[[11.88,20.3,7.21],[10.95,20.3,7.21],[10.95,21.8,7.21],[10.95,23.2,7.21],[10.95,22.25,7.21],[9.3,22.25,7.21]] },
+    { id:'C02', sys:'eldb', r:0.062, label:'C02 · 24V DC Profile Driver Drop → Inner Frame Bars (KT-PL2)',
+      pts:[[7.75,16.2,7.21],[7.75,17.75,7.21],[5.70,17.75,7.21],[5.70,27.25,7.21],[9.80,27.25,7.21],[9.80,17.75,7.21]] },
 
     // C03: Bedroom Lights & Fan (Pour 2 S5 Slab)
     { id:'C03', sys:'eldb', r:0.075, label:'C03 · ELDB → S3b/S3c → S15 Solid Brick → Pour 2 S5 Ceiling',
@@ -1335,7 +1368,7 @@ select.dockSel{
   const cktSelect = $('#cktSelect');
   const uniqueCkts = ['INCOMER','C01','C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12','C13','C14','C15','C16','C17','C18','C19','SOLAR'];
   const CKT_DESC = {
-    INCOMER:'Incomer → MDB', C01:'Hall Lights & Fan', C02:'Kitchen Lights & Fan', C03:'Bedroom Lights & Fan',
+    INCOMER:'Incomer → MDB', C01:'Hall Lights & Fan', C02:'Kitchen Profile + Spots', C03:'Bedroom Lights & Fan',
     C04:'Store & Passage', C05:'Porch (1 Riser)', C06:'S3/S2 Lofts & S4', C07:'Router & CCTV',
     C08:'Bedside & TV', C09:'Kitchen Counters', C10:'SE Corner Fridge', C11:'Microwave',
     C12:'Hob / Induction', C13:'Chimney Hood', C14:'1.5T Bedroom AC', C15:'1.5 HP Borewell',
@@ -1574,6 +1607,8 @@ select.dockSel{
   el('rect', { x:4.6, y:28.3, width:2.3, height:1.4, fill:'#e2e8f0' }, gKitPlan); // Double sink
   el('rect', { x:9.72, y:27.75, width:2.16, height:2.2, fill:'#cbd5e1', stroke:'#475569', 'stroke-width':0.2 }, gKitPlan); // SE Fridge
   el('rect', { x:6.5, y:21.0, width:5.5, height:2.5, fill:'#94a3b8' }, gKitPlan); // Breakfast counter
+  // Kitchen S2 Recessed Profile Light Pattern on Mini-Map
+  el('path', { d:'M7.05,16.2 H4.55 V21.1 H5.7 M5.7,23.9 H4.55 V28.8 H7.05 M8.45,16.2 H10.95 V21.1 H9.8 M9.8,23.9 H10.95 V28.8 H8.45 M5.7,18.45 V26.55 M9.8,18.45 V26.55 M6.3,17.75 H9.2 M6.3,27.25 H9.2', fill:'none', stroke:'#fde047', 'stroke-width':0.24, opacity:0.85 }, gKitPlan);
   // Doors (D1, DP, D4) & Windows (WK, WB, WS)
   el('rect', { x:-0.75, y:10.0, width:0.75, height:3.5, fill:'#b45309' }); // D1
   el('rect', { x:25.0, y:9.5, width:0.75, height:3.0, fill:'#b45309' });  // DP
