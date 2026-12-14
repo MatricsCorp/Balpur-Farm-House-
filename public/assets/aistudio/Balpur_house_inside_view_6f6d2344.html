@@ -107,7 +107,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
     <div class="seg" role="group" aria-label="East wall jali style">
       <button data-es="one" class="on">One field</button><button data-es="four">Four panels</button>
     </div>
-    <label class="chk"><input type="checkbox" id="jS" checked> Screen under S3, no doors (locked)</label>
+    <label class="chk"><input type="checkbox" id="jS" checked> Continuous jali screen under S3 (no pillar)</label>
     <label class="chk"><input type="checkbox" id="jSt" checked> Lower stair side in jali (S2 glass)</label>
     <label class="chk"><input type="checkbox" id="jN"> North-west band (earlier option)</label>
     <label class="chk"><input type="checkbox" id="jP" checked> Porch front, lower half (full · south entry)</label>
@@ -427,6 +427,7 @@ const WK = [3, 8.5, 3, BAND];               // kitchen window, back wall
 const WB = [24.3, 28.5, 2.75, BAND];        // bedroom window, east wall
 const WS = [3, 6, 3.5, BAND];               // store window, east wall
 const DP = [9.5, 12.5, 0, BAND];            // passage door to the garden
+const DS = [21.75, 24.75, 0, BAND];         // store room north-east exterior door (3'0")
 const PRD = [26.65, 29.9, POR, POR+7];      // door from the stair landing onto the porch roof
 // jali: east wall of the S3 room (two panels, two rows, sill +11, top +18'8")
 const EJ = [[1.917, 7.25], [7.75, 13.083]], ER = [[11, 15], [15.333, 18.667]];
@@ -434,10 +435,11 @@ const EJops = EJ.flatMap(([a,b]) => ER.map(([u,v]) => [a, b, u, v]));
 const LOW = [1.5, 5.5, 1.333, BAND];        // low jali beside D1
 const NWW = [[2,6],[6.5,10.5],[11,15]], NWN = [[2,6],[6.5,10.5]], NWR = [14, 18.667];
 
-// north wall (with the optional north-west band)
-wallO(gNWPlain, -T, -T, XE+T, 0, 0, TOP);
-wallO(gNWBand, -T, -T, XE+T, 0, 0, TOP, NWN.map(([a,b]) => [a, b, ...NWR]));
+// north wall (with Store NE exterior door DS and optional north-west band)
+wallO(gNWPlain, -T, -T, XE+T, 0, 0, TOP, [DS]);
+wallO(gNWBand, -T, -T, XE+T, 0, 0, TOP, [DS, ...NWN.map(([a,b]) => [a, b, ...NWR])]);
 NWN.forEach(([a,b]) => jali(gNWBand, 'z', -T/2, a, b, ...NWR));
+leaf(gShell, 'z', -T/2, DS[0], DS[1], DS[2], DS[3]);
 // porch-side wall: below the band (D1, low jali), band, above the porch roof (porch-roof door, optional band)
 wallO(gWestPlain, -T, -T, 0, ZS+T, 0, BAND, [D1]);
 wallO(gWestJali, -T, -T, 0, ZS+T, 0, BAND, [D1, LOW]);
@@ -469,15 +471,11 @@ box(gShell, WK[0], ZS+T/2-.02, WK[1], ZS+T/2+.02, WK[2], WK[3], mGlass, false);
 // store / passage walls under S3 (stop under the slab)
 wallO(gE17Doors, 17, 0, 17+T, 15, 0, MZS, [[1,4,0,BAND],[9.5,12.5,0,BAND]]);
 leaf(gE17Doors, 'x', 17+T/2, 1, 4, 0, BAND); leaf(gE17Doors, 'x', 17+T/2, 9.5, 12.5, 0, BAND);
-// option: the wall you face from the main door becomes a jali screen; open corners lead to the store and the passage
+// continuous terracotta jali screen under S3 dividing hall from store & passage (no S8 pillar; open corners lead to store & passage)
 // hidden beam in the S3 slab over the screen: soffit flush at 7'0", so nothing hangs down
-box(gE17Jali, 16.98, 7.98, 17+T+.02, 8+T+.02, 0, MZS, mRed);                // end of the store/passage partition: holds the hidden beam, finished red
-[[3.333, 8], [8.75, 11.417]].forEach(([a,b]) => {
-  box(gE17Jali, 17, a, 17+T, b, 0, 1, mWall);                                // 1 ft solid base
-  jali(gE17Jali, 'x', 17+T/2, a, b, 1, MZS);                                 // 9 blocks high, up to the slab
-});
-wallO(gShell, 17, 8, XE, 8+T, 0, MZS, [[19,22,0,BAND]]);
-leaf(gShell, 'z', 8+T/2, 19, 22, 0, BAND);
+box(gE17Jali, 17, 3.333, 17+T, 11.417, 0, 1, mWall);                          // continuous 1 ft solid base
+jali(gE17Jali, 'x', 17+T/2, 3.333, 11.417, 1, MZS);                           // continuous 9-block-high jali up to S3 slab
+wallO(gShell, 17+T, 8, XE, 8+T, 0, MZS);                                      // solid store/passage wall (no direct passage; guest wash basin on south side)
 // bedroom north wall, then the S3 room's south wall above the bedroom roof
 wallO(gShell, 12, 15, XE, 15+T, 0, BED);
 wallO(gShell, 12, 15, XE+T, 15+T, BED, TOP);
@@ -531,6 +529,8 @@ rail3([[-16.5,POR,RZ],[-16.5,POR,29.9],[-16.5,POR,25.6],[-16.5,POR,21.3],[-16.5,
 rail3([[-16.5,POR,-.5],[-12.4,POR,-.5],[-8.3,POR,-.5],[-4.2,POR,-.5],[-.85,POR,-.5]]);
 box(gShell, XE+T, 9.3, XE+T+.9, 12.7, -2.45, -.82, mStep);                      // steps down from the passage door
 box(gShell, XE+T+.9, 9.3, XE+T+1.8, 12.7, -2.45, -1.64, mStep);
+box(gShell, 21.55, -T-.9, 24.95, -T, -2.45, -.82, mStep);                       // steps down from the Store NE exterior door DS
+box(gShell, 21.55, -T-1.8, 24.95, -T-.9, -2.45, -1.64, mStep);
 { // old house to the north and a few trees, as in the House 3D Preview
   const Gd = -2.45;
   box(gShell, -1.5, -38, 16, -8.75, Gd, Gd+10.5, M(0xf2efe8));
@@ -694,50 +694,90 @@ fronts('z', PZ1-.06, 1, PX+.3, 12, .36, PT-.03, 1.4);
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b]) => bar(gKit, V(x+a*.27, 2.07, 20.6+b*.27), V(x+a*.4, 0, 20.6+b*.4), .09, mStool));
   bar(gKit, V(x-.35, .85, 20.25), V(x+.35, .85, 20.25), .06, mStool); bar(gKit, V(x-.35, .85, 20.95), V(x+.35, .85, 20.95), .06, mStool);
 });
-const shadeM = new THREE.Mesh(new THREE.SphereGeometry(.7, 24, 12, 0, Math.PI*2, 0, Math.PI/2), mWick);
-shadeM.position.set(9.3, 6.0, 22.25); gKit.add(shadeM);                     // wicker pendant over the counter
-bar(gKit, V(9.3, 6.7, 22.25), V(9.3, MZS, 22.25), .03, mKick);
-const lamp = new THREE.PointLight(C(0xffd9a0), .45, 14, 2); lamp.position.set(9.3, 6.15, 22.25); gKit.add(lamp);
-
-// --- Cast-in-slab S2 Kitchen Recessed Profile Lights + 6 COB Spotlights (adjusted to 8'6" x 15'0" S2 soffit; NO fan) ---
+// --- Cast-in-slab S2 Kitchen Recessed Profile Lights + 4 COB Dots + 2 Small Table Projector Lamps (NO fan, NO pendant) ---
 {
-  const mProfTrim = M(0x2e2a26, {roughness:.45, metalness:.45});
+  const mProfTrim = M(0x262422, {roughness:.38, metalness:.55});
   const mProfGlow = new THREE.MeshBasicMaterial({color:C(0xfff1d6)});
   const addProf = (x1, z1, x2, z2) => {
-    const alongX = Math.abs(x2 - x1) >= Math.abs(z2 - z1);
     const xa = Math.min(x1, x2), xb = Math.max(x1, x2), za = Math.min(z1, z2), zb = Math.max(z1, z2);
     const wt = .065, wg = .042;
-    if (alongX) {
-      box(gKit, xa - wt, za - wt, xb + wt, zb + wt, MZS - .018, MZS, mProfTrim, false);
-      box(gKit, xa - wg, za - wg, xb + wg, zb + wg, MZS - .028, MZS - .008, mProfGlow, false);
-    } else {
-      box(gKit, xa - wt, za - wt, xb + wt, zb + wt, MZS - .018, MZS, mProfTrim, false);
-      box(gKit, xa - wg, za - wg, xb + wg, zb + wg, MZS - .028, MZS - .008, mProfGlow, false);
-    }
+    box(gKit, xa - wt, za - wt, xb + wt, zb + wt, MZS - .018, MZS, mProfTrim, false);
+    box(gKit, xa - wg, za - wg, xb + wg, zb + wg, MZS - .028, MZS - .008, mProfGlow, false);
   };
-  // Outer frame (6'5" x 12'7", centered in S2 X=3.5..12.0, clear of T1 & B3) with inward bridges framing side twin spots
+  // Exact pattern from reference image adjusted to 8'6" x 15'0" S2 slab (clear of T1 & B3; NO inward cross-bridges)
   const xOW = 4.55, xOE = 10.95, zON = 16.2, zOS = 28.8;
   const xIW = 5.70, xIE = 9.80,  zIN = 17.75, zIS = 27.25;
-  // Outer NW, SW, NE, SE C-brackets + inward return bridges
-  addProf(xOW, zON, 7.05, zON); addProf(xOW, zON, xOW, 21.1); addProf(xOW, 21.1, xIW, 21.1);
-  addProf(xOW, 23.9, xIW, 23.9); addProf(xOW, 23.9, xOW, zOS); addProf(xOW, zOS, 7.05, zOS);
-  addProf(8.45, zON, xOE, zON); addProf(xOE, zON, xOE, 21.1); addProf(xIE, 21.1, xOE, 21.1);
-  addProf(xIE, 23.9, xOE, 23.9); addProf(xOE, 23.9, xOE, zOS); addProf(8.45, zOS, xOE, zOS);
-  // Inner floating 4-bar rectangle (open corners)
-  addProf(xIW, 18.45, xIW, 26.55); addProf(xIE, 18.45, xIE, 26.55);
+  // 4 clean outer L-corners stopping around the 1 N, 1 S, 2 W, 2 E dot gaps
+  addProf(xOW, zON, 7.05, zON); addProf(xOW, zON, xOW, 21.1);
+  addProf(xOW, 23.9, xOW, zOS); addProf(xOW, zOS, 7.05, zOS);
+  addProf(8.45, zON, xOE, zON); addProf(xOE, zON, xOE, 21.1);
+  addProf(xOE, 23.9, xOE, zOS); addProf(8.45, zOS, xOE, zOS);
+  // 4 floating inner straight bars with open negative-space corners
+  addProf(xIW, 18.65, xIW, 26.35); addProf(xIE, 18.65, xIE, 26.35);
   addProf(6.30, zIN, 9.20, zIN);   addProf(6.30, zIS, 9.20, zIS);
-  // 6 Recessed COB Spotlights (1 North center, 1 South center, 2 West mid, 2 East mid)
-  [[7.75, zON], [7.75, zOS], [xOW, 21.8], [xOW, 23.2], [xOE, 21.8], [xOE, 23.2]].forEach(([sx, sz]) => {
+  // 4 Flush Recessed COB Downlights (1 North center, 1 South center, 2 West mid)
+  [[7.75, zON], [7.75, zOS], [xOW, 21.8], [xOW, 23.2]].forEach(([sx, sz]) => {
     const rim = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .025, 20), mProfTrim);
     rim.position.set(sx, MZS - .013, sz); gKit.add(rim);
     const lens = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .03, 20), mProfGlow);
     lens.position.set(sx, MZS - .02, sz); gKit.add(lens);
   });
-  // Soft warm profile ceiling wash
-  [[7.75, 19.2], [7.75, 26.2]].forEach(([lx, lz]) => {
-    const pl = new THREE.PointLight(C(0xffe6bd), .28, 12, 2);
+  // 2 Small Directional Ceiling Projector Lamps at the East twin dot spots above the breakfast table (X=10.95, Z=21.8 & 23.2)
+  [[xOE, 21.8], [xOE, 23.2]].forEach(([sx, sz]) => {
+    const gProj = new THREE.Group();
+    gProj.position.set(sx, MZS, sz);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .04, 18), mProfTrim);
+    base.position.y = -.02; gProj.add(base);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .14, 10), mProfTrim);
+    stem.position.y = -.11; gProj.add(stem);
+    const head = new THREE.Group();
+    head.position.set(0, -.21, 0);
+    head.rotation.z = -.38; // angled ~22 deg west toward the breakfast table center
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(.11, .125, .34, 18), mProfTrim);
+    head.add(barrel);
+    const lens = new THREE.Mesh(new THREE.CylinderGeometry(.095, .095, .025, 18), mProfGlow);
+    lens.position.y = -.172; head.add(lens);
+    gProj.add(head);
+    gKit.add(gProj);
+  });
+  // Soft warm illumination over the breakfast table & kitchen worktop
+  const tableGlow = new THREE.PointLight(C(0xffe0aa), .52, 13, 2); tableGlow.position.set(9.7, 5.9, 22.5); gKit.add(tableGlow);
+  [[7.75, 19.2], [7.75, 26.4]].forEach(([lx, lz]) => {
+    const pl = new THREE.PointLight(C(0xffe6bd), .26, 12, 2);
     pl.position.set(lx, MZS - .35, lz); gKit.add(pl);
   });
+}
+
+// ================= GUEST WASH BASIN AREA (Passage side of solid S8 wall, Z=8.75..10.45) =================
+{
+  const gWB = G();
+  const mCeramic = M(0xf7f5f0, {roughness:.18, metalness:.05});
+  const mBasinIn = M(0xe4e0d8, {roughness:.25});
+  const mMirror  = M(0xb8ccd8, {roughness:.06, metalness:.88});
+  const mBrass   = M(0xc7a055, {roughness:.35, metalness:.75});
+  const mSconce  = new THREE.MeshBasicMaterial({color:C(0xfff1cf)});
+  // Floating teak vanity cabinet + twin door fronts & pulls
+  box(gWB, 19.0, 8.75, 22.6, 10.32, .55, 2.55, mCarc);
+  fronts('z', 10.32, 1, 19.04, 22.56, .58, 2.52, 1.76, gWB);
+  // Quartz countertop + low splashback against solid S8 wall
+  box(gWB, 18.95, 8.75, 22.65, 10.45, 2.55, 2.75, mTop);
+  box(gWB, 18.95, 8.75, 22.65, 8.83, 2.75, 3.15, mTop);
+  // Countertop ceramic vessel wash basin bowl (centered at X=20.8, Z=9.65)
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(.72, .54, .46, 28), mCeramic);
+  bowl.position.set(20.8, 2.98, 9.65); bowl.scale.set(1.22, 1, .86); bowl.castShadow = bowl.receiveShadow = true; gWB.add(bowl);
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(.62, .45, .04, 24), mBasinIn);
+  inner.position.set(20.8, 3.20, 9.65); inner.scale.set(1.20, 1, .84); gWB.add(inner);
+  const drain = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .02, 14), mSS);
+  drain.position.set(20.8, 3.215, 9.65); gWB.add(drain);
+  // Tall chrome basin mixer faucet
+  bar(gWB, V(20.8, 2.75, 9.02), V(20.8, 3.58, 9.02), .09, mSS);
+  bar(gWB, V(20.8, 3.55, 9.02), V(20.8, 3.44, 9.48), .07, mSS);
+  // Wall-mounted teak-framed vanity mirror on S8 (Y=3.65..6.05) + warm linear sconce light above (Y=6.24)
+  box(gWB, 19.55, 8.75, 22.05, 8.83, 3.65, 6.05, mWood);
+  box(gWB, 19.68, 8.82, 21.92, 8.85, 3.78, 5.92, mMirror, false);
+  box(gWB, 20.05, 8.75, 21.55, 8.95, 6.18, 6.32, mBrass);
+  box(gWB, 20.12, 8.82, 21.48, 8.96, 6.16, 6.24, mSconce, false);
+  const wbl = new THREE.PointLight(C(0xffe4b8), .45, 9, 2); wbl.position.set(20.8, 5.85, 9.35); gWB.add(wbl);
 }
 
 // ================= PORCH FRONT: 1 ft base, 4 ft of jali — full continuous front (entrance is from south) =================
@@ -860,6 +900,7 @@ label('Cabinets under the stair', 2.5, 1.9, 21, 4);
 label('M1 loft (S2)', 8, 9.2, 23, 3.8);
 label('Stair to M1', 1.75, 4.6, 20, 3.6);
 label('Store', 16.3, 6.0, 2.2, 2.6);
+label('Guest wash basin', 20.8, 4.4, 9.6, 3.8);
 label('Passage to garden', 16.3, 6.0, 12.9, 4.6);
 label('Bedroom', 18.5, 2.4, 23, 3.2);
 label('Porch', -8, 1.2, 12, 2.8);
@@ -895,10 +936,10 @@ const GROUND = [[.35,16.6,.35,14.6],[6.4,11.3,14,15.6],[3.8,11.6,15,27.7],[-1.3,
 const PORCH = [-16.6,-1.1,-.6,30.6], SITE = [-80,80,-50,100], GRD = -2.45;
 const FOOT = [[-1.1,26.1,-1.1,31.1], PORCH];                        // house and porch: not "outside"
 const PILL = [0,15,30].map(z => [-16.6,-15.4,z-.7,z+.7]).concat([[-2.3,16.8,-38.8,-8],[-35,-33,-13,-11],[-31,-29,41,43],[43,45,-15,-13],[63,65,49,51]]), PJ = [[-16.45,-15.55,.4,14.6],[-16.45,-15.55,15.5,29.6]];
-const SCREEN = [[17.8,24.6,.4,7.6],[16.4,18.2,.4,3.1],[17.8,24.6,9.2,14.6],[16.4,18.2,11.6,14.6]];
+const SCREEN = [[17.8,24.6,.4,7.6],[16.4,18.2,.4,3.1],[17.8,24.6,9.2,14.6],[16.4,18.2,11.6,14.6],[21.9,24.5,-2.6,.5]];
 const UPPER = [[12.5,24.6,.4,14.6,MZ],[.35,11.6,12.1,14.6,POR],[3.95,11.6,15.5,29.6,MZ],[.35,3.9,26.1,29.6,POR],
   [-16.2,-.95,-.3,34.1,POR],[-.95,-.05,30.85,34.1,POR],[.05,7.3,30.9,34.1,MZ],[12.1,15.8,30.9,34.1,BED],[12.9,24.9,15.9,29.9,BED]];   // + porch roof, walkway, landing, bedroom roof
-const SOLID = [[0,3.6,15.4,26.05],[0,3.8,25.9,28.1],[0,9.75,27.6,30],[9.6,12,27.5,30],[6.3,12,20.8,23.7],[7.1,11.4,19.95,21.2],[3.4,6.4,14.55,15.45],[11.5,12.5,14.5,15.5]];
+const SOLID = [[0,3.6,15.4,26.05],[0,3.8,25.9,28.1],[0,9.75,27.6,30],[9.6,12,27.5,30],[6.3,12,20.8,23.7],[7.1,11.4,19.95,21.2],[3.4,6.4,14.55,15.45],[11.5,12.5,14.5,15.5],[18.85,22.75,8.65,10.6]];
 const inR = (r, x, z) => x >= r[0] && x <= r[1] && z >= r[2] && z <= r[3];
 const isOut = () => here.lvl === 'g' && !FOOT.some(r => inR(r, here.x, here.z));
 function floorAt(x, z, lvl){
@@ -951,6 +992,9 @@ const el = (t, a, p=svg) => { const e = document.createElementNS(NS, t); for (co
 });
 el('rect', {x:0, y:15.5, width:3.5, height:10.5, fill:'none', stroke:'#8b7a69', 'stroke-width':.25, 'stroke-dasharray':'.6 .4'});
 el('rect', {x:-.75, y:10, width:.75, height:3.5, fill:'#7b4f2e'});
+el('rect', {x:21.75, y:-.75, width:3.0, height:.75, fill:'#7b4f2e'});            // Store NE exterior door DS
+el('rect', {x:19.0, y:8.75, width:3.6, height:1.7, fill:'#b6b0a6', stroke:'#5a4a3c', 'stroke-width':.15}); // Guest wash basin vanity
+el('ellipse', {cx:20.8, cy:9.6, rx:.75, ry:.52, fill:'#eef3f6', stroke:'#5a4a3c', 'stroke-width':.12});
 [[25, 1.917, 11.17]].forEach(([x,y,h]) => el('rect', {x:24.6, y, width:1.2, height:h, fill:'#bb683d'}));
 const nT = el('text', {x:-16.5, y:-.9, style:'font-size:2.2px;font-weight:700'}); nT.textContent = 'N ↑ (building north)';
 const gKm = el('g', {});                                                      // kitchen items on the plan

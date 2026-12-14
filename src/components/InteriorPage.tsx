@@ -104,8 +104,8 @@ export function InteriorPage({
               <span className="font-medium text-[#141619]">{lang === 'en' ? 'Ceiling & Profile Lights' : 'छत व प्रोफ़ाइल लाइट'}</span>
               <span className="text-[#4B5563] text-right">
                 {lang === 'en'
-                  ? 'Flat 7′0″ S2 slab · Cast-in recessed LED profile (6′5″×12′7″ outer + 4′1″×9′6″ inner) + 6 COB spots, no kitchen fan'
-                  : 'सीधी 7′0″ S2 छत · स्लैब में कंसील्ड LED प्रोफ़ाइल (बाहरी + भीतरी फ्रेम) + 6 COB स्पॉट, किचन में पंखा नहीं'}
+                  ? 'Flat 7′0″ S2 slab · Cast-in recessed LED profile (4 outer L-corners + 4 floating inner bars) + 4 COB spots & 2 table projectors, no fan'
+                  : 'सीधी 7′0″ S2 छत · स्लैब में कंसील्ड LED प्रोफ़ाइल (4 बाहरी L-कोने + 4 भीतरी पट्टियाँ) + 4 COB स्पॉट व 2 टेबल प्रोजेक्टर, पंखा नहीं'}
               </span>
             </div>
             <div className="py-2.5 flex justify-between gap-4">
@@ -120,8 +120,8 @@ export function InteriorPage({
               <span className="font-medium text-[#141619]">{lang === 'en' ? 'Breakfast Counter' : 'ब्रेकफ़ास्ट काउंटर'}</span>
               <span className="text-[#4B5563] text-right">
                 {lang === 'en'
-                  ? '5′6″ × 2′6″ waterfall peninsula, cook-side storage, 3 stools + wicker pendant'
-                  : '5′6″ × 2′6″ काउंटर, स्टोरेज, 3 स्टूल व विकर पेंडेंट लाइट'}
+                  ? '5′6″ × 2′6″ waterfall peninsula, cook-side storage, 3 stools + twin small ceiling projector lamps at east profile dots'
+                  : '5′6″ × 2′6″ काउंटर, स्टोरेज, 3 स्टूल + पूर्वी प्रोफ़ाइल डॉट्स पर 2 छोटे प्रोजेक्टर लैंप'}
               </span>
             </div>
             <div className="py-2.5 flex justify-between gap-4">
@@ -143,8 +143,8 @@ export function InteriorPage({
             </h2>
             <p className="text-[12.5px] text-[#6B7280]">
               {lang === 'en'
-                ? 'Under-S3 screen (E17) is locked with a hidden beam; entrance wall beside D1 stays solid; porch front jali runs full (south entry); S2 loft guard uses glass panels.'
-                : 'S3 के नीचे (E17) जाली व हिडन बीम तय; D1 के पास दीवार ठोस; बरामदा फ्रंट जाली पूरी लगातार (प्रवेश दक्षिण से); S2 लॉफ्ट पर ग्लास पैनल।'}
+                ? 'Under-S3 screen (E17) runs continuously with no S8 pillar (hidden beam in S3, open Store & Passage entries); porch front jali runs full (south entry); S2 loft guard uses glass panels.'
+                : 'S3 के नीचे (E17) जाली बिना किसी S8 पिलर के लगातार चलती है (स्टोर व पैसेज प्रवेश खुले); बरामदा फ्रंट जाली पूरी लगातार (प्रवेश दक्षिण से); S2 लॉफ्ट पर ग्लास पैनल।'}
             </p>
           </div>
           <div className="divide-y divide-[#ECEFF4] flex-1">

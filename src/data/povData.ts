@@ -45,8 +45,8 @@ export const ELECTRICAL_STAGES: ElectricalStage[] = [
     title: { en: 'Brick Wall Chasing', hi: 'ईंट दीवार कटिंग (झिरी)' },
     timing: { en: 'Before plastering', hi: 'प्लास्टर से पहले' },
     summary: {
-      en: 'Mount 36M MDB + 12W ELDB + 3 kVA Inverter on Store North Wall S0 (X=20.5–22.6); mount ST-SW1/PS-SW1 on solid S0/S15 clear of E17 jali; core 1.5T AC sleeve on E25 at Y=+8′9″.',
-      hi: 'स्टोर की उत्तरी दीवार S0 पर 36M MDB + 12W ELDB + इन्वर्टर; E17 जाली से दूर S0/S15 पर स्विचबोर्ड; E25 में +8′9″ पर 1.5T AC स्लीव।',
+      en: 'Mount 36M MDB + 12W ELDB + 3 kVA Inverter on Store North Wall S0 (X=19.2–20.7, west of Store NE door DS); add Guest Wash Basin mirror light (PS-WB1) on solid S8; mount ST-SW1/PS-SW1 on solid S0/S15 clear of E17 jali; core 1.5T AC sleeve on E25 at Y=+8′9″.',
+      hi: 'स्टोर की उत्तरी दीवार S0 (X=19.2–20.7, उत्तरी-पूर्वी दरवाज़े DS के पश्चिम) पर 36M MDB + 12W ELDB + इन्वर्टर; ठोस S8 दीवार पर गेस्ट वॉश बेसिन मिरर लाइट (PS-WB1); E17 जाली से दूर S0/S15 पर स्विचबोर्ड; E25 में +8′9″ पर 1.5T AC स्लीव।',
     },
   },
   {
@@ -93,9 +93,9 @@ export const ELECTRICAL_STAGES: ElectricalStage[] = [
 
 export const ELECTRICAL_CIRCUITS: ElectricalCircuit[] = [
   { id: 'C01', desc: { en: 'Entrance 20′ Lights, Under-S3a/S4 & Fan', hi: 'प्रवेश 20′ लाइट, S3a/S4 व पंखा' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
-  { id: 'C02', desc: { en: 'Kitchen S2 Cast-in Profile Lights, 6 COB Spots & Bar Pendant (No Fan)', hi: 'किचन S2 प्रोफ़ाइल लाइट, 6 COB स्पॉट व बार पेंडेंट (बिना पंखा)' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
+  { id: 'C02', desc: { en: 'Kitchen S2 Cast-in Profile Lights, 4 COB Spots & 2 Table Projectors (No Fan / No Pendant)', hi: 'किचन S2 प्रोफ़ाइल लाइट, 4 COB स्पॉट व 2 टेबल प्रोजेक्टर (बिना पंखा/पेंडेंट)' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
   { id: 'C03', desc: { en: 'Bedroom Lights, Bedside Sconces & Ceiling Fan', hi: 'बेडरूम लाइट, बेडसाइड व सीलिंग फैन' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
-  { id: 'C04', desc: { en: 'Store & Passage 2-Way Lights (ST-L1, PS-L1/L2)', hi: 'स्टोर व पैसेज टू-वे लाइट' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
+  { id: 'C04', desc: { en: 'Store, Passage & Guest Wash Basin Lights (ST-L1, PS-L1/L2, PS-WB1)', hi: 'स्टोर, पैसेज व गेस्ट वॉश बेसिन लाइट (ST-L1, PS-L1/L2, PS-WB1)' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
   { id: 'C05', desc: { en: 'Porch 8 Ceiling Lights, 3 Pillar Lights & 2 Fans', hi: 'बरामदा 8 लाइट, 3 पिलर लाइट व 2 पंखे' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
   { id: 'C06', desc: { en: 'S2/S3 Lofts, S4 Gallery & Internal Stair Lights', hi: 'S2/S3 लॉफ्ट, S4 बालकनी व सीढ़ी लाइट' }, board: 'ELDB', cable: '1.5 mm² (+1.5E)', protection: '10A MCB/RCBO', inverter: 'Yes' },
   { id: 'C07', desc: { en: 'Essential Sockets (Wi-Fi Router, CCTV, Store/Pass)', hi: 'आवश्यक सॉकेट (वाई-फाई, CCTV, स्टोर/पैसेज)' }, board: 'ELDB', cable: '2.5 mm² (+1.5E)', protection: '16A MCB/RCBO', inverter: 'Yes' },
@@ -157,12 +157,12 @@ export const WIRING_ZONES: WiringZone[] = [
     ceiling: '+7′0″ (Flat)',
     timing: 'pre-slab',
     preSlabConduit: {
-      en: 'Stage 1: Cast 18 mm shuttering profile-light grooves (6′5″ × 12′7″ outer frame w/ side bridges + 4′1″ × 9′6″ floating inner frame) + 6 COB spot boxes (1 N, 1 S, 2 W, 2 E) & bar pendant in S2 slab before Pour 1 (clear of T1 & B3). NO fan in kitchen!',
-      hi: 'स्टेज 1: ढलाई से पहले S2 शटरिंग में 18 mm प्रोफ़ाइल लाइट खांचे (6′5″ × 12′7″ बाहरी + 4′1″ × 9′6″ भीतरी फ्रेम) और 6 COB स्पॉट (T1 व B3 से दूर) डालें। किचन में कोई पंखा नहीं!',
+      en: 'Stage 1: Cast 18 mm shuttering profile-light grooves (4 clean outer L-corners 6′5″ × 12′7″ + 4 floating inner bars 4′1″ × 9′6″) + 4 COB spot boxes (N, S, W twin) & 2 east ceiling projector points above the breakfast table in S2 slab before Pour 1 (clear of T1 & B3). NO fan and NO hanging lamp in kitchen!',
+      hi: 'स्टेज 1: ढलाई से पहले S2 शटरिंग में 18 mm प्रोफ़ाइल लाइट खांचे (4 बाहरी L-कोने 6′5″ × 12′7″ + 4 भीतरी पट्टियाँ 4′1″ × 9′6″), 4 COB स्पॉट व ब्रेकफ़ास्ट टेबल के ऊपर पूर्वी डॉट्स पर 2 प्रोजेक्टर पॉइंट (T1 व B3 से दूर) डालें। किचन में कोई पंखा या लटकता लैंप नहीं!',
     },
     circuitsAndPoints: {
-      en: 'C02 (ELDB): S2 recessed profile lights + 6 COB spots + 24V SMPS driver (KT-DRV1 on E12) + bar pendant (no kitchen fan); C09: counter & bar sockets; C10: SE corner fridge; C11: microwave; C12: 20A hob/induction (4 mm²); C13: chimney.',
-      hi: 'C02: S2 प्रोफ़ाइल लाइट + 6 COB स्पॉट + 24V ड्राइवर (KT-DRV1) + बार पेंडेंट (कोई पंखा नहीं); C09: काउंटर सॉकेट; C10: SE कोना फ्रिज; C11: माइक्रोवेव; C12: 20A हॉब/इंडक्शन (4 mm²); C13: चिमनी।',
+      en: 'C02 (ELDB): S2 recessed profile lights + 4 COB spots + 2 small directional projector lamps at the east profile dots above the breakfast table + 24V SMPS driver (KT-DRV1 on E12) — no fan, no hanging pendant; C09: counter & bar sockets; C10: SE corner fridge; C11: microwave; C12: 20A hob/induction (4 mm²); C13: chimney.',
+      hi: 'C02: S2 प्रोफ़ाइल लाइट + 4 COB स्पॉट + ब्रेकफ़ास्ट टेबल के ऊपर पूर्वी प्रोफ़ाइल डॉट्स पर 2 छोटे प्रोजेक्टर लैंप + 24V ड्राइवर (KT-DRV1) — बिना पंखा व बिना पेंडेंट; C09: काउंटर सॉकेट; C10: SE कोना फ्रिज; C11: माइक्रोवेव; C12: 20A हॉब/इंडक्शन (4 mm²); C13: चिमनी।',
     },
     caution: {
       en: 'Stagger KT-SW1 and Bedroom BR-SW1 by ≥6″ on opposite faces of E12 wall. Keep Chimney point (KT-CH1) below +6′8″ B5 band.',
@@ -171,20 +171,20 @@ export const WIRING_ZONES: WiringZone[] = [
   },
   {
     id: 'w-store-pass',
-    zone: { en: 'Store S0 DB Hub, E17 Jali & Passage V7 Pump', hi: 'स्टोर S0 DB हब, E17 जाली व पैसेज V7 पंप' },
+    zone: { en: 'Store (NE Door DS + S0 DB Hub), Guest Wash Basin & Passage', hi: 'स्टोर (उत्तरी-पूर्वी दरवाज़ा DS + S0 DB हब), गेस्ट वॉश बेसिन व पैसेज' },
     ceiling: '+7′0″ (S3)',
     timing: 'pre-slab',
     preSlabConduit: {
-      en: 'Stage 1: ST-L1 & PS-L1/L2 in S3b/S3c (run S3c conduit N–S parallel to 10 mm main steel) + pre-cast vertical sleeves in S3b along S0 (X=20.5–22.6) for MDB risers & 32–40 mm Solar pipe.',
-      hi: 'स्टेज 1: S3b/S3c में लाइटें (S3c में पाइप उत्तर–दक्षिण रखें) + S0 के साथ MDB व 32–40 mm सोलर पाइप के लिए प्री-कास्ट स्लीव।',
+      en: 'Stage 1: ST-L1 & PS-L1/L2 in S3b/S3c (run S3c conduit N–S parallel to 10 mm main steel, branching to PS-WB1 mirror light on solid S8) + pre-cast vertical sleeves in S3b along S0 (X=19.2–20.7, west of Store NE door DS) for MDB risers & 32–40 mm Solar pipe.',
+      hi: 'स्टेज 1: S3b/S3c में लाइटें (S3c में पाइप उत्तर–दक्षिण रखकर ठोस S8 वॉश बेसिन लाइट PS-WB1 तक ले जाएं) + S0 (X=19.2–20.7, DS दरवाज़े के पश्चिम) के साथ MDB व 32–40 mm सोलर पाइप स्लीव।',
     },
     circuitsAndPoints: {
-      en: 'Store North Wall S0: 36M MDB (X=20.5) + 12W ELDB + 3 kVA Inverter (X=22.6, LiFePO4 battery or vent above WS). C04: 2-way passage lights; C16: 0.5 HP Old-Tank Garden Pump via V7 (PS-P1, confirm nameplate).',
-      hi: 'स्टोर S0 दीवार: 36M MDB + 12W ELDB + 3 kVA इन्वर्टर (LiFePO4 बैटरी या वेंट)। C04: टू-वे पैसेज लाइट; C16: 0.5 HP पुरानी टंकी V7 पंप (नेमप्लेट जांचें)।',
+      en: 'Store North Wall S0 (west of NE exterior door DS at X=21.75–24.75): 36M MDB (X=19.2) + 12W ELDB + 3 kVA Inverter (X=20.7, LiFePO4 battery or vent above WS). Solid S8 south face: Guest Wash Basin vanity + mirror light (PS-WB1, C04). C16: 0.5 HP Old-Tank Garden Pump via V7 (PS-P1).',
+      hi: 'स्टोर S0 दीवार (उत्तरी-पूर्वी दरवाज़े DS के पश्चिम): 36M MDB (X=19.2) + 12W ELDB + 3 kVA इन्वर्टर (X=20.7)। ठोस S8 दीवार (दक्षिण): गेस्ट वॉश बेसिन व मिरर लाइट (PS-WB1, C04)। C16: 0.5 HP V7 पंप।',
     },
     caution: {
-      en: 'E17 is a locked terracotta jali screen — mount ST-SW1 on solid S0 (X=18.2) and PS-SW1 on solid S15 (X=18.2). Keep 3 ft clear floor in front of Store MDB/ELDB.',
-      hi: 'E17 पर टेराकोटा जाली तय है — ST-SW1 को ठोस S0 व PS-SW1 को ठोस S15 दीवार पर लगाएं। MDB/ELDB के सामने 3 फीट जगह खाली रखें।',
+      en: 'S8 is a solid wall (no direct store-to-passage door) hosting the Guest Wash Basin; Store has its own NE exterior door DS. Keep incomer trench north of DS steps, mount ST-SW1 (S0 X=18.0) & PS-SW1 (S15 X=18.2) clear of continuous E17 jali, and leave 3 ft clear floor in front of MDB/ELDB.',
+      hi: 'S8 एक ठोस दीवार है (स्टोर से पैसेज का सीधा रास्ता नहीं) जिस पर गेस्ट वॉश बेसिन है; स्टोर का अलग बाहरी दरवाज़ा DS उत्तर-पूर्व कोने में है। इनकमर ट्रेंच DS सीढ़ियों के उत्तर रखें और ST-SW1/PS-SW1 को E17 जाली से दूर लगाएं।',
     },
   },
   {
@@ -280,12 +280,12 @@ export const JALI_ZONES: JaliZone[] = [
     },
   },
   {
-    name: { en: 'Under-S3 Screen (E17 · Locked)', hi: 'S3 के नीचे जाली स्क्रीन (E17 · तय)' },
-    location: { en: 'Facing main door, 1′0″ base to flush 7′0″ soffit (hidden beam in S3)', hi: 'मुख्य दरवाज़े के सामने, 1′0″ बेस से 7′0″ छत तक (S3 में हिडन बीम)' },
-    size: 'Two panels + S8 red pier',
+    name: { en: 'Under-S3 Screen (E17 · Continuous)', hi: 'S3 के नीचे लगातार जाली स्क्रीन (E17)' },
+    location: { en: 'Facing main door, 1′0″ base to flush 7′0″ soffit — no S8 pillar; open Store & Passage entries', hi: 'मुख्य दरवाज़े के सामने, 1′0″ बेस से 7′0″ छत तक — कोई पिलर नहीं; स्टोर व पैसेज प्रवेश खुले' },
+    size: '1 continuous screen (8′1″)',
     purpose: {
-      en: 'Locked design: replaces solid store/passage wall & doors with an airy terracotta jali screen and open side passages.',
-      hi: 'तय डिज़ाइन: ठोस दीवार व दरवाज़ों की जगह हवादार टेराकोटा जाली स्क्रीन और किनारे से खुले रास्ते।',
+      en: 'Single uninterrupted terracotta jali screen dividing Hall from Store & Passage with zero visual break, while keeping Store & Passage entries open.',
+      hi: 'बिना किसी पिलर के हॉल और स्टोर/पैसेज के बीच एक लगातार टेराकोटा जाली स्क्रीन, जबकि स्टोर व पैसेज के रास्ते पहले जैसे खुले रहते हैं।',
     },
   },
   {
@@ -330,9 +330,9 @@ export const CLADDING_OPTIONS: CladdingOption[] = [
   },
   {
     id: 'base',
-    name: { en: '1 · Base Band (up to 6′8″)', hi: '1 · निचला भाग (6′8″ तक)' },
+    name: { en: '1 · Base Band (0–6′8″ · West & South Only)', hi: '1 · निचला भाग (0–6′8″ · केवल पश्चिम व दक्षिण)' },
     area: '~320 sq ft',
-    scope: { en: 'Porch-side wall around D1, under back walkway, and lower bedroom block; white plaster above.', hi: 'दरवाज़े की ऊँचाई (6′8″) तक ईंट-टाइल, ऊपर सफेद प्लास्टर।' },
+    scope: { en: 'Active across all 3D models: brick tiles only on West (around D1) & South (kitchen & bedroom base) walls up to 6′8″; warm lime plaster above and on North/East.', hi: 'सभी 3D मॉडल में लागू: केवल पश्चिम (D1 के पास) व दक्षिण (किचन व बेडरूम) दीवार के निचले 6′8″ भाग पर ईंट-टाइल; ऊपर और उत्तर/पूर्व पर चूना प्लास्टर।' },
   },
   {
     id: 'wall',

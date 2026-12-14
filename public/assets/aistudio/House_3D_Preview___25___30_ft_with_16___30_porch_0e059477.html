@@ -155,11 +155,10 @@ function box(g, x1,z1,x2,z2, y1,y2, mat, shadow){
   if (shadow !== false){ m.castShadow = true; m.receiveShadow = true; }
   g.add(m); return m;
 }
-// brick wall: red lower courses up to 4 ft, grey blocks above (as on site)
-const RED_TOP = 4;
+// warm lime-plaster walls (brick-tile cladding applied strictly on West & South lower base band 0..6'8")
+const matPlaster = M(0xefe5d3, {roughness:.92});
 function wall(x1,z1,x2,z2, y0,y1){
-  if (y0 < RED_TOP) box(gWalls, x1,z1,x2,z2, y0, Math.min(y1,RED_TOP), matRed);
-  if (y1 > RED_TOP) box(gWalls, x1,z1,x2,z2, Math.max(y0,RED_TOP), y1, matGrey);
+  box(gWalls, x1,z1,x2,z2, y0, y1, matPlaster);
 }
 // wall with openings: ops = [[from, to, sill, head]] measured along the wall's long side
 function wallO(x1,z1,x2,z2, y0,y1, ops){
@@ -410,13 +409,14 @@ const WK = [3, 8.5, 3, BAND];          // kitchen window in the back wall, 5'6" 
 const WB = [24.3, 28.5, 2.75, BAND];   // bedroom window in the east wall, 4'2" wide, sill 2'9", lintel at 6'8"
 const WS = [3, 6, 3.5, BAND];          // store window: not in the photos, kept from the old drawing
 const DP = [9.5, 12.5, 0, BAND];       // passage door to the garden, onto the covered path
+const DS = [21.75, 24.75, 0, BAND];    // store room north-east exterior door (3'0")
 // glass panes set in the window openings so they read as windows
 const matGlass = M(0x2b4f6e, {roughness:.25, metalness:.1, transparent:true, opacity:.55});
 function pane(x1,z1,x2,z2,y1,y2){ box(gFloors, x1,z1,x2,z2,y1,y2, matGlass, false); }
 pane(WK[0],ZS+0.33, WK[1],ZS+0.42, WK[2],WK[3]);
 pane(XE+0.33,WB[0], XE+0.42,WB[1], WB[2],WB[3]);
 pane(XE+0.33,WS[0], XE+0.42,WS[1], WS[2],WS[3]);
-wall(XW-T,ZN-T, XE+T,ZN, 0, TOP);                              // north: no openings seen
+wallO(XW-T,ZN-T, XE+T,ZN, 0, TOP, [DS]);                       // north wall with Store NE door DS
 wallO(XE,ZN, XE+T,15, 0, TOP, [WS, DP]);                       // east upper
 wallO(XE,15, XE+T,ZS+T, 0, B6B, [WB]);                         // east lower (bedroom)
 wallO(XW,ZS, 12,ZS+T, 0, TOP, [WK]);                           // south kitchen
@@ -425,7 +425,43 @@ wallO(XW-T,ZN-T, XW,ZS+T, 0, BAND, [D1]);                      // porch-side wal
 // porch-side wall above the porch roof, with the 3'3" door from the stair landing onto the porch roof
 const DZ0 = 26.65, DZ1 = 29.9, DH = POR + 7;
 wall(XW-T,ZN-T, XW,DZ0, POR, TOP); wall(XW-T,DZ1, XW,ZS+T, POR, TOP); wall(XW-T,DZ0, XW,DZ1, DH, TOP);
-// E17 under S3: locked terracotta jali screen with open side passages to store & garden passage (hidden beam inside S3 slab, flush 7'0" soffit)
+// Exterior brick-tile cladding: strictly West (E0) & South (S30) lower base band (0..6'8"), warm plaster above & on North/East
+(function addBaseBrickTiles(){
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#cfc7ba'; g.fillRect(0, 0, 256, 256);
+  const cols = ['#b0533a','#a34a33','#bd6243','#9a452f','#b65d42','#c06a49','#a8563c','#93432e'];
+  const rows = 12, rh = 256 / rows, bw = 256 / 4;
+  for (let r = 0; r < rows; r++){
+    const off = (r % 2) ? bw * 0.5 : 0;
+    for (let c = -1; c <= 4; c++){
+      g.fillStyle = cols[((r * 7 + c * 3 + 12) % cols.length + cols.length) % cols.length];
+      g.fillRect(c * bw + off + 2, r * rh + 2, bw - 4, rh - 3);
+    }
+  }
+  const bt = new THREE.CanvasTexture(cv); bt.wrapS = bt.wrapT = THREE.RepeatWrapping;
+  const matBrickTile = new THREE.MeshStandardMaterial({ map: bt, roughness: 0.88, metalness: 0.02, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+  const matSill = M(0x6a3527, {roughness:.8});
+  const REP = 3.125;
+  function tilePanel(axis, c, u0, u1, y0, y1){
+    const w = u1 - u0, h = y1 - y0;
+    if (w < 1e-3 || h < 1e-3) return;
+    const geo = new THREE.PlaneGeometry(w, h), pos = geo.attributes.position, uv = geo.attributes.uv;
+    const uc = (u0 + u1) / 2, yc = (y0 + y1) / 2;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uc + pos.getX(i) + T) / REP, (yc + pos.getY(i) - BAND) / REP);
+    const m = new THREE.Mesh(geo, matBrickTile.clone());
+    if (axis === 'W') { m.rotation.y = -Math.PI / 2; m.position.set(c, yc, uc); }
+    else { m.position.set(uc, yc, c); }
+    m.receiveShadow = true; gWalls.add(m);
+  }
+  tilePanel('W', XW - T - 0.025, ZN - T, D1[0], 0, BAND);
+  tilePanel('W', XW - T - 0.025, D1[1], ZS + T + 0.025, 0, BAND);
+  tilePanel('S', ZS + T + 0.025, XW - T - 0.025, WK[0], 0, BAND);
+  tilePanel('S', ZS + T + 0.025, WK[0], WK[1], 0, WK[2]);
+  tilePanel('S', ZS + T + 0.025, WK[1], XE + T, 0, BAND);
+  box(gWalls, WK[0]-0.25, ZS+T, WK[1]+0.25, ZS+T+0.2, WK[2]-0.26, WK[2], matSill, false);
+})();
+// E17 under S3: continuous terracotta jali screen (NO S8 pillar — open side passages to store & garden passage; hidden beam inside S3 slab)
 (function(){
   const s = 128, cv = document.createElement('canvas'); cv.width = cv.height = s;
   const g = cv.getContext('2d');
@@ -436,18 +472,24 @@ wall(XW-T,ZN-T, XW,DZ0, POR, TOP); wall(XW-T,DZ1, XW,ZS+T, POR, TOP); wall(XW-T,
   [[o,0],[-o,0],[0,o],[0,-o],[0,0]].forEach(([dx,dy]) => { g.beginPath(); g.arc(s/2+dx, s/2+dy, r, 0, Math.PI*2); g.fill(); });
   const jt = new THREE.CanvasTexture(cv); jt.wrapS = jt.wrapT = THREE.RepeatWrapping;
   const matJali = new THREE.MeshStandardMaterial({map:jt, alphaTest:.5, side:THREE.DoubleSide, roughness:.9});
-  box(gWalls, 17, 8, 17+T, 8+T, 0, MZS, matRed);                              // S8 masonry pier supporting hidden beam in S3
-  [[3.333, 8], [8.75, 11.417]].forEach(([a, b]) => {
-    box(gWalls, 17, a, 17+T, b, 0, 1, matRed);                                 // 1 ft solid masonry base
-    const w = b - a, h = MZS - 1, geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv;
+  function addJaliStrip(x, a, b, y0, y1){
+    const w = b - a, h = y1 - y0, geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv;
     const nu = Math.round(w/(8/12)), nv = Math.round(h/(8/12));
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i)*nu, uv.getY(i)*nv);
     const m = new THREE.Mesh(geo, matJali.clone());
-    m.rotation.y = Math.PI/2; m.position.set(17+T/2, 1 + h/2, (a+b)/2);
+    m.rotation.y = Math.PI/2; m.position.set(x, y0 + h/2, (a+b)/2);
     m.castShadow = true; m.receiveShadow = true; gWalls.add(m);
+  }
+  // Continuous E17 jali (Z=3.333..11.417) — single unbroken screen dividing hall from store & passage
+  box(gWalls, 17, 3.333, 17+T, 11.417, 0, 1, matPlaster);
+  addJaliStrip(17+T/2, 3.333, 11.417, 1, MZS);
+  // Continuous Porch Front Lower Jali along West edge P3–P2–P1 (south entrance)
+  [[0.5, 14.5], [15.5, 29.5]].forEach(([a, b]) => {
+    box(gWalls, -16.375, a, -15.625, b, -2, -1, matPlaster);
+    addJaliStrip(-16.0, a, b, -1, 3.0);
   });
 })();
-wallO(17,8, XE,8+T, 0, BAND, [[19,22,0,BAND]]);                 // store/passage partition, D3
+wall(17+T,8, XE,8+T, 0, BAND);                                 // solid store/passage partition (no direct passage; guest wash basin on passage side)
 wall(12,15, XE,15+T, 0, BED);                                  // bedroom north
 wall(12,15, XE+T,15+T, BED, TOP);                              // south wall of the S3 mezzanine room, on B6 above the bedroom roof, up to the +20 roof
 // kitchen-bedroom wall E12: full below the mezzanine, shelf openings at 7'5"-10'0", solid above the bedroom roof
@@ -463,8 +505,8 @@ band(XE,ZN, XE+T,15, BAND, MZ);
 band(12,15, XE,15+T, BAND, MZ);
 band(12,15, 12+T,ZS, BAND, MZ);
 band(XW,ZS, 12,ZS+T, BAND, MZ);
-// E17 uses hidden beam inside S3 slab (flush 7'0" soffit over jali screen — no hanging B5 band)
-band(17,8, XE,8+T, BAND, MZ);
+// E17 uses hidden beam inside S3 slab (flush 7'0" soffit over continuous jali screen — no hanging B5 band, no S8 pillar)
+band(17+T,8, XE,8+T, BAND, MZ);
 band(XE,15, XE+T,ZS+T, BAND, BAND+0.5);                        // existing 6 in band on the bedroom outer walls
 band(12,ZS, XE,ZS+T, BAND, BAND+0.5);
 band(12,15, XE+T,15+T, B6B, BED);                              // B6 round the bedroom
@@ -559,6 +601,24 @@ box(gFloors, XE+T+0.9,9.3, XE+T+1.8,12.7, -2.45,-1.64, matStep);
 bar3(new THREE.Vector3(XE+T+0.15,0,12.85), new THREE.Vector3(XE+T+0.15,3,12.85), 0.12);
 bar3(new THREE.Vector3(XE+T+2.5,-2.45,12.85), new THREE.Vector3(XE+T+2.5,0.55,12.85), 0.12);
 bar3(new THREE.Vector3(XE+T+0.15,3,12.85), new THREE.Vector3(XE+T+2.5,0.55,12.85), 0.1);
+// steps down from Store NE exterior door DS (north wall eastern corner)
+box(gFloors, 21.55,-T-0.9, 24.95,-T, -2.45,-0.82, matStep);
+box(gFloors, 21.55,-T-1.8, 24.95,-T-0.9, -2.45,-1.64, matStep);
+// Guest Wash Basin Area on Passage side of solid S8 wall (X=19.0..22.6, Z=8.75..10.45)
+(function addGuestWashBasin(){
+  const mCab = M(0x8a5b32, {roughness:.65}), mTop = M(0xd6d1c7, {roughness:.4});
+  const mCer = M(0xf8f6f2, {roughness:.2}), mMir = M(0xb8ccd8, {roughness:.1, metalness:.85});
+  const mChr = M(0xc8cdd1, {roughness:.25, metalness:.85}), mGlow = new THREE.MeshBasicMaterial({color:0xfff1cf});
+  box(gFloors, 19.0, 8.75, 22.6, 10.32, 0.55, 2.55, mCab);
+  box(gFloors, 18.95, 8.75, 22.65, 10.45, 2.55, 2.75, mTop);
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.54, 0.45, 22), mCer);
+  bowl.position.set(20.8, 2.98, 9.65); bowl.scale.set(1.2, 1, 0.85); bowl.castShadow = true; gFloors.add(bowl);
+  box(gFloors, 20.74, 8.95, 20.86, 9.08, 2.75, 3.55, mChr);
+  box(gFloors, 20.75, 9.05, 20.85, 9.50, 3.45, 3.54, mChr);
+  box(gFloors, 19.55, 8.75, 22.05, 8.83, 3.65, 6.05, mCab);
+  box(gFloors, 19.68, 8.82, 21.92, 8.85, 3.78, 5.92, mMir, false);
+  box(gFloors, 20.05, 8.75, 21.55, 8.95, 6.18, 6.32, mGlow, false);
+})();
 
 // ---------- labels ----------
 function label(text, x,y,z, w){
@@ -578,8 +638,10 @@ label('PORCH', -8, 3.5, 15, 9);
 label('ENTRANCE 20 ft', 6, 16, 5, 12);
 label('KITCHEN', 7.5, 3.5, 23, 9);
 label('BEDROOM', 18.5, 4, 23, 9);
-label('PASSAGE', 21, 3.5, 11.5, 7);
+label('PASSAGE', 21, 3.5, 12.2, 7);
+label('GUEST WASH BASIN', 20.8, 4.8, 9.6, 8.5);
 label('STORE', 21, 3.5, 4, 6.5);
+label('STORE NE DOOR', 23.25, 4.4, -3.4, 8.5);
 label('MEZZANINE 7\'5"', 18.5, 9.6, 7, 10);
 label('S4 GALLERY 8\'0"', 5.5, 9.6, 13.3, 10);
 label('OUTSIDE ROOF STAIR', 17, 15.2, 34.5, 11);
