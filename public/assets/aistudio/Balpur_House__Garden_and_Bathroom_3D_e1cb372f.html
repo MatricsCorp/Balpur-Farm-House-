@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balpur House, Garden and Bathroom 3D</title>
+<style>
+/*
+VOICE: a site model on the table, bright and friendly, read at a glance on a phone
+IDEA: a cut-out diorama block of the plot: house, garden, tank and septic sitting in real soil
+PICTURE: the live 3D model fills the screen; spin, zoom, see underground
+COLOUR: sky blue ground to the scene, grass and soil, amber slabs, teal bedroom, coral bathroom, water blue
+TYPE: system UI, small pill buttons, short labels in the scene
+*/
+:root{color-scheme:light;--panel:#ffffff;--ink:#1f2a37;--muted:#5b6675;--line:#d5dde6;--on:#1f2a37;--onInk:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;padding:0;height:100%;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#app{position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;
+  background:linear-gradient(180deg,#bfe0f7 0%,#e4f2fb 55%,#f6efe2 100%)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.bar{position:absolute;left:0;right:0;top:0;padding:10px 10px 0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;pointer-events:none}
+button{pointer-events:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px/1 inherit;
+  font-family:inherit;padding:10px 13px;border-radius:999px;cursor:pointer;box-shadow:0 1px 4px rgba(20,30,50,.14);min-height:38px}
+button.on{background:var(--on);color:var(--onInk);border-color:var(--on)}
+button:focus-visible{outline:3px solid #2f80ed;outline-offset:2px}
+.sep{width:1px;background:rgba(31,42,55,.18);margin:4px 2px;pointer-events:none}
+#title{position:absolute;left:12px;bottom:12px;max-width:min(62%,420px);background:rgba(255,255,255,.92);border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.45;color:var(--muted);box-shadow:0 1px 4px rgba(20,30,50,.12)}
+#title b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+#key{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;font-size:12px;line-height:1.75;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,50,.16);display:none;max-width:250px}
+#key.show{display:block}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+#hint{position:absolute;right:12px;bottom:12px;font-size:11.5px;color:var(--muted);text-align:right;background:rgba(255,255,255,.9);
+  border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+#key.show ~ #hint{display:none}
+#compass{position:absolute;right:12px;top:62px;filter:drop-shadow(0 1px 3px rgba(20,30,50,.18))}
+#err{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px;font-size:14px;display:none;max-width:80%}
+@media(max-width:600px){#title{max-width:calc(100% - 24px);font-size:11px;padding:7px 10px}#title b{font-size:13px}
+  #hint{display:none}#key{bottom:auto;top:150px}#compass{top:110px}#key.show ~ #compass{display:none}
+  .bar{gap:5px;padding:8px 6px 0}.sep{display:none}button{padding:8px 9px;font-size:11.5px;min-height:34px}}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="c" aria-label="3D model of the Balpur house, garden, water tank, septic tank and bathroom. Drag to spin, pinch to zoom."></canvas>
+<div class="bar">
+  <button id="vGarden" class="on">Garden view</button>
+  <button id="vTop">Top</button>
+  <button id="vHouse">House</button>
+  <button id="vBath">Bathroom</button>
+  <span class="sep"></span>
+  <button id="bCut">See inside</button>
+  <button id="bUnder">Underground</button>
+  <button id="bLab" class="on">Labels</button>
+  <button id="bSun">Sun: Dec noon</button>
+  <button id="bKey">Key</button>
+  <button id="bPav" class="on">Bath · fired brick (locked)</button>
+</div>
+<div id="title"><b>Balpur house and garden</b><span id="tsub">Garden east of the house · borewell under the porch, north-west · locked fired-brick bathroom (Layout 4 at half size, 14½ × 10½ ft) over the septic tank in the north-east, entrance facing west onto the covered path, soak pit in the corner beside it · round water tank in the garden’s south-west corner.</span></div>
+<div id="compass" aria-label="Compass"><svg viewBox="0 0 60 60" width="56" height="56"><circle cx="30" cy="30" r="27" fill="#fff" stroke="#d5dde6" stroke-width="2"/><g id="needle"><path d="M30 8 L37 31 L30 27 L23 31 Z" fill="#e53935"/><path d="M30 52 L37 31 L30 35 L23 31 Z" fill="#90a4ae"/><text x="30" y="7.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1f2a37" font-family="sans-serif" dy="-1">N</text></g></svg></div>
+<div id="key">
+  <span class="sw" style="background:#e9c98f"></span>House slabs and porch roof<br>
+  <span class="sw" style="background:#8fcbba"></span>Bedroom, roof at 11 ft<br>
+  <span class="sw" style="background:#f08a6c"></span>Passage (was the bathroom)<br>
+  <span class="sw" style="background:#e2c8a0"></span>New bathroom, fired brick + lime plaster (locked)<br>
+  <span class="sw" style="background:#c4744f"></span>Adobe option (reference only)<br>
+  <span class="sw" style="background:#2660aa"></span>Mosaic shower tray<br>
+  <span class="sw" style="background:#ffb38a"></span>Old small bathroom (Bath button)<br>
+  <span class="sw" style="background:#e57373"></span>Septic tank covers<br>
+  <span class="sw" style="background:#9e9e9e"></span>Soak pit, north-east corner<br>
+  <span class="sw" style="background:#c4795a"></span>Boundary wall<br>
+  <span class="sw" style="background:#3fa9f5"></span>Round water tank (14 ft) &amp; old tank under passage<br>
+  <span class="sw" style="background:#d4a866"></span>Mushroom shed<br>
+  <span class="sw" style="background:#7cb342"></span>Beds and plants<br>
+  <span class="sw" style="background:#3f51b5"></span>Butterfly pea
+</div>
+<div id="hint">drag to spin · pinch to zoom<br>two fingers to move</div>
+<div id="err"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const app = document.getElementById('app');
+const fail = msg => { const e = document.getElementById('err'); e.textContent = msg; e.style.display = 'block'; };
+if (typeof THREE === 'undefined') { fail('The 3D library could not load. Check the connection and reload.'); }
+else {
+let renderer;
+const canvas = document.getElementById('c');
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+catch (e) { renderer = null; fail('This browser could not start 3D graphics (WebGL).'); }
+if (renderer) {
+const scene = new THREE.Scene();
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+let dirty = true;
+const req = () => { dirty = true; };
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 1600);
+const target = new THREE.Vector3(24, 0, 22);
+let rad = 95, theta = 0.62, phi = 0.98;
+function place(){
+  camera.position.set(target.x + rad*Math.sin(phi)*Math.cos(theta), target.y + rad*Math.cos(phi), target.z + rad*Math.sin(phi)*Math.sin(theta));
+  camera.lookAt(target); req();
+  const nd = document.getElementById('needle');
+  if (nd) nd.setAttribute('transform', 'rotate(' + (Math.atan2(Math.cos(theta), Math.sin(theta))*180/Math.PI) + ' 30 30)');
+}
+
+// ---------- lights ----------
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8f8470, 0.6));
+const sun = new THREE.DirectionalLight(0xfff2d8, 0.85);
+sun.position.set(-20, 85, 55);
+sun.target.position.set(22, 0, 22);
+scene.add(sun.target);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-62, right:62, top:62, bottom:-62, far:260});
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+// ---------- materials ----------
+const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.9, metalness:0}, o || {}));
+const matRed = M(0xb0674c), matGrey = M(0x9aa0a0), matConc = M(0xcbc9c2), matPlinth = M(0xcbc9c2, {transparent:true, opacity:1}), matBand = M(0xd8d2c4), matSlab = M(0xe9c98f);
+const matAmber = M(0xe0c79a), matVoid = M(0xb9aee8), matTeal = M(0x8fcbba), matBeamD = M(0x5b44c8), matBeamU = M(0xc0392b);
+const matDark = M(0x37474f), matStep = M(0xc2beb4), matShelf = M(0xba7517), matPass = M(0xf08a6c, {transparent:true, opacity:1}), matDoor = M(0xe8603c);
+const matGlass = M(0x2b4f6e, {roughness:.25, metalness:.1, transparent:true, opacity:.55}), matRail = M(0x5a6570, {roughness:.5, metalness:.35});
+const matRoof = M(0xe9c98f), matBedTop = M(0x8fcbba);
+const matBrick = M(0xb5653a), matSoilTop = M(0x5d4037), matPeach = M(0xffb38a), matCoral = M(0xf4511e), matWhite = M(0xf7f7f2, {roughness:.4});
+const matTankConc = M(0xb7c0c8), matPlaster = M(0xdfe6ec), matSeptic = M(0xe57373), matSepticIn = M(0x9c5a3c);
+const matWater = M(0x3fa9f5, {transparent:true, opacity:.62, roughness:.15, depthWrite:false});
+const matSludge = M(0x6b4a2b, {transparent:true, opacity:.85});
+const matJute = M(0xd4a866), matBamboo = M(0xc8a35a), matNet = M(0x2e7d32, {transparent:true, opacity:.88});
+const matCanopy = M(0x7fb3d5, {transparent:true, opacity:.75, roughness:.3});
+const matPave = M(0xd7ccc8), matWood = M(0x8d6e63), matLamp = M(0xfff3b0, {emissive:0xffe27a, emissiveIntensity:.9});
+const matLeaf = M(0x43a047), matLeaf2 = M(0x66bb6a), matLeafD = M(0x2e7d32), matTomato = M(0xe53935), matCauli = M(0xfafaf0);
+const matBrinjal = M(0x6a3fb5), matChilli = M(0xd32f2f), matGourd = M(0xb5d96b), matFlower = M(0x3f51b5, {emissive:0x1a237e, emissiveIntensity:.25});
+const matBag = M(0x263238), matMush = M(0xf3ead7), matMushBag = M(0xffffff, {roughness:.5}), matTray = M(0x1e88e5);
+const matCompost = M(0x3e2723), matPipe = M(0x78909c);
+
+// ---------- groups ----------
+const gWalls = new THREE.Group(), gSlabs = new THREE.Group(), gStruct = new THREE.Group(), gFloors = new THREE.Group(),
+      gHouseLabels = new THREE.Group(), gSite = new THREE.Group(), gGarden = new THREE.Group(), gLabels = new THREE.Group(),
+      gUnder = new THREE.Group();
+scene.add(gWalls, gSlabs, gStruct, gFloors, gHouseLabels, gSite, gGarden, gLabels, gUnder);
+
+function box(g, x1, z1, x2, z2, y1, y2, mat, shadow){
+  const w = Math.abs(x2-x1), h = Math.abs(y2-y1), dp = Math.abs(z2-z1);
+  if (w <= 0 || h <= 0 || dp <= 0) return null;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, dp), mat);
+  m.position.set((x1+x2)/2, (y1+y2)/2, (z1+z2)/2);
+  if (shadow !== false) { m.castShadow = true; m.receiveShadow = true; }
+  g.add(m); return m;
+}
+const RED_TOP = 4;
+function wall(x1, z1, x2, z2, y0, y1){
+  if (y0 < RED_TOP) box(gWalls, x1, z1, x2, z2, y0, Math.min(y1, RED_TOP), matRed);
+  if (y1 > RED_TOP) box(gWalls, x1, z1, x2, z2, Math.max(y0, RED_TOP), y1, matGrey);
+}
+// wall with openings: ops = [[from, to, sill, head]] along the wall's long axis
+function wallO(x1, z1, x2, z2, y0, y1, ops){
+  const alongX = (x2-x1) >= (z2-z1), a0 = alongX ? x1 : z1, a1 = alongX ? x2 : z2;
+  const cuts = [a0, a1];
+  ops.forEach(o => { cuts.push(Math.max(a0, Math.min(a1, o[0]))); cuts.push(Math.max(a0, Math.min(a1, o[1]))); });
+  cuts.sort((p, q) => p - q);
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const p = cuts[i], q = cuts[i+1]; if (q - p < 1e-3) continue;
+    const m = (p + q) / 2, hit = ops.filter(o => o[0] < m && m < o[1]);
+    let spans = [[y0, y1]];
+    hit.forEach(o => { spans = spans.flatMap(([u, v]) => {
+      const out = []; if (o[2] > u) out.push([u, Math.min(v, o[2])]); if (o[3] < v) out.push([Math.max(u, o[3]), v]); return out; }); });
+    spans.forEach(([u, v]) => { if (v - u > 1e-3) alongX ? wall(p, z1, q, z2, u, v) : wall(x1, p, x2, q, u, v); });
+  }
+}
+function band(x1, z1, x2, z2, y0, y1){ const e = 0.03; box(gStruct, x1-e, z1-e, x2+e, z2+e, y0, y1, matBand); }
+
+// =====================================================================
+// HOUSE (E = x, S = z, house floor y = 0, ground y = -2.45)
+// Synchronized with 12 Dec 2026 outside-roof-access & photo-verified layout
+// =====================================================================
+const T = 0.75, XW = 0, XE = 25, ZN = 0, ZS = 30;
+const TOP = 20, BED = 11, ST = 0.42, POR = 8.0, MZ = 7.417, MZS = 7.0, BAND = 6.667, B6B = 10.0;
+const G = -2.45;
+
+// floors
+box(gFloors, -16.5, -0.6, XW-T, 30.6, G, -2, matConc);
+box(gFloors, XW-T, ZN-T, XE+T, ZS+T, G, 0, matPlinth);
+box(gFloors, XW, ZN, 17, 15, 0, 0.06, matVoid, false);
+box(gFloors, 17, ZN, XE, 8, 0, 0.06, matAmber, false);
+box(gFloors, 17, 8, XE, 15, 0, 0.06, matPass, false);          // passage, was the bathroom
+box(gFloors, XW, 15, 12, ZS, 0, 0.06, matAmber, false);
+box(gFloors, 12, 15, XE, ZS, 0, 0.06, matTeal, false);
+// old underground tank under the passage (approx 8 x 6 ft inside, 8 ft deep), manhole & pump on passage floor
+(function(){
+  const O = {x1:17, x2:25, z1:8.5, z2:14.5, t:0.75, floor:G-8, top:G}, t = O.t;
+  const w = M(0xb07a5a);
+  box(gUnder, O.x1-t, O.z1-t, O.x2+t, O.z2+t, O.floor-0.5, O.floor, w, false);
+  box(gUnder, O.x1-t, O.z1-t, O.x1, O.z2+t, O.floor, O.top, w, false);
+  box(gUnder, O.x2, O.z1-t, O.x2+t, O.z2+t, O.floor, O.top, w, false);
+  box(gUnder, O.x1, O.z1-t, O.x2, O.z1, O.floor, O.top, w, false);
+  box(gUnder, O.x1, O.z2, O.x2, O.z2+t, O.floor, O.top, w, false);
+  box(gUnder, O.x1+0.06, O.z1+0.06, O.x2-0.06, O.z2-0.06, O.floor, -4.5, matWater, false);
+  box(gUnder, 20.75, 10.75, 23.25, 13.25, O.top, 0, M(0x8d6e63), false);     // manhole shaft through plinth
+})();
+box(gFloors, 21, 11, 23, 13, 0.06, 0.12, M(0x455a64), false);                // passage manhole cover
+box(gFloors, 23.4, 12, 24.6, 13, 0.06, 0.95, M(0xc2185b));                   // old tank pump
+
+// walls & photo-verified openings (5 Dec / 12 Dec 2026)
+const D1 = [10, 13.5, 0, BAND];        // main door 3'6", south jamb 1'2" short of E0/S15
+const WK = [3, 8.5, 3, BAND];          // kitchen south window 5'6", sill 3'0"
+const WB = [24.3, 28.5, 2.75, BAND];   // bedroom east window 4'2", sill 2'9"
+const WS = [3, 6, 3.5, BAND];          // store east window 3'0", sill 3'6"
+const DP = [9.5, 12.5, 0, BAND];       // passage door to garden
+function pane(x1, z1, x2, z2, y1, y2){ box(gFloors, x1, z1, x2, z2, y1, y2, matGlass, false); }
+pane(WK[0], ZS+0.33, WK[1], ZS+0.42, WK[2], WK[3]);
+pane(XE+0.33, WB[0], XE+0.42, WB[1], WB[2], WB[3]);
+pane(XE+0.33, WS[0], XE+0.42, WS[1], WS[2], WS[3]);
+
+wall(XW-T, ZN-T, XE+T, ZN, 0, TOP);                                          // north wall
+wallO(XE, ZN, XE+T, 15, 0, TOP, [WS, DP]);                                   // east upper (store window + passage door)
+wallO(XE, 15, XE+T, ZS+T, 0, B6B, [WB]);                                     // east bedroom wall
+wallO(XW, ZS, 12, ZS+T, 0, TOP, [WK]);                                       // south kitchen wall
+wall(12, ZS, XE, ZS+T, 0, B6B);                                              // south bedroom wall (no window)
+wallO(XW-T, ZN-T, XW, ZS+T, 0, BAND, [D1]);                                  // porch-side wall below band (D1 only)
+// porch-side wall above porch roof with 3'3" outside access door from stair landing onto porch roof
+const DZ0 = 26.65, DZ1 = 29.9, DH = POR + 7;
+wall(XW-T, ZN-T, XW, DZ0, POR, TOP);
+wall(XW-T, DZ1, XW, ZS+T, POR, TOP);
+wall(XW-T, DZ0, XW, DZ1, DH, TOP);
+// E17 under S3: locked terracotta jali screen with open side passages to store & garden passage (hidden beam inside S3 slab, flush 7'0" soffit)
+(function(){
+  const s = 128, cv = document.createElement('canvas'); cv.width = cv.height = s;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#bb683d'; g.fillRect(0, 0, s, s);
+  g.strokeStyle = '#8a4729'; g.lineWidth = 7; g.strokeRect(3.5, 3.5, s-7, s-7);
+  g.globalCompositeOperation = 'destination-out';
+  const r = s*.15, o = s*.15;
+  [[o,0],[-o,0],[0,o],[0,-o],[0,0]].forEach(([dx,dy]) => { g.beginPath(); g.arc(s/2+dx, s/2+dy, r, 0, Math.PI*2); g.fill(); });
+  const jt = new THREE.CanvasTexture(cv); jt.wrapS = jt.wrapT = THREE.RepeatWrapping;
+  const matJali = new THREE.MeshStandardMaterial({map:jt, alphaTest:.5, side:THREE.DoubleSide, roughness:.9});
+  box(gWalls, 17, 8, 17+T, 8+T, 0, MZS, matRed);                              // S8 masonry pier supporting hidden beam in S3
+  [[3.333, 8], [8.75, 11.417]].forEach(([a, b]) => {
+    box(gWalls, 17, a, 17+T, b, 0, 1, matRed);                                 // 1 ft solid base
+    const w = b - a, h = MZS - 1, geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv;
+    const nu = Math.round(w/(8/12)), nv = Math.round(h/(8/12));
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i)*nu, uv.getY(i)*nv);
+    const m = new THREE.Mesh(geo, matJali.clone());
+    m.rotation.y = Math.PI/2; m.position.set(17+T/2, 1 + h/2, (a+b)/2);
+    m.castShadow = true; m.receiveShadow = true; gWalls.add(m);
+  });
+})();
+wallO(17, 8, XE, 8+T, 0, BAND, [[19, 22, 0, BAND]]);                         // D3 store/passage partition
+wall(12, 15, XE, 15+T, 0, BED);                                              // bedroom north wall
+wall(12, 15, XE+T, 15+T, BED, TOP);                                          // S3 mezzanine south wall above bedroom roof
+// kitchen-bedroom wall E12: D4 below mezzanine, shelf openings 7'5"-10'0", solid above bedroom roof (no internal roof door)
+wallO(12, 15, 12+T, ZS, 0, MZ, [[16.25, 19.75, 0, BAND]]);                   // D4 kitchen to bedroom
+[[15,16],[20.5,21.5],[26,ZS]].forEach(([a,b]) => wall(12, a, 12+T, b, MZ, B6B));
+wall(12, 15, 12+T, ZS, B6B, TOP);
+// passage door leaf (half open)
+const leaf = box(gWalls, XE+T-0.12, 9.6, XE+T+0.02, 12.4, 0, BAND-0.08, matDoor);
+leaf.geometry.translate(0, 0, 1.4); leaf.position.z = 9.6; leaf.rotation.y = 0.9;
+
+// bands
+band(XW-T, ZN-T, XW, ZS+T, BAND, POR);
+band(XW, ZN-T, XE+T, ZN, BAND, MZ);
+band(XE, ZN, XE+T, 15, BAND, MZ);
+band(12, 15, XE, 15+T, BAND, MZ);
+band(12, 15, 12+T, ZS, BAND, MZ);
+band(XW, ZS, 12, ZS+T, BAND, MZ);
+band(XW, ZS, 3.125, ZS+T, MZ, POR);                                          // back-wall band raised to 8'0" under stair landing
+// E17 uses hidden beam inside S3 slab (flush 7'0" soffit over jali screen — no hanging B5 band)
+band(17, 8, XE, 8+T, BAND, MZ);
+band(XE, 15, XE+T, ZS+T, BAND, BAND+0.5);
+band(12, ZS, XE, ZS+T, BAND, BAND+0.5);
+band(12, 15, XE+T, 15+T, B6B, BED);
+band(XE, 15, XE+T, ZS+T, B6B, BED);
+band(12, ZS, XE+T, ZS+T, B6B, BED);
+band(12, 15, 12+T, ZS+T, B6B, BED);
+box(gStruct, 11.625, 14.625, 12.375, 15.375, 0, TOP, matBand);
+
+// slabs
+box(gSlabs, -16.6, -0.6, XW-T, 30.6, POR-ST, POR, matSlab);
+box(gSlabs, 3.5, 15, 12, ZS, MZS, MZ, matSlab);
+box(gSlabs, XW, 26.04, 3.125, ZS, POR-ST, POR, matSlab);                     // stair landing raised to 8'0" (12 Dec)
+box(gSlabs, 12, ZN, XE, 15, MZS, MZ, matSlab);
+box(gSlabs, XW, 12, 12, 14.625, POR-ST, POR, matSlab);
+box(gSlabs, 12, 15, XE, ZS, BED-ST, BED, matBedTop);
+// outside roof access: 4 ft rear cantilevers past the back wall (S30.75 to S34.4)
+const ZX = 34.4, RR = (BED-MZ)/6, RT = 11/12, SX0 = 12 - 5*RT;
+box(gSlabs, -16.6, 30.6, XW, ZX, POR-ST, POR, matSlab);                      // porch roof south extension (+8'0")
+box(gSlabs, XW, ZS+T, SX0, ZX, MZS, MZ, matSlab);                            // S2 rear walkway behind kitchen (+7'5")
+box(gSlabs, 12, ZS+T, 16, ZX, BED-ST, BED, matBedTop);                       // +11'0" bedroom roof landing
+// +20'0" roof and 4 ft U-shaped overhang round the kitchen loft & rear walkway
+const OH = 4;
+box(gSlabs, XW-T, ZN-T, XE+T, 15, TOP-ST, TOP, matRoof);
+box(gSlabs, XW-T, 15, 12+T, ZS+T, TOP-ST, TOP, matRoof);
+box(gSlabs, XW-T-OH, ZN-T, XW-T, ZX, TOP-ST, TOP, matRoof);                  // porch-side 4 ft overhang
+box(gSlabs, XW-T, ZS+T, 12+T+OH, ZX, TOP-ST, TOP, matRoof);                  // back 4 ft overhang over walkway & landing
+box(gSlabs, 12+T, 15, 12+T+OH, ZS+T, TOP-ST, TOP, matRoof);                  // east overhang along E12 over bedroom roof
+
+// pillars and beams
+[0, 15, 30].forEach(z => box(gStruct, -16.375, z-0.5, -15.625, z+0.5, -2, BAND, matConc));
+box(gStruct, -16.375, ZN-0.5, -15.625, ZS+0.5, BAND, POR-ST, matBeamD);
+[0, 15, 30].forEach(z => box(gStruct, -16, z-0.375, XW-T, z+0.375, BAND, POR-ST, matBeamD));
+box(gStruct, XW, 14.625, 11.625, 15.375, MZS, POR, matBeamU);
+box(gStruct, 11.625, ZN, 12.375, 14.625, MZS, POR, matBeamU);
+box(gStruct, 3.125, 15.375, 3.875, ZS, MZS, POR, matBeamU);                  // T1 upstand 7'0"-8'0" (12 Dec)
+
+// stairs: interior kitchen stair (13 risers to 8'0" landing) + outside 6-riser roof stair behind kitchen
+const RISE = POR/13, TREAD = (26.04-15.5)/12;
+for (let i = 0; i < 12; i++) box(gFloors, XW, 15.5+i*TREAD, XW+3.5, 15.5+(i+1)*TREAD, 0, (i+1)*RISE, matStep);
+(function(){
+  const pts = [[SX0, MZS], [SX0, MZ+RR]];
+  for (let i = 1; i < 5; i++) pts.push([SX0+i*RT, MZ+i*RR], [SX0+i*RT, MZ+(i+1)*RR]);
+  pts.push([12, MZ+5*RR], [12, BED-ST], [SX0 + (BED-ST-MZS)*RT/RR, BED-ST]);
+  const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+  const geo = new THREE.ExtrudeGeometry(sh, {depth: ZX-(ZS+T), bevelEnabled:false});
+  geo.translate(0, 0, ZS+T);
+  const m = new THREE.Mesh(geo, matStep); m.castShadow = true; m.receiveShadow = true; gFloors.add(m);
+})();
+// 3 ft steel railings around porch roof, rear walkway, outside stair & +11' landing
+function bar3(a, b, t){
+  const d = new THREE.Vector3().subVectors(b, a), L = d.length();
+  const m = new THREE.Mesh(new THREE.BoxGeometry(L, t, t), matRail);
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), d.normalize());
+  m.castShadow = true; gFloors.add(m); return m;
+}
+function rail(pts){
+  for (let i = 0; i < pts.length; i++) {
+    const [x, y, z] = pts[i];
+    bar3(new THREE.Vector3(x, y, z), new THREE.Vector3(x, y+3, z), 0.13);
+    if (i) {
+      const [x0, y0, z0] = pts[i-1];
+      bar3(new THREE.Vector3(x0, y0+3, z0), new THREE.Vector3(x, y+3, z), 0.12);
+      bar3(new THREE.Vector3(x0, y0+1.5, z0), new THREE.Vector3(x, y+1.5, z), 0.07);
+    }
+  }
+}
+const RZ = ZX - 0.12;
+rail([[-16.5,POR,RZ],[-12.4,POR,RZ],[-8.3,POR,RZ],[-4.2,POR,RZ],[-0.1,POR,RZ]]);
+rail([[0.1,MZ,RZ],[3.8,MZ,RZ],[SX0,MZ,RZ],[12,BED,RZ],[15.9,BED,RZ],[15.9,BED,ZS+T+0.1]]);
+rail([[-16.5,POR,RZ],[-16.5,POR,29.9],[-16.5,POR,25.6],[-16.5,POR,21.3],[-16.5,POR,17],[-16.5,POR,12.7],[-16.5,POR,8.4],[-16.5,POR,4.1],[-16.5,POR,-0.5]]);
+rail([[-16.5,POR,-0.5],[-12.4,POR,-0.5],[-8.3,POR,-0.5],[-4.2,POR,-0.5],[-0.85,POR,-0.5]]);
+
+box(gFloors, 10, 15.375, 12, 26, MZ, MZ+0.06, matShelf, false);
+// main entrance steps outside D1 (photo-verified wide steps)
+box(gFloors, -4.6, 8, XW-T, 15.5, G, -1.5, matStep);
+box(gFloors, -2.6, 9.25, XW-T, 14.25, -1.5, -0.6, matStep);
+// steps and handrail down from the passage door to the garden path
+[[0, 0.9, -0.82], [0.9, 1.8, -1.64]].forEach(([a, b, top]) => box(gFloors, XE+T+a, 9.3, XE+T+b, 12.7, G, top, matStep));
+box(gFloors, XE+T+1.8, 9.3, XE+T+2.7, 12.7, G, G+0.01, matStep);
+box(gStruct, XE+T+0.1, 12.75, XE+T+0.25, 12.9, 0, 3, matPipe);
+box(gStruct, XE+T+2.45, 12.75, XE+T+2.6, 12.9, G, G+3, matPipe);
+(function(){ const dx = 2.35, dy = 2.45, railBar = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(dx, dy)+.2, .12, .12), matPipe);
+  railBar.position.set(XE+T+0.175+dx/2, 3-dy/2, 12.82); railBar.rotation.z = -Math.atan2(dy, dx); gStruct.add(railBar); })();
+
+// house labels (shown when looking inside)
+function plainLabel(group, text, x, y, z, w){
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
+  const g = cv.getContext('2d');
+  g.fillStyle = 'rgba(20,18,16,.74)'; rr(g, 6, 26, 500, 76, 26); g.fill();
+  g.font = 'bold 52px sans-serif'; const tw = g.measureText(text).width; const fs = Math.min(52, Math.floor(52*460/Math.max(tw, 1)));
+  g.fillStyle = '#fff'; g.font = 'bold ' + fs + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 64);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), transparent:true, depthTest:false}));
+  sp.position.set(x, y, z); sp.scale.set(w, w*0.25, 1); sp.renderOrder = 10; group.add(sp);
+}
+function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r, y); g.arcTo(x+w, y, x+w, y+h, r); g.arcTo(x+w, y+h, x, y+h, r); g.arcTo(x, y+h, x, y, r); g.arcTo(x, y, x+w, y, r); g.closePath(); }
+plainLabel(gHouseLabels, 'PORCH', -8, 3.5, 15, 9);
+plainLabel(gHouseLabels, 'ENTRANCE 20 ft', 6, 16, 5, 12);
+plainLabel(gHouseLabels, 'KITCHEN', 7.5, 3.5, 23, 9);
+plainLabel(gHouseLabels, 'BEDROOM', 18.5, 4, 23, 9);
+plainLabel(gHouseLabels, 'PASSAGE', 21, 3.5, 11.5, 7);
+plainLabel(gHouseLabels, 'STORE', 21, 3.5, 4, 6.5);
+plainLabel(gHouseLabels, 'MEZZANINE 7\'5"', 18.5, 9.6, 7, 10);
+plainLabel(gHouseLabels, 'S4 GALLERY 8\'0"', 5.5, 9.6, 13.3, 10);
+plainLabel(gHouseLabels, 'DOOR TO PORCH ROOF', -6.5, 15.2, 28.3, 11);
+plainLabel(gHouseLabels, 'OUTSIDE ROOF STAIR', 11, 13.5, 35.2, 11);
+plainLabel(gHouseLabels, 'OLD TANK UNDER PASSAGE', 21, -5.2, 11.5, 12);
+gHouseLabels.visible = false;
+
+// =====================================================================
+// SITE: a cut-out block of soil with pits for the water tank and septic tank
+// Plot coordinates: X along the top edge from the bedroom wall, Y down the plot.
+// =====================================================================
+const PX = X => XE + T + X, PZ = Y => 15 + Y;
+const SB = -11;   // bottom of the soil block
+const TANKC = {x:PX(11), z:PZ(21.5), ro:7.5, ri:7};                 // round tank, 14 ft across inside, garden's south-west corner
+const TANK = {x1:TANKC.x-TANKC.ro-.1, x2:TANKC.x+TANKC.ro+.1, z1:TANKC.z-TANKC.ro-.1, z2:TANKC.z+TANKC.ro+.1};   // square of soil round the pit
+const RING = {x:TANKC.x-4.125, z:TANKC.z};                           // brick filter ring against the west wall
+function ringG(ro, ri, hx, hz){
+  const sh = new THREE.Shape(); sh.absarc(0, 0, ro, 0, Math.PI*2, false);
+  if (ri > 0) { const h = new THREE.Path(); h.absarc(hx||0, -(hz||0), ri, 0, Math.PI*2, true); sh.holes.push(h); }
+  const g = new THREE.ExtrudeGeometry(sh, {depth:1, bevelEnabled:false, curveSegments:56}); g.rotateX(-Math.PI/2); return g;
+}
+function ringAt(group, x, z, y0, y1, ro, ri, mat, hx, hz){
+  const m = new THREE.Mesh(ringG(ro, ri, hx, hz), mat); m.position.set(x, y0, z); m.scale.y = y1-y0; m.receiveShadow = true; group.add(m); return m;
+}
+const SEP = {x1:PX(11.5), x2:PX(20), z1:PZ(-5.5), z2:PZ(-1.5)};     // septic tank under the bathroom, cleaning covers on its west 2 ft
+const SOAK = {x1:PX(25.25), x2:PX(28.75), z1:PZ(-4.75), z2:PZ(-1.25)}; // soak pit in the north-east corner
+const BORE = {x:-14, z:1.5};                                           // borewell under the porch, north-west corner
+const PLOT = {x1:PX(0), x2:PX(30), z1:PZ(0), z2:PZ(29)};
+const SITE = {x1:-24, x2:66, z1:-10, z2:53};
+// new bathroom: Layout 4 at half size, plinth 10'-5" east-west by 14'-6" north-south over the septic tank, entrance on its west face
+const PAV = {x0:39.5, z0:10.3};                                        // plinth's north-west corner
+const PLINTH = {x1:PAV.x0, x2:PAV.x0+10.4, z1:PAV.z0, z2:PAV.z0+14.5};
+const BED1 = {x1:PX(13), x2:PX(16.5), z1:PZ(2.5), z2:PZ(12.5)};           // bed 1 sits mostly under it
+const inFoot = (x, z) => [PLINTH, BED1].some(r => x > r.x1 && x < r.x2 && z > r.z1 && z < r.z2);
+const gOldOnly = new THREE.Group(), gNewOnly = new THREE.Group(); gGarden.add(gOldOnly, gNewOnly);
+const gLabOld = new THREE.Group(), gLabNew = new THREE.Group(); gLabels.add(gLabOld, gLabNew);
+
+function strata(){
+  const cv = document.createElement('canvas'); cv.width = 64; cv.height = 256;
+  const g = cv.getContext('2d');
+  const grd = g.createLinearGradient(0, 0, 0, 256);
+  grd.addColorStop(0, '#4e342e'); grd.addColorStop(.14, '#5d4037'); grd.addColorStop(.16, '#8d5a3b');
+  grd.addColorStop(.55, '#a86a3f'); grd.addColorStop(.6, '#c0955c'); grd.addColorStop(1, '#b38a55');
+  g.fillStyle = grd; g.fillRect(0, 0, 64, 256);
+  for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(255,240,210,' + (Math.random()*.25) + ')'; g.fillRect(Math.random()*64, 40+Math.random()*216, 2, 2); }
+  const t = new THREE.CanvasTexture(cv); return t;
+}
+const matStrata = M(0xffffff, {map:strata()});
+const matGrass = M(0x78a64c), matPlotSoil = M(0xc9a46e);
+const OLDTANK = {x1:16.25, x2:25.75, z1:7.75, z2:15.0};
+const xs = [...new Set([SITE.x1, SITE.x2, PLOT.x1, PLOT.x2, OLDTANK.x1, OLDTANK.x2, TANK.x1, TANK.x2, SEP.x1, SEP.x2, SOAK.x1, SOAK.x2])].sort((a, b) => a-b);
+const zs = [...new Set([SITE.z1, SITE.z2, PLOT.z1, PLOT.z2, OLDTANK.z1, OLDTANK.z2, TANK.z1, TANK.z2, SEP.z1, SEP.z2, SOAK.z1, SOAK.z2])].sort((a, b) => a-b);
+const inR = (x, z, r) => x > r.x1 && x < r.x2 && z > r.z1 && z < r.z2;
+for (let i = 0; i < xs.length-1; i++) for (let j = 0; j < zs.length-1; j++) {
+  const cx = (xs[i]+xs[i+1])/2, cz = (zs[j]+zs[j+1])/2;
+  if (inR(cx, cz, OLDTANK) || inR(cx, cz, TANK) || inR(cx, cz, SEP) || inR(cx, cz, SOAK)) continue;
+  const top = inR(cx, cz, PLOT) ? matPlotSoil : matGrass;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(xs[i+1]-xs[i], G-SB, zs[j+1]-zs[j]), [matStrata, matStrata, top, matStrata, matStrata, matStrata]);
+  m.position.set(cx, (G+SB)/2, cz); m.receiveShadow = true; gSite.add(m);
+}
+{ // the soil round the round pit
+  const w = TANK.x2-TANK.x1, sh = new THREE.Shape();
+  sh.moveTo(-w/2, -w/2); sh.lineTo(w/2, -w/2); sh.lineTo(w/2, w/2); sh.lineTo(-w/2, w/2); sh.lineTo(-w/2, -w/2);
+  const h = new THREE.Path(); h.absarc(0, 0, TANKC.ro+.05, 0, Math.PI*2, true); sh.holes.push(h);
+  const g = new THREE.ExtrudeGeometry(sh, {depth:G-SB, bevelEnabled:false, curveSegments:56}); g.rotateX(-Math.PI/2);
+  const m = new THREE.Mesh(g, [matPlotSoil, matStrata]); m.position.set(TANKC.x, SB, TANKC.z); m.receiveShadow = true; gSite.add(m);
+}
+// plot boundary pegs and string
+const peg = M(0xf5f5f5);
+[[PLOT.x1, PLOT.z2], [PLOT.x2, PLOT.z1], [PLOT.x2, PLOT.z2]].forEach(([x, z]) => box(gSite, x-.15, z-.15, x+.15, z+.15, G, G+1.2, peg));
+
+// background trees
+function tree(x, z, s){
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.35*s, .5*s, 4*s, 6), M(0x6b4b32));
+  t.position.set(x, G+2*s, z); t.castShadow = true; gSite.add(t);
+  const f = new THREE.Mesh(new THREE.SphereGeometry(2.6*s, 12, 9), M(0x4e7d3a));
+  f.position.set(x, G+5.5*s, z); f.castShadow = true; gSite.add(f);
+}
+tree(-20, -6, 1.4); tree(-19, 47, 1.1); tree(62, -6, 1.2); tree(62, 50, 1.0); tree(10, 49, 0.9);
+
+// ---------- instanced small parts ----------
+const IG = {};
+const dummy = new THREE.Object3D();
+const geoS = new THREE.SphereGeometry(1, 10, 8), geoC = new THREE.ConeGeometry(1, 1, 7), geoCy = new THREE.CylinderGeometry(1, 1, 1, 8), geoB = new THREE.BoxGeometry(1, 1, 1);
+function inst(key, geo, mat, x, y, z, sx, sy, sz, rx, ry, rz, shadow){
+  if (inFoot(x, z)) key += '|old';                                       // under the new bathroom: old layout only
+  if (!IG[key]) IG[key] = {geo, mat, list:[], shadow: shadow !== false};
+  IG[key].list.push([x, y, z, sx, sy, sz, rx||0, ry||0, rz||0]);
+}
+function buildInst(){
+  Object.entries(IG).forEach(([key, o]) => {
+    const im = new THREE.InstancedMesh(o.geo, o.mat, o.list.length);
+    o.list.forEach((p, i) => { dummy.position.set(p[0], p[1], p[2]); dummy.scale.set(p[3], p[4], p[5]); dummy.rotation.set(p[6], p[7], p[8]); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
+    im.instanceMatrix.needsUpdate = true; im.castShadow = o.shadow; im.receiveShadow = true;
+    (key.endsWith('|old') ? gOldOnly : gGarden).add(im);
+  });
+}
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+
+// ---------- beds ----------
+const BT = G + 0.6;
+function bed(X1, Y1, X2, Y2){
+  const x1 = PX(X1), x2 = PX(X2), z1 = PZ(Y1), z2 = PZ(Y2);
+  box(gGarden, x1, z1, x2, z2, G, BT-0.08, matBrick);
+  box(gGarden, x1+.25, z1+.25, x2-.25, z2-.25, BT-0.08, BT, matSoilTop, false).receiveShadow = true;
+}
+bed(3, 2.5, 6.5, 12.5); bed(8, 2.5, 11.5, 12.5); bed(13, 2.5, 16.5, 12.5); bed(25.25, 18.5, 28.75, 28.5);
+bed(20, 19, 23.5, 28);   // bed 5: new space where the old tank's east end was
+// bed 3: peas on twigs + cauliflower
+for (let Y = 3.4; Y < 7.2; Y += 1.2) for (const X of [3.8, 5.7]) {
+  inst('twig', geoCy, matWood, PX(X), BT+1.1, PZ(Y), .04, 2.2, .04);
+  for (let k = 0; k < 4; k++) inst('leaf2', geoS, matLeaf2, PX(X)+(rnd()-.5)*.5, BT+.4+k*.45, PZ(Y)+(rnd()-.5)*.5, .32, .28, .32);
+}
+for (let Y = 8.0; Y < 12.1; Y += 1.8) for (const X of [4.0, 5.6]) {
+  for (let k = 0; k < 5; k++) { const a = k*1.26; inst('leafD', geoS, matLeafD, PX(X)+Math.cos(a)*.45, BT+.35, PZ(Y)+Math.sin(a)*.45, .5, .2, .3, 0, a, 0); }
+  inst('cauli', geoS, matCauli, PX(X), BT+.55, PZ(Y), .38, .3, .38);
+}
+// bed 2: potato trial (low bushy rows)
+for (let Y = 3.4; Y < 12.1; Y += 1.25) for (const X of [8.8, 10.7]) {
+  inst('leaf', geoS, matLeaf, PX(X), BT+.45, PZ(Y), .62, .45, .62);
+  inst('leaf2', geoS, matLeaf2, PX(X)+.2, BT+.75, PZ(Y)-.1, .35, .3, .35);
+}
+// bed 1: staked tomatoes
+for (let Y = 3.6; Y < 12.1; Y += 2.4) for (const X of [13.9, 15.6]) {
+  inst('stake', geoCy, matBamboo, PX(X), BT+1.9, PZ(Y), .06, 3.8, .06);
+  inst('leaf', geoS, matLeaf, PX(X), BT+1.2, PZ(Y), .55, .7, .55);
+  inst('leaf', geoS, matLeaf, PX(X)+.1, BT+2.3, PZ(Y)+.05, .48, .6, .48);
+  for (let k = 0; k < 5; k++) inst('tomato', geoS, matTomato, PX(X)+(rnd()-.5)*.9, BT+.9+rnd()*1.9, PZ(Y)+(rnd()-.5)*.9, .17, .16, .17, 0, 0, 0, false);
+}
+// bed 4: onion, garlic, greens
+for (let Y = 19.2; Y < 28; Y += .7) for (const X of [25.7, 26.5, 27.3, 28.1]) {
+  if (Y < 22.5) inst('green', geoS, matLeaf2, PX(X)+.1, BT+.12, PZ(Y), .32, .14, .32);
+  else for (let k = 0; k < 3; k++) inst('onion', geoC, matLeaf, PX(X)+(k-1)*.12, BT+.45, PZ(Y), .07, .9, .07, 0, 0, (k-1)*.25);
+}
+// zone C: chilli, brinjal, curry leaf on a low strip
+box(gGarden, PX(18), PZ(14), PX(29.5), PZ(17.5), G, BT-0.2, matBrick);
+box(gGarden, PX(18.2), PZ(14.2), PX(29.3), PZ(17.3), BT-0.2, BT-0.12, matSoilTop, false);
+[18.4, 20.2, 22.0, 23.8, 25.6, 27.4, 29.0].forEach((X, i) => {
+  const kind = ['chilli', 'brinjal', 'curry'][i % 3];
+  const x = PX(X), z = PZ(15.75), b = BT-0.12;
+  if (kind === 'curry') {
+    inst('trunk', geoCy, matWood, x, b+1.2, z, .09, 2.4, .09);
+    inst('leafD', geoS, matLeafD, x, b+2.9, z, .9, .8, .9); inst('leaf', geoS, matLeaf, x+.3, b+2.3, z-.2, .6, .5, .6);
+  } else {
+    inst('leaf', geoS, matLeaf, x, b+.9, z, .75, .8, .75);
+    for (let k = 0; k < 6; k++) {
+      const a = rnd()*6.28, r = .55, y = b+.5+rnd()*.8;
+      if (kind === 'chilli') inst('chilli', geoC, matChilli, x+Math.cos(a)*r, y, z+Math.sin(a)*r, .06, .35, .06, Math.PI, 0, 0, false);
+      else inst('brinjal', geoS, matBrinjal, x+Math.cos(a)*r, y, z+Math.sin(a)*r, .14, .26, .14, 0, 0, 0, false);
+    }
+  }
+});
+// compost bins in the corner beside the soak pit (non-food), greens bed and nursery where the compost was
+function bin(X1, Y1){
+  const x1 = PX(X1), z1 = PZ(Y1), x2 = x1+3, z2 = z1+2.8, t = .35, h = G+2.6;
+  box(gGarden, x1, z1, x2, z1+t, G, h, matBrick); box(gGarden, x1, z2-t, x2, z2, G, h, matBrick);
+  box(gGarden, x1, z1, x1+t, z2, G, h, matBrick); box(gGarden, x2-t, z1, x2, z2, G, h, matBrick);
+  box(gGarden, x1+t, z1+t, x2-t, z2-t, G, G+2.1, matCompost);
+}
+bin(21.5, 1.5); bin(25.2, 1.5);
+bed(17.5, 9.8, 24, 12.6);
+for (let Y = 10.3; Y < 12.4; Y += .7) for (let X = 18; X < 23.7; X += .8) inst('green', geoS, matLeaf2, PX(X), BT+.12, PZ(Y), .32, .14, .32);
+const bx1 = PX(24.8), bx2 = PX(29.2), bz1 = PZ(10.1), bz2 = PZ(12.3);
+[[bx1+.1, bz1+.1], [bx2-.3, bz1+.1], [bx1+.1, bz2-.3], [bx2-.3, bz2-.3]].forEach(([x, z]) => box(gGarden, x, z, x+.2, z+.2, G, G+2.4, matWood));
+box(gGarden, bx1, bz1, bx2, bz2, G+2.4, G+2.6, matWood);
+for (let i = 0; i < 4; i++) {
+  const tx = bx1+.2+i*1.03;
+  box(gGarden, tx, bz1+.2, tx+.9, bz2-.2, G+2.6, G+2.8, matTray, false);
+  for (let a = 0; a < 3; a++) for (let b = 0; b < 4; b++) inst('seedl', geoS, matLeaf2, tx+.18+a*.27, G+2.88, bz1+.4+b*.42, .1, .09, .1, 0, 0, 0, false);
+}
+// grow bags along the house side
+for (const X of [0.75, 2.05]) for (let Y = 3; Y < 19; Y += 1.85) {
+  inst('bag', geoCy, matBag, PX(X), G+.5, PZ(Y), .5, 1, .5);
+  inst('leaf2', geoS, matLeaf2, PX(X), G+1.15, PZ(Y), .45, .3, .45);
+  inst('leaf', geoS, matLeaf, PX(X)+.15, G+1.3, PZ(Y)-.1, .25, .2, .25);
+}
+// trellis on the top edge with gourd vines
+const tz = PZ(1.05);
+[3, 5.67, 8.33, 11].forEach(X => box(gGarden, PX(X)-.12, tz-.12, PX(X)+.12, tz+.12, G, G+6.2, matBamboo));
+box(gGarden, PX(3), tz-.06, PX(11), tz+.06, G+6.0, G+6.25, matBamboo);
+(function(){
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+  const g = cv.getContext('2d'); g.strokeStyle = 'rgba(240,235,220,.9)'; g.lineWidth = 2;
+  for (let i = 0; i <= 256; i += 14) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 128); g.stroke(); }
+  for (let j = 0; j <= 128; j += 14) { g.beginPath(); g.moveTo(0, j); g.lineTo(256, j); g.stroke(); }
+  const net = new THREE.Mesh(new THREE.PlaneGeometry(8, 5), new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(cv), transparent:true, side:THREE.DoubleSide, depthWrite:false}));
+  net.position.set(PX(7), G+3.6, tz); gGarden.add(net);
+})();
+for (let i = 0; i < 30; i++) {
+  const X = 3.3 + rnd()*7.4, y = G+.8+Math.min(5.2, rnd()*5.6);
+  inst('vine', geoS, i % 2 ? matLeaf : matLeafD, PX(X), y, tz+(rnd()-.5)*.4, .55, .45, .3);
+}
+for (let i = 0; i < 5; i++) inst('gourd', geoS, matGourd, PX(4+i*1.45), G+2.5+rnd()*2, tz+.35, .22, .65, .22, 0, 0, 0, false);
+
+// butterfly pea on the boundary fence
+const fx = PX(30)+.05;
+for (let Y = -6; Y <= 29.01; Y += 2.5) box(gGarden, fx-.1, PZ(Y)-.1, fx+.1, PZ(Y)+.1, G, G+4.2, matWood);
+[1.4, 2.6, 3.8].forEach(h => box(gGarden, fx-.02, PZ(-6), fx+.02, PZ(29), G+h, G+h+.04, matPipe, false));
+for (let i = 0; i < 70; i++) {
+  const z = PZ(13.8+rnd()*15), y = G+.6+rnd()*3.4;
+  inst('fleaf', geoS, i % 3 ? matLeaf : matLeaf2, fx+(rnd()-.5)*.5, y, z, .32, .26, .32);
+  if (i % 2 === 0) inst('flower', geoS, matFlower, fx+.3, y+.15, z+(rnd()-.5)*.6, .13, .13, .13, 0, 0, 0, false);
+}
+
+// drumstick tree just outside the south edge, behind the tank (keep it pruned to about 10 ft)
+(function(){
+  const x = PX(5.3), z = PZ(31.9);
+  box(gGarden, x-.25, z-.25, x+.25, z+.25, G, G+8.5, matWood);
+  [[0, 9.6, 0, 2.4], [1.6, 9.0, .8, 1.7], [-1.5, 9.2, -.6, 1.8], [.4, 10.9, -1, 1.6], [-.6, 8.4, 1.4, 1.5]].forEach(([dx, y, dz, r]) =>
+    inst('drum', geoS, matLeaf2, x+dx, G+y, z+dz, r, r*.7, r));
+  for (let i = 0; i < 14; i++) inst('pod', geoCy, matLeafD, x+(rnd()-.5)*4, G+6.3+rnd()*1.6, z+(rnd()-.5)*4, .05, 2.2, .05, (rnd()-.5)*.3, 0, (rnd()-.5)*.3, false);
+})();
+
+// ---------- north boundary wall (existing) ----------
+const matWallB = M(0xc4795a), matCap = M(0xd8d2c4);
+box(gSite, PX(0), PZ(-6.3), PX(30.3), PZ(-6), G, G+6, matWallB);
+box(gSite, PX(0), PZ(-6.4), PX(30.3), PZ(-5.9), G+6, G+6.25, matCap);
+
+// ---------- covered, lit path along the boundary wall to the bathroom door ----------
+box(gGarden, PX(2.6), PZ(-5.3), PX(11.5), PZ(-2.2), G, G+.06, matPave);
+box(gGarden, PX(11.3), PZ(-2.2), PX(13.5), PZ(1.6), G, G+.06, matPave);
+[[3.2, -2.05], [7.2, -2.05], [11.3, 1.55]].forEach(([X, Y]) => box(gGarden, PX(X), PZ(Y), PX(X)+.25, PZ(Y)+.25, G, G+7.1, matPipe));
+box(gGarden, PX(0.2), PZ(-6), PX(13.5), PZ(-1.6), G+7.1, G+7.3, matCanopy);
+box(gGarden, PX(11.1), PZ(-1.6), PX(13.5), PZ(1.9), G+7.1, G+7.3, matCanopy);
+for (const X of [4.5, 9.5]) box(gGarden, PX(X), PZ(-4.1), PX(X)+.5, PZ(-3.6), G+6.8, G+7.1, matLamp, false);
+
+// ---------- septic tank: two chambers below, cleaning covers outside the bathroom on its west end ----------
+const gSepSlab = new THREE.Group(); gGarden.add(gSepSlab);
+const matSepSlab = M(0xe57373, {transparent:true, opacity:1});
+box(gSepSlab, SEP.x1, SEP.z1, SEP.x1+2, SEP.z2, G, G+.12, matSepSlab);
+const matLid = M(0x4e342e, {transparent:true, opacity:1});
+box(gSepSlab, SEP.x1+.25, SEP.z1+.3, SEP.x1+1.75, SEP.z1+1.9, G+.12, G+.2, matLid);
+box(gSepSlab, SEP.x1+.25, SEP.z1+2.1, SEP.x1+1.75, SEP.z1+3.7, G+.12, G+.2, matLid);
+box(gOldOnly, SEP.x1+.25, SEP.z1+.15, SEP.x1+.5, SEP.z1+.4, G+.2, G+10, matPipe);      // vent above the bathroom roof
+(function(){
+  const b = G-5.6, t = .75, x1 = SEP.x1, x2 = SEP.x2, z1 = SEP.z1, z2 = SEP.z2;
+  box(gUnder, x1, z1, x2, z2, b-.5, b, matSepticIn);
+  box(gUnder, x1, z1, x2, z1+t, b, G, matSepticIn); box(gUnder, x1, z2-t, x2, z2, b, G, matSepticIn);
+  box(gUnder, x1, z1, x1+t, z2, b, G, matSepticIn); box(gUnder, x2-t, z1, x2, z2, b, G, matSepticIn);
+  const div = x1 + t + (x2-x1-2*t)*2/3;
+  box(gUnder, div-.25, z1+t, div+.25, z2-t, b, G-1.2, matSepticIn);
+  box(gUnder, x1+t, z1+t, x2-t, z2-t, b, b+1.0, matSludge, false);
+  box(gUnder, x1+t, z1+t, x2-t, z2-t, b+1.0, G-1.0, M(0x8d6e4a, {transparent:true, opacity:.55, depthWrite:false}), false);
+  // outlet pipe to the soak pit
+  box(gUnder, x2, z1+1.7, SOAK.x1+.3, z1+2.1, G-1.6, G-1.3, matPipe);
+})();
+
+// ---------- soak pit in the corner: stone-filled, round cover ----------
+const matSoakTop = M(0x9e9e9e, {transparent:true, opacity:1});
+(function(){
+  const cx = (SOAK.x1+SOAK.x2)/2, cz = (SOAK.z1+SOAK.z2)/2;
+  box(gUnder, SOAK.x1, SOAK.z1, SOAK.x2, SOAK.z2, G-7.5, G-.35, M(0x8a8178));
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 7, 18, 1, true), M(0xb5653a, {side:THREE.DoubleSide}));
+  ring.position.set(cx, G-3.5, cz); gUnder.add(ring);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, .3, 24), matSoakTop);
+  lid.position.set(cx, G+.05, cz); lid.castShadow = true; lid.receiveShadow = true; gGarden.add(lid);
+  box(gGarden, SOAK.x1, SOAK.z1, SOAK.x2, SOAK.z2, G-.35, G, M(0x8a8178), false);
+})();
+
+// ---------- bathroom built over the septic tank; door faces west onto the path ----------
+const gBath = new THREE.Group(); gGarden.add(gBath);
+const matBathWall = M(0xffb38a, {transparent:true, opacity:1}), matBathRoof = M(0xf4511e, {transparent:true, opacity:1}), matBathFloor = M(0xcbc9c2, {transparent:true, opacity:1});
+(function(){
+  const x1 = PX(13.5), x2 = PX(20), z1 = PZ(-5.5), z2 = PZ(1.5), t = .75, f = G+1, h = G+8.5;
+  box(gBath, x1, z1, x2, z2, G, f, matBathFloor);
+  box(gBath, x1, z1, x2, z1+t, f, h, matBathWall);                       // north, beside the boundary wall
+  box(gBath, x2-t, z1, x2, z2, f, h, matBathWall);                       // east
+  box(gBath, x1, z2-t, x1+1.5, z2, f, h, matBathWall);                   // south, with a high window
+  box(gBath, x1+4.5, z2-t, x2, z2, f, h, matBathWall);
+  box(gBath, x1+1.5, z2-t, x1+4.5, z2, f, G+5.6, matBathWall);
+  box(gBath, x1+1.5, z2-t, x1+4.5, z2, G+7.1, h, matBathWall);
+  box(gBath, x1+1.6, z2-.05, x1+4.4, z2+.05, G+5.6, G+7.1, M(0x5bb6f0), false);
+  const dz1 = PZ(-1.7), dz2 = PZ(1.3);                                    // west wall, door 3 ft
+  box(gBath, x1, z1, x1+t, dz1, f, h, matBathWall);
+  box(gBath, x1, dz2, x1+t, z2, f, h, matBathWall);
+  box(gBath, x1, dz1, x1+t, dz2, G+7.7, h, matBathWall);
+  const door = box(gBath, x1-.02, dz1, x1+.12, dz2, f, G+7.6, matDoor);
+  door.geometry.translate(0, 0, 1.5); door.position.z = dz1; door.rotation.y = -1.0;   // opens outward
+  box(gBath, x1-.3, z1-.2, x2+.3, z2+.3, h, h+.45, matBathRoof);
+  box(gBath, x1+2.2, z1+.9, x1+3.6, z1+2.6, f, f+.3, matWhite);         // WC over the first chamber, sit facing south
+  const bucket = new THREE.Mesh(new THREE.CylinderGeometry(.45, .35, .9, 12), M(0x1e88e5)); bucket.position.set(x2-1.6, f+.45, z2-1.6); gBath.add(bucket);
+})();
+
+// ---------- borewell under the porch and its distance to the soak pit ----------
+(function(){
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, 1.3, 14), M(0x607d8b));
+  pipe.position.set(BORE.x, -2+.65, BORE.z); pipe.castShadow = true; gSite.add(pipe);
+  box(gSite, BORE.x-.6, BORE.z-.45, BORE.x+.6, BORE.z+.45, -.7, -.2, M(0x1565c0));
+  const a = new THREE.Vector3(BORE.x, -1.2, BORE.z), b = new THREE.Vector3((SOAK.x1+SOAK.x2)/2, G+.4, (SOAK.z1+SOAK.z2)/2);
+  const g = new THREE.BufferGeometry().setFromPoints([a, b]);
+  const ln = new THREE.Line(g, new THREE.LineDashedMaterial({color:0xc0392b, dashSize:1.2, gapSize:.8, depthTest:false}));
+  ln.computeLineDistances(); ln.renderOrder = 15; gLabels.add(ln);
+  window.__bore = {a, b, m: Math.hypot(b.x-a.x, b.z-a.z)*0.3048};
+})();
+
+// ---------- round water tank: slab at ground, filter ring and storage below ----------
+const gTankTop = new THREE.Group(); gGarden.add(gTankTop);
+const matTankSlab = M(0xc5ced6, {transparent:true, opacity:1});
+{ const sl = new THREE.Mesh(new THREE.CylinderGeometry(TANKC.ro, TANKC.ro, .5, 64), matTankSlab);
+  sl.position.set(TANKC.x, G+.25, TANKC.z); sl.castShadow = true; sl.receiveShadow = true; gTankTop.add(sl); }
+const matMan = M(0x455a64, {transparent:true, opacity:1});
+box(gTankTop, RING.x-1, RING.z-1, RING.x+1, RING.z+1, G+.5, G+1.0, matMan);          // manhole over the filter ring
+box(gTankTop, PX(9.25), PZ(14.9), PX(11.25), PZ(16.9), G+.5, G+1.0, matMan);         // storage manhole
+box(gTankTop, PX(6.5), PZ(16.3), PX(8), PZ(17.5), G+.5, G+1.4, M(0x2b6fb3, {transparent:true, opacity:1}));   // sump pump
+(function(){
+  const b = G-6.6;
+  ringAt(gUnder, TANKC.x, TANKC.z, b-.5, b, TANKC.ro+.25, 0, matTankConc);
+  ringAt(gUnder, TANKC.x, TANKC.z, b, G, TANKC.ro, TANKC.ri, matTankConc);
+  ringAt(gUnder, RING.x, RING.z, b, G, 2.875, 2.5, matBrick);                          // half-brick filter ring
+  ringAt(gUnder, RING.x, RING.z, b, b+2.75, 2.48, 0, M(0xd9c48e));                     // sand, charcoal and gravel
+  ringAt(gUnder, TANKC.x, TANKC.z, b, G-1.1, TANKC.ri-.05, 2.9, matWater, RING.x-TANKC.x, 0);
+  ringAt(gUnder, TANKC.x, TANKC.z, b, b+.02, TANKC.ri-.05, 0, matPlaster);
+})();
+
+// ---------- mushroom shed on the tank slab ----------
+const gShed = new THREE.Group(); gTankTop.add(gShed);
+const matShedWall = M(0xd4a866, {transparent:true, opacity:1}), matShedRoof = M(0x2e7d32, {transparent:true, opacity:.95});
+(function(){
+  const x1 = PX(10), x2 = PX(17), z1 = PZ(17.5), z2 = PZ(25.5), y0 = G+.5, h = y0+7;   // 7 x 8 ft, on the east half of the round slab
+  [[x1, z1], [x2, z1], [x1, z2], [x2, z2], [(x1+x2)/2, z2], [(x1+x2)/2, z1]].forEach(([x, z]) => {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(.14, .16, 7.3, 8), M(0xc8a35a)); p.position.set(x, y0+3.65, z); p.castShadow = true; gShed.add(p);
+  });
+  box(gShed, x1, z1, x2, z1+.08, y0, h, matShedWall);
+  box(gShed, x1, z1, x1+.08, z2, y0, h, matShedWall);
+  box(gShed, x2-.08, z1, x2, z2, y0, h, matShedWall);
+  box(gShed, x1, z2-.08, x1+2.6, z2, y0, h, matShedWall);
+  box(gShed, x2-2.6, z2-.08, x2, z2, y0, h, matShedWall);
+  box(gShed, x1+2.6, z2-.1, x2-2.6, z2, h-.9, h, M(0xb88a45));               // rolled-up curtain
+  box(gShed, x1-.4, z1-.4, x2+.4, z2+.4, h, h+.3, matShedRoof);
+  // racks of hanging straw bags with mushrooms
+  [x1+1.4, x2-1.4].forEach(rx => {
+    [0, 1, 2].forEach(s => box(gShed, rx-.9, z1+.6, rx+.9, z2-.6, y0+1+s*2, y0+1.08+s*2, matWood));
+    for (let s = 0; s < 3; s++) for (let k = 0; k < 4; k++) {
+      const z = z1+1.3+k*1.45, y = y0+1.62+s*2;
+      inst('mbag', geoCy, matMushBag, rx, y, z, .35, 1.05, .35);
+      for (let m = 0; m < 3; m++) inst('mush', geoS, matMush, rx+(m-1)*.22, y+(rnd()-.5)*.6, z+.35, .14, .09, .12, 0, 0, 0, false);
+    }
+  });
+})();
+// ---------- NEW: bathroom pavilion, Layout 4 at half size (14'-6" x 10'-5", from the "Farm Bathroom 3D" page) ----------
+// Built in its own inches frame (X across the entrance front, Y in from the entrance, Z up from the ground),
+// then turned so the entrance faces west onto the covered path: site x = PAV.x0 + Y/12, site z = PAV.z0 + X/12.
+const gPav = new THREE.Group(); gPav.position.set(PAV.x0, G, PAV.z0); gPav.rotation.y = -Math.PI/2; gGarden.add(gPav);
+const gPavLab = new THREE.Group(); gPavLab.visible = false; scene.add(gPavLab);
+const pavVer = {};
+let pavRoof, pavPlates;
+const pavMats = new Set();
+(function(){
+  const L = {"plinth": [174.0, 124.8], "A": {"walls": [{"n": "wc_pod", "t": 9.0, "p": [[39.8, 106.6, 87.0], [37.1, 107.4, 87.0], [34.4, 107.9, 87.0], [31.6, 108.0, 87.0], [28.8, 107.7, 87.0], [26.1, 107.0, 87.0], [23.4, 105.9, 87.0], [20.9, 104.5, 87.0], [18.5, 102.7, 87.0], [16.3, 100.6, 87.0], [14.4, 98.2, 87.0], [12.7, 95.6, 87.0], [11.2, 92.7, 87.0], [10.0, 89.7, 87.0], [9.2, 86.5, 87.0], [8.6, 83.2, 87.0], [8.4, 79.9, 87.0], [8.5, 76.5, 87.0], [8.9, 73.2, 87.0], [9.7, 70.0, 87.0], [10.7, 66.9, 87.0], [12.0, 63.9, 87.0], [13.7, 61.2, 87.0], [15.5, 58.7, 87.0], [17.6, 56.5, 87.0], [19.9, 54.6, 87.0], [22.4, 53.0, 87.0], [25.0, 51.8, 87.0], [27.7, 51.0, 87.0], [30.4, 50.5, 87.0], [33.2, 50.4, 87.0], [36.0, 50.7, 87.0], [38.7, 51.4, 87.0], [41.4, 52.5, 87.0], [43.9, 53.9, 87.0], [46.3, 55.7, 87.0], [48.5, 57.8, 87.0], [50.4, 60.2, 87.0], [52.1, 62.8, 87.0], [53.6, 65.7, 87.0], [54.8, 68.7, 87.0], [55.6, 71.9, 87.0], [56.2, 75.2, 87.0], [56.4, 78.5, 87.0], [56.3, 81.9, 87.0], [55.9, 85.2, 87.0]], "wet": false}, {"n": "big_room", "t": 9.0, "p": [[98.3, 87.3, 75.0], [97.3, 83.4, 76.2], [96.6, 79.5, 79.1], [96.0, 75.4, 82.3], [95.8, 71.3, 83.9], [95.7, 67.2, 84.0], [95.9, 63.1, 84.1], [96.3, 59.1, 84.2], [97.0, 55.1, 84.3], [97.9, 51.2, 84.5], [99.0, 47.4, 84.7], [100.3, 43.7, 85.0], [101.8, 40.2, 85.2], [103.5, 36.9, 85.5], [105.4, 33.8, 85.8], [107.5, 30.9, 86.1], [109.7, 28.3, 86.4], [112.1, 26.0, 86.7], [114.6, 23.9, 87.0], [117.3, 22.1, 87.3], [120.0, 20.7, 87.6], [122.8, 19.5, 87.8], [125.6, 18.7, 88.1], [128.5, 18.2, 88.3], [131.4, 18.0, 88.5], [134.3, 18.2, 88.8], [137.2, 18.7, 89.0], [140.0, 19.5, 89.2], [142.8, 20.7, 89.3], [145.5, 22.1, 89.5], [148.2, 23.9, 89.7], [150.7, 26.0, 89.8], [153.1, 28.3, 89.9], [155.3, 30.9, 89.9], [157.4, 33.8, 90.0], [159.3, 36.9, 90.0], [161.0, 40.2, 90.0], [162.5, 43.7, 89.9], [163.8, 47.4, 89.8], [164.9, 51.2, 89.6], [165.8, 55.1, 89.4], [166.5, 59.1, 89.2], [166.9, 63.1, 89.0], [167.1, 67.2, 88.7], [167.0, 71.3, 88.3], [166.8, 75.4, 88.0], [166.2, 79.5, 87.6], [165.5, 83.4, 87.3], [164.5, 87.3, 86.9], [163.3, 91.0, 86.6], [161.9, 94.6, 86.2], [160.3, 98.0, 85.9], [158.5, 101.2, 85.6], [156.5, 104.2, 85.3], [154.3, 107.0, 85.1], [152.0, 109.5, 84.9], [149.6, 111.8, 84.7], [147.0, 113.7, 84.5], [144.4, 115.3, 84.3], [141.6, 116.7, 84.2], [138.8, 117.7, 84.1], [136.0, 118.4, 84.1], [133.1, 118.7, 84.0], [130.2, 118.8, 84.0], [127.3, 118.5, 83.8], [124.4, 117.8, 82.4], [121.6, 116.8, 80.2], [118.8, 115.6, 77.7], [116.1, 114.0, 75.8], [113.6, 112.0, 75.0]], "wet": true}, {"n": "basin_wall", "t": 9.0, "p": [[9.8, 69.3, 54.0], [9.5, 67.5, 53.9], [9.3, 65.5, 53.5], [9.0, 63.4, 52.8], [8.8, 61.0, 51.7], [8.7, 58.6, 50.3], [8.6, 56.0, 48.8], [8.5, 53.3, 47.0], [8.5, 50.6, 45.4], [8.6, 47.9, 43.9], [8.7, 45.1, 42.8], [8.9, 42.3, 42.1], [9.2, 39.6, 42.0], [9.5, 36.9, 41.9], [10.0, 34.3, 41.8], [10.5, 31.7, 41.7], [11.1, 29.3, 41.4], [11.8, 27.1, 41.2], [12.6, 25.0, 40.9], [13.6, 23.1, 40.7], [14.6, 21.4, 40.5], [15.7, 19.9, 40.2], [17.0, 18.7, 40.0], [18.4, 17.7, 39.8], [19.9, 17.1, 39.7], [21.6, 16.8, 39.5], [27.3, 16.8, 39.1], [32.9, 16.8, 39.0], [38.6, 16.8, 40.1], [44.2, 16.8, 42.4], [49.9, 16.8, 45.1], [55.5, 16.8, 47.2], [61.2, 16.8, 48.0]], "wet": false}, {"n": "gate_right", "t": 9.0, "p": [[94.8, 16.8, 48.0], [96.6, 16.8, 48.5], [98.2, 17.0, 49.8], [99.8, 17.3, 51.9], [101.3, 17.7, 54.4], [102.7, 18.3, 57.2], [104.1, 19.0, 60.2], [105.3, 19.8, 63.3], [106.5, 20.7, 66.3], [107.5, 21.8, 69.1], [108.5, 22.9, 71.5], [109.4, 24.2, 73.3], [110.2, 25.6, 74.6], [110.9, 27.1, 75.0]], "wet": false}, {"n": "back", "t": 9.0, "p": [[30.0, 108.0, 87.0], [30.4, 110.1, 86.9], [31.0, 112.0, 86.7], [31.8, 113.6, 86.5], [32.7, 114.9, 86.1], [33.8, 116.0, 85.7], [35.0, 116.8, 85.3], [36.4, 117.5, 84.8], [37.9, 118.0, 84.2], [39.5, 118.3, 83.6], [41.3, 118.5, 82.8], [43.2, 118.6, 81.9], [49.9, 118.6, 78.7], [56.5, 118.6, 75.7], [63.2, 118.6, 73.3], [69.9, 118.6, 72.1], [76.5, 118.6, 72.3], [83.2, 118.6, 73.8], [89.9, 118.6, 76.4], [96.5, 118.6, 79.5], [103.2, 118.6, 82.7], [105.9, 118.5, 83.8], [108.4, 118.4, 84.8], [110.8, 118.3, 85.5], [112.9, 118.0, 86.1], [114.8, 117.8, 86.5], [116.6, 117.5, 86.7], [118.1, 117.1, 86.9], [119.3, 116.7, 87.0], [120.4, 116.3, 87.0]], "wet": false}], "wcfloor": [[51.7, 79.2], [51.5, 82.4], [51.0, 85.6], [50.1, 88.6], [49.0, 91.5], [47.5, 94.1], [45.8, 96.5], [43.8, 98.6], [41.7, 100.3], [39.3, 101.7], [36.9, 102.6], [34.3, 103.1], [31.8, 103.2], [29.2, 102.9], [26.7, 102.2], [24.3, 101.0], [22.0, 99.5], [20.0, 97.6], [18.1, 95.3], [16.5, 92.8], [15.2, 90.1], [14.2, 87.1], [13.5, 84.0], [13.2, 80.8], [13.2, 77.6], [13.5, 74.4], [14.2, 71.3], [15.2, 68.3], [16.5, 65.6], [18.1, 63.1], [20.0, 60.8], [22.0, 58.9], [24.3, 57.4], [26.7, 56.2], [29.2, 55.5], [31.8, 55.2], [34.3, 55.3], [36.9, 55.8], [39.3, 56.7], [41.7, 58.1], [43.8, 59.8], [45.8, 61.9], [47.5, 64.3], [49.0, 66.9], [50.1, 69.8], [51.0, 72.8], [51.5, 76.0]], "cist": [[23.8, 58.0], [41.0, 58.0], [41.0, 64.2], [23.8, 64.2]], "pan": [[39.1, 74.6], [38.7, 78.3], [37.4, 81.5], [35.4, 83.8], [33.0, 84.8], [30.6, 84.5], [28.4, 82.8], [26.7, 80.0], [25.8, 76.5], [25.8, 72.7], [26.7, 69.1], [28.4, 66.3], [30.6, 64.6], [33.0, 64.3], [35.4, 65.3], [37.4, 67.6], [38.7, 70.8]], "door": [[38.4, 102.3], [18.3, 92.9], [18.7, 92.1], [38.8, 101.4]], "vanity": [[11.7, 22.8], [24.9, 22.8], [24.9, 40.8], [11.7, 40.8]], "basin": [18.3, 31.8], "bench": null}, "B": {"walls": [{"n": "wc_pod", "t": 12.0, "p": [[39.8, 106.6, 87.0], [37.1, 107.4, 87.0], [34.4, 107.9, 87.0], [31.6, 108.0, 87.0], [28.8, 107.7, 87.0], [26.1, 107.0, 87.0], [23.4, 105.9, 87.0], [20.9, 104.5, 87.0], [18.5, 102.7, 87.0], [16.3, 100.6, 87.0], [14.4, 98.2, 87.0], [12.7, 95.6, 87.0], [11.2, 92.7, 87.0], [10.0, 89.7, 87.0], [9.2, 86.5, 87.0], [8.6, 83.2, 87.0], [8.4, 79.9, 87.0], [8.5, 76.5, 87.0], [8.9, 73.2, 87.0], [9.7, 70.0, 87.0], [10.7, 66.9, 87.0], [12.0, 63.9, 87.0], [13.7, 61.2, 87.0], [15.5, 58.7, 87.0], [17.6, 56.5, 87.0], [19.9, 54.6, 87.0], [22.4, 53.0, 87.0], [25.0, 51.8, 87.0], [27.7, 51.0, 87.0], [30.4, 50.5, 87.0], [33.2, 50.4, 87.0], [36.0, 50.7, 87.0], [38.7, 51.4, 87.0], [41.4, 52.5, 87.0], [43.9, 53.9, 87.0], [46.3, 55.7, 87.0], [48.5, 57.8, 87.0], [50.4, 60.2, 87.0], [52.1, 62.8, 87.0], [53.6, 65.7, 87.0], [54.8, 68.7, 87.0], [55.6, 71.9, 87.0], [56.2, 75.2, 87.0], [56.4, 78.5, 87.0], [56.3, 81.9, 87.0], [55.9, 85.2, 87.0]], "wet": false}, {"n": "big_room", "t": 9.0, "p": [[98.3, 87.3, 75.0], [97.3, 83.4, 76.2], [96.6, 79.5, 79.1], [96.0, 75.4, 82.3], [95.8, 71.3, 83.9], [95.7, 67.2, 84.0], [95.9, 63.1, 84.1], [96.3, 59.1, 84.2], [97.0, 55.1, 84.3], [97.9, 51.2, 84.5], [99.0, 47.4, 84.7], [100.3, 43.7, 85.0], [101.8, 40.2, 85.2], [103.5, 36.9, 85.5], [105.4, 33.8, 85.8], [107.5, 30.9, 86.1], [109.7, 28.3, 86.4], [112.1, 26.0, 86.7], [114.6, 23.9, 87.0], [117.3, 22.1, 87.3], [120.0, 20.7, 87.6], [122.8, 19.5, 87.8], [125.6, 18.7, 88.1], [128.5, 18.2, 88.3], [131.4, 18.0, 88.5], [134.3, 18.2, 88.8], [137.2, 18.7, 89.0], [140.0, 19.5, 89.2], [142.8, 20.7, 89.3], [145.5, 22.1, 89.5], [148.2, 23.9, 89.7], [150.7, 26.0, 89.8], [153.1, 28.3, 89.9], [155.3, 30.9, 89.9], [157.4, 33.8, 90.0], [159.3, 36.9, 90.0], [161.0, 40.2, 90.0], [162.5, 43.7, 89.9], [163.8, 47.4, 89.8], [164.9, 51.2, 89.6], [165.8, 55.1, 89.4], [166.5, 59.1, 89.2], [166.9, 63.1, 89.0], [167.1, 67.2, 88.7], [167.0, 71.3, 88.3], [166.8, 75.4, 88.0], [166.2, 79.5, 87.6], [165.5, 83.4, 87.3], [164.5, 87.3, 86.9], [163.3, 91.0, 86.6], [161.9, 94.6, 86.2], [160.3, 98.0, 85.9], [158.5, 101.2, 85.6], [156.5, 104.2, 85.3], [154.3, 107.0, 85.1], [152.0, 109.5, 84.9], [149.6, 111.8, 84.7], [147.0, 113.7, 84.5], [144.4, 115.3, 84.3], [141.6, 116.7, 84.2], [138.8, 117.7, 84.1], [136.0, 118.4, 84.1], [133.1, 118.7, 84.0], [130.2, 118.8, 84.0], [127.3, 118.5, 83.8], [124.4, 117.8, 82.4], [121.6, 116.8, 80.2], [118.8, 115.6, 77.7], [116.1, 114.0, 75.8], [113.6, 112.0, 75.0]], "wet": true}, {"n": "basin_wall", "t": 12.0, "p": [[9.8, 69.3, 54.0], [9.5, 67.5, 53.9], [9.3, 65.5, 53.5], [9.0, 63.4, 52.8], [8.8, 61.0, 51.7], [8.7, 58.6, 50.3], [8.6, 56.0, 48.8], [8.5, 53.3, 47.0], [8.5, 50.6, 45.4], [8.6, 47.9, 43.9], [8.7, 45.1, 42.8], [8.9, 42.3, 42.1], [9.2, 39.6, 42.0], [9.5, 36.9, 41.9], [10.0, 34.3, 41.8], [10.5, 31.7, 41.7], [11.1, 29.3, 41.4], [11.8, 27.1, 41.2], [12.6, 25.0, 40.9], [13.6, 23.1, 40.7], [14.6, 21.4, 40.5], [15.7, 19.9, 40.2], [17.0, 18.7, 40.0], [18.4, 17.7, 39.8], [19.9, 17.1, 39.7], [21.6, 16.8, 39.5], [27.3, 16.8, 39.1], [32.9, 16.8, 39.0], [38.6, 16.8, 40.1], [44.2, 16.8, 42.4], [49.9, 16.8, 45.1], [55.5, 16.8, 47.2], [61.2, 16.8, 48.0]], "wet": false}, {"n": "gate_right", "t": 12.0, "p": [[94.8, 16.8, 48.0], [96.6, 16.8, 48.5], [98.2, 17.0, 49.8], [99.8, 17.3, 51.9], [101.3, 17.7, 54.4], [102.7, 18.3, 57.2], [104.1, 19.0, 60.2], [105.3, 19.8, 63.3], [106.5, 20.7, 66.3], [107.5, 21.8, 69.1], [108.5, 22.9, 71.5], [109.4, 24.2, 73.3], [110.2, 25.6, 74.6], [110.9, 27.1, 75.0]], "wet": false}, {"n": "back", "t": 12.0, "p": [[30.0, 108.0, 87.0], [30.4, 110.1, 86.9], [31.0, 112.0, 86.7], [31.8, 113.6, 86.5], [32.7, 114.9, 86.1], [33.8, 116.0, 85.7], [35.0, 116.8, 85.3], [36.4, 117.5, 84.8], [37.9, 118.0, 84.2], [39.5, 118.3, 83.6], [41.3, 118.5, 82.8], [43.2, 118.6, 81.9], [49.9, 118.6, 78.7], [56.5, 118.6, 75.7], [63.2, 118.6, 73.3], [69.9, 118.6, 72.1], [76.5, 118.6, 72.3], [83.2, 118.6, 73.8], [89.9, 118.6, 76.4], [96.5, 118.6, 79.5], [103.2, 118.6, 82.7], [105.9, 118.5, 83.8], [108.4, 118.4, 84.8], [110.8, 118.3, 85.5], [112.9, 118.0, 86.1], [114.8, 117.8, 86.5], [116.6, 117.5, 86.7], [118.1, 117.1, 86.9], [119.3, 116.7, 87.0], [120.4, 116.3, 87.0]], "wet": false}], "wcfloor": [[50.2, 79.2], [50.0, 82.2], [49.5, 85.2], [48.8, 88.0], [47.7, 90.7], [46.3, 93.2], [44.7, 95.4], [42.9, 97.4], [40.9, 99.0], [38.8, 100.3], [36.5, 101.1], [34.2, 101.6], [31.8, 101.7], [29.4, 101.4], [27.1, 100.7], [24.9, 99.7], [22.8, 98.2], [20.9, 96.4], [19.2, 94.3], [17.8, 92.0], [16.5, 89.4], [15.6, 86.6], [15.0, 83.7], [14.7, 80.7], [14.7, 77.7], [15.0, 74.7], [15.6, 71.8], [16.5, 69.0], [17.8, 66.4], [19.2, 64.1], [20.9, 62.0], [22.8, 60.2], [24.9, 58.7], [27.1, 57.7], [29.4, 57.0], [31.8, 56.7], [34.2, 56.8], [36.5, 57.3], [38.8, 58.1], [40.9, 59.4], [42.9, 61.0], [44.7, 63.0], [46.3, 65.2], [47.7, 67.7], [48.8, 70.4], [49.5, 73.2], [50.0, 76.2]], "cist": [[23.8, 59.8], [41.0, 59.8], [41.0, 66.1], [23.8, 66.1]], "pan": [[39.1, 76.4], [38.7, 80.1], [37.4, 83.3], [35.4, 85.6], [33.0, 86.7], [30.6, 86.3], [28.4, 84.6], [26.7, 81.8], [25.8, 78.3], [25.8, 74.5], [26.7, 70.9], [28.4, 68.1], [30.6, 66.4], [33.0, 66.1], [35.4, 67.1], [37.4, 69.4], [38.7, 72.6]], "door": [[38.0, 100.9], [17.8, 91.5], [18.2, 90.6], [38.4, 100.0]], "vanity": [[13.2, 22.8], [26.4, 22.8], [26.4, 40.8], [13.2, 40.8]], "basin": [19.8, 31.8], "bench": null}, "ledge": [[101.5, 56.6], [102.5, 52.2], [103.7, 48.0], [105.3, 43.9], [107.1, 40.2], [109.1, 36.7], [111.4, 33.5], [113.9, 30.7], [116.6, 28.3], [119.4, 26.3], [122.3, 24.7], [125.4, 23.6], [128.5, 22.9], [131.6, 22.7], [134.7, 23.0], [137.8, 23.7], [135.1, 36.4], [133.3, 35.9], [131.5, 35.7], [129.7, 35.8], [127.9, 36.3], [126.1, 37.1], [124.4, 38.3], [122.8, 39.7], [121.2, 41.4], [119.8, 43.4], [118.5, 45.7], [117.3, 48.2], [116.2, 50.9], [115.3, 53.8], [114.6, 56.8], [114.0, 59.9]], "sh": [136.8, 86.4], "tray": 19, "riser": [155.5, 93.7], "head": [145.2, 89.7], "steps": [58, 98], "gate": [61.2, 94.8, 42, 15.8], "posts": [[6, 6], [168.0, 6], [6, 118.8], [168.0, 118.8]], "ped": 10, "postw": 5, "roof": {"x0": -12, "y0": -12, "x1": 186.0, "y1": 136.8, "ze": 120, "zr": 157.2, "xr0": 62.4, "xr1": 111.6, "yr": 62.4}, "plateZ": [121.0, 8], "plates": [[3.5, 3.5, 167.0, 5], [3.5, 116.3, 167.0, 5], [3.5, 8.5, 5, 107.8], [165.5, 8.5, 5, 107.8], [84.5, 8.5, 5, 107.8]], "postTop": 121.0, "king": [84.0, 59.4, 129.0, 6, 6, 20.2], "ridge": [62.4, 59.4, 149.2, 49.2, 6, 8], "labels": [["WASH BASIN", 20.4, 31.8, 50], ["WC", 32.4, 79.2, 70], ["BENCH", 119.4, 35.1, 40], ["SHOWER", 136.8, 86.4, 60], ["COURT", 76.8, 100.8, 40]]};
+  const S = 1/12, FFL = 18;
+  const V = (x, y, z) => new THREE.Vector3(x*S, z*S, -y*S);
+  const N = (x, y, z) => new THREE.Vector3(x, z, -y);
+  const cache = {};
+  const PM = (hex, rough) => { rough = rough === undefined ? .9 : rough; const k = hex + rough;
+    if (!cache[k]) { cache[k] = new THREE.MeshStandardMaterial({color:hex, roughness:rough, metalness:0}); pavMats.add(cache[k]); } return cache[k]; };
+  const mesh = (geo, mat, parent) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  function Builder(){ this.p = []; this.n = []; }
+  Builder.prototype.tri = function(a, b, c, na, nb, nc, want){
+    const cr = new THREE.Vector3().subVectors(b, a).cross(new THREE.Vector3().subVectors(c, a));
+    if (cr.dot(want) < 0) { [b, c] = [c, b]; [nb, nc] = [nc, nb]; }
+    for (const v of [a, b, c]) this.p.push(v.x, v.y, v.z);
+    for (const v of [na, nb, nc]) this.n.push(v.x, v.y, v.z);
+  };
+  Builder.prototype.quad = function(a, b, c, d, na, nb, nc, nd, want){ this.tri(a, b, c, na, nb, nc, want); this.tri(a, c, d, na, nc, nd, want); };
+  Builder.prototype.geo = function(){ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); return g; };
+  function pwall(pts, t, zb, zt){
+    const n = pts.length, A = [], B = [], Nn = [], T = [];
+    for (let i = 0; i < n; i++) {
+      const p = pts[Math.min(i+1, n-1)], q = pts[Math.max(i-1, 0)];
+      let dx = p[0]-q[0], dy = p[1]-q[1]; const l = Math.hypot(dx, dy); dx /= l; dy /= l;
+      const nx = -dy, ny = dx; T.push([dx, dy]); Nn.push([nx, ny]);
+      A.push([pts[i][0]+nx*t/2, pts[i][1]+ny*t/2]); B.push([pts[i][0]-nx*t/2, pts[i][1]-ny*t/2]);
+    }
+    const b = new Builder(), up = N(0, 0, 1), dn = N(0, 0, -1);
+    for (let i = 0; i < n-1; i++) {
+      const nA0 = N(Nn[i][0], Nn[i][1], 0), nA1 = N(Nn[i+1][0], Nn[i+1][1], 0);
+      const nB0 = nA0.clone().negate(), nB1 = nA1.clone().negate();
+      const wantA = nA0.clone().add(nA1), wantB = wantA.clone().negate();
+      b.quad(V(...A[i], zb), V(...A[i+1], zb), V(...A[i+1], zt[i+1]), V(...A[i], zt[i]), nA0, nA1, nA1, nA0, wantA);
+      b.quad(V(...B[i], zb), V(...B[i+1], zb), V(...B[i+1], zt[i+1]), V(...B[i], zt[i]), nB0, nB1, nB1, nB0, wantB);
+      b.quad(V(...A[i], zt[i]), V(...A[i+1], zt[i+1]), V(...B[i+1], zt[i+1]), V(...B[i], zt[i]), up, up, up, up, up);
+      b.quad(V(...A[i], zb), V(...A[i+1], zb), V(...B[i+1], zb), V(...B[i], zb), dn, dn, dn, dn, dn);
+    }
+    for (const [k, s] of [[0, -1], [n-1, 1]]) {
+      const nn = N(T[k][0]*s, T[k][1]*s, 0);
+      b.quad(V(...A[k], zb), V(...B[k], zb), V(...B[k], zt[k]), V(...A[k], zt[k]), nn, nn, nn, nn, nn);
+    }
+    return b.geo();
+  }
+  function prism(pts, z0, h){
+    const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0]*S, p[1]*S)));
+    const g = new THREE.ExtrudeGeometry(sh, {depth:h*S, bevelEnabled:false});
+    g.rotateX(-Math.PI/2); g.translate(0, z0*S, 0); return g;
+  }
+  function pbox(x, y, z, w, d, h){ const g = new THREE.BoxGeometry(w*S, h*S, d*S); g.translate((x+w/2)*S, (z+h/2)*S, -(y+d/2)*S); return g; }
+  function disc(cx, cy, r, z, seg, t0, tl){ const g = new THREE.CircleGeometry(r*S, seg || 48, t0 || 0, tl === undefined ? Math.PI*2 : tl); g.rotateX(-Math.PI/2); g.translate(cx*S, z*S, -cy*S); return g; }
+
+  const [PWi, PDi] = L.plinth;
+  // roof: hip roof of clay tiles on sal, eaves 1 ft past the plinth all round, 1:2 pitch
+  const roof = new THREE.Group(); gPav.add(roof); pavRoof = roof;
+  const sal = PM('#6e4828', .8);
+  mesh(pbox(...L.king), sal, roof); mesh(pbox(...L.ridge), sal, roof);
+  {
+    const R = L.roof, x0 = R.x0, y0 = R.y0, x1 = R.x1, y1 = R.y1, ze = R.ze, zr = R.zr, tk = 3, xr0 = R.xr0, xr1 = R.xr1, yr = R.yr;
+    const b = new Builder();
+    const face = (P, want) => { const w = N(...want).normalize(); if (P.length === 3) b.tri(P[0], P[1], P[2], w, w, w, w); else b.quad(P[0], P[1], P[2], P[3], w, w, w, w, w); };
+    for (const [dz, s] of [[tk, 1], [0, -1]]) {
+      const c = [V(x0, y0, ze+dz), V(x1, y0, ze+dz), V(x1, y1, ze+dz), V(x0, y1, ze+dz)], r0 = V(xr0, yr, zr+dz), r1 = V(xr1, yr, zr+dz);
+      face([c[0], c[1], r1, r0], [0, -s, 2*s]); face([c[1], c[2], r1], [s, 0, 2*s]); face([c[2], c[3], r0, r1], [0, s, 2*s]); face([c[3], c[0], r0], [-s, 0, 2*s]);
+    }
+    const cs = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], outs = [[0, -1, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0]];
+    for (let i = 0; i < 4; i++) { const a = cs[i], c2 = cs[(i+1) % 4]; face([V(a[0], a[1], ze), V(c2[0], c2[1], ze), V(c2[0], c2[1], ze+tk), V(a[0], a[1], ze+tk)], outs[i]); }
+    mesh(b.geo(), PM('#b0563a', .85), roof);
+    const lm = new THREE.LineBasicMaterial({color:'#7d3420'}); pavMats.add(lm);
+    for (let k = 1; k < 8; k++) {
+      const f = k/8, z = ze+tk+.3+(zr-ze)*f, ix = (y1-y0)/2*f;
+      roof.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(x0+ix, y0+ix, z), V(x1-ix, y0+ix, z), V(x1-ix, y1-ix, z), V(x0+ix, y1-ix, z), V(x0+ix, y0+ix, z)]), lm));
+    }
+  }
+  // plinth with a kota stone top
+  mesh(pbox(0, 0, 0, PWi, PDi, FFL-.75), PM('#c8ac84'), gPav);
+  mesh(pbox(0, 0, FFL-.75, PWi, PDi, .75), PM('#b2baa6', .75), gPav);
+  const steel = PM('#a7abb1', .35), timber = PM('#96643c', .7);
+  const [s0, s1] = L.steps;
+  mesh(pbox(s0, -12, 0, s1-s0, 6, 9), PM('#b2baa6'), gPav); mesh(pbox(s0, -6, 0, s1-s0, 6, FFL), PM('#b2baa6'), gPav);
+  const [SX, SY] = L.sh, TR = L.tray;
+  mesh(disc(SX, SY, TR, FFL+.08), PM('#2660aa', .35), gPav);
+  for (let k = 0; k < 12; k++) mesh(disc(SX, SY, TR*.92, FFL+.16, 6, k*Math.PI/6, Math.PI/12), PM('#6fa3da', .35), gPav);
+  mesh(disc(SX, SY, 2.5, FFL+.24, 20), PM('#9aa0a6', .4), gPav);
+  const [g0, g1, gh, gy] = L.gate;
+  mesh(pbox(g0, gy, FFL+3, g1-g0, 2, gh), timber, gPav);
+  const [rx, ry] = L.riser, [hx, hy] = L.head;
+  const riser = mesh(new THREE.CylinderGeometry(.75*S, .75*S, 45*S, 12), steel, gPav); riser.position.copy(V(rx, ry, FFL+60.5));
+  const armL = Math.hypot(hx-rx, hy-ry), arm = mesh(new THREE.CylinderGeometry(.6*S, .6*S, armL*S, 10), steel, gPav);
+  arm.position.copy(V((rx+hx)/2, (ry+hy)/2, FFL+82.6)); arm.rotation.z = Math.PI/2; arm.rotation.y = Math.atan2(hy-ry, hx-rx);
+  const head = mesh(new THREE.CylinderGeometry(3.5*S, 3.5*S, 1.2*S, 28), steel, gPav); head.position.copy(V(hx, hy, FFL+81.5));
+  const P = L.ped, Q = L.postw;
+  for (const [px, py] of L.posts) { mesh(pbox(px-P/2, py-P/2, FFL, P, P, 9), PM('#b5b5ae'), gPav); mesh(pbox(px-Q/2, py-Q/2, FFL+9, Q, Q, L.postTop-FFL-9), sal, gPav); }
+  const plates = new THREE.Group(); gPav.add(plates); pavPlates = plates;
+  L.plates.forEach(b => mesh(pbox(b[0], b[1], L.plateZ[0], b[2], b[3], L.plateZ[1]), sal, plates));
+  mesh(prism(L.ledge, FFL, 18), PM('#e2c8a0'), gPav);
+  // walls and fittings: A = lime plaster on fired brick, B = adobe on a 2 ft fired-brick base
+  for (const v of ['A', 'B']) {
+    const d = L[v], g = new THREE.Group(); gPav.add(g); pavVer[v] = g;
+    const plaster = v === 'A' ? PM('#e2c8a0') : PM('#c4744f'), band = PM('#e4d8c6');
+    for (const w of d.walls) {
+      const pts = w.p.map(p => [p[0], p[1]]), zt = w.p.map(p => FFL+p[2]);
+      if (v === 'A') mesh(pwall(pts, w.t, FFL, zt), plaster, g);
+      else { const tb = w.wet ? 9 : 13.5; mesh(pwall(pts, tb, FFL, pts.map((p, i) => Math.min(FFL+24, zt[i]))), band, g); mesh(pwall(pts, w.t, FFL+24, zt), plaster, g); }
+    }
+    mesh(prism(d.wcfloor, FFL, .12), PM('#dcdcd3', .6), g);
+    mesh(prism(d.vanity, FFL, 33), plaster, g);
+    const por = PM('#f7f7f4', .3); mesh(prism(d.pan, FFL, 15), por, g); mesh(prism(d.cist, FFL, 31), por, g);
+    mesh(prism(d.door, FFL+.5, 78), timber, g);
+    const lp = [[4.0, 0], [5.8, 1.5], [7.0, 3.5], [7.44, 5.4], [6.6, 5.4], [6.0, 3.0], [3.2, 1.6], [0, 1.6]].map(p => new THREE.Vector2(p[0]*S*.85, p[1]*S));
+    const bm = new THREE.MeshStandardMaterial({color:'#ece4d4', roughness:.5, side:THREE.DoubleSide}); pavMats.add(bm);
+    const bas = mesh(new THREE.LatheGeometry(lp, 32), bm, g); bas.position.copy(V(d.basin[0], d.basin[1], FFL+33));
+  }
+  // room names, shown with "See inside"
+  const site = (x, y, z) => [PAV.x0 + y/12, G + (FFL+z)/12, PAV.z0 + x/12];
+  const LW = {'WASH BASIN':5.6, 'WC':4.4, 'BENCH':4.6, 'SHOWER':4.8, 'COURT':4.6};
+  L.labels.forEach(([t, x, y, z]) => plainLabel(gPavLab, t, ...site(x, y, z), LW[t] || 5));
+})();
+pavVer.B.visible = false;
+// septic vent, taken up past the pavilion eaves
+box(gNewOnly, SEP.x1+.25, SEP.z1+.15, SEP.x1+.5, SEP.z1+.4, G+.2, G+13, matPipe);
+buildInst();
+// garden parts under the new bathroom belong to the old layout only
+gGarden.children.slice().forEach(o => {
+  if (!o.isMesh || o.isInstancedMesh) return;
+  const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+  if (inFoot(c.x, c.z)) gOldOnly.add(o);
+});
+
+// ---------- scene labels with pins ----------
+const PALETTE = {house:'#c98a10', bed:'#1b8c84', pass:'#e8603c', path:'#3c78a8', bath:'#e64a19', sep:'#c0392b', trel:'#558b2f',
+  beds:'#795548', bags:'#455a64', comp:'#6d4c41', per:'#7e57c2', bed4:'#2e7d32', fence:'#3f51b5', tank:'#1565c0', shed:'#2e7d32', drum:'#33691e'};
+function tag(text, col, ax, ay, az, lift, grp){
+  grp = grp || gLabels;
+  const cv = document.createElement('canvas'); const g = cv.getContext('2d');
+  g.font = 'bold 54px -apple-system, Segoe UI, Roboto, sans-serif';
+  const w = Math.ceil(g.measureText(text).width) + 64; cv.width = w; cv.height = 104;
+  g.font = 'bold 54px -apple-system, Segoe UI, Roboto, sans-serif';
+  g.fillStyle = 'rgba(0,0,0,.18)'; rr(g, 6, 12, w-10, 86, 30); g.fill();
+  g.fillStyle = col; rr(g, 2, 4, w-10, 86, 30); g.fill();
+  g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, 28, 49);
+  const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false, sizeAttenuation:false}));
+  sp.userData.ratio = w/104; sp.scale.set(0.025*w/104, 0.025, 1); sp.center.set(0.5, 0);
+  sp.position.set(ax, ay+lift, az); sp.renderOrder = 20; grp.add(sp);
+  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ax, ay, az), new THREE.Vector3(ax, ay+lift, az)]);
+  const ln = new THREE.Line(geo, new THREE.LineBasicMaterial({color:col})); grp.add(ln);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(.22, 10, 8), new THREE.MeshBasicMaterial({color:col})); dot.position.set(ax, ay, az); grp.add(dot);
+}
+tag('House', PALETTE.house, 6, TOP, 7, 3);
+tag('Outside roof stair', PALETTE.house, 10.5, 11.2, 33.8, 3.2);
+tag('Bedroom · roof 11 ft', PALETTE.bed, 18.5, BED, 24, 3);
+tag('Passage door', PALETTE.pass, XE+T+.6, 5.2, 11, 4.5);
+tag('Covered, lit path', PALETTE.path, PX(6), G+7.3, PZ(-3.8), 2.2);
+tag('Bathroom over the septic tank', PALETTE.bath, PX(17.5), G+8.95, PZ(-2.5), 2.4, gLabOld);
+tag('Door faces west', PALETTE.pass, PX(13.4), G+7.6, PZ(-.2), 1.6, gLabOld);
+tag('Cleaning covers', PALETTE.sep, PX(12.5), G+.2, PZ(-3.5), 3.2);
+tag('Soak pit', '#6d4c41', (SOAK.x1+SOAK.x2)/2, G+.3, (SOAK.z1+SOAK.z2)/2, 3.4);
+tag('Boundary wall', '#8d4b32', PX(24), G+6.25, PZ(-6.15), 1.4);
+tag('Borewell', '#1565c0', BORE.x, -.2, BORE.z, 4.4);
+{ const B = window.__bore; tag('About ' + Math.round(B.m) + ' m: borewell to soak pit (needs 20 m)', '#c0392b', (B.a.x+B.b.x)/2, 20.4, (B.a.z+B.b.z)/2, 1.2); }
+tag('Trellis + gourds', PALETTE.trel, PX(5), G+6.25, tz, 2.2);
+tag('Beds 1–3', PALETTE.beds, PX(9.75), BT, PZ(8), 4.2, gLabOld);
+tag('Grow bags', PALETTE.bags, PX(1.4), G+1.3, PZ(15), 3.6);
+tag('Compost', PALETTE.comp, PX(24.8), G+2.6, PZ(2.9), 2.2, gLabOld);
+tag('Greens bed', PALETTE.bed4, PX(20.75), BT, PZ(11.2), 3.2);
+tag('Nursery', '#1e88e5', PX(27), G+2.8, PZ(11.2), 2.2);
+tag('Chilli · brinjal · curry leaf', PALETTE.per, PX(24), BT+1.2, PZ(15.75), 3.6);
+tag('Bed 4', PALETTE.bed4, PX(27), BT+.5, PZ(25), 3);
+tag('Butterfly pea fence', PALETTE.fence, fx, G+4.2, PZ(21), 2.2);
+tag('Round water tank, 14 ft across', PALETTE.tank, PX(6.9), G+1, PZ(24.5), 3.4);
+tag('Mushroom shed', PALETTE.shed, PX(13.5), G+7.8, PZ(21.5), 2.2);
+tag('Bed 5 (new space)', PALETTE.bed4, PX(21.75), BT, PZ(23.5), 3);
+tag('Drumstick', PALETTE.drum, PX(5.3), G+11.6, PZ(31.9), 1.6);
+tag('New bathroom · half size', PALETTE.bath, PAV.x0+9.6, G+10.9, PAV.z0+8.5, 3.4, gLabNew);
+tag('Bath entrance', PALETTE.pass, PAV.x0-1.3, G+.3, PAV.z0+6.5, 2.6, gLabNew);
+tag('Beds 2–3', PALETTE.beds, PX(9.75), BT, PZ(8), 4.2, gLabNew);
+tag('Compost', PALETTE.comp, PX(26.7), G+2.6, PZ(2.9), 2.2, gLabNew);
+
+// ---------- modes ----------
+const wallMeshes = [];
+gWalls.traverse(n => { if (n.isMesh) wallMeshes.push(n); });
+const btn = id => document.getElementById(id);
+let cut = false, under = false, labels = true, pavMode = 'A';
+function setCut(on){
+  cut = on;
+  const opq = on ? 0.14 : 1;
+  wallMeshes.forEach(n => { n.material.transparent = opq < 1; n.material.opacity = opq; n.material.depthWrite = opq > .6; n.castShadow = opq > .5; n.material.needsUpdate = true; });
+  matRoof.transparent = on; matRoof.opacity = on ? .25 : 1; matRoof.depthWrite = !on; matRoof.needsUpdate = true;
+  gHouseLabels.visible = on; pavRoof.visible = !on; pavPlates.visible = !on; gPavLab.visible = on && pavMode !== 'old';
+  btn('bCut').classList.toggle('on', on); req();
+}
+function setUnder(on){
+  under = on;
+  [matTankSlab, matMan, matShedWall, matShedRoof, matSepSlab, matLid, matBathWall, matBathRoof, matBathFloor, matSoakTop, matPlinth, matPass].forEach(m => { m.opacity = on ? .14 : (m === matShedRoof ? .95 : 1); m.depthWrite = !on; m.needsUpdate = true; });
+  gBath.traverse(n => { if (n.isMesh) n.castShadow = !on; });
+  gShed.traverse(n => { if (n.isMesh) n.castShadow = !on; });
+  pavMats.forEach(m => { m.transparent = on; m.opacity = on ? .14 : 1; m.depthWrite = !on; m.needsUpdate = true; });
+  gPav.traverse(n => { if (n.isMesh) n.castShadow = !on; });
+  btn('bUnder').classList.toggle('on', on); req();
+}
+function setLabels(on){ labels = on; gLabels.visible = on; btn('bLab').classList.toggle('on', on); req(); }
+// the wall material is shared, so give each wall its own copy for transparency
+wallMeshes.forEach(n => { n.material = n.material.clone(); });
+btn('bCut').onclick = () => setCut(!cut);
+btn('bUnder').onclick = () => setUnder(!under);
+btn('bLab').onclick = () => setLabels(!labels);
+btn('bKey').onclick = () => { const k = btn('key'); k.classList.toggle('show'); btn('bKey').classList.toggle('on', k.classList.contains('show')); };
+
+// ---------- sun: December at Sarangarh (about 21.7 N), plus June noon; north is -z, east is +x ----------
+const SUNS = [['Dec 9 am', 27, 133], ['Dec noon', 45, 180], ['Dec 3 pm', 27, 227], ['June noon', 88, 0]];
+let sunI = 1;
+function setSun(i){
+  sunI = i; const [name, alt, az] = SUNS[i], a = alt*Math.PI/180, z = az*Math.PI/180;
+  const dir = new THREE.Vector3(Math.cos(a)*Math.sin(z), Math.sin(a), -Math.cos(a)*Math.cos(z));
+  sun.position.copy(sun.target.position).addScaledVector(dir, 110);
+  sun.intensity = alt < 30 ? 0.78 : 0.88;
+  btn('bSun').textContent = 'Sun: ' + name; req();
+}
+btn('bSun').onclick = () => setSun((sunI + 1) % SUNS.length);
+setSun(1);
+
+// ---------- camera presets ----------
+const VIEWS = {
+  vGarden: {t:[25, 0, 23], theta:0.62, phi:0.98, R:39},
+  vTop:    {t:[22, 0, 22], theta:Math.PI/2, phi:0.12, R:42},
+  vHouse:  {t:[4, 5, 15],  theta:-0.85, phi:1.05, R:31},
+  vBath:   {t:[PAV.x0+5.2, 3, PAV.z0+7.6], theta:2.75, phi:0.86, R:15}
+};
+const BATHVIEW = {old:{t:[41, 0, 12], theta:1.95, phi:0.92, R:14}, pav:VIEWS.vBath};
+const TSUB = {old:'Garden east of the house · borewell under the porch, north-west · old plan: small bathroom over the septic tank in the north-east corner, soak pit beside it · round water tank in the garden’s south-west corner. Sizes from your sketch.',
+  pav:btn('tsub').textContent};
+function setPav(mode){
+  pavMode = mode; const on = mode !== 'old';
+  gPav.visible = on; pavVer.A.visible = mode === 'A'; pavVer.B.visible = mode === 'B';
+  gNewOnly.visible = gLabNew.visible = on;
+  gOldOnly.visible = gLabOld.visible = gBath.visible = !on;
+  gPavLab.visible = on && cut;
+  btn('bPav').textContent = mode === 'A' ? 'Bath · fired brick (locked)' : mode === 'B' ? 'Ref · adobe' : 'Ref · old small bath';
+  btn('bPav').classList.toggle('on', on);
+  VIEWS.vBath = on ? BATHVIEW.pav : BATHVIEW.old;
+  btn('tsub').textContent = on ? TSUB.pav : TSUB.old;
+  req();
+}
+btn('bPav').onclick = () => setPav(pavMode === 'A' ? 'B' : pavMode === 'B' ? 'old' : 'A');
+setPav(location.hash === '#old-bath' ? 'old' : 'A');
+let anim = null;
+function fitFor(R){
+  const vf = camera.fov*Math.PI/180, hf = 2*Math.atan(Math.tan(vf/2)*camera.aspect);
+  const k = camera.aspect < 0.8 ? 0.8 : 1;
+  return R * k / Math.sin(Math.min(vf, hf)/2) * 1.02;
+}
+function sizeLabels(w, h){
+  const px = Math.max(16, Math.min(26, 0.05*Math.min(w, h)));
+  const sy = px / h * 2*Math.tan(camera.fov*Math.PI/360);
+  gLabels.traverse(o => { if (o.isSprite) o.scale.set(sy*o.userData.ratio, sy, 1); });
+}
+function go(id){
+  const v = VIEWS[id];
+  Object.keys(VIEWS).forEach(k => btn(k).classList.toggle('on', k === id));
+  let dt = v.theta - theta; while (dt > Math.PI) dt -= 2*Math.PI; while (dt < -Math.PI) dt += 2*Math.PI;
+  anim = {s:performance.now(), from:{t:target.clone(), theta, phi, rad}, to:{t:new THREE.Vector3(...v.t), theta:theta+dt, phi:v.phi, rad:fitFor(v.R)}};
+  req();
+}
+Object.keys(VIEWS).forEach(k => btn(k).onclick = () => go(k));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stepAnim(now){
+  if (!anim) return;
+  let k = reduce ? 1 : Math.min(1, (now-anim.s)/700); const e = k < .5 ? 2*k*k : 1-Math.pow(-2*k+2, 2)/2;
+  target.lerpVectors(anim.from.t, anim.to.t, e);
+  theta = anim.from.theta + (anim.to.theta-anim.from.theta)*e;
+  phi = anim.from.phi + (anim.to.phi-anim.from.phi)*e;
+  rad = anim.from.rad + (anim.to.rad-anim.from.rad)*e;
+  place(); if (k >= 1) anim = null;
+}
+
+// ---------- controls ----------
+let dragging = false, px = 0, py = 0, pinch = 0, mid = null, panMode = false;
+const clearPreset = () => Object.keys(VIEWS).forEach(k => btn(k).classList.remove('on'));
+function down(x, y, pan){ dragging = true; px = x; py = y; panMode = pan; anim = null; }
+function pan(dx, dy){
+  const right = new THREE.Vector3(-Math.sin(theta), 0, Math.cos(theta));   // points to screen-left
+  const fwd = new THREE.Vector3(-Math.cos(theta), 0, -Math.sin(theta));
+  const s = rad * 0.0016;
+  target.addScaledVector(right, dx*s).addScaledVector(fwd, dy*s);
+}
+function move(x, y){
+  if (!dragging) return;
+  if (panMode) pan(x-px, y-py);
+  else { theta += (x-px)*0.008; phi = Math.max(0.1, Math.min(1.5, phi - (y-py)*0.006)); }
+  px = x; py = y; clearPreset(); place();
+}
+canvas.addEventListener('mousedown', e => down(e.clientX, e.clientY, e.button === 2 || e.shiftKey));
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('mousemove', e => move(e.clientX, e.clientY));
+addEventListener('mouseup', () => dragging = false);
+canvas.addEventListener('wheel', e => { e.preventDefault(); rad = Math.max(15, Math.min(400, rad*(1+e.deltaY*0.0012))); clearPreset(); place(); }, {passive:false});
+const tdist = t => Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY);
+const tmid = t => [(t[0].clientX+t[1].clientX)/2, (t[0].clientY+t[1].clientY)/2];
+canvas.addEventListener('touchstart', e => {
+  anim = null;
+  if (e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY, false);
+  else if (e.touches.length === 2) { dragging = false; pinch = tdist(e.touches); mid = tmid(e.touches); }
+}, {passive:true});
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY);
+  else if (e.touches.length === 2) {
+    const dd = tdist(e.touches), m = tmid(e.touches);
+    rad = Math.max(15, Math.min(400, rad*(pinch/dd))); pinch = dd;
+    if (mid) pan(m[0]-mid[0], m[1]-mid[1]); mid = m; clearPreset(); place();
+  }
+}, {passive:false});
+canvas.addEventListener('touchend', e => { dragging = false; if (e.touches.length < 2) mid = null; if (e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY, false); });
+
+let lastA = 0, fitted = false;
+function resize(){
+  const w = app.clientWidth || innerWidth, h = app.clientHeight || innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); sizeLabels(w, h);
+  const a = w/h;
+  if (!fitted || Math.abs(a-lastA) > .25) { rad = fitFor(VIEWS.vGarden.R); fitted = true; lastA = a; }
+  place();
+}
+addEventListener('resize', resize);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(app);
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('3D graphics were interrupted. Reload the page to see the model again.'); });
+resize();
+(function loop(now){
+  requestAnimationFrame(loop);
+  if (document.hidden) return;
+  stepAnim(now || performance.now());
+  if (dirty) { renderer.render(scene, camera); dirty = false; }
+})();
+}
+}
+}
+</script>
+</body>
+</html>

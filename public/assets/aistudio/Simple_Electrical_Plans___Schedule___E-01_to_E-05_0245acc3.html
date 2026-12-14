@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Simple Electrical Plans &amp; Schedule — E-01 to E-05 — Balpur House</title>
+<style>
+:root{
+  --bg-light:#f4f1ea; --bg-dark:#14161a;
+  --card-light:#ffffff; --card-dark:#1e2026;
+  --ink-light:#1f1d1a; --ink-dark:#f1efea;
+  --muted-light:#5f5a52; --muted-dark:#a59f96;
+  --line-light:#d8d2c6; --line-dark:#333640;
+  --thead-light:#f0ebe0; --thead-dark:#272a33;
+  --warn-bg-light:#fff8eb; --warn-bg-dark:#342818;
+  --accent-light:#0f5cc0; --accent-dark:#5cb3ff;
+
+  --bg:var(--bg-light); --card:var(--card-light); --ink:var(--ink-light);
+  --muted:var(--muted-light); --line:var(--line-light); --thead:var(--thead-light);
+  --warn-bg:var(--warn-bg-light); --accent:var(--accent-light);
+  --scroll-track:#e4e4e7; --scroll-thumb:#71717a;
+
+  @media (prefers-color-scheme:dark){
+    --bg:var(--bg-dark); --card:var(--card-dark); --ink:var(--ink-dark);
+    --muted:var(--muted-dark); --line:var(--line-dark); --thead:var(--thead-dark);
+    --warn-bg:var(--warn-bg-dark); --accent:var(--accent-dark);
+    --scroll-track:#22252c; --scroll-thumb:#8a909b;
+  }
+  @supports (color:light-dark(white,black)){
+    --bg:light-dark(var(--bg-light),var(--bg-dark));
+    --card:light-dark(var(--card-light),var(--card-dark));
+    --ink:light-dark(var(--ink-light),var(--ink-dark));
+    --muted:light-dark(var(--muted-light),var(--muted-dark));
+    --line:light-dark(var(--line-light),var(--line-dark));
+    --thead:light-dark(var(--thead-light),var(--thead-dark));
+    --warn-bg:light-dark(var(--warn-bg-light),var(--warn-bg-dark));
+    --accent:light-dark(var(--accent-light),var(--accent-dark));
+    --scroll-track:light-dark(#e4e4e7,#22252c);
+    --scroll-thumb:light-dark(#6b6b6b,#8a909b);
+  }
+  color-scheme:light dark;
+  accent-color:var(--accent);
+  scrollbar-color:var(--scroll-thumb) var(--scroll-track);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.48 "Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:1380px;margin:0 auto;padding:14px 16px 36px;display:flex;flex-direction:column;gap:12px}
+
+header{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:1.22rem;font-weight:800}
+header .sub{font-size:0.82rem;color:var(--muted);margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:7px 14px;font-size:0.8rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Single-row scrollable tabs */
+.tablist{display:flex;overflow-x:auto;gap:4px;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:0 10px;scrollbar-width:thin;scroll-snap-type:inline proximity}
+.tablist button[role="tab"]{
+  flex:none;position:relative;border:0;background:transparent;color:var(--muted);
+  font:700 0.84rem/1.2 inherit;padding:13px 14px;cursor:pointer;scroll-snap-align:start;white-space:nowrap;
+}
+.tablist button[role="tab"]:hover{color:var(--ink)}
+.tablist button[role="tab"]:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.tablist button[role="tab"][aria-selected="true"]{color:var(--accent)}
+.tablist button[role="tab"][aria-selected="true"]::after{
+  content:"";position:absolute;inset:auto 6px 0;border-block-end:3px solid var(--accent);
+}
+
+/* Panels: keep zero padding/border on [role="tabpanel"] itself for hidden="until-found" safety */
+.panels{display:grid}
+.panels > [role="tabpanel"]{grid-area:1/1}
+.sheet-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1020px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.box h2{margin:0 0 6px;font-size:1rem;font-weight:800}
+.box .cap{font-size:0.8rem;color:var(--muted);margin-bottom:8px}
+svg{display:block;width:100%;height:auto;background:#fbfaf7;border:1px solid var(--line);border-radius:8px}
+
+/* Stage badges */
+.st{display:inline-block;padding:1px 7px;border-radius:999px;font-size:0.72rem;font-weight:800;color:#fff;white-space:nowrap}
+.s1{background:#2563eb}.s2{background:#d97706}.s3{background:#0d9488}.s4{background:#7c3aed}.s5{background:#16a34a}.s6{background:#475569}
+
+.legend-strip{display:flex;flex-wrap:wrap;gap:10px;font-size:0.78rem;align-items:center;
+  padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--thead)}
+.callout{background:var(--warn-bg);border:1px solid rgba(217,119,6,.4);border-radius:8px;padding:9px 12px;font-size:0.82rem}
+.callout strong{color:#b45309}
+@media (prefers-color-scheme:dark){.callout strong{color:#fbbf24}}
+
+/* Responsive tables */
+.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:min(520px,75vh);
+  container-type:inline-size;border:1px solid var(--line);border-radius:8px}
+.table-wrapper:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.8rem}
+caption{text-align:left;font-weight:800;padding:8px 10px;background:var(--thead);border-bottom:1px solid var(--line)}
+thead{position:sticky;inset-block-start:0;z-index:2;background:var(--thead)}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-weight:800;border-bottom:2px solid var(--line);white-space:nowrap}
+tbody th{position:sticky;inset-inline-start:0;z-index:1;background:var(--card);font-weight:800;white-space:nowrap}
+
+@container (width < 600px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{margin-block-end:0.85rem;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  tbody th{position:sticky;inset-block-start:0;z-index:2;background:var(--thead);border-bottom:1px solid var(--line)}
+  td{display:flex;gap:6px;justify-content:space-between;text-align:right;border-bottom:1px solid var(--line)}
+  td::before{font-weight:700;color:var(--muted);text-align:left}
+  .t-pts td:nth-child(2)::before{content:var(--l2, "Equipment") ": "}
+  .t-pts td:nth-child(3)::before{content:var(--l3, "When") ": "}
+  .t-pts td:nth-child(4)::before{content:var(--l4, "Coords (X, Z, Y)") ": "}
+  .t-pts td:nth-child(5)::before{content:var(--l5, "Circuit") ": "}
+  .t-pts td:nth-child(6)::before{content:var(--l6, "Site Rule") ": "}
+  .t-ckt td:nth-child(2)::before{content:var(--l2, "Description") ": "}
+  .t-ckt td:nth-child(3)::before{content:var(--l3, "Board") ": "}
+  .t-ckt td:nth-child(4)::before{content:var(--l4, "Cable") ": "}
+  .t-ckt td:nth-child(5)::before{content:var(--l5, "Protection") ": "}
+  .t-ckt td:nth-child(6)::before{content:var(--l6, "Inverter") ": "}
+}
+
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+
+/* Print all 5 sheets cleanly */
+@media print{
+  body{background:#fff;color:#000}
+  .tablist,.actions,.filter-row{display:none !important}
+  .panels{display:block}
+  .panels > [role="tabpanel"]{display:block !important;page-break-after:always;margin-bottom:18px}
+  .panels > [role="tabpanel"][hidden]{display:block !important}
+  .sheet-card{border:0;padding:0}
+  .table-wrapper{max-block-size:none;overflow:visible}
+  svg{max-height:520px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Balpur House Electrical Package — Simple Plans &amp; "When" Guide (E-01 to E-05)</h1>
+      <div class="sub">25 × 30 ft House + 16 × 30 ft Porch · Single-Phase 230V · 1.5 HP Borewell · 1.5T Bedroom AC · 0.5 HP V7 Old-Tank Pump · E17 Jali · Fired Brick Bath (No Geyser) · Boundary Meter · 3 kVA ELDB</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/assets/aistudio/Electrical_3D___Phase_Guide___Balpur_House_579aa4af.html">← Back to 3D Interactive View</a>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save All 5 Sheets (PDF)</button>
+    </div>
+  </header>
+
+  <div class="legend-strip">
+    <b>WHEN TO INSTALL (Stage Colour Key):</b>
+    <span><span class="st s1">Stage 1</span> Pour 1 Slabs (S1–S4)</span>
+    <span><span class="st s2">Stage 2</span> Wall Chasing &amp; Rough-In</span>
+    <span><span class="st s3">Stage 3</span> Pour 2 Bed Roof (S5)</span>
+    <span><span class="st s4">Stage 4</span> +20' Roof &amp; Lofts</span>
+    <span><span class="st s5">Stage 5</span> Boundary, 1.5HP Bore &amp; Garden</span>
+    <span><span class="st s6">Stage 6</span> Wire Pull, DB &amp; Testing</span>
+  </div>
+
+  <!-- Accessible Tabs -->
+  <div class="tablist" focusgroup="tablist nomemory" aria-label="Electrical drawing sheets">
+    <button type="button" role="tab" id="t-e01" aria-selected="true" focusgroupstart>E-01 · Ground Floor &amp; Porch</button>
+    <button type="button" role="tab" id="t-e02" aria-selected="false">E-02 · Lofts, Roofs &amp; Garden</button>
+    <button type="button" role="tab" id="t-e03" aria-selected="false">E-03 · WHEN &amp; Structural No-Go</button>
+    <button type="button" role="tab" id="t-e04" aria-selected="false">E-04 · SLD, MDB &amp; Circuits</button>
+    <button type="button" role="tab" id="t-e05" aria-selected="false">E-05 · Borewell, Solar &amp; Master List</button>
+  </div>
+
+  <div class="panels">
+    <!-- ==================== E-01 ==================== -->
+    <div role="tabpanel" id="p-e01" aria-labelledby="t-e01" tabindex="0">
+      <div class="sheet-card">
+        <div class="box">
+          <h2>Sheet E-01 — Ground Floor Electrical Plan (+0'0" House &amp; -2'0" Porch)</h2>
+          <div class="cap">North is UP (Z=0). West/Porch is LEFT (X=-16 to 0). East/Garden is RIGHT (X=25). Every point shows its exact Stage colour (WHEN to install).</div>
+          <svg viewBox="0 0 920 620" role="img" aria-label="Ground floor electrical plan E-01">
+            <!-- Grid scale: X in [-17..26] => sx(x) = 290 + x*16; Z in [-2..35] => sz(z) = 45 + z*16 -->
+            <rect x="0" y="0" width="920" height="620" fill="#fbfaf7"/>
+            <text x="460" y="22" font-size="13" font-weight="800" fill="#1f1d1a" text-anchor="middle">↑ NORTH (S0 Outer Wall — Z = 0') · Old House 8' North</text>
+            <text x="20" y="310" font-size="12" font-weight="700" fill="#555" text-anchor="middle" transform="rotate(-90 20,310)">← WEST (Porch Pillars P3, P2, P1 @ X = -16')</text>
+
+            <!-- Porch slab (-16..0, 0..30) & rear 4' ext (30..34.4) -->
+            <rect x="34" y="45" width="256" height="480" fill="#f3ebd8" stroke="#8a7a5c" stroke-width="1.5"/>
+            <rect x="34" y="525" width="256" height="70" fill="#efe4cc" stroke="#b91c1c" stroke-dasharray="5,3"/>
+            <text x="162" y="278" font-size="13" font-weight="800" fill="#6b5735" text-anchor="middle">MAIN PORCH (16 × 30')</text>
+            <text x="162" y="294" font-size="10.5" fill="#6b5735" text-anchor="middle">Floor = -2'0" · Roof = +8'0" (9'7" clear)</text>
+            <text x="162" y="562" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="middle">PX 4' Cantilever (+8'0") — NO FLOOR CHASE</text>
+
+            <!-- Porch B2 beams (red dashed no-go) & SUG-C corner meshes -->
+            <rect x="34" y="40" width="256" height="10" fill="#fecaca" stroke="#dc2626" stroke-dasharray="3,2"/>
+            <rect x="34" y="280" width="256" height="10" fill="#fecaca" stroke="#dc2626" stroke-dasharray="3,2"/>
+            <rect x="34" y="520" width="256" height="10" fill="#fecaca" stroke="#dc2626" stroke-dasharray="3,2"/>
+            <text x="162" y="274" font-size="9" font-weight="800" fill="#b91c1c" text-anchor="middle">B2 Beam (Z=15) — NO CONDUIT THROUGH</text>
+            <rect x="34" y="45" width="48" height="48" fill="#fca5a5" fill-opacity=".45" stroke="#dc2626" stroke-dasharray="2,2"/>
+            <rect x="34" y="477" width="48" height="48" fill="#fca5a5" fill-opacity=".45" stroke="#dc2626" stroke-dasharray="2,2"/>
+            <text x="58" y="72" font-size="8" font-weight="700" fill="#991b1b" text-anchor="middle">SUG-C</text>
+            <text x="58" y="505" font-size="8" font-weight="700" fill="#991b1b" text-anchor="middle">SUG-C</text>
+
+            <!-- Pillars P3, P2, P1 -->
+            <rect x="28" y="39" width="14" height="14" fill="#374151"/><text x="18" y="49" font-size="10" font-weight="800">P3</text>
+            <rect x="28" y="279" width="14" height="14" fill="#374151"/><text x="18" y="289" font-size="10" font-weight="800">P2</text>
+            <rect x="28" y="519" width="14" height="14" fill="#374151"/><text x="18" y="529" font-size="10" font-weight="800">P1</text>
+
+            <!-- House Rooms -->
+            <!-- Entrance 0..17, 0..15 -->
+            <rect x="290" y="45" width="192" height="192" fill="#ece8fb" stroke="#7c6fc4"/>
+            <rect x="290" y="237" width="192" height="48" fill="#ddd6fe" stroke="#7c3aed" stroke-dasharray="4,2"/>
+            <rect x="482" y="45" width="80" height="240" fill="#e0e7ff" stroke="#4f46e5"/>
+            <text x="386" y="135" font-size="12" font-weight="800" fill="#4338ca" text-anchor="middle">ENTRANCE 12×12'</text>
+            <text x="386" y="150" font-size="10" fill="#4338ca" text-anchor="middle">(Open to +20'0")</text>
+            <text x="386" y="264" font-size="9.5" font-weight="700" fill="#5b21b6" text-anchor="middle">Under S4 Gallery (+7'7")</text>
+            <text x="522" y="160" font-size="10" font-weight="800" fill="#3730a3" text-anchor="middle">Under S3a</text>
+            <text x="522" y="173" font-size="9" fill="#3730a3" text-anchor="middle">(+7'0" ceil)</text>
+
+            <!-- Store 17..25, 0..8 -->
+            <rect x="562" y="45" width="128" height="128" fill="#faefd9" stroke="#b5945b"/>
+            <text x="626" y="92" font-size="11.5" font-weight="800" fill="#6b4e22" text-anchor="middle">STORE (8×8')</text>
+            <text x="626" y="106" font-size="9" fill="#6b4e22" text-anchor="middle">+7'0" ceil</text>
+
+            <!-- Passage 17..25, 8..15 -->
+            <rect x="562" y="173" width="128" height="112" fill="#fde4dc" stroke="#c85a3c"/>
+            <text x="626" y="196" font-size="11" font-weight="800" fill="#9a3412" text-anchor="middle">PASSAGE (8×7')</text>
+            <rect x="626" y="221" width="32" height="32" fill="#475569"/><text x="642" y="240" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">MH</text>
+            <rect x="664" y="237" width="20" height="16" fill="#be185d"/><text x="674" y="263" font-size="8" font-weight="700" fill="#be185d" text-anchor="middle">0.5HP V7</text>
+
+            <!-- Kitchen 0..12, 15..30 -->
+            <rect x="290" y="285" width="192" height="240" fill="#faefd9" stroke="#b5945b"/>
+            <rect x="290" y="293" width="56" height="168" fill="#e5e7eb" stroke="#9ca3af"/>
+            <text x="318" y="382" font-size="9" font-weight="700" fill="#374151" text-anchor="middle" transform="rotate(-90 318,382)">Internal Stair → +8'0"</text>
+            <text x="414" y="340" font-size="12" font-weight="800" fill="#6b4e22" text-anchor="middle">KITCHEN (12×15')</text>
+            <text x="414" y="355" font-size="9.5" fill="#991b1b" text-anchor="middle">Flat +7'0" ceiling (NO ceiling fan!)</text>
+
+            <!-- Bedroom 12..25, 15..30 -->
+            <rect x="482" y="285" width="208" height="240" fill="#dff4ee" stroke="#2d7a67"/>
+            <text x="586" y="340" font-size="12" font-weight="800" fill="#134e44" text-anchor="middle">BEDROOM (13×15')</text>
+            <text x="586" y="355" font-size="9.5" fill="#134e44" text-anchor="middle">+10'7" soffit (Pour 2)</text>
+
+            <!-- 9" Walls & C1 column -->
+            <g fill="#57534e">
+              <rect x="278" y="35" width="424" height="10"/> <!-- S0 north -->
+              <rect x="690" y="35" width="12" height="495"/> <!-- E25 east -->
+              <rect x="278" y="525" width="424" height="12"/> <!-- S30 south -->
+              <rect x="278" y="35" width="12" height="495"/> <!-- E0 west -->
+              <rect x="556" y="168" width="10" height="14" fill="#9a3412"/> <!-- E17 S8 solid red pier -->
+              <rect x="566" y="168" width="124" height="10"/> <!-- S8 -->
+              <rect x="478" y="285" width="212" height="10"/> <!-- S15 -->
+              <rect x="476" y="285" width="12" height="240"/> <!-- E12 -->
+            </g>
+            <!-- Locked E17 Terracotta Jali Screen (open entries S0–3.33 & S11.42–15) -->
+            <rect x="557" y="98" width="8" height="70" fill="#ea580c" fill-opacity=".35" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <rect x="557" y="182" width="8" height="46" fill="#ea580c" fill-opacity=".35" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3,2"/>
+            <text x="553" y="140" font-size="8" font-weight="800" fill="#9a3412" text-anchor="end">E17 Jali</text>
+            <!-- Doors & Windows -->
+            <rect x="276" y="205" width="16" height="56" fill="#fef3c7" stroke="#d97706"/><text x="272" y="236" font-size="9" font-weight="800" text-anchor="end">D1</text>
+            <rect x="594" y="166" width="48" height="14" fill="#fef3c7" stroke="#d97706"/>
+            <rect x="688" y="197" width="16" height="48" fill="#fef3c7" stroke="#d97706"/><text x="708" y="224" font-size="9" font-weight="800">DP</text>
+            <rect x="474" y="305" width="16" height="56" fill="#fef3c7" stroke="#d97706"/><text x="494" y="336" font-size="9" font-weight="800">D4</text>
+            <rect x="338" y="524" width="88" height="14" fill="#bae6fd" stroke="#0284c7"/><text x="382" y="549" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">WK Window (3'–6'8")</text>
+            <rect x="688" y="434" width="16" height="67" fill="#bae6fd" stroke="#0284c7"/><text x="708" y="470" font-size="9" font-weight="800" fill="#0369a1">WB</text>
+            <rect x="688" y="93" width="16" height="48" fill="#bae6fd" stroke="#0284c7"/><text x="708" y="120" font-size="9" font-weight="800" fill="#0369a1">WS</text>
+            <!-- C1 joint -->
+            <rect x="474" y="279" width="16" height="16" fill="#dc2626"/><text x="468" y="275" font-size="9" font-weight="800" fill="#dc2626" text-anchor="end">C1</text>
+
+            <!-- Borewell @ (-14, 1.5) -->
+            <circle cx="66" cy="69" r="9" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+            <text x="80" y="65" font-size="10" font-weight="800" fill="#15803d">PW-BW1 (1.5 HP Bore)</text>
+            <text x="80" y="77" font-size="8.5" fill="#15803d">Stage 5 · 4mm² · 20A C-RCBO</text>
+
+            <!-- Electrical Symbols on Ground Floor -->
+            <!-- Stage 1 (Blue): Porch, S3a, S4, Kitchen, Store, Passage ceiling lights/fans -->
+            <g fill="#2563eb" stroke="#fff" stroke-width="1.5">
+              <circle cx="98" cy="109" r="6"/><circle cx="218" cy="109" r="6"/><circle cx="98" cy="221" r="6"/><circle cx="218" cy="221" r="6"/>
+              <circle cx="98" cy="349" r="6"/><circle cx="218" cy="349" r="6"/><circle cx="98" cy="461" r="6"/><circle cx="218" cy="461" r="6"/>
+              <circle cx="158" cy="165" r="8"/><circle cx="158" cy="405" r="8"/>
+              <circle cx="522" cy="117" r="6"/><circle cx="522" cy="221" r="6"/><circle cx="386" cy="258" r="6"/>
+              <circle cx="394" cy="349" r="6"/><circle cx="442" cy="437" r="6"/><circle cx="378" cy="469" r="6"/>
+              <circle cx="626" cy="109" r="6"/><circle cx="618" cy="213" r="6"/><circle cx="658" cy="245" r="6"/>
+            </g>
+            <g font-size="8.5" font-weight="700" fill="#1e3a8a">
+              <text x="98" y="99" text-anchor="middle">PC-L1</text><text x="218" y="99" text-anchor="middle">PC-L2</text>
+              <text x="98" y="236" text-anchor="middle">PC-L3</text><text x="218" y="236" text-anchor="middle">PC-L4</text>
+              <text x="158" y="183" text-anchor="middle">PC-F1</text><text x="158" y="423" text-anchor="middle">PC-F2</text>
+              <text x="98" y="339" text-anchor="middle">PC-L5</text><text x="218" y="339" text-anchor="middle">PC-L6</text>
+              <text x="98" y="451" text-anchor="middle">PC-L7</text><text x="218" y="451" text-anchor="middle">PC-L8</text>
+              <text x="522" y="107" text-anchor="middle">EN-L3</text><text x="522" y="236" text-anchor="middle">EN-L4</text>
+              <text x="386" y="248" text-anchor="middle">EN-L5</text>
+              <text x="394" y="370" text-anchor="middle">KT-L1</text><text x="442" y="454" text-anchor="middle">KT-L2</text><text x="378" y="485" text-anchor="middle">KT-L3</text>
+              <text x="626" y="126" text-anchor="middle">ST-L1</text><text x="618" y="203" text-anchor="middle">PS-L1</text><text x="658" y="261" text-anchor="middle">PS-L2</text>
+            </g>
+
+            <!-- Stage 2 (Amber): DBs, Switches, Sockets, AC sleeve -->
+            <g fill="#d97706" stroke="#fff" stroke-width="1.4">
+              <rect x="610" y="42" width="16" height="12" rx="2"/> <!-- MDB (Store S0) -->
+              <rect x="644" y="42" width="16" height="12" rx="2"/> <!-- ELDB (Store S0) -->
+              <rect x="284" y="179" width="10" height="12" rx="2"/> <!-- EN-SW1 -->
+              <rect x="272" y="185" width="10" height="12" rx="2"/> <!-- PC-SW1 -->
+              <rect x="470" y="365" width="10" height="12" rx="2"/> <!-- KT-SW1 -->
+              <rect x="488" y="375" width="10" height="12" rx="2"/> <!-- BR-SW1 -->
+              <rect x="576" y="42" width="10" height="12" rx="2"/> <!-- ST-SW1 on Store S0 -->
+              <rect x="576" y="274" width="10" height="12" rx="2"/> <!-- PS-SW1 on Passage S15 -->
+              <rect x="682" y="248" width="10" height="12" rx="2"/> <!-- PS-SW2 -->
+              <rect x="682" y="230" width="10" height="12" rx="2"/> <!-- PS-P1 -->
+              <rect x="682" y="366" width="12" height="14" rx="2"/> <!-- BR-AC1 -->
+              <circle cx="472" cy="397" r="5"/> <!-- KT-R1 -->
+              <circle cx="472" cy="437" r="5"/> <!-- KT-MW1 -->
+              <circle cx="458" cy="518" r="5"/> <!-- KT-IN1 -->
+              <circle cx="472" cy="469" r="5"/> <!-- KT-F1 wall fan -->
+              <circle cx="326" cy="518" r="5"/> <!-- KT-S1 -->
+              <circle cx="434" cy="518" r="5"/> <!-- KT-S2 -->
+              <circle cx="530" cy="518" r="5"/><circle cx="650" cy="518" r="5"/> <!-- BR-S1/S2 -->
+              <circle cx="590" cy="297" r="5"/> <!-- BR-TV1 -->
+            </g>
+            <g font-size="8.5" font-weight="800" fill="#92400e">
+              <text x="618" y="67" text-anchor="middle">MDB</text>
+              <text x="652" y="67" text-anchor="middle">ELDB</text>
+              <text x="300" y="188">EN-SW1</text>
+              <text x="268" y="194" text-anchor="end">PC-SW1</text>
+              <text x="466" y="374" text-anchor="end">KT-SW1</text>
+              <text x="502" y="384">BR-SW1</text>
+              <text x="466" y="400" text-anchor="end">KT-R1</text>
+              <text x="466" y="440" text-anchor="end">KT-MW1</text>
+              <text x="458" y="510" text-anchor="middle">KT-IN1 (20A)</text>
+              <text x="466" y="472" text-anchor="end">KT-F1 (Wall Fan)</text>
+              <text x="322" y="510" text-anchor="middle">KT-S1</text>
+              <text x="428" y="510" text-anchor="middle">KT-S2</text>
+              <text x="530" y="509" text-anchor="middle">BR-S1</text>
+              <text x="650" y="509" text-anchor="middle">BR-S2</text>
+              <text x="590" y="311" text-anchor="middle">BR-TV1+Data</text>
+              <text x="702" y="376">BR-AC1 (1.5T @ +8'9")</text>
+              <text x="702" y="246">PS-P1 (0.5HP V7)</text>
+              <text x="581" y="67" text-anchor="middle">ST-SW1</text>
+              <text x="581" y="270" text-anchor="middle">PS-SW1</text>
+            </g>
+
+            <!-- Stage 3 (Teal): Bedroom S5 Pour 2 -->
+            <g fill="#0d9488" stroke="#fff" stroke-width="1.5">
+              <circle cx="546" cy="405" r="6"/><circle cx="634" cy="405" r="6"/><circle cx="590" cy="405" r="8"/>
+            </g>
+            <g font-size="8.5" font-weight="800" fill="#115e59" text-anchor="middle">
+              <text x="546" y="395">BR-L1</text><text x="590" y="423">BR-F1</text><text x="634" y="395">BR-L2</text>
+            </g>
+
+            <!-- Stage 4 (Purple): 20ft Entrance lights -->
+            <g fill="#7c3aed" stroke="#fff" stroke-width="1.5">
+              <circle cx="354" cy="109" r="6"/><circle cx="434" cy="109" r="6"/><circle cx="386" cy="175" r="8"/>
+            </g>
+            <g font-size="8.5" font-weight="800" fill="#5b21b6" text-anchor="middle">
+              <text x="354" y="99">EN-L1 (+20')</text><text x="434" y="99">EN-L2 (+20')</text><text x="386" y="193">EN-F1 (+20')</text>
+            </g>
+
+            <!-- Right-side mini key -->
+            <rect x="730" y="45" width="176" height="230" rx="8" fill="#ffffff" stroke="#d8d2c6"/>
+            <text x="742" y="65" font-size="11" font-weight="800" fill="#1f1d1a">E-01 Quick Key</text>
+            <circle cx="748" cy="84" r="5" fill="#2563eb"/><text x="760" y="88" font-size="10" fill="#333">Stage 1: Pour 1 Slab</text>
+            <rect x="743" y="99" width="10" height="10" rx="2" fill="#d97706"/><text x="760" y="108" font-size="10" fill="#333">Stage 2: Wall Chase</text>
+            <circle cx="748" cy="124" r="5" fill="#0d9488"/><text x="760" y="128" font-size="10" fill="#333">Stage 3: Pour 2 S5 (+11')</text>
+            <circle cx="748" cy="144" r="5" fill="#7c3aed"/><text x="760" y="148" font-size="10" fill="#333">Stage 4: +20' Roof</text>
+            <circle cx="748" cy="164" r="5" fill="#16a34a"/><text x="760" y="168" font-size="10" fill="#333">Stage 5: Bore &amp; Garden</text>
+            <rect x="743" y="180" width="10" height="10" fill="#fca5a5" stroke="#dc2626"/><text x="760" y="189" font-size="10" fill="#991b1b">NO-GO Beam / Corner</text>
+            <text x="742" y="214" font-size="9.5" font-weight="700" fill="#555">● Small dot = Light / Socket</text>
+            <text x="742" y="229" font-size="9.5" font-weight="700" fill="#555">⬤ Larger dot = Ceiling Fan</text>
+            <text x="742" y="244" font-size="9.5" font-weight="700" fill="#555">■ Square = Switchboard / DB</text>
+            <text x="742" y="261" font-size="9" fill="#b45309">Stagger KT-SW1 &amp; BR-SW1 ≥6"</text>
+          </svg>
+        </div>
+
+        <div class="callout">
+          <strong>Ground-Floor Catch Points to Tell Your Electrician Today:</strong>
+          (1) <b>MDB + ELDB + Inverter are on the Store North Wall (`S0`, `X=20.5–22.6`):</b> keep 3 ft clear floor in front (no storage) and use a sealed LiFePO4 battery or exhaust/louver above `WS`.
+          (2) Do <b>not</b> hang a ceiling fan in the Kitchen (`+7'0"` flat soffit) — use wall fan `KT-F1` at `Y = +5'10"`.
+          (3) Pass Bedroom `1.5T AC` (`BR-AC1`) pipe/cable through `E25` brick wall at **`Y = +8'9"`** (never cut `B6` beam at `+10'0"`).
+          (4) <b>E17 is a locked terracotta jali screen:</b> mount `ST-SW1` on solid `S0` wall (`X=18.2`) and `PS-SW1` on solid `S15` wall (`X=18.2`), never on jali panels.
+          (5) `PS-P1` (`X = 24.9, Z = 12.5`) powers the locked <b>0.5 HP Old-Tank Garden Pump via V7</b> (confirm motor nameplate before setting final breaker).
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== E-02 ==================== -->
+    <div role="tabpanel" id="p-e02" aria-labelledby="t-e02" hidden="until-found">
+      <div class="sheet-card">
+        <div class="grid2">
+          <div class="box">
+            <h2>E-02A — Upper Levels (`S2/S3` Lofts, `S4`, `+11'`, `+20'` Overhang)</h2>
+            <div class="cap">Shows Stage 4 (`+20'` roof &amp; lofts) + `E12` shelf openings (`Z=16–20.5` &amp; `21.5–26`) where wall boxes are forbidden.</div>
+            <svg viewBox="0 0 560 460" role="img" aria-label="Upper levels electrical plan E-02A">
+              <rect x="0" y="0" width="560" height="460" fill="#fbfaf7"/>
+              <!-- Scale: X in [-6..26] => 120 + x*12; Z in [0..35] => 35 + z*11.5 -->
+              <!-- Porch roof +8'0" edge & U-overhang (+20'0") -->
+              <rect x="65" y="35" width="55" height="395" fill="#ede9fe" stroke="#7c3aed" stroke-dasharray="4,2"/>
+              <rect x="120" y="380" width="192" height="50" fill="#ede9fe" stroke="#7c3aed" stroke-dasharray="4,2"/>
+              <rect x="264" y="207" width="48" height="173" fill="#ede9fe" stroke="#7c3aed" stroke-dasharray="4,2"/>
+              <!-- S3 Loft (12..25, 0..15) -->
+              <rect x="264" y="35" width="156" height="172" fill="#faefd9" stroke="#b5945b"/>
+              <text x="342" y="82" font-size="11" font-weight="800" fill="#6b4e22" text-anchor="middle">S3 LOFT (13×15')</text>
+              <text x="342" y="96" font-size="9" fill="#6b4e22" text-anchor="middle">+7'5" floor → +19'7" ceil</text>
+              <!-- S2 Loft (3.5..12, 15..30) -->
+              <rect x="162" y="207" width="102" height="173" fill="#faefd9" stroke="#b5945b"/>
+              <text x="213" y="255" font-size="10.5" font-weight="800" fill="#6b4e22" text-anchor="middle">S2 LOFT</text>
+              <text x="213" y="268" font-size="8.5" fill="#6b4e22" text-anchor="middle">8.5×15' @ +7'5"</text>
+              <!-- S4 Gallery (0..12, 12..14.6) -->
+              <rect x="120" y="173" width="144" height="30" fill="#ddd6fe" stroke="#6d28d9"/>
+              <text x="192" y="191" font-size="9" font-weight="800" fill="#4c1d95" text-anchor="middle">S4 Gallery +8'0"</text>
+              <!-- Bedroom Roof S5 +11'0" (12..25, 15..30) -->
+              <rect x="264" y="207" width="156" height="173" fill="#dff4ee" stroke="#2d7a67"/>
+              <text x="342" y="290" font-size="11" font-weight="800" fill="#134e44" text-anchor="middle">BEDROOM ROOF S5</text>
+              <text x="342" y="305" font-size="9" fill="#134e44" text-anchor="middle">+11'0" (Pour 2)</text>
+              <!-- B3, B4, T1 upstands & E12 shelf openings -->
+              <rect x="120" y="203" width="144" height="8" fill="#fca5a5" stroke="#dc2626"/>
+              <rect x="260" y="35" width="8" height="168" fill="#fca5a5" stroke="#dc2626"/>
+              <rect x="158" y="211" width="8" height="169" fill="#fca5a5" stroke="#dc2626"/>
+              <rect x="261" y="219" width="10" height="52" fill="#fde68a" stroke="#d97706"/>
+              <rect x="261" y="282" width="10" height="52" fill="#fde68a" stroke="#d97706"/>
+              <text x="275" y="250" font-size="8.5" font-weight="800" fill="#b45309">Shelf Openings (NO BOXES!)</text>
+              <!-- Outside Roof Stair & S5L landing -->
+              <rect x="209" y="380" width="55" height="44" fill="#cbd5e1" stroke="#475569"/>
+              <rect x="264" y="380" width="48" height="44" fill="#a7f3d0" stroke="#059669"/>
+              <text x="236" y="405" font-size="8" font-weight="700" text-anchor="middle">Ext Stair</text>
+              <text x="288" y="405" font-size="8" font-weight="800" text-anchor="middle">S5L +11'</text>
+
+              <!-- Points -->
+              <g fill="#7c3aed" stroke="#fff" stroke-width="1.4">
+                <circle cx="312" cy="121" r="6"/><circle cx="378" cy="121" r="6"/><circle cx="342" cy="121" r="8"/>
+                <rect x="412" y="115" width="10" height="12" rx="2"/> <!-- MZ3-SW1 -->
+                <rect x="336" y="198" width="12" height="10" rx="2"/> <!-- MZ3-S1 -->
+                <circle cx="213" cy="294" r="6"/><circle cx="213" cy="340" r="6"/>
+                <rect x="253" y="346" width="10" height="12" rx="2"/> <!-- MZ2-SW1 -->
+                <circle cx="168" cy="188" r="5"/><circle cx="228" cy="188" r="5"/> <!-- S4-L1, L2 -->
+                <circle cx="90" cy="357" r="6"/> <!-- RF-L1 -->
+                <circle cx="186" cy="409" r="6"/> <!-- RF-L2 -->
+                <circle cx="246" cy="409" r="6"/> <!-- RF-L3 -->
+                <circle cx="294" cy="409" r="6"/> <!-- RF-L4 -->
+                <rect x="271" y="352" width="10" height="12" rx="2"/> <!-- RF-S1 -->
+                <rect x="384" y="29" width="14" height="12" rx="2"/> <!-- SOLAR-1 (Store S0) -->
+              </g>
+              <g font-size="8.5" font-weight="800" fill="#4c1d95">
+                <text x="312" y="110" text-anchor="middle">MZ3-L1</text><text x="378" y="110" text-anchor="middle">MZ3-L2</text>
+                <text x="342" y="140" text-anchor="middle">MZ3-F1</text>
+                <text x="426" y="125">MZ3-SW1</text>
+                <text x="342" y="194" text-anchor="middle">MZ3-S1/TV</text>
+                <text x="213" y="284" text-anchor="middle">MZ2-L1</text><text x="213" y="356" text-anchor="middle">MZ2-L2</text>
+                <text x="249" y="355" text-anchor="end">MZ2-SW1</text>
+                <text x="90" y="345" text-anchor="middle">RF-L1</text>
+                <text x="186" y="425" text-anchor="middle">RF-L2</text>
+                <text x="246" y="425" text-anchor="middle">RF-L3</text>
+                <text x="294" y="425" text-anchor="middle">RF-L4</text>
+                <text x="285" y="362">RF-S1</text>
+                <text x="391" y="22" text-anchor="middle">32–40mm Solar Conduit (Store) ↓</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="box">
+            <h2>E-02B — Garden, Boundary Meter, Mushroom Shed &amp; Pavilion</h2>
+            <div class="cap">Stage 5 outdoor layout (`X = 25..56`, `Z = 8..46`). Trench runs along north edge &amp; house east side, clear of beds &amp; soak pit.</div>
+            <svg viewBox="0 0 560 460" role="img" aria-label="Garden and boundary electrical plan E-02B">
+              <rect x="0" y="0" width="560" height="460" fill="#fbfaf7"/>
+              <!-- Scale: X in [23..57] => 35 + (x-23)*14.5; Z in [5..46] => 30 + (z-5)*10 -->
+              <!-- House East Edge reference -->
+              <rect x="20" y="30" width="44" height="250" fill="#e5e7eb" stroke="#6b7280"/>
+              <text x="42" y="155" font-size="9.5" font-weight="800" fill="#374151" text-anchor="middle" transform="rotate(-90 42,155)">House East Wall E25</text>
+
+              <!-- North Boundary Wall (X=25.75..56.05, Z=8.7..9.0) -->
+              <rect x="75" y="67" width="440" height="8" fill="#c4795a" stroke="#7c2d12"/>
+              <text x="295" y="58" font-size="9.5" font-weight="800" fill="#7c2d12" text-anchor="middle">EXISTING NORTH BOUNDARY WALL (Z = 8.7–9.0)</text>
+
+              <!-- Covered Path -->
+              <rect x="112" y="77" width="130" height="32" fill="#bae6fd" fill-opacity=".6" stroke="#0284c7"/>
+              <rect x="220" y="109" width="35" height="35" fill="#bae6fd" fill-opacity=".6" stroke="#0284c7"/>
+              <text x="175" y="96" font-size="8.5" font-weight="700" fill="#0369a1" text-anchor="middle">Covered Path</text>
+
+              <!-- Bathroom Pavilion (39.5..49.9, 10.3..24.8) -->
+              <rect x="274" y="83" width="151" height="145" fill="#f5e6cc" stroke="#92400e" stroke-width="1.5"/>
+              <text x="350" y="102" font-size="10" font-weight="800" fill="#78350f" text-anchor="middle">BATH PAVILION (Layout 4)</text>
+              <text x="350" y="116" font-size="8.5" fill="#78350f" text-anchor="middle">Fired Brick + Lime Plaster · Sal Roof (No Geyser)</text>
+              <rect x="282" y="128" width="48" height="45" fill="#fff" stroke="#a16207"/><text x="306" y="153" font-size="8" font-weight="700" text-anchor="middle">WC</text>
+              <rect x="282" y="180" width="42" height="36" fill="#fff" stroke="#a16207"/><text x="303" y="200" font-size="8" font-weight="700" text-anchor="middle">Basin</text>
+              <circle cx="385" cy="180" r="28" fill="#dbeafe" stroke="#1d4ed8"/><text x="385" y="183" font-size="8.5" font-weight="800" fill="#1e40af" text-anchor="middle">Shower</text>
+
+              <!-- Septic & Soak Pit -->
+              <rect x="239" y="75" width="32" height="40" fill="#fecaca" stroke="#dc2626"/>
+              <text x="255" y="126" font-size="7.5" font-weight="700" fill="#991b1b" text-anchor="middle">Septic</text>
+              <circle cx="481" cy="100" r="26" fill="#e5e7eb" stroke="#6b7280" stroke-dasharray="3,2"/>
+              <text x="481" y="103" font-size="8" font-weight="700" fill="#374151" text-anchor="middle">Soak Pit</text>
+
+              <!-- Round Water Tank (36.75, 36.5, r=7.5) & Mushroom Shed (35.75..42.75, 32.5..40.5) -->
+              <circle cx="234" cy="345" r="109" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <text x="176" y="345" font-size="9.5" font-weight="800" fill="#334155" text-anchor="middle">14' Water Tank</text>
+              <rect x="168" y="293" width="22" height="14" fill="#1d4ed8"/><text x="179" y="287" font-size="8.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">Sump (GD-P1)</text>
+              <rect x="220" y="305" width="101" height="80" fill="#d4a866" fill-opacity=".7" stroke="#166534" stroke-width="1.5"/>
+              <text x="270" y="342" font-size="9.5" font-weight="800" fill="#14532d" text-anchor="middle">MUSHROOM SHED</text>
+              <text x="270" y="355" font-size="8" fill="#14532d" text-anchor="middle">IP65 Lights + IP55 Socket</text>
+
+              <!-- Trench & Points -->
+              <polyline points="100,67 100,45 64,45 64,298 168,298" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,3"/>
+              <g fill="#16a34a" stroke="#fff" stroke-width="1.4">
+                <rect x="93" y="61" width="14" height="12" rx="2"/> <!-- BND-MTR -->
+                <circle cx="140" cy="92" r="5.5"/><circle cx="212" cy="92" r="5.5"/><circle cx="242" cy="126" r="5.5"/>
+                <rect x="262" y="130" width="10" height="10" rx="2"/> <!-- BP-SW1 -->
+                <circle cx="305" cy="145" r="5"/><circle cx="303" cy="176" r="5"/><circle cx="385" cy="155" r="5"/>
+                <circle cx="270" cy="322" r="6"/> <!-- GD-MS1 -->
+                <circle cx="492" cy="240" r="5.5"/><circle cx="492" cy="340" r="5.5"/>
+              </g>
+              <g font-size="8.5" font-weight="800" fill="#14532d">
+                <text x="112" y="42">BND-MTR (63A + SPD)</text>
+                <text x="140" y="84" text-anchor="middle">GD-CP1</text>
+                <text x="212" y="84" text-anchor="middle">GD-CP2</text>
+                <text x="250" y="128">GD-CP3</text>
+                <text x="262" y="152">BP-SW1</text>
+                <text x="270" y="314" text-anchor="middle">GD-MS1</text>
+                <text x="492" y="230" text-anchor="middle">GD-L1</text>
+                <text x="492" y="330" text-anchor="middle">GD-L2</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== E-03 ==================== -->
+    <div role="tabpanel" id="p-e03" aria-labelledby="t-e03" hidden="until-found">
+      <div class="sheet-card">
+        <div class="box">
+          <h2>E-03A — WHEN to Put Things (6-Stage Construction Sequence)</h2>
+          <div class="grid2">
+            <div class="box"><span class="st s1">Stage 1 · Pour 1 Slabs (BEFORE Concrete)</span>
+              <p>Install 20 mm FRLS ceiling boxes in <b>S1a/S1b</b> (porch), <b>S2</b> (kitchen), <b>S3a/b/c</b> (entrance/store/passage), &amp; <b>S4</b>. Leave vertical PVC sleeves in <b>S3b</b> (inside S0 for Store MDB/Solar), E25 &amp; S15 for Pour 2 &amp; +20' roof. <b>Photo before pour!</b></p></div>
+            <div class="box"><span class="st s2">Stage 2 · Brick Chasing (BEFORE Plaster)</span>
+              <p>Mount <b>MDB + ELDB + Inverter</b> on <b>Store North wall S0</b> (keep 3 ft clear space &amp; LiFePO4/ventilation); chase ground boxes in 9" brick only; core <b>1.5T AC sleeve at Y=+8'9"</b> below B6; stagger KT-SW1 &amp; BR-SW1 ≥ 6".</p></div>
+            <div class="box"><span class="st s3">Stage 3 · Pour 2 Bed Roof (S5 @ +11')</span>
+              <p>Cast <b>BR-L1, BR-L2, BR-F1</b> in S5 middle core; drop into Stage 2 vertical wall sleeves. Keep clear of <b>SUG-C2</b> 3×3' corner meshes &amp; outside stair waist.</p></div>
+            <div class="box"><span class="st s4">Stage 4 · +20' Upper Roof &amp; Lofts</span>
+              <p>Cast <b>EN-L1/2, EN-F1, MZ3, MZ2</b> &amp; <b>RF-L1–L4</b> under +19'7" U-overhang. Install empty <b>32–40 mm Solar conduit</b> down S0 to Inverter. Keep MZ2 boxes south of Z=26.5.</p></div>
+            <div class="box"><span class="st s5">Stage 5 · Boundary, 1.5HP Bore &amp; Garden</span>
+              <p>Mount <b>Boundary Meter Box</b> + trench <code>2C×16mm²</code> armoured cable in 40 mm duct; install <b>1.5 HP Borewell starter</b> + 4mm² trench; wire Covered Path, Mushroom Shed, Sump &amp; Pavilion (surface/plaster).</p></div>
+            <div class="box"><span class="st s6">Stage 6 · Wire Pull, DBs &amp; Testing</span>
+              <p>Pull Brown (P), Blue (N), Green/Yellow (E) FRLSH Cu; terminate 36M MDB + 12W ELDB + 3 kVA Inverter; run IR, earth loop, RCBO trip &amp; anti-backfeed tests.</p></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2>E-03B — True Elevation Guide &amp; Structural No-Go Rules</h2>
+          <div class="cap">Shows exact heights (Y) across Porch (-2'0"), House Plinth (0'0"), Mezzanine (+7'5"), Porch/S4 (+8'0"), AC Sleeve (+8'9"), Bedroom (+11'0"), &amp; Upper Roof (+20'0").</div>
+          <svg viewBox="0 0 880 260" role="img" aria-label="Vertical elevation and no-go guide E-03B">
+            <rect x="0" y="0" width="880" height="260" fill="#fbfaf7"/>
+            <!-- y_screen(h) = 215 - h*9 -->
+            <!-- Ground & Plinth -->
+            <rect x="40" y="233" width="220" height="16" fill="#cbd5e1" stroke="#64748b"/>
+            <text x="150" y="245" font-size="9" font-weight="700" text-anchor="middle">Porch Floor = -2'0" (Ground -2'5½")</text>
+            <rect x="260" y="215" width="460" height="34" fill="#d8d2c6" stroke="#78716c"/>
+            <text x="490" y="236" font-size="10" font-weight="800" text-anchor="middle">House Plinth FFL = +0'0" (Entrance, Kitchen, Bedroom, Store, Passage)</text>
+
+            <!-- Porch roof S1 (+8'0") + B1/B2 -->
+            <rect x="55" y="143" width="205" height="6" fill="#d7d4cc" stroke="#555"/>
+            <rect x="55" y="149" width="14" height="6" fill="#fca5a5" stroke="#dc2626"/>
+            <rect x="252" y="149" width="12" height="12" fill="#fca5a5" stroke="#dc2626"/>
+            <text x="155" y="136" font-size="9" font-weight="800" fill="#1e3a8a" text-anchor="middle">S1 Porch Roof +8'0" (9'7" above porch)</text>
+
+            <!-- S2/S3 Mezzanine (+7'5") & B4/T1 (+8'0") -->
+            <rect x="370" y="148" width="350" height="5" fill="#f3d9a4" stroke="#8c7a5b"/>
+            <text x="545" y="142" font-size="9" font-weight="800" fill="#6b4e22" text-anchor="middle">S2 / S3 Mezzanine +7'5" (Soffit +7'0") · B5 Band +6'8"–+7'5"</text>
+
+            <!-- Bedroom S5 (+11'0") + B6 (+10'0"–+11'0") + AC sleeve (+8'9") -->
+            <rect x="500" y="116" width="220" height="5" fill="#8fcbba" stroke="#2d7a67"/>
+            <rect x="708" y="121" width="12" height="9" fill="#fca5a5" stroke="#dc2626"/>
+            <circle cx="714" cy="136" r="5" fill="#d97706" stroke="#fff"/>
+            <text x="730" y="139" font-size="9" font-weight="800" fill="#b45309">← BR-AC1 Sleeve @ +8'9" (Below B6!)</text>
+            <text x="610" y="109" font-size="9" font-weight="800" fill="#134e44" text-anchor="middle">S5 Bedroom Roof +11'0" (Pour 2)</text>
+
+            <!-- +20'0" Upper roof + 4' overhang -->
+            <rect x="220" y="35" width="320" height="6" fill="#d7d4cc" stroke="#555"/>
+            <text x="380" y="27" font-size="9.5" font-weight="800" fill="#4c1d95" text-anchor="middle">+20'0" Upper Roof + 4' U-Overhang (Stage 4 + Solar 32–40mm Pipe)</text>
+            <line x1="515" y1="41" x2="515" y2="175" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,2"/>
+            <text x="510" y="88" font-size="8.5" font-weight="800" fill="#5b21b6" text-anchor="end">Solar Pipe ↓ to Store MDB/Inverter</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== E-04 ==================== -->
+    <div role="tabpanel" id="p-e04" aria-labelledby="t-e04" hidden="until-found">
+      <div class="sheet-card">
+        <div class="box">
+          <h2>E-04A — Single-Line Diagram (Boundary Meter → MDB → Inverter → ELDB)</h2>
+          <svg viewBox="0 0 880 230" role="img" aria-label="Single-line diagram E-04A">
+            <rect x="0" y="0" width="880" height="230" fill="#fbfaf7"/>
+            <rect x="18" y="36" width="165" height="110" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="100" y="56" font-size="10.5" font-weight="800" fill="#14532d" text-anchor="middle">1. BOUNDARY WALL BOX</text>
+            <text x="100" y="74" font-size="9.5" fill="#14532d" text-anchor="middle">CSPDCL 1-Phase 230V Meter</text>
+            <text x="100" y="90" font-size="9.5" fill="#14532d" text-anchor="middle">63A DP MCB + Type 2 SPD</text>
+            <text x="100" y="106" font-size="9" fill="#14532d" text-anchor="middle">IP65 + Local Earth Pit</text>
+            <text x="100" y="128" font-size="8.5" font-weight="700" fill="#166534" text-anchor="middle">C20 Future Gate tap</text>
+
+            <line x1="183" y1="90" x2="268" y2="90" stroke="#1f1d1a" stroke-width="2.5"/>
+            <text x="225" y="76" font-size="8.5" font-weight="800" text-anchor="middle">2C×16mm² Cu</text>
+            <text x="225" y="106" font-size="8" fill="#555" text-anchor="middle">Armoured / 40mm duct</text>
+
+            <rect x="268" y="20" width="235" height="190" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+            <text x="385" y="40" font-size="11" font-weight="800" fill="#78350f" text-anchor="middle">2. INDOOR MDB (36M · Store S0 Wall)</text>
+            <text x="385" y="57" font-size="9.5" fill="#78350f" text-anchor="middle">63A DP Isolator + Type 2 SPD</text>
+            <text x="385" y="76" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Normal / Heavy Circuits (30mA RCBOs):</text>
+            <text x="385" y="93" font-size="8.8" fill="#333" text-anchor="middle">C09 Counter · C10 Fridge · C11 Micro</text>
+            <text x="385" y="109" font-size="8.8" fill="#333" text-anchor="middle">C12 Induction (20A) · C13 Chimney</text>
+            <text x="385" y="125" font-size="8.8" font-weight="700" fill="#991b1b" text-anchor="middle">C14 1.5T AC (20A C) · C15 1.5HP Bore (20A C)</text>
+            <text x="385" y="141" font-size="8.8" fill="#333" text-anchor="middle">C16 Old-Tank V7 Pump (0.5HP) · C17 Path/Bath</text>
+            <text x="385" y="157" font-size="8.8" fill="#333" text-anchor="middle">C18 Porch/Roof · C19 Sump/Mushroom</text>
+            <text x="385" y="182" font-size="9" font-weight="800" fill="#5b21b6" text-anchor="middle">Solar Reserve: 32A DP + 32–40mm Roof Pipe</text>
+
+            <line x1="503" y1="90" x2="570" y2="90" stroke="#1f1d1a" stroke-width="2"/>
+            <text x="536" y="80" font-size="8.5" font-weight="700" text-anchor="middle">32A DP</text>
+
+            <rect x="570" y="45" width="110" height="90" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.6"/>
+            <text x="625" y="72" font-size="10" font-weight="800" fill="#3730a3" text-anchor="middle">3 kVA INVERTER</text>
+            <text x="625" y="90" font-size="8.5" fill="#3730a3" text-anchor="middle">3–5 kWh Battery</text>
+            <text x="625" y="108" font-size="8" fill="#3730a3" text-anchor="middle">No Utility Backfeed</text>
+
+            <line x1="680" y1="90" x2="718" y2="90" stroke="#1f1d1a" stroke-width="2"/>
+
+            <rect x="718" y="25" width="146" height="175" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="791" y="46" font-size="10.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">3. ELDB (Store S0 · 12-Way)</text>
+            <text x="791" y="64" font-size="8.5" fill="#1e3a8a" text-anchor="middle">40A Bypass + 30mA RCCB</text>
+            <text x="791" y="85" font-size="8.8" fill="#111" text-anchor="middle">C01 Entrance Lts/Fan</text>
+            <text x="791" y="102" font-size="8.8" fill="#111" text-anchor="middle">C02 Kitchen Lts/WallFan</text>
+            <text x="791" y="119" font-size="8.8" fill="#111" text-anchor="middle">C03 Bedroom Lts/Fan</text>
+            <text x="791" y="136" font-size="8.8" fill="#111" text-anchor="middle">C04 Store/Passage Lts</text>
+            <text x="791" y="153" font-size="8.8" fill="#111" text-anchor="middle">C05 Porch Lts/Fans</text>
+            <text x="791" y="170" font-size="8.8" fill="#111" text-anchor="middle">C06 Lofts/Stair/S4 Lts</text>
+            <text x="791" y="187" font-size="8.8" fill="#111" text-anchor="middle">C07–C08 Essential Skt</text>
+          </svg>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-ckt" class="table-wrapper">
+          <table class="t-ckt">
+            <caption id="cap-ckt">Complete Circuit Schedule (C01–C20) — Unified Protection &amp; Cable Sizes</caption>
+            <thead><tr><th>Ckt ID</th><th>Description</th><th>Board</th><th>Cable (FRLSH Cu)</th><th>Protection (30mA)</th><th>Inverter?</th></tr></thead>
+            <tbody>
+              <tr><th>C01</th><td>Entrance Lights &amp; 20ft Fan</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C02</th><td>Kitchen Lights, Counter &amp; Wall Fan</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C03</th><td>Bedroom Lights, Bedside &amp; Fan</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C04</th><td>Store &amp; Passage Lights</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C05</th><td>Porch Ceiling Lights, Pillar Lights &amp; Fans</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C06</th><td>Mezzanine S2/S3, S4 Gallery &amp; Internal Stair</td><td>ELDB</td><td>1.5 mm² (+1.5E)</td><td>10A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C07</th><td>Essential Sockets (Router, CCTV, Store, Passage)</td><td>ELDB</td><td>2.5 mm² (+1.5E)</td><td>16A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C08</th><td>Bedroom Bedside/TV &amp; Loft S2/S3 Sockets</td><td>ELDB</td><td>2.5 mm² (+1.5E)</td><td>16A MCB/RCBO</td><td>Yes</td></tr>
+              <tr><th>C09</th><td>Kitchen Countertop 6A/16A (KT-S1–S3)</td><td>MDB</td><td>2.5 mm² (+1.5E)</td><td>16A RCBO</td><td>No</td></tr>
+              <tr><th>C10</th><td>Refrigerator Dedicated (KT-R1)</td><td>MDB</td><td>2.5 mm² (+1.5E)</td><td>16A RCBO</td><td>Optional</td></tr>
+              <tr><th>C11</th><td>Microwave / OTG Dedicated (KT-MW1)</td><td>MDB</td><td>2.5 mm² (+1.5E)</td><td>16A RCBO</td><td>No</td></tr>
+              <tr><th>C12</th><td>Induction Cooktop Dedicated (KT-IN1)</td><td>MDB</td><td>4.0 mm² (+2.5E)</td><td>20A DP RCBO</td><td>No</td></tr>
+              <tr><th>C13</th><td>Kitchen Chimney / Exhaust (KT-CH1)</td><td>MDB</td><td>2.5 mm² (+1.5E)</td><td>10A/16A RCBO</td><td>No</td></tr>
+              <tr><th>C14</th><td>Bedroom 1.5 Ton Split AC (BR-AC1)</td><td>MDB</td><td>4.0 mm² (+2.5E)</td><td>20A Type-C DP RCBO</td><td>No</td></tr>
+              <tr><th>C15</th><td>Borewell 1.5 HP Motor + DOL Starter (PW-BW1)</td><td>MDB</td><td>4.0 mm² (+2.5E)</td><td>20A Type-C RCBO</td><td>No</td></tr>
+              <tr><th>C16</th><td>Old-Tank Garden Pump via V7 (0.5 HP · PS-P1)</td><td>MDB</td><td>2.5 mm² (+1.5E)</td><td>16A Type-C RCBO (confirm nameplate)</td><td>No</td></tr>
+              <tr><th>C17</th><td>Covered Path, Garden Lights &amp; Bath Pavilion</td><td>MDB</td><td>2.5 mm² (+1.5E)</td><td>16A 30mA RCBO</td><td>No</td></tr>
+              <tr><th>C18</th><td>Porch Weatherproof Sockets &amp; Roof/Overhang Lights</td><td>MDB</td><td>2.5 mm² (+1.5E)</td><td>16A 30mA RCBO</td><td>No</td></tr>
+              <tr><th>C19</th><td>Round Tank Sump Pump &amp; Mushroom Shed</td><td>MDB</td><td>2.5 mm² (+1.5E)</td><td>16A Type-C RCBO</td><td>No</td></tr>
+              <tr><th>C20</th><td>Future Gate Motor / Boundary Reserve</td><td>Boundary/MDB</td><td>2.5 mm² Armoured</td><td>16A 30mA RCBO</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== E-05 ==================== -->
+    <div role="tabpanel" id="p-e05" aria-labelledby="t-e05" hidden="until-found">
+      <div class="sheet-card">
+        <div class="grid2">
+          <div class="box">
+            <h2>E-05A — 1.5 HP Borewell, Earthing &amp; Solar Provisions</h2>
+            <ul>
+              <li><b>1.5 HP Borewell (`PW-BW1` @ `-14.0, 1.5`):</b> Dedicated `4.0 mm²` Cu feeder from MDB `20A Type-C RCBO` to dry-mounted DOL starter (capacitor + overload relay ~9–11 A + dry-run guard) on `E0` wall (`-0.75, 1.5`) or sheltered IP65 post. Dedicated green earth wire to starter &amp; casing.</li>
+              <li><b>CSPDCL Load Note:</b> Total connected load ~<b>9.6 kW</b> (1.5T AC + 2.1 kW Induction + 1.5 HP Borewell + Lights/Fans). Verify CSPDCL Chhattisgarh 1-phase sanctioned load limit before applying; size boundary-to-MDB armoured cable at <b>2C×16 mm² Cu</b>.</li>
+              <li><b>Solar Readiness (2–3 kW future):</b> Empty <b>32–40 mm PVC conduit</b> from `+20'0"` roof straight down `S0` wall through `S3b` pre-cast sleeve into Store Inverter/ELDB. <i>Never pull ordinary PVC AC wire in the future solar DC route.</i></li>
+              <li><b>Earthing (IS 3043):</b> Soil-test-confirmed earth pits (1 near Boundary Meter Box, 1–2 interconnected near house MDB/borewell) bonded to DB earth bar, metallic pump frames, and future solar array earth.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h2>E-05B — Preliminary Cable &amp; Conduit Allowance</h2>
+            <ul>
+              <li><b>1.5 mm² FRLSH Cu (Lights/Fans):</b> 350–450 m P/N + 120–160 m Green Earth</li>
+              <li><b>2.5 mm² FRLSH Cu (Sockets/Outdoor):</b> 350–450 m P/N + 100–140 m Green Earth</li>
+              <li><b>4.0 mm² FRLSH Cu (AC, Induction, 1.5HP Bore):</b> 115–170 m + 2.5 mm² Earth</li>
+              <li><b>2C × 16 mm² Cu XLPE Armoured:</b> Site-measured Boundary Meter → MDB trench</li>
+              <li><b>PVC Conduits:</b> 20 mm HD (160–210 m), 25 mm HD (120–155 m), 32–40 mm HD + HDPE duct (45–65 m incl. solar &amp; trench), Data/CCTV 20 mm (50–70 m).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box">
+          <h2>E-05C — Master Point Finder (Filter by WHEN &amp; WHERE)</h2>
+          <div class="filter-row">
+            <label><b>When (Stage):</b>
+              <select id="fStage">
+                <option value="all">All Stages</option>
+                <option value="1">Stage 1 · Pour 1 Slabs</option>
+                <option value="2">Stage 2 · Wall Chasing</option>
+                <option value="3">Stage 3 · Pour 2 Bed Roof</option>
+                <option value="4">Stage 4 · +20' Roof &amp; Lofts</option>
+                <option value="5">Stage 5 · Garden &amp; Boundary</option>
+              </select>
+            </label>
+            <label><b>Where (Zone):</b>
+              <select id="fZone">
+                <option value="all">All Zones</option>
+                <option value="Entrance">Entrance</option>
+                <option value="Porch">Porch &amp; Borewell</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Bedroom">Bedroom</option>
+                <option value="Store/Passage">Store &amp; Passage</option>
+                <option value="Lofts/Roofs">Lofts &amp; Roofs</option>
+                <option value="Garden/Boundary">Garden &amp; Boundary</option>
+              </select>
+            </label>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="cap-pts" class="table-wrapper">
+            <table class="t-pts">
+              <caption id="cap-pts">Master Electrical Point Schedule (Model-Exact Coordinates)</caption>
+              <thead><tr><th>Point ID</th><th>Equipment</th><th>When (Stage)</th><th>Coords (X, Z, Y)</th><th>Circuit</th><th>Site &amp; Structural Rule</th></tr></thead>
+              <tbody id="masterBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  // ---------- Accessible Tabs + hidden="until-found" beforematch ----------
+  const tabs = $$('[role="tab"]'), panels = $$('[role="tabpanel"]');
+  function selectTab(tab, focusTab){
+    tabs.forEach((t, i) => {
+      const sel = t === tab;
+      t.setAttribute('aria-selected', sel ? 'true' : 'false');
+      t.toggleAttribute('focusgroupstart', sel);
+      const p = panels[i];
+      if (sel) {
+        p.removeAttribute('hidden');
+        p.setAttribute('tabindex', '0');
+      } else {
+        p.setAttribute('hidden', 'until-found');
+        p.removeAttribute('tabindex');
+      }
+    });
+    if (focusTab) tab.focus();
+    tab.scrollIntoView({block:'nearest', inline:'nearest'});
+  }
+  tabs.forEach((t, i) => {
+    t.onclick = () => selectTab(t, false);
+    t.onkeydown = e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectTab(tabs[(i+1)%tabs.length], true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab(tabs[(i-1+tabs.length)%tabs.length], true); }
+      else if (e.key === 'Home') { e.preventDefault(); selectTab(tabs[0], true); }
+      else if (e.key === 'End') { e.preventDefault(); selectTab(tabs[tabs.length-1], true); }
+    };
+  });
+  panels.forEach((p, i) => {
+    p.addEventListener('beforematch', () => selectTab(tabs[i], false));
+  });
+
+  // ---------- Master Points Data ----------
+  const STAGE_LABEL = {
+    '1':'<span class="st s1">1 · Pour 1 Slab</span>',
+    '2':'<span class="st s2">2 · Wall Chase</span>',
+    '3':'<span class="st s3">3 · Pour 2 S5</span>',
+    '4':'<span class="st s4">4 · +20\' Roof</span>',
+    '5':'<span class="st s5">5 · Garden/Bore</span>'
+  };
+  const PTS = [
+    ['PC-L1–L8','Porch Ceiling Lights (8)','1','Porch','X=-12 & -4.5, Z=4,11,19,26, Y=+7.58\' (9\'7" porch)','C05','Stay clear of B2 (Z=15) & SUG-C 3×3\' corners.'],
+    ['PC-F1–F2','Porch Ceiling Fans (2)','1','Porch','X=-8.25, Z=7.5 & 22.5, Y=+7.58\'','C05','Anchor fan hooks before Pour 1.'],
+    ['EN-L3–L4','Entrance Under-S3a Lights (2)','1','Entrance','X=14.5, Z=4.5 & 11.0, Y=+7.0\'','C01','In S3a soffit, ≥1.5\' east of B4.'],
+    ['EN-L5','Under-S4 Gallery Light','1','Entrance','X=6.0, Z=13.3, Y=+7.58\'','C01','Avoid top tension bars S4-T.'],
+    ['KT-L1–L3','Kitchen Ceiling Lights (3)','1','Kitchen','X=6.5/9.5/5.5, Z=19/24.5/26.5, Y=+7.0\'','C02','Flush panel LEDs; avoid T1 upstand.'],
+    ['ST-L1','Store Ceiling Light','1','Store/Passage','X=21.0, Z=4.0, Y=+7.0\'','C04','S3b soffit.'],
+    ['PS-L1–L2','Passage Ceiling Lights (2)','1','Store/Passage','X=20.5/23.0, Z=10.5/12.5, Y=+7.0\'','C04','S3c main steel runs N–S; run conduit N–S.'],
+    ['MDB','Indoor Main DB (36M)','2','Store/Passage','X=20.5, Z=0.15, Y=+5.0\' (Store S0)','Incomer','Keep 3 ft clear floor in front (no storage)!'],
+    ['ELDB','Essential Load DB + 3kVA Inverter','2','Store/Passage','X=22.6, Z=0.15, Y=+4.5\' (Store S0)','C01–C08','Use LiFePO4 battery or vent above WS; receive solar pipe above.'],
+    ['EN-SW1','Entrance Switchboard (12M)','2','Entrance','X=0.1, Z=8.8, Y=+4.5\'','C01, C07','Latch side of D1 (Z=10).'],
+    ['EN-S1 / CCTV1','Router Socket & Indoor CCTV','2','Entrance','X=1.5–11.0, Z=0.15, Y=+1.5\' / +9.0\'','C07','Separate 20mm Cat6 conduit.'],
+    ['PC-SW1 / S1–S2','Porch Control & 2 IP55 Sockets','2','Porch','X=-0.8, Z=9.2 / 4 / 24, Y=+2.5\' / +1.5\'','C05, C18','Outer face of E0 wall.'],
+    ['PC-W1–W3','Porch Pillar Lights (P3, P2, P1)','2','Porch','X=-15.6, Z=0 / 15 / 30, Y=+4.5\'','C05','NEVER chase RCC pillars; surface/plaster clip only.'],
+    ['KT-SW1','Kitchen Main Switchboard','2','Kitchen','X=11.9, Z=20.3, Y=+4.5\'','C02, C09','Stagger ≥6" from BR-SW1 on E12.'],
+    ['KT-F1','Kitchen Wall Fan (Audit Fix)','2','Kitchen','X=11.9, Z=26.5, Y=+5.8\'','C02','Wall fan replaces ceiling fan under 7\'0" soffit.'],
+    ['KT-S1–S3','Kitchen Counter Sockets (3)','2','Kitchen','X=2.3 / 9.2 / 11.9, Z=29.9 / 28, Y=+3.8\' / +5\'','C09','Keep clear of WK window (X=3–8.5).'],
+    ['KT-R1 / MW1 / IN1 / CH1','Fridge, Microwave, Induction, Chimney','2','Kitchen','E12 (Z=22, 24.5) & S30 (X=10.6)','C10–C13','Induction 4mm² 20A; Fridge independent.'],
+    ['BR-SW1 / S1–S4 / TV1','Bedroom Switchboard, Bedside & TV','2','Bedroom','E12 (Z=20.3), S30 (X=15,22.5), S15 (18.75)','C03, C08','Separate conduit for Cat6 data.'],
+    ['BR-AC1','1.5 Ton Bedroom AC + Sleeve','2','Bedroom','X=24.9, Z=20.5, Y=+8.8\' (isolator +4.5\')','C14','Sleeve at Y=+8\'9" BELOW B6 (+10\'0")!'],
+    ['ST-SW1 / PS-SW1','Store & Passage Entry Switchboards','2','Store/Passage','S0 (X=18.2, Z=0.15) & S15 (X=18.2, Z=14.9), Y=+4.5\'','C04, C07','Mounted on solid masonry clear of locked E17 terracotta jali screen.'],
+    ['PS-P1','Old-Tank Garden Pump (0.5 HP via V7)','2','Store/Passage','X=24.9, Z=12.5, Y=+4.5\'','C16','IP55 isolator for Apr–Jun V7 garden pump; verify nameplate before final breaker.'],
+    ['BR-L1–L2 / F1','Bedroom Ceiling Lights & Fan','3','Bedroom','X=16/21.5/18.75, Z=22.5, Y=+10.58\'','C03','Cast in Pour 2 (S5); avoid SUG-C2 corners.'],
+    ['EN-L1–L2 / F1','Entrance 20ft Lights & Fan','4','Entrance','X=4/9/6, Z=4/6, Y=+19.58\'','C01','Fan needs 7–8\' GI structural rod.'],
+    ['MZ3 / MZ2 / S4','S3 Loft, S2 Loft & S4 Gallery Points','4','Lofts/Roofs','Above +7\'5" & +8\'0"','C06, C08','Keep MZ2 boxes south of Z=26.5 (E12 shelves).'],
+    ['RF-L1–L4 / RF-S1','+20\' Overhang Walkway Lights & Socket','4','Lofts/Roofs','Under +19\'7" U-overhang & E12','C18','Zero chasing in PX/SX/S5L cantilevers!'],
+    ['SOLAR-1','Future 2–3 kW Solar Conduit','4','Store/Passage','X=22.6, Z=0.1, Y=+19.58\' → +4.5\'','Solar','Empty 32–40mm conduit via S3b sleeve; no PVC AC wire inside.'],
+    ['BND-MTR','Boundary Wall Meter & 63A Isolator + SPD','5','Garden/Boundary','External Boundary Wall','Incomer','Feeds MDB via 2C×16mm² armoured in 40mm duct.'],
+    ['PW-BW1','1.5 HP Borewell DOL Starter & Motor','5','Porch','X=-14.0, Z=1.5 (Starter E0 / post)','C15','4.0mm² Cu + 20A Type-C RCBO + earth lead.'],
+    ['GD-CP1–CP3','Covered Path Canopy Lights (3)','5','Garden/Boundary','X=30.25/35.25/38, Z=10.9/15.5, Y=+4.4\'','C17','Matches 3D canopy lamps + steps turn.'],
+    ['BP-SW1 / L1–L3 / EX1 / S1','Bathroom Pavilion (Layout 4 · No Geyser)','5','Garden/Boundary','X=39.5–49.9, Z=10.3–24.8','C17','Fired Brick + Lime Plaster (locked) · sal-wood roof wall-plate routing · IP44/IP65.'],
+    ['GD-P1 / GD-MS1','Tank Sump Pump & Mushroom Shed','5','Garden/Boundary','Tank Slab (X=33–42.7, Z=31.9–40.5)','C19','IP65 lights + IP55 mist/fan socket in shed.']
+  ];
+
+  const tbody = $('#masterBody'), fStage = $('#fStage'), fZone = $('#fZone');
+  function renderTable(){
+    const s = fStage.value, z = fZone.value;
+    tbody.innerHTML = PTS.filter(r => (s==='all'||r[2]===s) && (z==='all'||r[3]===z)).map(r =>
+      `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${STAGE_LABEL[r[2]]}</td><td><code>${r[4]}</code></td><td><b>${r[5]}</b></td><td>${r[6]}</td></tr>`
+    ).join('');
+  }
+  fStage.onchange = renderTable;
+  fZone.onchange = renderTable;
+  renderTable();
+}
+</script>
+</body>
+</html>

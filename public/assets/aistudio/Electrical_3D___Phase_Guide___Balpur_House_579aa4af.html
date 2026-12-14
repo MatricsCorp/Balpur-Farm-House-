@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Electrical 3D &amp; Phase Guide — Balpur House</title>
+<style>
+:root{
+  --bg-light:#e9eef2; --bg-dark:#14161a;
+  --panel-light:#ffffff; --panel-dark:#1e2026;
+  --ink-light:#1f1d1a; --ink-dark:#f1efea;
+  --muted-light:#5f5a52; --muted-dark:#a59f96;
+  --line-light:#d5d0c7; --line-dark:#333640;
+  --chip-light:#f5f2ec; --chip-dark:#272a33;
+  --accent-light:#0f5cc0; --accent-dark:#5cb3ff;
+  --warn-light:#fdf1e3; --warn-dark:#3a2b1b;
+
+  --bg:var(--bg-light); --panel:var(--panel-light); --ink:var(--ink-light);
+  --muted:var(--muted-light); --line:var(--line-light); --chip:var(--chip-light);
+  --accent:var(--accent-light); --warn:var(--warn-light);
+  --scroll-track:#e4e4e7; --scroll-thumb:#71717a;
+
+  @media (prefers-color-scheme:dark){
+    --bg:var(--bg-dark); --panel:var(--panel-dark); --ink:var(--ink-dark);
+    --muted:var(--muted-dark); --line:var(--line-dark); --chip:var(--chip-dark);
+    --accent:var(--accent-dark); --warn:var(--warn-dark);
+    --scroll-track:#22252c; --scroll-thumb:#8a909b;
+  }
+  @supports (color:light-dark(white,black)){
+    --bg:light-dark(var(--bg-light),var(--bg-dark));
+    --panel:light-dark(var(--panel-light),var(--panel-dark));
+    --ink:light-dark(var(--ink-light),var(--ink-dark));
+    --muted:light-dark(var(--muted-light),var(--muted-dark));
+    --line:light-dark(var(--line-light),var(--line-dark));
+    --chip:light-dark(var(--chip-light),var(--chip-dark));
+    --accent:light-dark(var(--accent-light),var(--accent-dark));
+    --warn:light-dark(var(--warn-light),var(--warn-dark));
+    --scroll-track:light-dark(#e4e4e7,#22252c);
+    --scroll-thumb:light-dark(#6b6b6b,#8a909b);
+  }
+  color-scheme:light dark;
+  accent-color:var(--accent);
+  scrollbar-color:var(--scroll-thumb) var(--scroll-track);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#app{position:relative;width:100%;height:100vh;height:100dvh;min-height:600px;overflow:hidden;background:var(--bg)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+.bar{position:absolute;left:0;right:0;display:flex;gap:6px;padding:6px 10px;
+  overflow-x:auto;scrollbar-width:none;pointer-events:none;align-items:center}
+.bar::-webkit-scrollbar{display:none}
+#r1{top:4px}
+#r2{top:46px}
+#r3{bottom:6px;justify-content:flex-start}
+.bar>*{pointer-events:auto;flex:none}
+
+button,select,a.pill{
+  font:600 12px/1 inherit;font-family:inherit;color:var(--ink);
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:8px 12px;min-height:34px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  box-shadow:0 1px 3px rgba(0,0,0,.14);
+}
+button:hover,a.pill:hover{filter:brightness(.96)}
+button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sep{width:1px;height:20px;background:var(--line);margin:0 2px;flex:none}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.sw.sq{border-radius:3px}
+
+#title{position:absolute;left:12px;top:92px;pointer-events:none;color:var(--muted);
+  font-size:11.5px;max-width:340px;text-shadow:0 1px 2px rgba(0,0,0,.08)}
+#title b{display:block;color:var(--ink);font-size:14.5px}
+
+#card{position:absolute;right:12px;top:92px;width:355px;max-height:calc(100% - 155px);
+  overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:13px 15px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#card h3{margin:0 0 4px;font-size:14.5px;padding-right:24px}
+#card p{margin:6px 0}
+#card .x{position:absolute;right:8px;top:8px;border:0;box-shadow:none;padding:4px 8px;min-height:0;background:transparent;font-size:17px}
+#card .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;margin:2px 4px 4px 0}
+#card .kv{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px}
+#card .kv th{text-align:left;color:var(--muted);font-weight:600;padding:4px 6px 4px 0;border-bottom:1px solid var(--line);width:36%;vertical-align:top}
+#card .kv td{padding:4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#card .warn{background:var(--warn);border:1px solid rgba(217,119,6,.35);border-radius:8px;padding:8px 10px;font-size:12px;margin-top:8px}
+#card ul{margin:6px 0;padding-left:18px;font-size:12px}
+#card li{margin:4px 0}
+
+#legend{position:absolute;left:12px;bottom:52px;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:8px 11px;font-size:11px;line-height:1.7;color:var(--muted);
+  box-shadow:0 1px 4px rgba(0,0,0,.14);max-width:290px}
+#legend b{color:var(--ink)}
+.leg-row{display:flex;align-items:center;gap:6px}
+
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none;font-size:14px}
+
+@media (max-width:740px){
+  #card{left:8px;right:8px;width:auto;top:auto;bottom:50px;max-height:44%}
+  #title{top:90px;max-width:72%}
+  #legend{display:none}
+  #legend.show{display:block;bottom:auto;top:92px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" aria-label="Interactive 3D electrical layout of Balpur house, porch, mezzanines, roofs, and garden"></canvas>
+  <div id="msg">Building 3D electrical model…</div>
+
+  <!-- Top Row 1: View Mode + Toggles + Link to 2D Plans -->
+  <div class="bar" id="r1">
+    <button type="button" data-view="xray" class="on">X-Ray House</button>
+    <button type="button" data-view="cut">Cutaway</button>
+    <button type="button" data-view="solid">Solid</button>
+    <span class="sep"></span>
+    <button type="button" id="tConduits" class="on"><span class="sw sq" style="background:#0ea5e9"></span>Conduits</button>
+    <button type="button" id="tNogo" class="on"><span class="sw sq" style="background:#dc2626"></span>No-Go Beams/Steel</button>
+    <button type="button" id="tLab" class="on">Room Labels</button>
+    <button type="button" id="tLeg">Legend</button>
+    <span class="sep"></span>
+    <a class="pill" href="/assets/aistudio/Simple_Electrical_Plans___Schedule___E-01_to_E-05_0245acc3.html" style="border-color:var(--accent);color:var(--accent)">Open 2D Simple Plans (E-01–E-05) →</a>
+  </div>
+
+  <!-- Top Row 2: WHEN (Construction Phase Timeline) -->
+  <div class="bar" id="r2" aria-label="Filter by construction stage (When to install)">
+    <button type="button" data-stage="all" class="on">All Stages</button>
+    <button type="button" data-stage="1"><span class="sw" style="background:#2563eb"></span>1. Pour 1 Slabs</button>
+    <button type="button" data-stage="2"><span class="sw" style="background:#d97706"></span>2. Wall Chasing</button>
+    <button type="button" data-stage="3"><span class="sw" style="background:#0d9488"></span>3. Pour 2 Bed Roof</button>
+    <button type="button" data-stage="4"><span class="sw" style="background:#7c3aed"></span>4. +20' Roof &amp; Lofts</button>
+    <button type="button" data-stage="5"><span class="sw" style="background:#16a34a"></span>5. Garden &amp; Boundary</button>
+    <button type="button" data-stage="6"><span class="sw" style="background:#475569"></span>6. Wiring &amp; Test</button>
+  </div>
+
+  <div id="title">
+    <b>Electrical 3D &amp; Phase Guide</b>
+    <span>Tap any coloured electrical marker or pick a stage above to see <b>where</b> &amp; <b>when</b> to install it.</span>
+  </div>
+
+  <div id="legend">
+    <b>Electrical Markers (By Stage = WHEN)</b>
+    <div class="leg-row"><span class="sw" style="background:#2563eb"></span>Stage 1: Pour 1 Slab Boxes &amp; Sleeves</div>
+    <div class="leg-row"><span class="sw" style="background:#d97706"></span>Stage 2: Wall Switchboards, Sockets &amp; AC</div>
+    <div class="leg-row"><span class="sw" style="background:#0d9488"></span>Stage 3: Pour 2 Bedroom Roof (+11')</div>
+    <div class="leg-row"><span class="sw" style="background:#7c3aed"></span>Stage 4: +20' Roof, Lofts &amp; Solar Pipe</div>
+    <div class="leg-row"><span class="sw" style="background:#16a34a"></span>Stage 5: Boundary Meter, 1.5HP Bore &amp; Garden</div>
+    <div class="leg-row"><span class="sw sq" style="background:#dc2626"></span>Red Zones: NO DRILL / NO CHASE (Beams &amp; Corners)</div>
+  </div>
+
+  <div id="card"></div>
+
+  <!-- Bottom Row: Camera Views + Quick Point Picker -->
+  <div class="bar" id="r3">
+    <button type="button" data-cam="overview" class="on">Overview</button>
+    <button type="button" data-cam="porch">Porch &amp; Borewell</button>
+    <button type="button" data-cam="entrance">Entrance 20ft &amp; DB</button>
+    <button type="button" data-cam="kitchen">Kitchen &amp; S2</button>
+    <button type="button" data-cam="bedroom">Bedroom &amp; AC</button>
+    <button type="button" data-cam="store">Store &amp; Passage</button>
+    <button type="button" data-cam="roof">Lofts &amp; +20' Overhang</button>
+    <button type="button" data-cam="garden">Garden, Tank &amp; Bath</button>
+    <span class="sep"></span>
+    <select id="ptSelect" aria-label="Jump to electrical point">
+      <option value="">Jump to Point ID…</option>
+    </select>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const msg = $('#msg');
+  if (typeof THREE === 'undefined'){
+    msg.textContent = '3D library (three.js) could not load. Please check internet connection or open the 2D Simple Plans file.';
+    return;
+  }
+
+  let renderer;
+  const canvas = $('#c');
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias:true}); }
+  catch(e){ msg.textContent = 'WebGL is unavailable in this browser.'; return; }
+  msg.style.display = 'none';
+
+  const scene = new THREE.Scene();
+  const darkMQ = matchMedia('(prefers-color-scheme:dark)');
+  function syncBg(){ scene.background = new THREE.Color(darkMQ.matches ? 0x14161a : 0xdfe7ef); }
+  syncBg(); darkMQ.addEventListener('change', syncBg);
+
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 1400);
+  const target = new THREE.Vector3(6, 6, 15);
+  let rad = 74, theta = 2.7, phi = 1.04;
+  function place(){
+    camera.position.set(
+      target.x + rad * Math.sin(phi) * Math.cos(theta),
+      target.y + rad * Math.cos(phi),
+      target.z + rad * Math.sin(phi) * Math.sin(theta)
+    );
+    camera.lookAt(target);
+  }
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8373, 0.85));
+  const sun = new THREE.DirectionalLight(0xfff4e0, 0.85);
+  sun.position.set(-45, 75, 45);
+  scene.add(sun);
+
+  // ---------- Groups ----------
+  const gWalls = new THREE.Group(), gSlabs = new THREE.Group(), gFloors = new THREE.Group(),
+        gStruct = new THREE.Group(), gSite = new THREE.Group(), gLabels = new THREE.Group(),
+        gNogo = new THREE.Group(), gConduits = new THREE.Group(), gPoints = new THREE.Group();
+  scene.add(gSite, gFloors, gWalls, gSlabs, gStruct, gNogo, gConduits, gPoints, gLabels);
+
+  const M = (c, o) => new THREE.MeshStandardMaterial(Object.assign({color:c, roughness:.88, metalness:.05}, o||{}));
+  const matRed   = M(0xb0674c), matGrey = M(0x9aa0a0), matSlab = M(0xd7d4cc),
+        matRoof  = M(0xd7d4cc), matBand = M(0xd8d2c4), matBeamD = M(0x5b44c8),
+        matBeamU = M(0xc0392b), matConc = M(0xcbc9c2), matDark = M(0x3b3a38),
+        matAmber = M(0xe0c79a), matVoid = M(0xb9aee8), matTeal = M(0x8fcbba),
+        matPass  = M(0xf08a6c), matStep = M(0xc2beb4), matShelf = M(0xba7517),
+        matRail  = M(0x3a4048, {roughness:.6}), matPlot = M(0xcfae7c), matGround = M(0x7fa05a);
+
+  function box(g, x1,z1,x2,z2, y1,y2, mat){
+    const w=Math.abs(x2-x1), h=Math.abs(y2-y1), dp=Math.abs(z2-z1);
+    if(w<=0||h<=0||dp<=0) return null;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,dp), mat);
+    m.position.set((x1+x2)/2, (y1+y2)/2, (z1+z2)/2);
+    g.add(m); return m;
+  }
+
+  // ---------- Exact House Geometry (from House 3D Preview & Garden 3D) ----------
+  const T=0.75, XW=0, XE=25, ZN=0, ZS=30, TOP=20, BED=11, ST=0.42, POR=8.0, MZ=7.417, MZS=7.0, BAND=6.667, B6B=10.0, G=-2.45;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240,240), matGround);
+  ground.rotation.x = -Math.PI/2; ground.position.set(16, G, 20); gSite.add(ground);
+
+  const PX = X => 25.75 + X, PZ = Y => 15 + Y;
+  // Garden plot + water tank + mushroom shed + covered path + pavilion footprint
+  box(gSite, PX(0), PZ(0), PX(30), PZ(29), G, G+.03, matPlot);
+  const tankSlab = new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,.5,48), M(0xc5ced6));
+  tankSlab.position.set(PX(11), G+.25, PZ(21.5)); gSite.add(tankSlab);
+  box(gSite, PX(5.875), PZ(20.5), PX(7.875), PZ(22.5), G+.5, G+1, M(0x455a64)); // filter manhole
+  box(gSite, PX(9.25), PZ(14.9), PX(11.25), PZ(16.9), G+.5, G+1, M(0x455a64));  // storage manhole
+  box(gSite, PX(6.5), PZ(16.3), PX(8), PZ(17.5), G+.5, G+1.4, M(0x1565c0));     // sump pump
+  // Mushroom shed on tank slab
+  box(gSite, PX(10), PZ(17.5), PX(17), PZ(25.5), G+.5, G+7.5, M(0xd4a866, {transparent:true, opacity:.75}));
+  box(gSite, PX(9.6), PZ(17.1), PX(17.4), PZ(25.9), G+7.5, G+7.8, M(0x2e7d32));
+  // North boundary wall (existing east of house: PX(0)..PX(30.3) at Z=8.7..9.0)
+  box(gSite, PX(0), PZ(-6.3), PX(30.3), PZ(-6), G, G+6, M(0xc4795a));
+  // Covered path
+  box(gSite, XE+T+2.6, PZ(-5.3), PX(12.75), PZ(-2.2), G, G+.06, M(0xd7ccc8));
+  box(gSite, PX(10.75), PZ(-2.2), PX(12.75), 18.5, G, G+.06, M(0xd7ccc8));
+  box(gSite, PX(.2), PZ(-6), PX(13.5), PZ(-1.6), G+7.1, G+7.3, M(0x7fb3d5, {transparent:true, opacity:.55}));
+  box(gSite, PX(11.1), PZ(-1.6), PX(13.5), PZ(1.9), G+7.1, G+7.3, M(0x7fb3d5, {transparent:true, opacity:.55}));
+  // Bathroom pavilion (Layout 4 simplified shell in exact footprint)
+  box(gSite, 39.5, 10.3, 49.9, 24.8, G, G+1.5, M(0xc8ac84));
+  box(gSite, 40.2, 11.0, 49.2, 24.1, G+1.5, G+8.7, M(0xe2c8a0, {transparent:true, opacity:.65}));
+  box(gSite, 38.5, 9.3, 50.9, 25.8, G+10.0, G+10.4, M(0xb0563a, {transparent:true, opacity:.85}));
+  // Septic covers & soak pit
+  box(gSite, PX(11.5), PZ(-5.5), PX(13.5), PZ(-1.5), G, G+.15, M(0xe57373));
+  const soakLid = new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.9,.3,24), M(0x9e9e9e));
+  soakLid.position.set(PX(27), G+.15, PZ(-3)); gSite.add(soakLid);
+  // Borewell under porch near P3
+  const boreCas = new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,2.6,18), M(0x1e6fd9));
+  boreCas.position.set(-14, G+1.3, 1.5); gSite.add(boreCas);
+  box(gSite, -13.1, 1.1, -12.4, 1.9, G, G+.45, matConc);
+
+  // House floors & plinth
+  box(gFloors, -16.5, -0.6, XW-T, 30.6, G, -2.0, matConc);
+  box(gFloors, XW-T, ZN-T, XE+T, ZS+T, G, 0, matConc);
+  box(gFloors, XW, ZN, 17, 15, 0, .06, matVoid);
+  box(gFloors, 17, ZN, XE, 8, 0, .06, matAmber);
+  box(gFloors, 17, 8, XE, 15, 0, .06, matPass);
+  box(gFloors, 21, 11, 23, 13, .06, .12, M(0x455a64));   // passage manhole
+  box(gFloors, 23.4, 12, 24.6, 13, .06, .95, M(0xc2185b)); // passage pump pad
+  box(gFloors, XW, 15, 12, ZS, 0, .06, matAmber);
+  box(gFloors, 12, 15, XE, ZS, 0, .06, matTeal);
+
+  // Walls (with openings)
+  function wall(x1,z1,x2,z2,y0,y1){
+    if(y0<4) box(gWalls, x1,z1,x2,z2, y0, Math.min(y1,4), matRed);
+    if(y1>4) box(gWalls, x1,z1,x2,z2, Math.max(y0,4), y1, matGrey);
+  }
+  function wallO(x1,z1,x2,z2,y0,y1,ops){
+    const alongX = (x2-x1)>=(z2-z1), a0=alongX?x1:z1, a1=alongX?x2:z2, cuts=[a0,a1];
+    ops.forEach(o=>{cuts.push(Math.max(a0,Math.min(a1,o[0])));cuts.push(Math.max(a0,Math.min(a1,o[1])));});
+    cuts.sort((p,q)=>p-q);
+    for(let i=0;i<cuts.length-1;i++){
+      const p=cuts[i],q=cuts[i+1]; if(q-p<1e-3) continue;
+      const m=(p+q)/2, hit=ops.filter(o=>o[0]<m && m<o[1]);
+      let spans=[[y0,y1]];
+      hit.forEach(o=>{spans=spans.flatMap(([u,v])=>{const out=[]; if(o[2]>u)out.push([u,Math.min(v,o[2])]); if(o[3]<v)out.push([Math.max(u,o[3]),v]); return out;});});
+      spans.forEach(([u,v])=>{if(v-u>1e-3) alongX?wall(p,z1,q,z2,u,v):wall(x1,p,x2,q,u,v);});
+    }
+  }
+  const D1=[10,13.5,0,BAND], WK=[3,8.5,3,BAND], WB=[24.3,28.5,2.75,BAND], WS=[3,6,3.5,BAND], DP=[9.5,12.5,0,BAND];
+  wall(XW-T,ZN-T, XE+T,ZN, 0, TOP);
+  wallO(XE,ZN, XE+T,15, 0, TOP, [WS, DP]);
+  wallO(XE,15, XE+T,ZS+T, 0, B6B, [WB]);
+  wallO(XW,ZS, 12,ZS+T, 0, TOP, [WK]);
+  wall(12,ZS, XE,ZS+T, 0, B6B);
+  wallO(XW-T,ZN-T, XW,ZS+T, 0, BAND, [D1]);
+  wall(XW-T,ZN-T, XW,26.65, POR, TOP); wall(XW-T,29.9, XW,ZS+T, POR, TOP); wall(XW-T,26.65, XW,29.9, POR+7, TOP);
+  // Locked E17 terracotta jali screen under S3 (open ends S0–3.33 & S11.42–15, S8 solid red pier, hidden beam in S3)
+  box(gWalls, 17, 8, 17+T, 8+T, 0, MZS, matRed);
+  const matJali = M(0xc26343, {transparent:true, opacity:.72});
+  [[3.333, 8], [8+T, 11.417]].forEach(([za, zb]) => {
+    box(gWalls, 17, za, 17+T, zb, 0, 1.0, matRed);
+    box(gWalls, 17.15, za, 17.6, zb, 1.0, MZS, matJali);
+  });
+  wallO(17,8, XE,8+T, 0, BAND, [[19,22,0,BAND]]);
+  wall(12,15, XE,15+T, 0, BED); wall(12,15, XE+T,15+T, BED, TOP);
+  wallO(12,15, 12+T,ZS, 0, MZ, [[16.25,19.75,0,BAND]]);
+  [[15,16],[20.5,21.5],[26,ZS]].forEach(([a,b])=>wall(12,a, 12+T,b, MZ, B6B));
+  wall(12,15, 12+T,ZS, B6B, TOP);
+
+  // Slabs & overhang
+  const ZX=34.4, OH=4;
+  box(gSlabs, -16.6,-0.6, XW-T,30.6, POR-ST, POR, matSlab);      // S1
+  box(gSlabs, 3.5,15, 12,ZS, MZS, MZ, matSlab);                   // S2
+  box(gSlabs, XW,26.04, 3.125,ZS, POR-ST, POR, matSlab);          // stair landing +8'0"
+  box(gSlabs, 12,ZN, XE,15, MZS, MZ, matSlab);                    // S3
+  box(gSlabs, XW,12, 12,14.625, POR-ST, POR, matSlab);            // S4 gallery
+  box(gSlabs, 12,15, XE,ZS, BED-ST, BED, matSlab);                // S5 bedroom
+  box(gSlabs, -16.6,30.6, XW,ZX, POR-ST, POR, matSlab);           // PX
+  box(gSlabs, XW,ZS+T, 12-5*11/12,ZX, MZS, MZ, matSlab);          // SX
+  box(gSlabs, 12,ZS+T, 16,ZX, BED-ST, BED, matSlab);              // S5L
+  box(gSlabs, XW-T,ZN-T, XE+T,15, TOP-ST, TOP, matRoof);          // +20 north
+  box(gSlabs, XW-T,15, 12+T,ZS+T, TOP-ST, TOP, matRoof);          // +20 kitchen
+  box(gSlabs, XW-T-OH,ZN-T, XW-T,ZX, TOP-ST, TOP, matRoof);       // +20 overhang west
+  box(gSlabs, XW-T,ZS+T, 12+T+OH,ZX, TOP-ST, TOP, matRoof);       // +20 overhang back
+  box(gSlabs, 12+T,15, 12+T+OH,ZS+T, TOP-ST, TOP, matRoof);       // +20 overhang E12
+  box(gFloors, 10,15.375, 12,26, MZ, MZ+.06, matShelf);           // S2 shelf strip
+  // Stairs
+  const RISE=POR/13, TREAD=(26.04-15.5)/12;
+  for(let i=0;i<12;i++) box(gFloors, XW,15.5+i*TREAD, XW+3.5,15.5+(i+1)*TREAD, 0,(i+1)*RISE, matStep);
+  const RR=(BED-MZ)/6, RT=11/12, SX0=12-5*RT;
+  for(let i=0;i<5;i++) box(gFloors, SX0+i*RT,ZS+T, SX0+(i+1)*RT,ZX, MZ, MZ+(i+1)*RR, matStep);
+
+  // Structural elements (pillars, beams, bands, C1)
+  [0,15,30].forEach(z=>box(gStruct, -16.375,z-.5, -15.625,z+.5, -2, BAND, matConc));
+  box(gStruct, -16.375,ZN-.5, -15.625,ZS+.5, BAND, POR-ST, matBeamD);               // B1
+  [0,15,30].forEach(z=>box(gStruct, -16,z-.375, XW-T,z+.375, BAND, POR-ST, matBeamD)); // B2
+  box(gStruct, XW,14.625, 11.625,15.375, MZS, POR, matBeamU);                        // B3
+  box(gStruct, 11.625,ZN, 12.375,14.625, MZS, POR, matBeamU);                        // B4
+  box(gStruct, 3.125,15.375, 3.875,ZS, MZS, POR, matBeamU);                          // T1
+  box(gStruct, 11.625,14.625, 12.375,15.375, 0, TOP, matBand);                       // C1
+  function band(x1,z1,x2,z2,y0,y1){ const e=.03; box(gStruct,x1-e,z1-e,x2+e,z2+e,y0,y1,matBand); }
+  band(XW-T,ZN-T, XW,ZS+T, BAND, POR);
+  band(XW,ZN-T, XE+T,ZN, BAND, MZ); band(XE,ZN, XE+T,15, BAND, MZ);
+  band(12,15, XE,15+T, BAND, MZ); band(12,15, 12+T,ZS, BAND, MZ);
+  band(XW,ZS, 12,ZS+T, BAND, MZ); band(17,8, XE,8+T, BAND, MZ);
+  band(12,15, XE+T,15+T, B6B, BED); band(XE,15, XE+T,ZS+T, B6B, BED);
+  band(12,ZS, XE+T,ZS+T, B6B, BED); band(12,15, 12+T,ZS+T, B6B, BED);
+
+  // ---------- NO-GO Structural Keep-Out Highlights (red warning overlays) ----------
+  const matNogo = M(0xef4444, {transparent:true, opacity:.34, depthWrite:false});
+  const matNogoAmber = M(0xf59e0b, {transparent:true, opacity:.32, depthWrite:false});
+  box(gNogo, -16.45,-0.55, -15.55,30.55, BAND-.05, POR, matNogo);        // B1
+  [0,15,30].forEach(z=>box(gNogo, -16.1,z-.45, XW,z+.45, BAND-.05, POR, matNogo)); // B2
+  box(gNogo, XW,14.55, 11.6,15.45, MZS-.05, POR+.05, matNogo);           // B3
+  box(gNogo, 11.55,ZN, 12.45,14.65, MZS-.05, POR+.05, matNogo);          // B4
+  box(gNogo, 3.05,15.35, 3.95,ZS, MZS-.05, POR+.05, matNogo);            // T1
+  box(gNogo, 11.5,14.5, 12.5,15.5, 0, TOP, matNogo);                     // C1 joint
+  // SUG-C (3x3 ft porch outer corners) & SUG-C2 (3x3 ft bedroom roof corners)
+  [[-16.5,-0.5,-13.5,2.5],[-16.5,27.5,-13.5,30.5]].forEach(([x1,z1,x2,z2])=>box(gNogo,x1,z1,x2,z2,POR-.45,POR+.05,matNogo));
+  [[12,15,15,18],[22,15,25,18],[12,27,15,30],[22,27,25,30]].forEach(([x1,z1,x2,z2])=>box(gNogo,x1,z1,x2,z2,BED-.45,BED+.05,matNogo));
+  // E12 Shelf Openings (no switchboards/vertical chases here!)
+  box(gNogo, 11.9,16, 12.85,20.5, MZ, B6B, matNogoAmber);
+  box(gNogo, 11.9,21.5, 12.85,26, MZ, B6B, matNogoAmber);
+
+  // ---------- Stage Metadata (WHEN) ----------
+  const STAGES = {
+    '1': { name:'Stage 1 — Pour 1 Slabs (PRE-CAST)', col:'#2563eb', hex:0x2563eb,
+      checklist:[
+        'Timing: AFTER slab rebar is tied & chairs placed, BEFORE Pour 1 concrete.',
+        'Install 20 mm FRLS PVC ceiling boxes in S1a/S1b (porch), S2 (kitchen), S3a/b/c (entrance/store/passage), and S4 (gallery).',
+        'Keep ALL boxes/conduits OUTSIDE 3×3 ft corner top meshes (SUG-C at P3/P1), B1/B2, B3/B4/T1 upstands, and C1 column.',
+        'Leave vertical PVC sleeves in S3b (inside S0 wall at X=20.5–22.6 for Store MDB/Solar), E25, and S15 walls for Pour 2 (S5 bedroom), BR-AC1, and +20\' roof + Solar.',
+        'Photograph every concealed slab conduit before concrete pour!'
+      ]},
+    '2': { name:'Stage 2 — Brick Wall Chasing & Rough-In', col:'#d97706', hex:0xd97706,
+      checklist:[
+        'Timing: After brickwork & plaster prep, BEFORE plastering.',
+        'Chase vertical drops ONLY in 9" brick masonry — NEVER chase B5 bands, B6, or C1 column.',
+        'Mount MDB, ELDB, and Inverter wall space on Store Room North wall S0 (X=20.5–22.6, Z=0) — keep 3 ft clear floor in front & use sealed LiFePO4 battery or louver/exhaust above WS.',
+        'E17 under S3 is a locked terracotta jali screen: mount ST-SW1 on solid S0 masonry (X=18.2, Z=0.15) and PS-SW1 on solid S15 masonry (X=18.2, Z=14.9) clear of the jali panels.',
+        'Keep E12 kitchen/bedroom back-to-back switchboards (KT-SW1 & BR-SW1) staggered by >= 6 inches.',
+        'Keep E12 loft zone Z=16–20.5 & Z=21.5–26 clear for future two-sided shelf openings.',
+        'Core/sleeve BR-AC1 (1.5T AC) through E25 masonry at Y = +8\'9" (well below B6 soffit at +10\'0").'
+      ]},
+    '3': { name:'Stage 3 — Pour 2 Bedroom Roof (S5 @ +11\')', col:'#0d9488', hex:0x0d9488,
+      checklist:[
+        'Timing: BEFORE casting Pour 2 (S5 bedroom roof, B6, S5L landing, outside stair).',
+        'Place BR-L1, BR-L2, and BR-F1 ceiling boxes in S5 middle core, avoiding 3×3 ft corner meshes (SUG-C2).',
+        'Connect S5 ceiling conduits down into E12/E25 vertical sleeves left in Stage 2.',
+        'Do NOT embed conduits inside the 4" outside stair waist (RA-1/RA-S) or S5L cantilever top steel.'
+      ]},
+    '4': { name:'Stage 4 — +20\' Upper Roof & Mezzanines', col:'#7c3aed', hex:0x7c3aed,
+      checklist:[
+        'Timing: BEFORE casting +20\'0" roof & 4 ft U-overhang.',
+        'Place ceiling boxes for Entrance (EN-L1–L2, EN-F1 structural hook), S3 Loft (MZ3), S2 Loft (MZ2), and 4 overhang lights (RF-L1–L4) at +19\'7" soffit.',
+        'Install empty 32–40 mm Solar Reserve conduit from +20\' roof down S0 north wall straight to Inverter location.',
+        'Keep MZ2-SW1 & S2 sockets south of Z=26.5 so they never hit E12 shelf openings.'
+      ]},
+    '5': { name:'Stage 5 — Boundary Meter, 1.5HP Bore & Garden', col:'#16a34a', hex:0x16a34a,
+      checklist:[
+        'Timing: After plinth/drainage backfill & boundary/pavilion walls are ready.',
+        'Mount IP65 Boundary Wall Meter & 63A DP Isolator + SPD; trench 2C×16 mm² Cu armoured cable in 40 mm HDPE duct to indoor MDB.',
+        'Install 1.5 HP Borewell DOL starter + 4 mm² trench + earthing lead near P3 (-14, 1.5).',
+        'Install Covered Path canopy lights, Mushroom Shed IP65 lights/socket, Tank Sump isolator, and Fired Brick + Lime Plaster Bathroom Pavilion wiring (sal-wood roof → route along timber plates & lime-plaster drops; no geyser).'
+      ]},
+    '6': { name:'Stage 6 — Cable Pulling, DBs & Testing', col:'#475569', hex:0x475569,
+      checklist:[
+        'Timing: After plastering & painting, before handover.',
+        'Pull FRLSH copper wires (Brown=Phase, Blue=Neutral, Green/Yellow=Earth).',
+        'Terminate 36M MDB (C09–C20 RCBOs) + 12-Way ELDB (C01–C08) + 3 kVA Inverter with anti-backfeed changeover.',
+        'Test IR, earth resistance, polarity, RCBO trip times, 1.5 HP borewell overload, and 1.5T AC circuit.'
+      ]}
+  };
+
+  // ---------- Electrical Points Database (Model-Exact X, Z, Y) ----------
+  // Shape types: 'light', 'fan', 'socket', 'sw', 'db', 'motor', 'ac', 'cctv'
+  const POINTS = [
+    // Stage 1: Pour 1 Slabs
+    {id:'PC-L1', name:'Porch North Bay Light 1', stage:'1', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-12, z:4, y:7.58, affl:'9\'7" above porch floor', note:'Cast in S1a middle core; keep clear of SUG-C corner mesh at P3.'},
+    {id:'PC-L2', name:'Porch North Bay Light 2', stage:'1', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-4.5, z:4, y:7.58, affl:'9\'7" above porch floor', note:'Cast in S1a middle core.'},
+    {id:'PC-L3', name:'Porch North Bay Light 3', stage:'1', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-12, z:11, y:7.58, affl:'9\'7" above porch floor', note:'Cast in S1a; loop via slab, NEVER drill B2 beam at Z=15.'},
+    {id:'PC-L4', name:'Porch North Bay Light 4', stage:'1', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-4.5, z:11, y:7.58, affl:'9\'7" above porch floor', note:'Cast in S1a.'},
+    {id:'PC-F1', name:'Porch North Bay Ceiling Fan', stage:'1', zone:'Porch', type:'fan', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-8.25, z:7.5, y:7.58, affl:'9\'7" above porch floor', note:'Anchor fan box before Pour 1; 12–18" downrod gives ~8\'2" blade clearance.'},
+    {id:'PC-L5', name:'Porch South Bay Light 5', stage:'1', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-12, z:19, y:7.58, affl:'9\'7" above porch floor', note:'Cast in S1b middle core.'},
+    {id:'PC-L6', name:'Porch South Bay Light 6', stage:'1', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-4.5, z:19, y:7.58, affl:'9\'7" above porch floor', note:'Cast in S1b middle core.'},
+    {id:'PC-L7', name:'Porch South Bay Light 7', stage:'1', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-12, z:26, y:7.58, affl:'9\'7" above porch floor', note:'Cast in S1b; stay outside 3×3 ft SUG-C mesh at P1.'},
+    {id:'PC-L8', name:'Porch South Bay Light 8', stage:'1', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-4.5, z:26, y:7.58, affl:'9\'7" above porch floor', note:'Cast in S1b.'},
+    {id:'PC-F2', name:'Porch South Bay Ceiling Fan', stage:'1', zone:'Porch', type:'fan', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-8.25, z:22.5, y:7.58, affl:'9\'7" above porch floor', note:'Anchor fan box in S1b before Pour 1.'},
+    {id:'EN-L3', name:'Entrance Under-S3a Light 1', stage:'1', zone:'Entrance', type:'light', ckt:'C01 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:14.5, z:4.5, y:7.0, affl:'7\'0" soffit', note:'In S3a soffit (5" slab), >= 1.5 ft east of B4 upstand (X=12).'},
+    {id:'EN-L4', name:'Entrance Under-S3a Light 2', stage:'1', zone:'Entrance', type:'light', ckt:'C01 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:14.5, z:11, y:7.0, affl:'7\'0" soffit', note:'In S3a soffit, clear of B4 & C1.'},
+    {id:'EN-L5', name:'Under-S4 Gallery Soffit Light', stage:'1', zone:'Entrance', type:'light', ckt:'C01 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:6, z:13.3, y:7.58, affl:'7\'7" soffit', note:'Flush LED under S4 cantilever; avoid cutting top tension bars S4-T.'},
+    {id:'KT-L1', name:'Kitchen Ceiling Light 1', stage:'1', zone:'Kitchen', type:'light', ckt:'C02 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:6.5, z:19, y:7.0, affl:'7\'0" soffit', note:'Flush panel LED under S2; avoid T1 upstand (X=3.125–3.875).'},
+    {id:'KT-L2', name:'Kitchen Ceiling Light 2', stage:'1', zone:'Kitchen', type:'light', ckt:'C02 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:9.5, z:24.5, y:7.0, affl:'7\'0" soffit', note:'Flush panel LED under S2.'},
+    {id:'KT-L3', name:'Kitchen Ceiling Light 3', stage:'1', zone:'Kitchen', type:'light', ckt:'C02 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:5.5, z:26.5, y:7.0, affl:'7\'0" soffit', note:'Flush panel LED near kitchen sink/window counter.'},
+    {id:'ST-L1', name:'Store Ceiling Light', stage:'1', zone:'Store/Passage', type:'light', ckt:'C04 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:21, z:4, y:7.0, affl:'7\'0" soffit', note:'Cast in S3b soffit.'},
+    {id:'PS-L1', name:'Passage Ceiling Light 1', stage:'1', zone:'Store/Passage', type:'light', ckt:'C04 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:20.5, z:10.5, y:7.0, affl:'7\'0" soffit', note:'S3c 10 mm main steel runs N–S! Run conduit N–S parallel to bars.'},
+    {id:'PS-L2', name:'Passage Ceiling Light 2', stage:'1', zone:'Store/Passage', type:'light', ckt:'C04 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:23, z:12.5, y:7.0, affl:'7\'0" soffit', note:'Two-way switched from PS-SW1 & PS-SW2.'},
+
+    // Stage 2: Wall Chasing & Rough-In
+    {id:'MDB', name:'Indoor Main DB (36M)', stage:'2', zone:'Store/Passage', type:'db', ckt:'Incomer 63A', cable:'2C×16mm² Armoured', prot:'63A DP + SPD + RCBOs', x:20.5, z:0.15, y:5.0, affl:'5\'0" AFFL (Store S0)', note:'Relocated to Store North wall S0 (6.5 ft clear brick). Keep 3 ft clear floor in front (no storage)!'},
+    {id:'ELDB', name:'Essential Load DB (12W) + 3kVA Inverter', stage:'2', zone:'Store/Passage', type:'db', ckt:'C01–C08', cable:'By Inverter', prot:'40A Changeover + MCBs', x:22.6, z:0.15, y:4.5, affl:'4\'6" AFFL (Store S0)', note:'Adjacent to MDB in Store. Use sealed LiFePO4 battery (or exhaust above WS) under +7\'0" soffit; solar pipe drops straight down S0.'},
+    {id:'EN-SW1', name:'Entrance Switchboard (12M)', stage:'2', zone:'Entrance', type:'sw', ckt:'C01, C07', cable:'1.5 / 2.5 mm²', prot:'ELDB', x:0.1, z:8.8, y:4.5, affl:'4\'6" AFFL', note:'Latch side of main door D1 (Z=10.0). Includes 2-way link to S4 & porch.'},
+    {id:'EN-S1', name:'Entrance Utility & Router Sockets', stage:'2', zone:'Entrance', type:'socket', ckt:'C07 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:1.5, z:0.15, y:1.5, affl:'1\'6" AFFL', note:'Plus elevated Wi-Fi/Router socket at X=5.5, Z=0.15, Y=+7.0 with Cat6 link to Store MDB/ELDB.'},
+    {id:'EN-D1', name:'Entrance Accent Wall Sconce', stage:'2', zone:'Entrance', type:'light', ckt:'C01 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:6.0, z:0.15, y:10.5, affl:'10\'6" AFFL', note:'On S0 north masonry wall; easy bulb access vs 20ft ceiling.'},
+    {id:'EN-CCTV1', name:'Indoor Entrance CCTV', stage:'2', zone:'Entrance', type:'cctv', ckt:'C07 (ELDB)', cable:'Cat6 + 12V', prot:'ELDB', x:11.0, z:0.4, y:9.0, affl:'9\'0" AFFL', note:'Covers D1, S3a, and passage doorway; separate 20 mm data conduit to NVR.'},
+    {id:'PC-SW1', name:'Porch Control Board (8–12M)', stage:'2', zone:'Porch', type:'sw', ckt:'C05, C18', cable:'1.5 / 2.5 mm²', prot:'ELDB / MDB', x:-0.8, z:9.2, y:2.5, affl:'4\'6" above porch floor', note:'3 independent groups: bay lights, pillar lights, security. Weather-resistant.'},
+    {id:'PC-W1', name:'Pillar P3 Light', stage:'2', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-15.6, z:0.0, y:4.5, affl:'6\'6" above porch floor', note:'Clip/plaster drop ONLY — NEVER chase RCC pillar P3!'},
+    {id:'PC-W2', name:'Pillar P2 Light', stage:'2', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-15.6, z:15.0, y:4.5, affl:'6\'6" above porch floor', note:'Clip/plaster drop ONLY — NEVER chase RCC pillar P2!'},
+    {id:'PC-W3', name:'Pillar P1 Light', stage:'2', zone:'Porch', type:'light', ckt:'C05 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:-15.6, z:30.0, y:4.5, affl:'6\'6" above porch floor', note:'Clip/plaster drop ONLY — NEVER chase RCC pillar P1!'},
+    {id:'PC-S1', name:'Porch North Weatherproof 16A Socket', stage:'2', zone:'Porch', type:'socket', ckt:'C18 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:-0.8, z:4.0, y:1.5, affl:'3\'6" above porch floor', note:'IP55/IP66 enclosure on outer face of E0 wall.'},
+    {id:'PC-S2', name:'Porch South Weatherproof 16A Socket', stage:'2', zone:'Porch', type:'socket', ckt:'C18 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:-0.8, z:24.0, y:1.5, affl:'3\'6" above porch floor', note:'IP55/IP66 enclosure for washer/outdoor appliances.'},
+    {id:'PC-CCTV1', name:'Porch Front CCTV (P3)', stage:'2', zone:'Porch', type:'cctv', ckt:'C07 (ELDB)', cable:'Cat6 + 12V', prot:'ELDB', x:-15.5, z:0.5, y:6.6, affl:'8\'7" above porch floor', note:'Covers borewell, gate approach & porch frontage.'},
+    {id:'KT-SW1', name:'Kitchen Switchboard (8M)', stage:'2', zone:'Kitchen', type:'sw', ckt:'C02, C09', cable:'1.5 / 2.5 mm²', prot:'ELDB / MDB', x:11.9, z:20.3, y:4.5, affl:'4\'6" AFFL', note:'South of D4 door. Stagger >= 6" horizontally from BR-SW1 on opposite face!'},
+    {id:'KT-F1', name:'Kitchen Wall-Mounted Fan (Changed)', stage:'2', zone:'Kitchen', type:'fan', ckt:'C02 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:11.9, z:26.5, y:5.8, affl:'5\'10" AFFL', note:'AUDIT FIX: Replaces ceiling fan (unsafe under +7\'0" soffit).'},
+    {id:'KT-CL1', name:'Kitchen Counter Task LED', stage:'2', zone:'Kitchen', type:'light', ckt:'C02 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:6.0, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'Over counter/sink below B5.'},
+    {id:'KT-S1', name:'Counter Socket 1 (Left of WK)', stage:'2', zone:'Kitchen', type:'socket', ckt:'C09 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:2.3, z:29.9, y:3.8, affl:'3\'10" AFFL', note:'Clear of WK window (X=3.0–8.5).'},
+    {id:'KT-S2', name:'Counter Socket 2 (Right of WK)', stage:'2', zone:'Kitchen', type:'socket', ckt:'C09 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:9.2, z:29.9, y:3.8, affl:'3\'10" AFFL', note:'6A/16A twin socket for mixer/kettle.'},
+    {id:'KT-S3', name:'Water Purifier / Counter Socket 3', stage:'2', zone:'Kitchen', type:'socket', ckt:'C09 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:11.9, z:28.0, y:5.0, affl:'5\'0" AFFL', note:'Along E12 wall counter.'},
+    {id:'KT-R1', name:'Refrigerator 16A Socket', stage:'2', zone:'Kitchen', type:'socket', ckt:'C10 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:11.9, z:22.0, y:1.5, affl:'1\'6" AFFL', note:'Dedicated circuit C10 on E12 masonry (B3 at Z=15 has no wall below!).'},
+    {id:'KT-MW1', name:'Microwave / OTG 16A Socket', stage:'2', zone:'Kitchen', type:'socket', ckt:'C11 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:11.9, z:24.5, y:3.8, affl:'3\'10" AFFL', note:'Dedicated circuit C11.'},
+    {id:'KT-IN1', name:'Induction 20A Power Point', stage:'2', zone:'Kitchen', type:'socket', ckt:'C12 (MDB)', cable:'4.0 mm² Cu', prot:'20A DP RCBO', x:10.6, z:29.9, y:3.8, affl:'3\'10" AFFL', note:'Dedicated 4 mm² cooking circuit C12.'},
+    {id:'KT-CH1', name:'Chimney / Exhaust Point', stage:'2', zone:'Kitchen', type:'socket', ckt:'C13 (MDB)', cable:'2.5 mm² Cu', prot:'10/16A RCBO', x:10.6, z:29.9, y:6.2, affl:'6\'2" AFFL', note:'Keep below B5 band (Y=+6\'8").'},
+    {id:'BR-SW1', name:'Bedroom Switchboard (8M)', stage:'2', zone:'Bedroom', type:'sw', ckt:'C03, C08', cable:'1.5 / 2.5 mm²', prot:'ELDB', x:12.8, z:20.3, y:4.5, affl:'4\'6" AFFL', note:'Stagger >= 6" from KT-SW1 on E12 opposite face.'},
+    {id:'BR-BL1', name:'Bedside Sconce Left', stage:'2', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:16.0, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'South wall Z=30 has no window — ideal headboard wall.'},
+    {id:'BR-BL2', name:'Bedside Sconce Right', stage:'2', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:21.5, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'Controlled from bedside boards BR-S1/S2.'},
+    {id:'BR-S1', name:'Bedside Board & Sockets Left', stage:'2', zone:'Bedroom', type:'socket', ckt:'C03, C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:15.0, z:29.9, y:2.5, affl:'2\'6" AFFL', note:'2-way light/fan + 2×6A sockets.'},
+    {id:'BR-S2', name:'Bedside Board & Sockets Right', stage:'2', zone:'Bedroom', type:'socket', ckt:'C03, C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:22.5, z:29.9, y:2.5, affl:'2\'6" AFFL', note:'2-way light/fan + 2×6A sockets.'},
+    {id:'BR-S3', name:'Bedroom Utility Socket East', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:24.9, z:18.0, y:1.5, affl:'1\'6" AFFL', note:'General desk/ironing outlet.'},
+    {id:'BR-S4', name:'Bedroom Utility Socket West', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:12.8, z:27.5, y:1.5, affl:'1\'6" AFFL', note:'Spare outlet near south-west corner.'},
+    {id:'BR-TV1', name:'Bedroom TV & Cat6 Data Point', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 + Data', cable:'2.5 mm² + Cat6', prot:'16A ELDB', x:18.75, z:15.8, y:3.8, affl:'3\'10" AFFL', note:'On S15 wall facing bed; separate 20 mm conduit for Cat6.'},
+    {id:'BR-AC1', name:'1.5 Ton Split AC Point + Sleeve', stage:'2', zone:'Bedroom', type:'ac', ckt:'C14 (MDB)', cable:'4.0 mm² Cu', prot:'20A Type-C DP RCBO', x:24.9, z:20.5, y:8.8, affl:'8\'9" AFFL (isolator @ 4\'6")', note:'Route outdoor sleeve through E25 brick at Y=+8\'9" (BELOW B6 beam at +10\'0"!).'},
+    {id:'ST-SW1', name:'Store Switchboard + Socket', stage:'2', zone:'Store/Passage', type:'sw', ckt:'C04, C07', cable:'1.5 / 2.5 mm²', prot:'ELDB', x:18.2, z:0.15, y:4.5, affl:'4\'6" AFFL (Store S0)', note:'Mounted on solid S0 north brick wall right inside open store entry (clear of locked E17 terracotta jali screen).'},
+    {id:'PS-SW1', name:'Passage 2-Way Switch (Entrance side)', stage:'2', zone:'Store/Passage', type:'sw', ckt:'C04 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:18.2, z:14.9, y:4.5, affl:'4\'6" AFFL (Passage S15)', note:'Mounted on solid S15 masonry right inside open passage entry (clear of E17 jali screen); two-way pair with PS-SW2.'},
+    {id:'PS-SW2', name:'Passage 2-Way Switch (Garden DP side)', stage:'2', zone:'Store/Passage', type:'sw', ckt:'C04, C17', cable:'1.5 / 2.5 mm²', prot:'ELDB / MDB', x:24.9, z:13.0, y:4.5, affl:'4\'6" AFFL', note:'Controls passage + covered path lights.'},
+    {id:'PS-S1', name:'Passage General Socket', stage:'2', zone:'Store/Passage', type:'socket', ckt:'C07 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:19.0, z:14.9, y:1.5, affl:'1\'6" AFFL', note:'Keep clear of manhole (X=21–23, Z=11–13).'},
+    {id:'PS-P1', name:'Old-Tank Garden Pump Box (0.5 HP via V7)', stage:'2', zone:'Store/Passage', type:'motor', ckt:'C16 (MDB)', cable:'2.5 mm² Cu', prot:'16A Type-C RCBO (verify nameplate)', x:24.9, z:12.5, y:4.5, affl:'4\'6" AFFL', note:'IP55 isolator beside pump pad (23.4–24.6, 12–13) for locked 0.5 HP Old-Tank Garden Pump via V7 (Apr–Jun drip backup); confirm nameplate before final breaker.'},
+    {id:'PS-CCTV1', name:'Garden Door CCTV (Outside DP)', stage:'2', zone:'Store/Passage', type:'cctv', ckt:'C07 (ELDB)', cable:'Cat6 + 12V', prot:'ELDB', x:25.8, z:13.5, y:6.5, affl:'9\'0" above ground', note:'Sheltered under covered-path canopy.'},
+
+    // Stage 3: Pour 2 Bedroom Roof (+11'0")
+    {id:'BR-L1', name:'Bedroom Ceiling Light 1', stage:'3', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:16.0, z:22.5, y:10.58, affl:'10\'7" soffit', note:'Cast in Pour 2 (S5 slab); stay clear of 3×3 ft SUG-C2 corner meshes.'},
+    {id:'BR-L2', name:'Bedroom Ceiling Light 2', stage:'3', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:21.5, z:22.5, y:10.58, affl:'10\'7" soffit', note:'Cast in Pour 2 (S5 slab).'},
+    {id:'BR-F1', name:'Bedroom Ceiling Fan', stage:'3', zone:'Bedroom', type:'fan', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:18.75, z:22.5, y:10.58, affl:'10\'7" soffit', note:'Standard 12–15" downrod gives ~9\'3" blade height.'},
+
+    // Stage 4: +20' Upper Roof & Mezzanines
+    {id:'EN-L1', name:'Entrance 20ft High Light 1', stage:'4', zone:'Entrance', type:'light', ckt:'C01 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:4.0, z:4.0, y:19.58, affl:'19\'7" soffit', note:'Cast in +20\'0" roof; narrow-beam 12–15W LED.'},
+    {id:'EN-L2', name:'Entrance 20ft High Light 2', stage:'4', zone:'Entrance', type:'light', ckt:'C01 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:9.0, z:4.0, y:19.58, affl:'19\'7" soffit', note:'Cast in +20\'0" roof.'},
+    {id:'EN-F1', name:'Entrance 20ft Fan Provision', stage:'4', zone:'Entrance', type:'fan', ckt:'C01 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:6.0, z:6.0, y:19.58, affl:'19\'7" soffit', note:'Needs 7–8 ft structural GI drop rod anchored to +20\' slab hook.'},
+    {id:'IS-L1', name:'Internal Kitchen Stair Light', stage:'4', zone:'Kitchen', type:'light', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:0.2, z:20.5, y:12.0, affl:'On E0 wall', note:'2-way switched between KT-SW1 & landing switch.'},
+    {id:'IS-L2', name:'8\'0" Stair Landing Light', stage:'4', zone:'Kitchen', type:'light', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:1.6, z:28.0, y:19.58, affl:'11\'7" above landing', note:'Over +8\'0" landing & door to porch roof.'},
+    {id:'S4-L1', name:'S4 Gallery Light 1', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:4.0, z:13.3, y:19.58, affl:'11\'7" above S4', note:'S4 has open railing; light from +20\' soffit or E0/E12 wall sconce.'},
+    {id:'S4-L2', name:'S4 Gallery Light 2', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:9.0, z:13.3, y:19.58, affl:'11\'7" above S4', note:'S4 gallery illumination.'},
+    {id:'S4-S1', name:'S4 Gallery Socket', stage:'4', zone:'Lofts/Roofs', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:0.1, z:13.5, y:9.5, affl:'1\'6" above S4', note:'Mounted on E0 wall above B3; never chase B3 upstand.'},
+    {id:'MZ3-SW1', name:'S3 Loft Switchboard (8M)', stage:'4', zone:'Lofts/Roofs', type:'sw', ckt:'C06, C08', cable:'1.5 / 2.5 mm²', prot:'ELDB', x:24.9, z:7.5, y:12.0, affl:'4\'7" above S3 floor', note:'Independent from ground-floor switchboards!'},
+    {id:'MZ3-L1', name:'S3 Loft Light 1', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:16.0, z:7.5, y:19.58, affl:'12\'2" loft height', note:'Cast in +20\'0" roof.'},
+    {id:'MZ3-L2', name:'S3 Loft Light 2', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:21.5, z:7.5, y:19.58, affl:'12\'2" loft height', note:'Cast in +20\'0" roof.'},
+    {id:'MZ3-F1', name:'S3 Loft Ceiling Fan', stage:'4', zone:'Lofts/Roofs', type:'fan', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:18.5, z:7.5, y:19.58, affl:'12\'2" loft height', note:'Use 36–48" downrod so fan sits at ~8\'7" above S3 floor.'},
+    {id:'MZ3-S1', name:'S3 Loft Sockets + TV/Data', stage:'4', zone:'Lofts/Roofs', type:'socket', ckt:'C08 + Data', cable:'2.5 mm² + Cat6', prot:'16A ELDB', x:18.5, z:14.9, y:11.5, affl:'4\'0" above S3 floor', note:'Mounted on S15 masonry above S5 roof (+11\'). Additional sockets on E25 at Z=2.5 & 12.5.'},
+    {id:'MZ2-SW1', name:'S2 Kitchen Loft Switchboard', stage:'4', zone:'Lofts/Roofs', type:'sw', ckt:'C06, C08', cable:'1.5 / 2.5 mm²', prot:'ELDB', x:11.9, z:27.5, y:12.0, affl:'4\'7" above S2 floor', note:'Placed SOUTH of E12 shelf openings (Z=16–20.5 & 21.5–26)!'},
+    {id:'MZ2-L1', name:'S2 Loft Light 1', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:7.8, z:19.5, y:19.58, affl:'12\'2" loft height', note:'Cast in +20\'0" roof.'},
+    {id:'MZ2-L2', name:'S2 Loft Light 2', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C06 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:7.8, z:26.0, y:19.58, affl:'12\'2" loft height', note:'Cast in +20\'0" roof.'},
+    {id:'MZ2-S1', name:'S2 Loft Socket (South Wall)', stage:'4', zone:'Lofts/Roofs', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:7.8, z:29.9, y:9.0, affl:'1\'7" above S2 floor', note:'Clear of T1 upstand and E12 shelf openings.'},
+    {id:'RF-L1', name:'Porch-Roof Door Overhang Light', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C18 (MDB)', cable:'1.5 mm² Cu', prot:'16A 30mA RCBO', x:-2.5, z:28.0, y:19.58, affl:'11\'7" above porch roof', note:'Mounted under +20\'0" 4 ft U-overhang; zero cantilever floor chasing!'},
+    {id:'RF-L2', name:'Rear S2 Walkway Overhang Light', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C18 (MDB)', cable:'1.5 mm² Cu', prot:'16A 30mA RCBO', x:5.5, z:32.5, y:19.58, affl:'12\'2" above SX', note:'Lights SX cantilever walkway without cutting SX top steel.'},
+    {id:'RF-L3', name:'Outside Roof Stair Overhang Light', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C18 (MDB)', cable:'1.5 mm² Cu', prot:'16A 30mA RCBO', x:10.5, z:32.5, y:19.58, affl:'Above outside stair', note:'IP65 bulkhead under +20\' U-overhang.'},
+    {id:'RF-L4', name:'Bedroom Roof Landing (S5L) Light', stage:'4', zone:'Lofts/Roofs', type:'light', ckt:'C18 (MDB)', cable:'1.5 mm² Cu', prot:'16A 30mA RCBO', x:14.5, z:32.5, y:19.58, affl:'8\'7" above S5L', note:'Lights +11\'0" S5L landing & bedroom roof.'},
+    {id:'RF-S1', name:'Roof Maintenance Socket (IP66)', stage:'4', zone:'Lofts/Roofs', type:'socket', ckt:'C18 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:12.8, z:28.0, y:12.5, affl:'1\'6" above S5 roof', note:'Sheltered under +20\' E12 overhang.'},
+    {id:'SOLAR-1', name:'Future 2–3 kW Solar Conduit Drop', stage:'4', zone:'Store/Passage', type:'db', ckt:'Solar Reserve', cable:'Empty 32–40 mm PVC', prot:'32A AC + DC Isolator later', x:22.6, z:0.1, y:19.58, affl:'Roof to Store Inverter', note:'Dedicated empty 32–40 mm conduit from +20\' roof through S3b pre-cast sleeve down S0 wall to Store Inverter. Do NOT pull PVC AC wire in DC pipe!'},
+
+    // Stage 5: Boundary Meter, 1.5 HP Borewell & Garden
+    {id:'BND-MTR', name:'Boundary Wall Meter & 63A Isolator (IP65)', stage:'5', zone:'Garden/Boundary', type:'db', ckt:'CSPDCL Incomer', cable:'2C×16mm² Cu Armoured', prot:'63A DP + Type 2 SPD', x:27.5, z:8.85, y:2.5, affl:'5\'0" above ground', note:'On external boundary wall (site-verify exact gate/approach side); feeds MDB via 40 mm HDPE underground duct.'},
+    {id:'PW-BW1', name:'1.5 HP Borewell DOL Starter & Motor', stage:'5', zone:'Porch', type:'motor', ckt:'C15 (MDB)', cable:'4.0 mm² Cu', prot:'20A Type-C RCBO (30mA)', x:-14.0, z:1.5, y:-1.0, affl:'At borewell pad', note:'CONFIRMED 1.5 HP! Mount DOL starter dry on E0 wall (-0.75, 1.5) or sheltered IP65 post; dedicated earth wire.'},
+    {id:'GD-CP1', name:'Covered Path Canopy Light 1', stage:'5', zone:'Garden/Boundary', type:'light', ckt:'C17 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:30.25, z:10.9, y:4.4, affl:'6\'10" above path', note:'Exact lamp position from Garden 3D model.'},
+    {id:'GD-CP2', name:'Covered Path Canopy Light 2', stage:'5', zone:'Garden/Boundary', type:'light', ckt:'C17 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:35.25, z:10.9, y:4.4, affl:'6\'10" above path', note:'Exact lamp position from Garden 3D model.'},
+    {id:'GD-CP3', name:'Covered Path Pavilion Steps Light', stage:'5', zone:'Garden/Boundary', type:'light', ckt:'C17 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:38.0, z:15.5, y:4.4, affl:'6\'10" above path', note:'Illuminates turn to Layout 4 bathroom steps.'},
+    {id:'BP-SW1', name:'Bathroom Pavilion Control (IP55)', stage:'5', zone:'Garden/Boundary', type:'sw', ckt:'C17 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:39.4, z:15.5, y:1.5, affl:'4\'0" above ground', note:'Outside pavilion entrance; Fired Brick + Lime Plaster (locked) with sal-wood roof → route along timber wall plates & lime-plaster drops (no geyser).'},
+    {id:'BP-L1', name:'Pavilion Wash Basin + IP44 Socket', stage:'5', zone:'Garden/Boundary', type:'light', ckt:'C17 (MDB)', cable:'2.5 mm² Cu', prot:'30mA RCBO', x:42.0, z:12.0, y:4.5, affl:'5\'5" above plinth', note:'Vanity mirror light + IP44 socket >= 600 mm from shower.'},
+    {id:'BP-L2', name:'Pavilion WC Pod Light + Exhaust', stage:'5', zone:'Garden/Boundary', type:'light', ckt:'C17 (MDB)', cable:'2.5 mm² Cu', prot:'30mA RCBO', x:46.1, z:13.0, y:5.8, affl:'6\'9" above plinth', note:'Moisture-rated enclosed fitting + exhaust.'},
+    {id:'BP-L3', name:'Pavilion Curved Shower IP65 Light', stage:'5', zone:'Garden/Boundary', type:'light', ckt:'C17 (MDB)', cable:'2.5 mm² Cu', prot:'30mA RCBO', x:46.5, z:21.5, y:5.8, affl:'6\'9" above plinth', note:'IP65 damp-proof bulkhead; no geyser circuit.'},
+    {id:'GD-P1', name:'Round Tank Sump Pump Isolator (IP66)', stage:'5', zone:'Garden/Boundary', type:'motor', ckt:'C19 (MDB)', cable:'2.5 mm² Cu', prot:'16A Type-C RCBO', x:33.0, z:31.9, y:-1.2, affl:'At sump pump', note:'Routed along house east edge (X=26.5) clear of beds & soak pit.'},
+    {id:'GD-MS1', name:'Mushroom Shed IP65 Lights & Socket', stage:'5', zone:'Garden/Boundary', type:'socket', ckt:'C19 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:39.25, z:36.5, y:1.5, affl:'3\'6" above tank slab', note:'ADDED FROM 3D MODEL: 7×8 ft shed on tank slab; high-humidity IP65 lights + IP55 mist/fan twin socket.'},
+    {id:'GD-L1', name:'Garden Perimeter Bollard Lights', stage:'5', zone:'Garden/Boundary', type:'light', ckt:'C17 (MDB)', cable:'2.5 mm² Armoured', prot:'16A 30mA RCBO', x:54.5, z:26.0, y:-1.0, affl:'1\'6" above ground', note:'4 garden lights in armoured/HDPE trench clear of septic & soak pit.'}
+  ];
+
+  // ---------- Key Conduit Runs (for visual 3D understanding) ----------
+  const ROUTES = [
+    // Boundary trench to Store MDB (Stage 5) — short direct route around NE corner
+    {stage:'5', col:0x16a34a, pts:[[27.5,8.85,2.5],[27.5,8.85,-2.2],[26.2,8.85,-2.2],[26.2,-1.2,-2.2],[20.5,-1.2,-2.2],[20.5,0.15,-2.2],[20.5,0.15,5.0]]},
+    // Store MDB to 1.5 HP Borewell (Stage 5)
+    {stage:'5', col:0x16a34a, pts:[[20.5,0.15,5.0],[0.1,0.15,6.2],[-0.8,1.5,2.5],[-0.8,1.5,-2.2],[-13.5,1.5,-2.2],[-14.0,1.5,-1.0]]},
+    // Store MDB to Garden Covered Path, Pavilion, Sump, Mushroom Shed (Stage 5)
+    {stage:'5', col:0x16a34a, pts:[[20.5,0.15,5.0],[24.9,0.15,6.8],[25.9,10.9,4.4],[30.25,10.9,4.4],[35.25,10.9,4.4],[38.0,15.5,4.4],[39.5,15.5,1.5]]},
+    {stage:'5', col:0x16a34a, pts:[[25.9,10.9,-1.8],[26.5,31.9,-1.8],[33.0,31.9,-1.2],[36.0,36.5,1.5],[39.25,36.5,1.5]]},
+    // Stage 1 Porch S1a & S1b ceiling loops (avoiding B2 beam at Z=15!)
+    {stage:'1', col:0x2563eb, pts:[[-0.8,9.2,2.5],[-0.8,9.2,7.8],[-4.5,11,7.8],[-12,11,7.8],[-12,4,7.8],[-4.5,4,7.8],[-8.25,7.5,7.8]]},
+    {stage:'1', col:0x2563eb, pts:[[-0.8,9.2,2.5],[-0.8,19.0,7.8],[-4.5,19,7.8],[-12,19,7.8],[-12,26,7.8],[-4.5,26,7.8],[-8.25,22.5,7.8]]},
+    // Stage 1 Kitchen S2 & Store/Passage S3
+    {stage:'1', col:0x2563eb, pts:[[11.9,20.3,4.5],[11.9,20.3,7.2],[6.5,19,7.2],[9.5,24.5,7.2],[5.5,26.5,7.2]]},
+    {stage:'1', col:0x2563eb, pts:[[18.2,14.9,4.5],[18.2,14.9,7.2],[20.5,10.5,7.2],[23.0,12.5,7.2],[24.9,13.0,4.5]]},
+    // Stage 2 Store MDB to Bedroom AC sleeve at Y=+8'9" below B6
+    {stage:'2', col:0xd97706, pts:[[20.5,0.15,5.0],[24.9,0.15,6.2],[24.9,20.5,6.2],[24.9,20.5,8.8],[26.0,20.5,8.8]]},
+    // Stage 3 Bedroom S5 Pour 2
+    {stage:'3', col:0x0d9488, pts:[[12.8,20.3,4.5],[12.8,22.5,10.75],[16.0,22.5,10.75],[18.75,22.5,10.75],[21.5,22.5,10.75]]},
+    // Stage 4 +20' Solar riser down S0 into Store + U-overhang lights
+    {stage:'4', col:0x7c3aed, pts:[[22.6,0.15,4.5],[22.6,0.1,19.75],[4.0,4.0,19.75],[9.0,4.0,19.75],[6.0,6.0,19.75]]},
+    {stage:'4', col:0x7c3aed, pts:[[4.0,4.0,19.75],[-2.5,28.0,19.75],[5.5,32.5,19.75],[10.5,32.5,19.75],[14.5,32.5,19.75]]}
+  ];
+
+  // Build 3D Conduit Tubes
+  const conduitMeshes = [];
+  ROUTES.forEach(r => {
+    for(let i=0; i<r.pts.length-1; i++){
+      const a = new THREE.Vector3(r.pts[i][0], r.pts[i][2], r.pts[i][1]);
+      const b = new THREE.Vector3(r.pts[i+1][0], r.pts[i+1][2], r.pts[i+1][1]);
+      const d = new THREE.Vector3().subVectors(b,a), len = d.length();
+      if(len < 0.05) continue;
+      const geo = new THREE.CylinderGeometry(0.09, 0.09, len, 8);
+      const mat = new THREE.MeshBasicMaterial({color:r.col});
+      const m = new THREE.Mesh(geo, mat);
+      m.position.copy(a).add(b).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.normalize());
+      m.userData.stage = r.stage;
+      gConduits.add(m);
+      conduitMeshes.push(m);
+    }
+  });
+
+  // Build 3D Point Markers & Populate Dropdown
+  const pointMeshes = [];
+  const geoSphere = new THREE.SphereGeometry(0.42, 16, 12);
+  const geoBox    = new THREE.BoxGeometry(0.75, 0.75, 0.45);
+  const geoCyl    = new THREE.CylinderGeometry(0.48, 0.48, 0.25, 16);
+  const ptSelect  = $('#ptSelect');
+
+  POINTS.forEach(p => {
+    const st = STAGES[p.stage];
+    const geo = (p.type==='db'||p.type==='sw'||p.type==='ac') ? geoBox : (p.type==='fan' ? geoCyl : geoSphere);
+    const mat = new THREE.MeshStandardMaterial({color:st.hex, emissive:st.hex, emissiveIntensity:0.35, roughness:0.35});
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(p.x, p.y, p.z);
+    m.userData = {pt:p, stage:p.stage};
+    gPoints.add(m);
+    pointMeshes.push(m);
+
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = `${p.id} — ${p.name} (Stage ${p.stage})`;
+    ptSelect.appendChild(opt);
+  });
+
+  // Selection Halo
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.85, 20, 14),
+    new THREE.MeshBasicMaterial({color:0xfacc15, wireframe:true, transparent:true, opacity:0.9}));
+  halo.visible = false;
+  scene.add(halo);
+
+  // ---------- Room Labels ----------
+  function makeLabel(text, x, y, z, w){
+    const cv=document.createElement('canvas'); cv.width=512; cv.height=128;
+    const ctx=cv.getContext('2d');
+    ctx.fillStyle='rgba(20,20,24,.75)';
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(8,26,496,76,26) : ctx.rect(8,26,496,76); ctx.fill();
+    ctx.font='bold 46px sans-serif';
+    const tw=ctx.measureText(text).width, fs=Math.min(46, Math.floor(46*450/Math.max(tw,1)));
+    ctx.fillStyle='#fff'; ctx.font=`bold ${fs}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(text, 256, 64);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), transparent:true, depthTest:false}));
+    sp.position.set(x,y,z); sp.scale.set(w, w*0.25, 1);
+    gLabels.add(sp);
+  }
+  makeLabel('PORCH (-2\'0")', -8, 1.5, 15, 9);
+  makeLabel('ENTRANCE (+20\')', 6, 15, 5, 11);
+  makeLabel('KITCHEN (7\'0" ceil)', 7.5, 3.2, 23, 10);
+  makeLabel('BEDROOM (+11\')', 18.5, 4.2, 23, 9.5);
+  makeLabel('STORE', 21, 3.2, 4, 6.5);
+  makeLabel('PASSAGE', 21, 3.2, 11.5, 7);
+  makeLabel('S3 LOFT (+7\'5")', 18.5, 9.5, 7.5, 9);
+  makeLabel('S2 LOFT (+7\'5")', 7.8, 9.5, 22, 9);
+  makeLabel('S4 GALLERY (+8\')', 6, 9.6, 13.3, 9.5);
+  makeLabel('1.5HP BOREWELL', -14, 1.4, 1.5, 9);
+  makeLabel('MUSHROOM SHED', 39.2, 6.2, 36.5, 10);
+  makeLabel('BATH PAVILION', 44.7, 9.0, 17.5, 10);
+  makeLabel('COVERED PATH', 33, 5.2, 11, 8.5);
+  makeLabel('BOUNDARY METER', 27.5, 4.8, 8.85, 10);
+
+  // ---------- View Modes & Stage Filtering ----------
+  const wallMeshes=[], slabMeshes=[];
+  gWalls.traverse(n=>{ if(n.isMesh) wallMeshes.push(n); });
+  gSlabs.traverse(n=>{ if(n.isMesh) slabMeshes.push(n); });
+
+  function setView(mode){
+    const opq = mode==='solid' ? 1 : (mode==='cut' ? 0.35 : 0.12);
+    wallMeshes.forEach(n=>{ n.material.transparent=opq<1; n.material.opacity=opq; n.material.depthWrite=opq>0.6; n.material.needsUpdate=true; });
+    slabMeshes.forEach(n=>{
+      const sopq = mode==='solid' ? 1 : (mode==='cut' ? 0.55 : 0.22);
+      n.material.transparent=sopq<1; n.material.opacity=sopq; n.material.depthWrite=sopq>0.6; n.material.needsUpdate=true;
+    });
+    $$('[data-view]').forEach(b=>b.classList.toggle('on', b.dataset.view===mode));
+  }
+  setView('xray');
+
+  let curStage = 'all', selPt = null;
+  function renderCard(){
+    const c = $('#card');
+    if(selPt){
+      const st = STAGES[selPt.stage];
+      c.innerHTML = `<button type="button" class="x" aria-label="Close" id="closeCard">×</button>
+        <span class="badge" style="background:${st.col}">${st.name}</span>
+        <h3>${selPt.id} — ${selPt.name}</h3>
+        <table class="kv">
+          <tr><th>Where (X, Z, Y)</th><td><code>X=${selPt.x}, Z=${selPt.z}, Y=${selPt.y}'</code><br><small style="color:var(--muted)">(${selPt.affl})</small></td></tr>
+          <tr><th>Zone</th><td>${selPt.zone}</td></tr>
+          <tr><th>Circuit</th><td><b>${selPt.ckt}</b></td></tr>
+          <tr><th>Cable &amp; MCB</th><td>${selPt.cable} · ${selPt.prot}</td></tr>
+        </table>
+        <div class="warn"><b>Site &amp; Structural Rule:</b> ${selPt.note}</div>`;
+      $('#closeCard').onclick = () => { selPt = null; halo.visible = false; ptSelect.value = ''; renderCard(); };
+      return;
+    }
+    if(curStage !== 'all'){
+      const st = STAGES[curStage];
+      const count = POINTS.filter(p=>p.stage===curStage).length;
+      c.innerHTML = `<span class="badge" style="background:${st.col}">${count} points in this stage</span>
+        <h3>${st.name}</h3>
+        <ul>${st.checklist.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <p style="font-size:11.5px;color:var(--muted)">Click any glowing marker in 3D (or pick from the bottom dropdown) to inspect its exact X, Z, Y coordinates and circuit.</p>`;
+      return;
+    }
+    c.innerHTML = `<h3>How to Use This 3D Guide</h3>
+      <ul>
+        <li><b>Understand WHEN:</b> Click Stages <b>1 → 6</b> across the top to isolate what must go in <b>before concrete casting</b> vs. wall chasing vs. outdoor trenching.</li>
+        <li><b>Understand WHERE:</b> Tap any coloured marker in 3D (or use the bottom camera/point selector) for exact <code>X, Z, Y</code> feet coordinates.</li>
+        <li><b>Red Zones:</b> Structural beams (<code>B1–B6</code>), upstands (<code>B3/B4/T1</code>), <code>C1</code> joint, <code>3×3'</code> corner meshes, and <code>E12</code> shelf openings — <b>do not cut or chase</b>.</li>
+      </ul>
+      <div class="warn"><b>Confirmed Site Inputs:</b> 1.5 HP Borewell (near P3) · 1.5T Bedroom AC · 0.5 HP Old-Tank Garden Pump via V7 (confirm nameplate) · E17 Jali Screen (S0/S15 switchboards) · Fired Brick Bath Pavilion (No Geyser) · Boundary Wall Meter.</div>`;
+  }
+
+  function setStage(st){
+    curStage = st;
+    $$('[data-stage]').forEach(b=>b.classList.toggle('on', b.dataset.stage===st));
+    pointMeshes.forEach(m=>{
+      const match = st==='all' || m.userData.stage===st;
+      m.visible = match;
+    });
+    conduitMeshes.forEach(m=>{
+      const match = st==='all' || m.userData.stage===st;
+      m.visible = match;
+    });
+    if(selPt && st!=='all' && selPt.stage!==st){ selPt = null; halo.visible = false; }
+    renderCard();
+  }
+
+  function focusPoint(p){
+    selPt = p;
+    halo.position.set(p.x, p.y, p.z);
+    halo.visible = true;
+    target.set(p.x, Math.max(0, p.y*0.6), p.z);
+    rad = Math.min(rad, 28);
+    place();
+    renderCard();
+  }
+
+  // ---------- Event Wiring ----------
+  $$('[data-view]').forEach(b=>b.onclick = ()=>setView(b.dataset.view));
+  $$('[data-stage]').forEach(b=>b.onclick = ()=>setStage(b.dataset.stage));
+  $('#tConduits').onclick = function(){ const on=this.classList.toggle('on'); gConduits.visible=on; };
+  $('#tNogo').onclick = function(){ const on=this.classList.toggle('on'); gNogo.visible=on; };
+  $('#tLab').onclick = function(){ const on=this.classList.toggle('on'); gLabels.visible=on; };
+  $('#tLeg').onclick = function(){ const l=$('#legend'); l.classList.toggle('show'); this.classList.toggle('on', l.classList.contains('show')); };
+
+  ptSelect.onchange = function(){
+    const p = POINTS.find(x=>x.id===this.value);
+    if(p){ if(curStage!=='all' && curStage!==p.stage) setStage('all'); focusPoint(p); }
+  };
+
+  const CAMS = {
+    overview: [[6, 5, 15], 76, 2.7, 1.04],
+    porch:    [[-8, 3, 15], 44, 3.05, 1.15],
+    entrance: [[6, 6, 6],   32, 1.8, 1.1],
+    kitchen:  [[6, 4, 22],  28, 2.3, 1.05],
+    bedroom:  [[18, 4, 22], 28, 0.7, 1.05],
+    store:    [[21, 3, 8],  26, 0.6, 0.98],
+    roof:     [[6, 12, 20], 46, 2.4, 0.85],
+    garden:   [[38, 2, 22], 46, 0.85, 0.95]
+  };
+  $$('[data-cam]').forEach(b=>b.onclick = ()=>{
+    const [tg, r, th, ph] = CAMS[b.dataset.cam];
+    target.set(...tg); rad=r; theta=th; phi=ph; place();
+    $$('[data-cam]').forEach(x=>x.classList.toggle('on', x===b));
+  });
+
+  // ---------- Orbit, Pan, Zoom & Raycast Click ----------
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  let dragging=false, panning=false, moved=0, px=0, py=0, pinch=0;
+  canvas.addEventListener('contextmenu', e=>e.preventDefault());
+  canvas.addEventListener('mousedown', e=>{
+    dragging=true; panning = e.button===2 || e.shiftKey; moved=0; px=e.clientX; py=e.clientY;
+  });
+  window.addEventListener('mousemove', e=>{
+    if(!dragging) return;
+    const dx=e.clientX-px, dy=e.clientY-py;
+    moved += Math.hypot(dx,dy);
+    if(panning){
+      const panScale = rad*0.0014;
+      const right = new THREE.Vector3(-Math.sin(theta), 0, Math.cos(theta));
+      target.addScaledVector(right, -dx*panScale);
+      target.y += dy*panScale;
+    } else {
+      theta += dx*0.008;
+      phi = Math.max(0.14, Math.min(1.52, phi - dy*0.006));
+    }
+    px=e.clientX; py=e.clientY; place();
+  });
+  window.addEventListener('mouseup', e=>{
+    if(dragging && moved < 5 && !panning){
+      const rect = canvas.getBoundingClientRect();
+      ptr.x = ((e.clientX - rect.left)/rect.width)*2 - 1;
+      ptr.y = -((e.clientY - rect.top)/rect.height)*2 + 1;
+      ray.setFromCamera(ptr, camera);
+      const hits = ray.intersectObjects(pointMeshes.filter(m=>m.visible), false);
+      if(hits.length){
+        const p = hits[0].object.userData.pt;
+        ptSelect.value = p.id;
+        focusPoint(p);
+      }
+    }
+    dragging=false; panning=false;
+  });
+  canvas.addEventListener('wheel', e=>{ e.preventDefault(); rad=Math.max(12, Math.min(220, rad+e.deltaY*0.08)); place(); }, {passive:false});
+  canvas.addEventListener('touchstart', e=>{
+    if(e.touches.length===1){ dragging=true; moved=0; px=e.touches[0].clientX; py=e.touches[0].clientY; }
+    else if(e.touches.length===2){ dragging=false; pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); }
+  }, {passive:true});
+  canvas.addEventListener('touchmove', e=>{
+    e.preventDefault();
+    if(e.touches.length===1 && dragging){
+      const dx=e.touches[0].clientX-px, dy=e.touches[0].clientY-py;
+      moved += Math.hypot(dx,dy);
+      theta += dx*0.008; phi = Math.max(0.14, Math.min(1.52, phi - dy*0.006));
+      px=e.touches[0].clientX; py=e.touches[0].clientY; place();
+    } else if(e.touches.length===2){
+      const dd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+      rad = Math.max(12, Math.min(220, rad*(pinch/dd))); pinch=dd; place();
+    }
+  }, {passive:false});
+  canvas.addEventListener('touchend', ()=>dragging=false);
+
+  function resize(){
+    const app=$('#app'), w=app.clientWidth||innerWidth, h=app.clientHeight||innerHeight;
+    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); place();
+  }
+  addEventListener('resize', resize);
+  if(window.ResizeObserver) new ResizeObserver(resize).observe($('#app'));
+  resize();
+  renderCard();
+  (function loop(){ requestAnimationFrame(loop); renderer.render(scene,camera); })();
+})();
+</script>
+</body>
+</html>

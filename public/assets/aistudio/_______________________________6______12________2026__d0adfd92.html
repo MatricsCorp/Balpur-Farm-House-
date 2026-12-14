@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>बालपुर घर — बीम जोड़ और सीढ़ी विवरण गाइड (6 शीट · कलर कोड सहित)</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: #d8d4cc;
+    font-family: "Nirmala UI", "Segoe UI", "Noto Sans Devanagari", sans-serif;
+    color: #1f1d1a; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet {
+    width: 297mm; height: 210mm; background: #fff; margin: 8px auto;
+    padding: 7.5mm 9.5mm 6.5mm; display: flex; flex-direction: column;
+    justify-content: space-between; page-break-after: always; break-after: page;
+    position: relative; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
+  .hdr {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.5px solid #262523; padding-bottom: 3px; margin-bottom: 4px;
+  }
+  .hdr h1 { margin: 0; font-size: 14pt; font-weight: 800; color: #161513; }
+  .hdr .meta { font-size: 8.3pt; color: #5b5751; font-weight: 600; }
+  .ftr {
+    border-top: 1px solid #d5cfc5; padding-top: 3px; margin-top: 4px;
+    font-size: 7.4pt; color: #635e57; display: flex; justify-content: space-between; align-items: center;
+  }
+  .body { flex: 1; display: flex; flex-direction: column; gap: 5px; min-height: 0; }
+  .row { display: flex; gap: 6px; flex: 1; min-height: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .card {
+    border: 1px solid #d5cfc5; border-radius: 6px; padding: 5.5px 7.5px; background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .card.amber { background: #fdf6e9; border-color: #e6c68a; }
+  .card.blue  { background: #eef6fc; border-color: #9ec5e6; }
+  .card.green { background: #eef7f1; border-color: #97ccb0; }
+  .card.red   { background: #fdf0ee; border-color: #e4a79e; }
+  .card.muted { background: #f6f4ef; }
+  h2 { margin: 0 0 3px; font-size: 9.5pt; font-weight: 700; color: #1f1d1a; }
+  h3 { margin: 0 0 3px; font-size: 8.8pt; font-weight: 700; color: #262523; }
+  .small { font-size: 7.4pt; line-height: 1.36; }
+  .med { font-size: 8pt; line-height: 1.38; }
+  .legend-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: #f4f1ea; border: 1px solid #d5cfc5; border-radius: 5px;
+    padding: 3.5px 8px; font-size: 7.6pt; font-weight: 600;
+  }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1.5px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .c8  { color: #2E86AB; } .bg8  { background: #2E86AB; }
+  .c10 { color: #2E7D5B; } .bg10 { background: #2E7D5B; }
+  .c12 { color: #D68910; } .bg12 { background: #D68910; }
+  .c16 { color: #C0392B; } .bg16 { background: #C0392B; }
+  .ccol{ color: #6f757b; } .bgcol{ background: #8A9096; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
+  th, td { border-bottom: 1px solid #e3ded5; padding: 2px 4px; text-align: left; vertical-align: middle; }
+  th { background: #f1ede5; font-weight: 700; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  ul.notes { margin: 2px 0; padding-left: 14px; font-size: 7.4pt; line-height: 1.38; }
+  ul.notes li { margin-bottom: 1.8px; }
+  svg { display: block; width: 100%; height: auto; }
+  .tag { display: inline-block; padding: 1px 5px; border-radius: 999px; font-size: 6.8pt; font-weight: 700; color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SHEET 1: MASTER COLOR KEY & JOINT/STAIR MAP ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <h1>बीम जोड़ और सीढ़ी विवरण गाइड — सरिया कलर कोड व नक्शा</h1>
+    <div class="meta">बालपुर घर (अपडेट: 12 दिसंबर 2026) &nbsp;|&nbsp; शीट 1 / 6</div>
+  </div>
+  <div class="body">
+    <div class="legend-bar">
+      <span><b>सरिया का रंग = व्यास (X-ray मॉडल के अनुसार):</b></span>
+      <span><span class="dot bg8"></span><b class="c8">8 mm (नीला)</b> — रिंग/टाई, आड़ी सरिया, नोज़िंग, RA-K, RA-L, S4-B</span>
+      <span><span class="dot bg10"></span><b class="c10">10 mm (हरा)</b> — 9×9 बैंड, S4-T/A, ST-1/2/5, RA-1/RA-S, SX-T/PX-T</span>
+      <span><span class="dot bg12"></span><b class="c12">12 mm (पीला)</b> — बीम ऊपरी सरिया, B1 नीचे, E0 B5 नीचे, B6</span>
+      <span><span class="dot bg16"></span><b class="c16">16 mm (लाल)</b> — B2/B3/B4/T1 नीचे, P2 पर B1 अतिरिक्त ऊपर</span>
+      <span><span class="dot bgcol"></span><b class="ccol">खंभे/कॉलम (ग्रे)</b> — पहले से खड़ी सरिया व टाई</span>
+    </div>
+
+    <div class="row">
+      <div class="card" style="flex:1.3;">
+        <h3>सभी बीम जोड़ (J1–J8) और दोनों सीढ़ियाँ — स्थान नक्शा</h3>
+        <svg viewBox="0 0 560 285">
+          <!-- Main layout outline -->
+          <rect x="45" y="22" width="165" height="205" fill="#faf4e6" stroke="#b3883b"/>
+          <rect x="45" y="227" width="165" height="28" fill="#faf4e6" stroke="#b3883b" stroke-dasharray="3,2"/>
+          <rect x="210" y="22" width="124" height="84" fill="#efecfc" stroke="#8f83d6"/>
+          <rect x="210" y="106" width="124" height="18" fill="#f5d5a7" stroke="#c0392b"/>
+          <rect x="210" y="124" width="36" height="76" fill="#e8e5de" stroke="#555"/>
+          <rect x="210" y="200" width="32" height="27" fill="#f5d5a7" stroke="#333"/>
+          <rect x="246" y="124" width="88" height="103" fill="#f6e7c9" stroke="#8f6b29"/>
+          <rect x="210" y="227" width="76" height="28" fill="#f6e7c9" stroke="#8f6b29" stroke-dasharray="3,2"/>
+          <rect x="286" y="227" width="48" height="28" fill="#eceae4" stroke="#555"/>
+          <rect x="334" y="22" width="140" height="102" fill="#f6e7c9" stroke="#8f6b29"/>
+          <rect x="334" y="124" width="140" height="103" fill="#e7f4f0" stroke="#2c6b5d"/>
+          <rect x="334" y="227" width="42" height="28" fill="#d5eee7" stroke="#2c6b5d" stroke-dasharray="3,2"/>
+
+          <!-- Beams -->
+          <line x1="45" y1="22" x2="45" y2="227" stroke="#3949ab" stroke-width="5"/>
+          <line x1="45" y1="22" x2="210" y2="22" stroke="#3949ab" stroke-width="5"/>
+          <line x1="45" y1="124" x2="210" y2="124" stroke="#3949ab" stroke-width="5"/>
+          <line x1="45" y1="227" x2="210" y2="227" stroke="#3949ab" stroke-width="5"/>
+          <line x1="210" y1="22" x2="210" y2="227" stroke="#8d6e63" stroke-width="5"/>
+          <line x1="210" y1="227" x2="246" y2="227" stroke="#8d6e63" stroke-width="5"/>
+          <line x1="210" y1="124" x2="334" y2="124" stroke="#c0392b" stroke-width="4.5"/>
+          <line x1="334" y1="22" x2="334" y2="124" stroke="#c0392b" stroke-width="4.5"/>
+          <line x1="246" y1="124" x2="246" y2="227" stroke="#c0392b" stroke-width="4.5"/>
+          <line x1="210" y1="22" x2="474" y2="22" stroke="#c49a6c" stroke-width="3.5"/>
+          <line x1="474" y1="22" x2="474" y2="124" stroke="#c49a6c" stroke-width="3.5"/>
+          <line x1="334" y1="124" x2="474" y2="124" stroke="#c49a6c" stroke-width="3.5"/>
+          <line x1="334" y1="124" x2="334" y2="227" stroke="#c49a6c" stroke-width="3.5"/>
+          <line x1="246" y1="227" x2="334" y2="227" stroke="#c49a6c" stroke-width="3.5"/>
+
+          <!-- Labels inside rooms -->
+          <text x="127" y="75" font-size="9.5" font-weight="700" text-anchor="middle">S1a (+8'0")</text>
+          <text x="127" y="176" font-size="9.5" font-weight="700" text-anchor="middle">S1b (+8'0")</text>
+          <text x="272" y="64" font-size="9" text-anchor="middle" fill="#4b3d8f">प्रवेश (खुला +20')</text>
+          <text x="272" y="116" font-size="7.6" font-weight="700" text-anchor="middle">S4 गैलरी (+8'0")</text>
+          <text x="228" y="160" font-size="7.5" font-weight="700" text-anchor="middle">रसोई सीढ़ी</text>
+          <text x="228" y="170" font-size="7" text-anchor="middle">(13 पायदान)</text>
+          <text x="226" y="216" font-size="7.2" font-weight="700" text-anchor="middle">8'0"</text>
+          <text x="290" y="176" font-size="9.5" font-weight="700" text-anchor="middle">S2 (+7'5")</text>
+          <text x="404" y="74" font-size="9.5" font-weight="700" text-anchor="middle">S3 (+7'5")</text>
+          <text x="404" y="176" font-size="9.5" font-weight="700" text-anchor="middle" fill="#134e44">S5 (+11'0" लॉट 2)</text>
+          <text x="248" y="244" font-size="7.2" font-weight="700" text-anchor="middle">S2 रास्ता +7'5"</text>
+          <text x="310" y="244" font-size="7" font-weight="700" text-anchor="middle">बाहर सीढ़ी</text>
+          <text x="355" y="244" font-size="7" font-weight="700" text-anchor="middle">11' लैंडिंग</text>
+
+          <!-- Joint Badges -->
+          <circle cx="45" cy="22" r="8" fill="#1f1d1a"/><text x="45" y="25" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">P3</text>
+          <circle cx="45" cy="124" r="8" fill="#1f1d1a"/><text x="45" y="127" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">P2</text>
+          <circle cx="45" cy="227" r="8" fill="#1f1d1a"/><text x="45" y="230" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">P1</text>
+          <circle cx="210" cy="124" r="8" fill="#8d6e63"/><text x="210" y="127" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">E0</text>
+          <circle cx="334" cy="124" r="9" fill="#c0392b"/><text x="334" y="127" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">C1</text>
+          <circle cx="246" cy="124" r="8" fill="#c0392b"/><text x="246" y="127" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">T1</text>
+          <circle cx="246" cy="227" r="8" fill="#8d6e63"/><text x="246" y="230" font-size="6.8" font-weight="700" fill="#fff" text-anchor="middle">S30</text>
+          <circle cx="286" cy="241" r="7.5" fill="#2E7D5B"/><text x="286" y="244" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">E7</text>
+          <text x="45" y="274" font-size="7.5" text-anchor="middle">E-16</text>
+          <text x="210" y="274" font-size="7.5" text-anchor="middle">E0</text>
+          <text x="246" y="274" font-size="7.5" text-anchor="middle">E3½</text>
+          <text x="286" y="274" font-size="7.5" text-anchor="middle">E7</text>
+          <text x="334" y="274" font-size="7.5" text-anchor="middle">E12</text>
+          <text x="474" y="274" font-size="7.5" text-anchor="middle">E25</text>
+        </svg>
+      </div>
+
+      <div style="flex:0.85; display:flex; flex-direction:column; gap:5px;">
+        <div class="card muted">
+          <h3>इस गाइड में 6 शीट</h3>
+          <table>
+            <tr><td><b>शीट 1</b></td><td>कलर कोड, सभी जोड़ों का नक्शा व मुख्य नियम</td></tr>
+            <tr><td><b>शीट 2</b></td><td>बरामदा जोड़: <b>P2, P3, P1</b> और <b>B2 → E0</b> दीवार</td></tr>
+            <tr><td><b>शीट 3</b></td><td><b>कॉलम C1 (8 परत)</b>, <b>B5 9×9→9×16</b> व <b>B6</b> कोने</td></tr>
+            <tr><td><b>शीट 4</b></td><td><b>T1–B3 अपस्टैंड</b>, <b>S2-MC</b> ऊपर मोड़ व <b>S4</b> गैलरी</td></tr>
+            <tr><td><b>शीट 5</b></td><td><b>रसोई सीढ़ी (13 पायदान)</b>, 8'0" लैंडिंग व 7 <b>SX-T</b></td></tr>
+            <tr><td><b>शीट 6</b></td><td><b>बाहर छत सीढ़ी (E7–E16)</b>: <b>RA-S/K/1/L</b> क्रॉसिंग</td></tr>
+          </table>
+        </div>
+
+        <div class="card red" style="flex:1;">
+          <h3>हर जोड़ के 5 अनिवार्य नियम (IS 456 / 13920)</h3>
+          <ul class="notes">
+            <li><b>जोड़ में रिंग कभी न छोड़ें:</b> C1 और P1–P3 खंभों के जोड़ के अंदर <b>8 mm टाई @ 100 mm</b> पर जारी रखें।</li>
+            <li><b>लैप जोड़ से दूर:</b> कॉलम व जोड़ के अंदर या उससे <b>2d (~2½ फ़ीट)</b> के भीतर कभी लैप न करें; लैप लंबाई = <b>50d</b> (8→400, 10→500, 12→600, 16→800 mm)।</li>
+            <li><b>अंतिम सिरे पर एंकरेज:</b> बाहरी सपोर्ट पर ऊपर की सरिया पूरे बीम की गहराई तक नीचे मोड़ें (~48d); नीचे की सरिया <b>12d (6–8")</b> ऊपर मोड़ें।</li>
+            <li><b>रिंग हुक:</b> हर रिंग में <b>135° हुक (80 mm)</b>, हर अगली रिंग में कोना बदलते हुए।</li>
+            <li><b>सीढ़ी मोड़ पर क्रॉसिंग:</b> अंदरूनी कोने के साथ-साथ सरिया कभी न मोड़ें — दोनों परतों को सीधा <b>क्रॉस</b> करें, वरना कंक्रीट फट जाएगी।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr">
+    <span><span class="sw" style="background:#3949ab"></span>B1/B2 नीचे लटका (9×16) &nbsp; <span class="sw" style="background:#c0392b"></span>B3/B4/T1 अपस्टैंड (9×12) &nbsp; <span class="sw" style="background:#8d6e63"></span>B5 9×16 &nbsp; <span class="sw" style="background:#c49a6c"></span>B5 9×9</span>
+    <span>शीट 1 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== SHEET 2: PORCH JOINTS (P2, P3/P1, B2->E0) ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <h1>बरामदा बीम जोड़ — खंभा P2, कोने P3/P1 और B2 → E0 दीवार</h1>
+    <div class="meta">कवर 40 mm (1½") · B1 (9×16) व B2 (9×16) | शीट 2 / 6</div>
+  </div>
+  <div class="body">
+    <div class="grid2" style="flex:1.15;">
+      <div class="card">
+        <h3>A. बीच का खंभा P2 — B1 लगातार, B2 रुकता है</h3>
+        <svg viewBox="0 0 400 165">
+          <!-- Left: Plan; Right: Section -->
+          <rect x="18" y="15" width="44" height="135" fill="#e6e2da" stroke="#666"/>
+          <rect x="62" y="60" width="115" height="44" fill="#e6e2da" stroke="#666"/>
+          <rect x="16" y="55" width="48" height="54" fill="#d4cfc5" stroke="#1f1d1a" stroke-width="1.5"/>
+          <!-- B1 continuous vertical bars (12mm amber, 16mm red extra) -->
+          <line x1="25" y1="18" x2="25" y2="147" stroke="#D68910" stroke-width="2.6"/>
+          <line x1="40" y1="18" x2="40" y2="147" stroke="#D68910" stroke-width="2.6"/>
+          <line x1="55" y1="18" x2="55" y2="147" stroke="#D68910" stroke-width="2.6"/>
+          <line x1="33" y1="22" x2="33" y2="143" stroke="#C0392B" stroke-width="3.2" stroke-dasharray="6,2"/>
+          <line x1="48" y1="22" x2="48" y2="143" stroke="#C0392B" stroke-width="3.2" stroke-dasharray="6,2"/>
+          <!-- B2 stopping at P2 (4x16mm red) -->
+          <line x1="22" y1="68" x2="173" y2="68" stroke="#C0392B" stroke-width="3.2"/>
+          <line x1="22" y1="77" x2="173" y2="77" stroke="#C0392B" stroke-width="3.2"/>
+          <line x1="22" y1="87" x2="173" y2="87" stroke="#C0392B" stroke-width="3.2"/>
+          <line x1="22" y1="96" x2="173" y2="96" stroke="#C0392B" stroke-width="3.2"/>
+          <text x="40" y="11" font-size="8" font-weight="700" text-anchor="middle">प्लान: P2 (9×12")</text>
+          <text x="125" y="54" font-size="8" font-weight="700" fill="#C0392B">B2 (4×16 mm नीचे)</text>
+
+          <!-- Elevation / Layer Section at P2 -->
+          <rect x="208" y="34" width="38" height="118" fill="#d4cfc5" stroke="#666"/>
+          <rect x="208" y="26" width="176" height="48" fill="#e8e4dc" stroke="#666"/>
+          <!-- Pillar bars bent into beam -->
+          <polyline points="216,148 216,36 238,36" fill="none" stroke="#8A9096" stroke-width="2.4"/>
+          <polyline points="238,148 238,36 260,36" fill="none" stroke="#8A9096" stroke-width="2.4"/>
+          <!-- Pillar ties in joint -->
+          <line x1="213" y1="42" x2="241" y2="42" stroke="#2E86AB" stroke-width="1.6"/>
+          <line x1="213" y1="52" x2="241" y2="52" stroke="#2E86AB" stroke-width="1.6"/>
+          <line x1="213" y1="62" x2="241" y2="62" stroke="#2E86AB" stroke-width="1.6"/>
+          <!-- B1 top 2x12 (amber) + B1-3 3x16 (red) second top layer -->
+          <line x1="212" y1="31" x2="378" y2="31" stroke="#D68910" stroke-width="2.6"/>
+          <line x1="212" y1="38" x2="290" y2="38" stroke="#C0392B" stroke-width="3.2"/>
+          <!-- B2 bottom 4x16 (red) lowest, hooked up, B1 12mm (amber) on top -->
+          <polyline points="378,68 214,68 214,46" fill="none" stroke="#C0392B" stroke-width="3.2"/>
+          <line x1="212" y1="62" x2="378" y2="62" stroke="#D68910" stroke-width="2.5"/>
+          <text x="295" y="13" font-size="8" font-weight="700" text-anchor="middle">सेक्शन: परतें ऊपर से नीचे</text>
+          <text x="298" y="23" font-size="7.2" font-weight="700" fill="#D68910">B1 ऊपर 2×12 (सबसे ऊपर)</text>
+          <text x="298" y="47" font-size="7.2" font-weight="700" fill="#C0392B">B1-3 (3×16) 5' दोनों तरफ़</text>
+          <text x="298" y="59" font-size="7.2" font-weight="700" fill="#D68910">B1 नीचे 3×12 (B2 के ऊपर)</text>
+          <text x="255" y="86" font-size="7.2" font-weight="700" fill="#C0392B">B2 की 4×16 सबसे नीचे (सीधे खंभे तक)</text>
+        </svg>
+        <ul class="notes">
+          <li><b>दिशा जाँचें:</b> P2 खंभा <b>9×12"</b> है — B2 की 4×16 mm नीचे की सरिया 9" चेहरे से नहीं निकलेगी; 12" दिशा नापें।</li>
+          <li><b>4×16 mm के बीच जगह:</b> केवल ~23 mm जगह बचती है — जोड़ में <b>10–12 mm गिट्टी</b> और नीडल वाइब्रेटर इस्तेमाल करें।</li>
+          <li><b>खंभे की सरिया:</b> ऊपर आकर बीम की ऊपरी सरिया के ठीक नीचे मुड़ें; <b>टाई @ 100 mm</b> जोड़ में जारी रखें।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>B. कोने के खंभे P3 (S0) और P1 (S30) — B1 + B2</h3>
+        <svg viewBox="0 0 380 165">
+          <!-- Left: Plan corner L-bars; Right: End anchorage -->
+          <rect x="24" y="20" width="44" height="125" fill="#e6e2da" stroke="#666"/>
+          <rect x="24" y="101" width="150" height="44" fill="#e6e2da" stroke="#666"/>
+          <rect x="22" y="99" width="48" height="48" fill="#d4cfc5" stroke="#1f1d1a" stroke-width="1.5"/>
+          <!-- Outer L bars 50d -->
+          <polyline points="30,22 30,136 168,136" fill="none" stroke="#C0392B" stroke-width="3"/>
+          <polyline points="56,22 56,110 168,110" fill="none" stroke="#D68910" stroke-width="2.6"/>
+          <!-- B1-4 extra corner 2x12 -->
+          <polyline points="38,52 38,128 118,128" fill="none" stroke="#D68910" stroke-width="2.8" stroke-dasharray="5,2"/>
+          <text x="95" y="14" font-size="8" font-weight="700" text-anchor="middle">प्लान: कोने पर 50d L-मोड़</text>
+          <text x="115" y="94" font-size="7.3" font-weight="700" fill="#D68910">B1-4: 2×12 mm (1.22m) L</text>
+          <text x="115" y="156" font-size="7.3" font-weight="700" fill="#C0392B">बाहरी 16 mm L = 800 mm (50d)</text>
+
+          <!-- End Anchorage Elevation -->
+          <rect x="204" y="34" width="38" height="114" fill="#d4cfc5" stroke="#666"/>
+          <rect x="242" y="34" width="122" height="44" fill="#e8e4dc" stroke="#666"/>
+          <!-- Top bar turns down full depth -->
+          <polyline points="360,40 212,40 212,73" fill="none" stroke="#D68910" stroke-width="2.8"/>
+          <!-- Bottom bar turns up 12d -->
+          <polyline points="360,72 218,72 218,54" fill="none" stroke="#C0392B" stroke-width="3.2"/>
+          <!-- Rings @100 -->
+          <g stroke="#2E86AB" stroke-width="1.6">
+            <line x1="252" y1="37" x2="252" y2="75"/><line x1="264" y1="37" x2="264" y2="75"/>
+            <line x1="276" y1="37" x2="276" y2="75"/><line x1="288" y1="37" x2="288" y2="75"/>
+          </g>
+          <text x="285" y="14" font-size="8" font-weight="700" text-anchor="middle">अंतिम सिरे पर मोड़ (एंकरेज)</text>
+          <text x="304" y="28" font-size="7.2" font-weight="700" fill="#D68910" text-anchor="middle">ऊपरी सरिया पूरे बीम में नीचे मोड़ें (~48d)</text>
+          <text x="304" y="92" font-size="7.2" font-weight="700" fill="#C0392B" text-anchor="middle">निचली सरिया 12d (200 mm) ऊपर</text>
+          <text x="304" y="106" font-size="7" fill="#2E86AB" text-anchor="middle">सिरों पर रिंग @100 mm · कवर 40 mm</text>
+        </svg>
+        <ul class="notes">
+          <li><b>अंतिम सिरा नियम:</b> P3 और P1 पर ऊपरी 12 mm सरिया केवल 12d नहीं, <b>बीम की पूरी गहराई (16") तक नीचे</b> मोड़ें।</li>
+          <li><b>कोने की स्लैब जाली (SUG-C):</b> S1a (P3) और S1b (P1) के बाहरी कोनों पर ऊपर-नीचे <b>3×3' जाली (10 mm @150)</b> की सलाह है।</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>C. B2 (9×16") का बरामदे वाली दीवार E0 (B5 9×16") में जुड़ना (S0, S15, S30)</h3>
+      <div class="row" style="align-items:center;">
+        <svg viewBox="0 0 520 75" style="flex:1.4;">
+          <rect x="20" y="14" width="260" height="36" fill="#e8e4dc" stroke="#666"/>
+          <rect x="280" y="14" width="32" height="58" fill="#d4cfc5" stroke="#8d6e63" stroke-width="1.5"/>
+          <rect x="312" y="22" width="180" height="20" fill="#f3dcb2" stroke="#8f6b29"/>
+          <!-- B2 top + B2-3 extra top into E0 + S4/S3 -->
+          <polyline points="25,20 304,20 304,46" fill="none" stroke="#D68910" stroke-width="2.5"/>
+          <polyline points="175,26 300,26 300,46" fill="none" stroke="#D68910" stroke-width="2.2" stroke-dasharray="4,2"/>
+          <!-- B2 bottom 4x16 -->
+          <polyline points="25,44 306,44 306,25" fill="none" stroke="#C0392B" stroke-width="3"/>
+          <!-- B5 E0 bars cross-section dots -->
+          <circle cx="290" cy="20" r="2.6" fill="#2E7D5B"/><circle cx="302" cy="20" r="2.6" fill="#2E7D5B"/>
+          <circle cx="290" cy="44" r="2.8" fill="#D68910"/><circle cx="302" cy="44" r="2.8" fill="#D68910"/>
+          <text x="140" y="10" font-size="7.8" font-weight="700" text-anchor="middle">B2 (9×16, 6'8"–8'0"): ऊपर 2-12 + 2-12 (B2-3) · नीचे 4-16</text>
+          <text x="405" y="14" font-size="7.8" font-weight="700" text-anchor="middle">E0 दीवार (B5 9×16"): ऊपर 2-10, नीचे 2-12</text>
+          <text x="405" y="56" font-size="7.3" text-anchor="middle">S15 पर B2 के पीछे B3 अपस्टैंड (7'–8') शुरू होता है</text>
+        </svg>
+        <div class="small" style="flex:0.85;">
+          • <b>S15 पर:</b> E0 कॉलम (0, 15) के अंदर B2 (पश्चिम से), B5 (N–S), और B3 (पूरब की ओर) मिलते हैं — B2 की 4×16 mm और B3 की 3×16 mm कॉलम के दूर वाले चेहरे तक जाकर मुड़ें; कॉलम की <b>टाई @100 mm</b> अंदर बनी रहे।<br>
+          • <b>E0/S30 व E0/S15 कॉलम:</b> सरिया बाँधने से पहले बिजली के तार अलग खंभे पर कर लें।
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr">
+    <span><span class="dot bg8"></span>8 mm · <span class="dot bg10"></span>10 mm · <span class="dot bg12"></span>12 mm · <span class="dot bg16"></span>16 mm · <span class="dot bgcol"></span>खंभा सरिया</span>
+    <span>शीट 2 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== SHEET 3: C1 (8 LAYERS), B5 BANDS, B6 ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <h1>कॉलम C1 (E12, S15 — 8 परतें), B5 बैंड जोड़ और B6 कोने</h1>
+    <div class="meta">अंदरूनी कवर 25 mm (1") · C1 में टाई @100 mm | शीट 3 / 6</div>
+  </div>
+  <div class="body">
+    <div class="row">
+      <div class="card red" style="flex:1.25;">
+        <h3>A. कॉलम C1 (E12, S15) — घर का सबसे भारी जोड़ (4 बीम एक साथ)</h3>
+        <svg viewBox="0 0 430 225">
+          <!-- Column C1 + level lines -->
+          <rect x="175" y="18" width="76" height="192" fill="#dcd8cf" stroke="#1f1d1a" stroke-width="1.5"/>
+          <!-- B3 left (7'0" to 8'0") and B4 right (7'0" to 8'0") and B5 (6'8" to 7'5") -->
+          <rect x="20" y="54" width="155" height="90" fill="#efeae0" stroke="#c0392b" stroke-width="1.3"/>
+          <rect x="251" y="54" width="155" height="90" fill="#efeae0" stroke="#c0392b" stroke-width="1.3"/>
+          <rect x="20" y="110" width="155" height="72" fill="#f3e9d6" stroke="#8f6b29" stroke-dasharray="3,2"/>
+          <rect x="251" y="110" width="155" height="72" fill="#f3e9d6" stroke="#8f6b29" stroke-dasharray="3,2"/>
+
+          <!-- Level ticks -->
+          <text x="15" y="58" font-size="8" font-weight="700" text-anchor="end">8'0"</text>
+          <text x="15" y="114" font-size="8" font-weight="700" text-anchor="end">7'5"</text>
+          <text x="15" y="146" font-size="8" font-weight="700" text-anchor="end">7'0"</text>
+          <text x="15" y="184" font-size="8" font-weight="700" text-anchor="end">6'8"</text>
+
+          <!-- Column bars continuing up to +20ft -->
+          <line x1="186" y1="8" x2="186" y2="208" stroke="#8A9096" stroke-width="3"/>
+          <line x1="240" y1="8" x2="240" y2="208" stroke="#8A9096" stroke-width="3"/>
+          <!-- Column ties inside joint @100mm -->
+          <g stroke="#2E86AB" stroke-width="1.6">
+            <line x1="184" y1="48" x2="242" y2="48"/><line x1="184" y1="68" x2="242" y2="68"/>
+            <line x1="184" y1="88" x2="242" y2="88"/><line x1="184" y1="108" x2="242" y2="108"/>
+            <line x1="184" y1="128" x2="242" y2="128"/><line x1="184" y1="148" x2="242" y2="148"/>
+            <line x1="184" y1="168" x2="242" y2="168"/>
+          </g>
+
+          <!-- 8 layers inside C1 -->
+          <!-- Top: B3 2x12 (highest) & B4 2x12 (just below) -->
+          <polyline points="22,62 242,62 242,138" fill="none" stroke="#D68910" stroke-width="3"/>
+          <polyline points="404,74 184,74 184,138" fill="none" stroke="#D68910" stroke-width="3"/>
+          <!-- Bottom: B3 3x16 (lowest at 7'0"+) & B4 2x16 (sits on B3) -->
+          <polyline points="22,135 244,135 244,82" fill="none" stroke="#C0392B" stroke-width="3.5"/>
+          <polyline points="404,122 182,122 182,78" fill="none" stroke="#C0392B" stroke-width="3.5"/>
+          <!-- B5 9x9 bands (10mm green) at 6'8"-7'5" -->
+          <line x1="22" y1="146" x2="240" y2="146" stroke="#2E7D5B" stroke-width="2.5"/>
+          <line x1="22" y1="173" x2="240" y2="173" stroke="#2E7D5B" stroke-width="2.5"/>
+          <line x1="186" y1="150" x2="404" y2="150" stroke="#2E7D5B" stroke-width="2.5"/>
+          <line x1="186" y1="176" x2="404" y2="176" stroke="#2E7D5B" stroke-width="2.5"/>
+
+          <!-- Callouts -->
+          <text x="213" y="10" font-size="7.8" font-weight="700" text-anchor="middle" fill="#555">कॉलम सरिया +20' तक सीधी ऊपर (+600 mm लैप)</text>
+          <text x="96" y="47" font-size="8" font-weight="700" text-anchor="middle" fill="#c0392b">B3 अपस्टैंड (S15)</text>
+          <text x="330" y="47" font-size="8" font-weight="700" text-anchor="middle" fill="#c0392b">B4 अपस्टैंड (E12)</text>
+          <text x="96" y="72" font-size="7.2" font-weight="700" fill="#D68910" text-anchor="middle">1. B3 ऊपर 2×12 (सबसे ऊपर)</text>
+          <text x="330" y="86" font-size="7.2" font-weight="700" fill="#D68910" text-anchor="middle">2. B4 ऊपर 2×12 (B3 के ठीक नीचे)</text>
+          <rect x="268" y="125" width="124" height="11" fill="#efeae0" opacity="0.9"/>
+          <text x="330" y="133" font-size="7.2" font-weight="700" fill="#C0392B" text-anchor="middle">3. B4 नीचे 2×16 (B3 के ऊपर)</text>
+          <text x="96" y="131" font-size="7.2" font-weight="700" fill="#C0392B" text-anchor="middle">4. B3 नीचे 3×16 (सबसे नीचे)</text>
+          <text x="96" y="164" font-size="7.2" font-weight="700" fill="#2E7D5B" text-anchor="middle">5–8. B5 9×9" बैंड (10 mm) नीचे</text>
+          <text x="213" y="219" font-size="7.4" font-weight="700" fill="#2E86AB" text-anchor="middle">जोड़ में टाई @100 mm अनिवार्य · इंजीनियर को ज़रूर दिखाएँ</text>
+        </svg>
+      </div>
+
+      <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+        <div class="card">
+          <h3>B. B5 बैंड जोड़: मचान 9×9" (10 mm) → E0 9×16" (12/10 mm)</h3>
+          <svg viewBox="0 0 340 105">
+            <rect x="20" y="6" width="38" height="72" fill="#dcd8cf" stroke="#8d6e63" stroke-width="1.5"/>
+            <rect x="58" y="26" width="265" height="40" fill="#f3e9d6" stroke="#c49a6c" stroke-width="1.2"/>
+            <!-- E0 vertical 9x16 bars (dots) -->
+            <circle cx="32" cy="14" r="2.8" fill="#2E7D5B"/><circle cx="46" cy="14" r="2.8" fill="#2E7D5B"/>
+            <circle cx="32" cy="70" r="3" fill="#D68910"/><circle cx="46" cy="70" r="3" fill="#D68910"/>
+            <!-- 9x9 top & bottom 10mm green turning L into E0 -->
+            <polyline points="318,32 30,32 30,12" fill="none" stroke="#2E7D5B" stroke-width="2.6"/>
+            <polyline points="318,60 34,60 34,74" fill="none" stroke="#2E7D5B" stroke-width="2.6"/>
+            <text x="190" y="20" font-size="7.6" font-weight="700" text-anchor="middle">S0 व S30 पर 9×9" बैंड की 10 mm सरिया E0 की 9×16" पट्टी में 50d L-मोड़</text>
+            <text x="170" y="94" font-size="7.3" text-anchor="middle">B5 लैप (10 mm 500, 12 mm 600) कॉलम से ≥ 2½' दूर और दरवाज़े (D1–D4) के ऊपर कभी नहीं।</text>
+          </svg>
+          <ul class="notes">
+            <li><b>कोनों व T-जंक्शन पर (E17, E25, S8):</b> 9×9" बैंड की सरिया कोने पर <b>50d (500 mm)</b> L बनाकर दूसरी दीवार के बैंड में अंदर ले जाएँ।</li>
+            <li><b>दरवाज़ों के ऊपर रिंग:</b> D1 (E0), D2 (E17), D3 (S8), D4 (E12) के ऊपर B5 रिंग <b>200 से 150 mm</b> पर पास लाएँ।</li>
+          </ul>
+        </div>
+
+        <div class="card" style="background:#f9eff2; border-color:#d8a3b8; flex:1;">
+          <h3>C. लॉट 2: बेडरूम छत B6 (9×12", 10'0"–11'0") के कोने</h3>
+          <ul class="notes">
+            <li><b>चारों दीवारें (58 फ़ीट):</b> नीचे <b>3×12 mm</b> (<span class="c12">पीला</span>), ऊपर <b>2×12 mm</b> (<span class="c12">पीला</span>), रिंग <b>8 mm @150 mm</b> (<span class="c8">नीला</span>, 114 नग), कवर 25 mm।</li>
+            <li><b>कोनों (E12/S15, E25/S15, E25/S30, E12/S30):</b> हर कोने पर बाहरी व भीतरी सरिया <b>50d (600 mm)</b> L-मोड़कर अगले स्पैन में ले जाएँ; C1 पर +20' की कॉलम सरिया के अंदर से निकालें।</li>
+            <li><b>E12 शेल्फ़ खुलों के ऊपर:</b> S16–S20½ व S21½–S26 पर कोई अलग लिंटल नहीं — B6 ही लिंटल है।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ftr">
+    <span>C1 में B3 अपनी ताक़त का ~71% और B4 ~52% उपयोग करता है — ढलाई से पहले इंजीनियर से C1 जोड़ की जाँच अनिवार्य है।</span>
+    <span>शीट 3 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== SHEET 4: T1-B3, S4 GALLERY, S2 HANGING ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <h1>T1–B3 अपस्टैंड जोड़, S2 हैंगिंग और S4 कैंटिलीवर गैलरी</h1>
+    <div class="meta">12 दिसंबर का T1 अपस्टैंड बदलाव शामिल | शीट 4 / 6</div>
+  </div>
+  <div class="body">
+    <div class="grid2" style="flex:1;">
+      <div class="card red">
+        <h3>A. T1 का B3 से जुड़ना (दोनों 9×12" अपस्टैंड, 7'0"–8'0")</h3>
+        <svg viewBox="0 0 360 175">
+          <!-- Left: Longitudinal along T1 into B3 & S30 -->
+          <rect x="20" y="25" width="38" height="65" fill="#dcd8cf" stroke="#c0392b" stroke-width="1.5"/>
+          <rect x="58" y="25" width="235" height="65" fill="#efeae0" stroke="#c0392b" stroke-width="1.3"/>
+          <rect x="293" y="25" width="40" height="125" fill="#d4cfc5" stroke="#8d6e63" stroke-width="1.5"/>
+          <rect x="58" y="65" width="235" height="25" fill="#f3dcb2" stroke="#8f6b29" opacity="0.65"/>
+          <!-- B3 cross-section bars inside left block -->
+          <circle cx="30" cy="34" r="2.8" fill="#D68910"/><circle cx="48" cy="34" r="2.8" fill="#D68910"/>
+          <circle cx="28" cy="82" r="3.2" fill="#C0392B"/><circle cx="39" cy="82" r="3.2" fill="#C0392B"/><circle cx="50" cy="82" r="3.2" fill="#C0392B"/>
+          <!-- T1-1 bottom 3x16 red rides JUST ABOVE B3 bottom and turns up -->
+          <polyline points="24,42 24,75 326,75 326,34" fill="none" stroke="#C0392B" stroke-width="3.2"/>
+          <!-- T1-2 top 2x12 amber turns down into B3 & S30 -->
+          <polyline points="26,80 26,32 322,32 322,82" fill="none" stroke="#D68910" stroke-width="2.6"/>
+          <!-- T1-3 extra top at S30 -->
+          <polyline points="235,38 318,38 318,78" fill="none" stroke="#D68910" stroke-width="2.4" stroke-dasharray="5,2"/>
+          <!-- 4 hanger rings in B3 + S30 -->
+          <g stroke="#2E86AB" stroke-width="1.8">
+            <rect x="16" y="28" width="46" height="58" fill="none"/>
+          </g>
+          <text x="39" y="16" font-size="8" font-weight="700" text-anchor="middle" fill="#c0392b">B3 (7'–8')</text>
+          <text x="175" y="16" font-size="8" font-weight="700" text-anchor="middle" fill="#c0392b">T1 अपस्टैंड (E3½ · S15–S30)</text>
+          <text x="313" y="16" font-size="8" font-weight="700" text-anchor="middle" fill="#8d6e63">S30</text>
+          <text x="175" y="110" font-size="7.5" font-weight="700" fill="#C0392B" text-anchor="middle">T1 की 3×16 mm B3 की निचली सरिया के ठीक ऊपर से जाकर मुड़ें</text>
+          <text x="175" y="123" font-size="7.5" font-weight="700" fill="#2E86AB" text-anchor="middle">B3 में T1 के दोनों ओर 2-2 अतिरिक्त बंद रिंग (4 हैंगर)</text>
+          <text x="175" y="136" font-size="7.4" text-anchor="middle">S30 पर T1 नीचे से बाहर तक आकर ऊपर मुड़े; ऊपर T1-3 (+2×12)</text>
+          <text x="175" y="150" font-size="7.3" fill="#9c2b20" text-anchor="middle">इंजीनियर से T1 की 12" गहराई की पुष्टि ज़रूर करवाएँ।</text>
+        </svg>
+        <ul class="notes">
+          <li><b>सपाट सीलिंग (7'0"):</b> T1 का तला और S2 का तला दोनों <b>7'0"</b> पर हैं; T1 की रिंग (7×10") ही S2 का भार ऊपर उठाती हैं।</li>
+          <li><b>S2-MC का मुड़ना (12 दिस.):</b> S2 की क्रैंक की हुई 10 mm (<span class="c10">हरी</span>) सरिया T1 (E3½) के अंदर नीचे न रुककर <b>ऊपर T1 के 8'0" सिरे तक मुड़ें</b> (जैसे B3 में)।</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>B. S4 गैलरी (2'7" कैंटिलीवर @ 8'0") — B3 से संतुलन</h3>
+        <svg viewBox="0 0 360 155">
+          <!-- Cross section N-S across B3 & S4 & S2 -->
+          <rect x="20" y="30" width="125" height="24" fill="#f5d5a7" stroke="#c0392b" stroke-width="1.2"/>
+          <rect x="145" y="30" width="38" height="62" fill="#dcd8cf" stroke="#c0392b" stroke-width="1.5"/>
+          <rect x="183" y="66" width="158" height="26" fill="#f3dcb2" stroke="#8f6b29"/>
+          <!-- B3 ring + corner bars -->
+          <rect x="150" y="35" width="28" height="52" fill="none" stroke="#2E86AB" stroke-width="1.8"/>
+          <circle cx="154" cy="39" r="2.6" fill="#D68910"/><circle cx="174" cy="39" r="2.6" fill="#D68910"/>
+          <circle cx="154" cy="83" r="3" fill="#C0392B"/><circle cx="164" cy="83" r="3" fill="#C0392B"/><circle cx="174" cy="83" r="3" fill="#C0392B"/>
+          <!-- S4-T 10mm green on TOP, hooked at open end, down S2 side of B3 -->
+          <polyline points="26,49 26,35 176,35 176,82" fill="none" stroke="#2E7D5B" stroke-width="3"/>
+          <!-- S4-A 10mm green from S2 top (4'7"), crosses B3, up gallery side -->
+          <polyline points="325,72 153,72 153,37" fill="none" stroke="#2E7D5B" stroke-width="2.6" stroke-dasharray="6,2"/>
+          <!-- S4-B 8mm blue nominal bottom -->
+          <line x1="26" y1="49" x2="165" y2="49" stroke="#2E86AB" stroke-width="2"/>
+          <!-- Chairs -->
+          <polyline points="60,48 64,37 72,37 76,48" fill="none" stroke="#2E86AB" stroke-width="1.5"/>
+          <polyline points="105,48 109,37 117,37 121,48" fill="none" stroke="#2E86AB" stroke-width="1.5"/>
+
+          <text x="82" y="20" font-size="8.5" font-weight="700" text-anchor="middle">S4 गैलरी (+8'0")</text>
+          <text x="164" y="20" font-size="8.5" font-weight="700" text-anchor="middle" fill="#c0392b">B3 (7'–8')</text>
+          <text x="265" y="55" font-size="8.5" font-weight="700" text-anchor="middle">S2 मचान (+7'5") · 7" क़दम</text>
+          <text x="82" y="70" font-size="7.4" font-weight="700" fill="#2E7D5B" text-anchor="middle">S4-T (25×10 mm) मुख्य ऊपर</text>
+          <text x="255" y="108" font-size="7.4" font-weight="700" fill="#2E7D5B" text-anchor="middle">S4-A (16×10 mm): S2 से 4'7" आकर B3 में लैप</text>
+          <text x="180" y="130" font-size="7.3" fill="#2E86AB" text-anchor="middle">आड़ी सरिया: S4-TD (7×8mm ऊपर), S4-B (19×8mm नीचे @200), S4-BD (5×8mm)</text>
+        </svg>
+        <ul class="notes">
+          <li><b>सीढ़ी के सामने (E0–E3½):</b> पीछे S2 नहीं है — इसलिए S4-T बस B3 में नीचे मुड़ती है।</li>
+          <li><b>चेयर व टेक:</b> S4-T के नीचे मज़बूत चेयर रखें; <b>28 दिन से पहले टेक न हटाएँ।</b></li>
+          <li><b>B3 में ऐंठन से बचाव:</b> S4-T और S4-A दोनों B3 की बंद रिंगों के अंदर लैप होती हैं, जिससे S4 का भार S2 सँभालता है।</li>
+          <li><b>रेलिंग:</b> खुले सिरे पर 3 फ़ीट रेलिंग के लिए प्लेट/सरिया ढलाई से पहले छोड़ें।</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ftr">
+    <span><span class="dot bg8"></span>8 mm · <span class="dot bg10"></span>10 mm · <span class="dot bg12"></span>12 mm · <span class="dot bg16"></span>16 mm · दोनों अपस्टैंड (B3, T1) पर ऊपरी सरिया हमेशा स्लैब के ऊपर तक जाती है।</span>
+    <span>शीट 4 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== SHEET 5: KITCHEN STAIR & RAISED S30 LANDING ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <h1>रसोई की सीढ़ी (13 पायदान) · 8'0" लैंडिंग · S30 पट्टी व 7 SX-T सरिया</h1>
+    <div class="meta">लॉट 1 (पहली ढलाई) · E0 से E3½, S15½ से S34 | शीट 5 / 6</div>
+  </div>
+  <div class="body">
+    <div class="card" style="flex:1.15;">
+      <h3>सीढ़ी व लैंडिंग का सेक्शन (उत्तर S15 से दक्षिण S34 तक — E0–E3½ के बीच)</h3>
+      <svg viewBox="0 0 760 195">
+        <!-- Floor 0 at y=165, 8'0" top at y=45 (scale 15 px/ft) -->
+        <line x1="25" y1="165" x2="735" y2="165" stroke="#888" stroke-width="1.5"/>
+        <text x="20" y="168" font-size="8" text-anchor="end">0'0"</text>
+        <text x="20" y="48" font-size="8" text-anchor="end">8'0"</text>
+        <text x="20" y="59" font-size="7.5" text-anchor="end">7'5"</text>
+        <!-- B3 at S15 (x=55..75) -->
+        <rect x="55" y="45" width="20" height="18" fill="#dcd8cf" stroke="#c0392b" stroke-width="1.3"/>
+        <text x="65" y="38" font-size="8" font-weight="700" fill="#c0392b" text-anchor="middle">B3</text>
+        <!-- Stair waist + 13 risers from S15.5 (x=85, y=165) to S26 (x=370, y=45) -->
+        <polygon points="85,165 370,45 370,55 102,165" fill="#e5e2da" stroke="#666"/>
+        <!-- Steps sketch -->
+        <polyline points="85,165 85,156 107,156 107,147 129,147 129,138 151,138 151,129 173,129 173,120 195,120 195,111 217,111 217,102 239,102 239,93 261,93 261,84 283,84 283,75 305,75 305,66 327,66 327,57 349,57 349,48 370,48 370,45" fill="none" stroke="#555" stroke-width="1.2"/>
+        <!-- Landing 8'0" (S26 to S29 5/8, x=370 to 468, y=45 to 53) -->
+        <rect x="370" y="45" width="98" height="9" fill="#f5d5a7" stroke="#333"/>
+        <!-- Raised S30 B5 band 9x16" (6'8" to 8'0", x=468 to 492, y=45 to 68) -->
+        <rect x="468" y="45" width="24" height="120" fill="#b0674c" stroke="#78422f"/>
+        <rect x="468" y="45" width="24" height="23" fill="#8d6e63" stroke="#1f1d1a" stroke-width="1.3"/>
+        <!-- Rear 4' walkway S2 extension at 7'5" (x=492 to 605, y=54 to 63) -->
+        <rect x="492" y="54" width="113" height="9" fill="#f3dcb2" stroke="#8f6b29"/>
+
+        <!-- REBAR COLOR CODED -->
+        <!-- ST-1 (10mm green) waist bottom straight through bend into landing TOP -->
+        <polyline points="72,162 96,162 370,48 476,48" fill="none" stroke="#2E7D5B" stroke-width="2.8"/>
+        <!-- Landing bottom & ST-2 crossing into waist TOP (10mm green) -->
+        <polyline points="476,52 365,52 290,83" fill="none" stroke="#2E7D5B" stroke-width="2.2" stroke-dasharray="5,2"/>
+        <!-- ST-2 foot top -->
+        <polyline points="55,159 102,159 175,128" fill="none" stroke="#2E7D5B" stroke-width="2.2" stroke-dasharray="5,2"/>
+        <!-- ST-3 (8mm blue) & ST-4 nosings (blue dots) -->
+        <g fill="#2E86AB">
+          <circle cx="88" cy="158" r="2.2"/><circle cx="132" cy="140" r="2.2"/><circle cx="176" cy="122" r="2.2"/>
+          <circle cx="220" cy="104" r="2.2"/><circle cx="264" cy="86" r="2.2"/><circle cx="308" cy="68" r="2.2"/><circle cx="352" cy="50" r="2.2"/>
+        </g>
+        <!-- S30 5 rings (8mm blue) & B5 10mm green top -->
+        <rect x="471" y="47" width="18" height="19" fill="none" stroke="#2E86AB" stroke-width="1.8"/>
+        <!-- CRITICAL: First 7 SX-T (10mm green) cranking UP inside S30 into 8'0" landing top! -->
+        <polyline points="598,61 598,56 488,56 474,47 380,47 380,52" fill="none" stroke="#2E7D5B" stroke-width="3"/>
+
+        <!-- Callouts -->
+        <text x="210" y="88" font-size="8" font-weight="700" fill="#2E7D5B" text-anchor="middle" transform="rotate(-22 210 88)">ST-1: 8×10 mm (@150) मोड़ पर सीधा ऊपर क्रॉस</text>
+        <text x="418" y="34" font-size="8" font-weight="700" text-anchor="middle">8'0" लैंडिंग (3'7" चौड़ा)</text>
+        <text x="480" y="20" font-size="7.8" font-weight="700" fill="#8d6e63" text-anchor="middle">S30: B5 9×16" (5 रिंग 7×14")</text>
+        <text x="560" y="42" font-size="8" font-weight="700" text-anchor="middle">S2 रास्ता (+7'5", 4' बाहर)</text>
+        <text x="615" y="77" font-size="7.5" font-weight="700" fill="#2E7D5B" text-anchor="middle">पहली 7 SX-T (E0–E3⅛): S30 में 45° ऊपर मुड़कर 8'0" लैंडिंग में!</text>
+        <text x="380" y="182" font-size="7.5" font-weight="700" fill="#C0392B" text-anchor="middle">अंदरूनी मोड़ (S26) पर दोनों परतें क्रॉस करें — कोने के साथ मोड़ने पर स्लैब नीचे से फट सकती है।</text>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>रसोई सीढ़ी व लैंडिंग — हर सरिया की गिनती (लॉट 1)</h3>
+        <table>
+          <thead><tr><th>मार्क</th><th>कहाँ और क्या</th><th class="num">व्यास</th><th class="num">नग</th><th class="num">कट मी</th></tr></thead>
+          <tbody>
+            <tr><td><b>ST-1</b></td><td>वेस्ट मुख्य @150 (13 राइज़र 7⅜", 12 ट्रेड 10½")</td><td class="num c10"><b>10</b></td><td class="num">8</td><td class="num">5.10</td></tr>
+            <tr><td><b>ST-2</b></td><td>पैर व लैंडिंग मोड़ पर क्रॉस ऊपरी सरिया</td><td class="num c10"><b>10</b></td><td class="num">16</td><td class="num">1.20</td></tr>
+            <tr><td><b>ST-3</b></td><td>वेस्ट आड़ी सरिया @200 (3'6" चौड़ाई)</td><td class="num c8"><b>8</b></td><td class="num">20</td><td class="num">1.20</td></tr>
+            <tr><td><b>ST-4</b></td><td>हर पायदान की नोक में (13 पायदान)</td><td class="num c8"><b>8</b></td><td class="num">13</td><td class="num">1.20</td></tr>
+            <tr><td><b>ST-5</b></td><td>8'0" लैंडिंग E–W मुख्य @150 (E0 से T1 तक)</td><td class="num c10"><b>10</b></td><td class="num">9</td><td class="num">1.31</td></tr>
+            <tr><td><b>ST-6</b></td><td>8'0" लैंडिंग N–S आड़ी @150</td><td class="num c8"><b>8</b></td><td class="num">8</td><td class="num">1.46</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card green">
+        <h3>बरामदे की छत का दरवाज़ा और 12 दिसंबर के ज़रूरी फ़ायदे</h3>
+        <ul class="notes">
+          <li><b>8'0" पर बराबर रास्ता:</b> लैंडिंग (8'0"), T1 का ऊपरी सिरा (8'0") और बरामदे की छत (8'0") अब एक बराबर हैं — दरवाज़े पर मुंडेर लाँघनी नहीं पड़ेगी।</li>
+          <li><b>E0 दरवाज़ा (S26¼–S29½):</b> 3'3" चौड़ा, 7' ऊँचा (+8'0" से +15'0"); बारिश का पानी रोकने को <b>3–4" की देहरी</b> रखें और बरामदे का ढलान दरवाज़े से दूर रखें।</li>
+          <li><b>S2 पर क़दम:</b> लैंडिंग से T1 पर चलकर मचान S2 (7'5") पर 7" नीचे उतरना है; T1 पर जाली की रेलिंग लगेगी।</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ftr">
+    <span><span class="dot bg8"></span>8 mm · <span class="dot bg10"></span>10 mm · <span class="dot bg12"></span>12 mm · <span class="dot bg16"></span>16 mm · S30 पट्टी के नीचे 5 रिंग (7×14") और E0–E3⅛ की 7 SX-T का क्रैंक ढलाई से पहले जाँचें।</span>
+    <span>शीट 5 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== SHEET 6: OUTSIDE ROOF STAIR & WALKWAY CROSSINGS ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <h1>पीछे का 4' रास्ता व बाहर छत की सीढ़ी (E7–E16 · 7'5" → 11'0")</h1>
+    <div class="meta">लॉट 1 (E7 स्टार्टर) → लॉट 2 (सीढ़ी व 11' लैंडिंग) | शीट 6 / 6</div>
+  </div>
+  <div class="body">
+    <div class="card" style="flex:1.25;">
+      <h3>पीछे की दीवार (S30) के बाहर का सेक्शन — पश्चिम (E −16) से पूरब (E16) तक</h3>
+      <svg viewBox="0 0 760 205">
+        <!-- Elevation y: 11'0"=32, 8'0"=80, 7'5"=90, ground=175 -->
+        <!-- Porch 4' extension (E-16 to E0, x=25..195, y=80..88) -->
+        <rect x="25" y="80" width="170" height="8" fill="#f5d5a7" stroke="#b3883b"/>
+        <!-- 7" step down at E0 (x=195) -->
+        <!-- S2 4' walkway (E0 to E7, x=195..315, y=90..98) -->
+        <rect x="195" y="90" width="120" height="8" fill="#f3dcb2" stroke="#8f6b29"/>
+        <!-- Outside roof stair waist E7 to E11 5/8 (x=315..410, rising y=98 to y=32) -->
+        <polygon points="315,98 410,40 410,32 315,90" fill="#e5e2da" stroke="#555"/>
+        <!-- Steps -->
+        <polyline points="315,90 331,90 331,80 347,80 347,70 363,70 363,60 379,60 379,50 395,50 395,40 410,40 410,32" fill="none" stroke="#444" stroke-width="1.3"/>
+        <!-- 11'0" Bedroom roof landing (E11 5/8 to E16, x=410..505, y=32..40) -->
+        <rect x="410" y="32" width="95" height="8" fill="#8fcbba" stroke="#2c6b5d"/>
+        <!-- Open air under stair note -->
+        <line x1="315" y1="98" x2="315" y2="112" stroke="#999" stroke-dasharray="3,3"/>
+        <line x1="410" y1="40" x2="410" y2="95" stroke="#999" stroke-dasharray="3,3"/>
+
+        <!-- REBAR COLOR CODED -->
+        <!-- Porch PX-T (10mm green) top, PX-B (8mm blue) bottom -->
+        <line x1="28" y1="82" x2="193" y2="82" stroke="#2E7D5B" stroke-width="2.5"/>
+        <line x1="28" y1="86" x2="193" y2="86" stroke="#2E86AB" stroke-width="1.6"/>
+        <!-- S2 walkway SX-T (10mm green) top -> bends DOWN as RA-S (10mm green) along soffit, sticks out 2' -->
+        <polyline points="197,92 313,92 348,70" fill="none" stroke="#2E7D5B" stroke-width="3"/>
+        <!-- RA-1 (10mm green, Pour 2) laps 20" (500mm) onto RA-S and runs straight into 11'0" landing TOP -->
+        <polyline points="325,84 410,34 500,34" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-dasharray="7,2"/>
+        <!-- Walkway bottom RA-K (8mm blue) bends UP along stair top -->
+        <polyline points="200,96 312,96 344,76" fill="none" stroke="#2E86AB" stroke-width="2.5"/>
+        <!-- S5L-B & RA-L (8mm blue) from landing bottom crossing DOWN into waist top -->
+        <polyline points="500,38 412,38 378,58" fill="none" stroke="#2E86AB" stroke-width="2.5"/>
+        <!-- Step nosings RA-3 (blue dots) -->
+        <g fill="#2E86AB">
+          <circle cx="328" cy="88" r="2.2"/><circle cx="344" cy="78" r="2.2"/><circle cx="360" cy="68" r="2.2"/>
+          <circle cx="376" cy="58" r="2.2"/><circle cx="392" cy="48" r="2.2"/>
+        </g>
+        <!-- Pour boundary highlight at E7 -->
+        <circle cx="315" cy="94" r="12" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="3,2"/>
+
+        <!-- Labels -->
+        <text x="110" y="72" font-size="8.5" font-weight="700" text-anchor="middle">बरामदा एक्सटेंशन +8'0" (PX-T)</text>
+        <text x="195" y="65" font-size="7.2" font-weight="700" text-anchor="middle" fill="#c0392b">E0: 7" क़दम नीचे</text>
+        <text x="255" y="78" font-size="8.5" font-weight="700" text-anchor="middle">S2 रास्ता +7'5" (E7 तक)</text>
+        <text x="458" y="23" font-size="8.5" font-weight="700" text-anchor="middle" fill="#134e44">S5 लैंडिंग +11'0"</text>
+        <text x="345" y="118" font-size="8" font-weight="700" fill="#C0392B" text-anchor="middle">E7 जोड़ (लॉट 1 → लॉट 2)</text>
+        <text x="365" y="132" font-size="7.4" fill="#2E7D5B" text-anchor="middle">• RA-S (10 mm): रास्ते के ऊपर से वेस्ट के तले (2' बाहर)</text>
+        <text x="365" y="144" font-size="7.4" fill="#2E86AB" text-anchor="middle">• RA-K (8 mm): रास्ते के नीचे से वेस्ट के ऊपर (लॉट 1 में)</text>
+        <text x="365" y="156" font-size="7.4" fill="#2E7D5B" text-anchor="middle">• लॉट 2: RA-1 (10 mm) RA-S पर 20" (500 mm) लैप करके ऊपर S5L तक</text>
+        <text x="365" y="170" font-size="7.4" fill="#555" text-anchor="middle">E7–E12 के नीचे खुली हवा है (कोई स्लैब नहीं) — रसोई की खिड़की को रोशनी व सीढ़ी की टेक सीधे ज़मीन से।</text>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>रास्ता व बाहर सीढ़ी — मार्क सूची (लॉट 1 व लॉट 2)</h3>
+        <table>
+          <thead><tr><th>मार्क</th><th>कहाँ व विवरण</th><th class="num">व्यास</th><th class="num">नग</th><th class="num">लॉट</th></tr></thead>
+          <tbody>
+            <tr><td><b>PX-T / SX-T</b></td><td>रास्ते की मुख्य ऊपरी सरिया @150 (4'6" अंदर)</td><td class="num c10"><b>10</b></td><td class="num">34+17</td><td class="num">1</td></tr>
+            <tr><td><b>RA-S</b></td><td>E7 स्टार्टर: रास्ते ऊपर से सीढ़ी तले (2' बाहर)</td><td class="num c10"><b>10</b></td><td class="num">7</td><td class="num"><b>1</b></td></tr>
+            <tr><td><b>RA-K</b></td><td>E7 स्टार्टर: रास्ते नीचे से सीढ़ी ऊपर</td><td class="num c8"><b>8</b></td><td class="num">7</td><td class="num"><b>1</b></td></tr>
+            <tr><td><b>RA-1</b></td><td>सीढ़ी वेस्ट मुख्य (RA-S पर 20" लैप) → S5L ऊपर</td><td class="num c10"><b>10</b></td><td class="num">7</td><td class="num">2</td></tr>
+            <tr><td><b>RA-L</b></td><td>ऊपरी मोड़ (E11⅝): S5L नीचे से वेस्ट ऊपर क्रॉस</td><td class="num c8"><b>8</b></td><td class="num">7</td><td class="num">2</td></tr>
+            <tr><td><b>RA-2 / RA-3</b></td><td>आड़ी @200 (9) + हर नोक में 1 नोज़िंग (5)</td><td class="num c8"><b>8</b></td><td class="num">9+5</td><td class="num">2</td></tr>
+            <tr><td><b>S5L-T / B</b></td><td>11' लैंडिंग मुख्य ऊपर @150 (4'6" S5 में) + नीचे @200</td><td class="num">10/8</td><td class="num">9+7</td><td class="num">2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card amber">
+        <h3>साइट पर ध्यान रखने वाली 4 मुख्य बातें</h3>
+        <ul class="notes">
+          <li><b>सीढ़ी हल्की बनाएँ:</b> बाहर सीढ़ी के दोनों सिरे कैंटिलीवर पर हैं — ईंट भरकर पायदान न बनाएँ, तख़्तों से खाली/ढलवाँ पायदान ढालें।</li>
+          <li><b>E7 स्टॉप-एंड:</b> लॉट 1 में RA-S और RA-K निकालने के लिए E7 के सिरे वाले तख़्ते में छेद करें या तख़्ता दो हिस्सों में लगाएँ।</li>
+          <li><b>टेक 28 दिन:</b> बरामदा रास्ता, S2 रास्ता और S5 लैंडिंग सभी कैंटिलीवर हैं — <b>28 दिन से पहले टेक न हटाएँ</b>; सीढ़ी की टेक ज़मीन से लगाएँ।</li>
+          <li><b>3 फ़ीट रेलिंग:</b> बरामदा छत के तीनों खुले किनारों (N, W, S), पीछे के पूरे रास्ते और बाहर की सीढ़ी पर रेलिंग के लिए प्लेट/सरिया पहले छोड़ें।</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ftr">
+    <span><span class="dot bg8"></span>8 mm · <span class="dot bg10"></span>10 mm · <span class="dot bg12"></span>12 mm · <span class="dot bg16"></span>16 mm · बाहर सीढ़ी का सरिया (~27 kg) पहले ऑर्डर में शामिल है।</span>
+    <span>शीट 6 / 6</span>
+  </div>
+</section>
+
+</body>
+</html>

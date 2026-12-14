@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3 Slab, Beams (B4 &amp; B5), Wall Heights &amp; Thicknesses — Balpur House</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#ffffff; --ink:#1f1d1a; --muted:#5f5a52; --line:#d8d2c6;
+    --c8:#2E86AB; --c10:#2E7D5B; --c12:#D68910; --c16:#C0392B; --hi:#ff6b00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Nirmala UI",system-ui,sans-serif;line-height:1.4}
+  .wrap{max-width:1420px;margin:0 auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:12px}
+  header{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  }
+  header h1{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-0.01em}
+  header .sub{font-size:0.84rem;color:var(--muted);margin-top:2px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+  .kpi .lbl{font-size:0.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .kpi .val{font-size:1.12rem;font-weight:800;margin:2px 0}
+  .kpi .det{font-size:0.78rem;color:var(--muted)}
+
+  .toolbar{
+    background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  }
+  .btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  button{
+    border:1px solid #c9c2b4;background:#faf8f3;color:var(--ink);border-radius:999px;
+    padding:5px 12px;font-size:0.78rem;font-weight:700;cursor:pointer;transition:.14s;
+  }
+  button:hover{background:#eee9df}
+  button.on{background:#262523;color:#fff;border-color:#262523}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:0.77rem;font-weight:700;align-items:center}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+  .b8{background:var(--c8)} .b10{background:var(--c10)} .b12{background:var(--c12)} .b16{background:var(--c16)}
+  .badge{display:inline-block;padding:1px 6px;border-radius:4px;color:#fff;font-weight:800;font-size:0.73rem}
+
+  .grid-main{display:grid;grid-template-columns:1.02fr 1.25fr;gap:12px}
+  @media(max-width:1080px){.grid-main{grid-template-columns:1fr}}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card h2{margin:0 0 6px;font-size:0.98rem;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .card .cap{font-size:0.76rem;color:var(--muted);margin-bottom:8px}
+  svg{display:block;width:100%;height:auto}
+
+  .inspector{
+    background:#fff9ef;border:1.5px solid #e6c07b;border-radius:8px;padding:9px 12px;
+    font-size:0.82rem;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  }
+  .inspector strong{color:#8a4b08}
+  .hit{cursor:pointer;transition:opacity .15s, filter .15s}
+  .hit:hover{filter:brightness(0.95)}
+  .dimmed{opacity:0.25}
+  .focused{stroke:#ff6b00 !important;stroke-width:3px !important}
+
+  .tables{display:grid;grid-template-columns:1.05fr 1.15fr;gap:12px}
+  @media(max-width:1080px){.tables{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:0.78rem}
+  th,td{border-bottom:1px solid #e7e2d7;padding:5px 7px;text-align:left;vertical-align:top}
+  th{background:#f2eee5;font-weight:800;color:#2c2a26}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.ctr,th.ctr{text-align:center;white-space:nowrap}
+  tr.sec td{background:#eae4d8;font-weight:800}
+  tr.hl{background:#fff3dc}
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none}
+    .wrap{padding:6px}
+    .card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>S3 Mezzanine Zone — Slab (S3a, S3b, S3c), Beams (B4 &amp; B5), Wall Heights &amp; Thicknesses</h1>
+      <div class="sub">North-East &amp; Store/Passage Mezzanine (Grid E12–E25, S0–S15 · 13'0" × 15'0") · All ground walls 9" (229 mm) thick, slab 5" (127 mm) thick</div>
+    </div>
+    <button onclick="window.print()" style="background:#262523;color:#fff;border-color:#262523">Print / Save PDF</button>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="lbl">S3 Slab Level &amp; Thickness</div>
+      <div class="val">+7'0" Soffit → +7'5" Top</div>
+      <div class="det"><b>5" (127 mm)</b> thick concrete · 20 mm cover top &amp; bottom</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">B5 Band on 5 Walls</div>
+      <div class="val">+6'8" → +7'5" (9" × 9")</div>
+      <div class="det">Sits on 9" brick walls · Bottom 4" projects below 7'0" soffit; top 5" flush with slab</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">B4 Upstand Beam (Open West E12)</div>
+      <div class="val">+7'0" → +8'0" (9" × 12")</div>
+      <div class="det">No wall below (spans 15' S0→C1) · Rises <b>7" above S3 top</b> as kerb</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">9" Masonry Walls Below &amp; Above</div>
+      <div class="val">0'0"–+6'8" Below · +7'5"–+20'0" Above</div>
+      <div class="det">E17 &amp; S8 stop at +7'5" · S0, E25 &amp; S15 rise to +20'0" (12'2" room headroom)</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="btns">
+      <button id="tRebar" class="on">Show Rebar (X-Ray Colors)</button>
+      <button id="tUpper" class="on">Show Upper Walls (+7'5" to +20'0")</button>
+      <button id="tDims" class="on">Show Height Rulers &amp; Dimensions</button>
+      <span style="width:1px;height:18px;background:#d8d2c6;margin:0 4px"></span>
+      <button data-sel="all" class="on">All</button>
+      <button data-sel="S3a">S3a Slab</button>
+      <button data-sel="S3b">S3b Slab</button>
+      <button data-sel="S3c">S3c Slab</button>
+      <button data-sel="B4">B4 Upstand</button>
+      <button data-sel="B5">B5 Band</button>
+      <button data-sel="walls">Walls &amp; Openings</button>
+    </div>
+    <div class="legend">
+      <span><span class="dot b8"></span>8 mm (Cross / Rings)</span>
+      <span><span class="dot b10"></span>10 mm (Slab Main / B5)</span>
+      <span><span class="dot b12"></span>12 mm (B4 Top / B6 / Col)</span>
+      <span><span class="dot b16"></span>16 mm (B4 Bottom)</span>
+    </div>
+  </div>
+
+  <div id="insp" class="inspector">
+    <div><strong id="inspTitle">All S3 Elements Selected:</strong> <span id="inspBody">Click any slab panel (S3a, S3b, S3c), beam (B4, B5), or wall in the drawings or buttons above to highlight its exact height, thickness, and rebar details across all views.</span></div>
+  </div>
+
+  <div class="grid-main">
+    <!-- Left Column: Plan View of S3 Zone -->
+    <div class="card">
+      <h2>Plan View — S3 Slabs, Beams, Walls &amp; Rebar Directions <span style="font-size:0.75rem;color:var(--muted)">E12–E25, S0–S15</span></h2>
+      <div class="cap">9" (0.75') brick walls support B5 (9"×9") on 5 sides; open west edge at E12 has B4 upstand beam (9"×12", no wall below). Note S3c's 10 mm main span rotates N–S (7' short span).</div>
+      <svg viewBox="0 0 500 545">
+        <defs>
+          <marker id="arrG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L8,5 L0,9 z" fill="#2E7D5B"/></marker>
+        </defs>
+        <!-- Context labels outside -->
+        <text x="275" y="15" font-size="11" font-weight="700" fill="#555" text-anchor="middle">↑ NORTH (S0 Outer Wall — rises 0'0" to +20'0")</text>
+        <text x="18" y="265" font-size="10.5" font-weight="700" fill="#3f5482" text-anchor="middle" transform="rotate(-90 18,265)">← WEST: Open Entrance Hall (+20'0" Ceiling)</text>
+        <text x="486" y="265" font-size="10.5" font-weight="700" fill="#555" text-anchor="middle" transform="rotate(90 486,265)">EAST (E25 Garden Side — 9" wall 0'0" to +20'0") →</text>
+
+        <!-- Entrance sky context -->
+        <rect x="34" y="42" width="66" height="402" fill="#eef3fc" stroke="#b9c8e8" stroke-dasharray="4,3"/>
+        <text x="67" y="232" font-size="10" font-weight="700" fill="#3f5482" text-anchor="middle">Entrance</text>
+        <text x="67" y="246" font-size="9.5" fill="#3f5482" text-anchor="middle">Open to</text>
+        <text x="67" y="259" font-size="9.5" fill="#3f5482" text-anchor="middle">+20'0"</text>
+
+        <!-- S3 Slabs: S3a (100..226, 42..444), S3b (226..450, 42..256), S3c (226..450, 256..444) -->
+        <g class="hit" data-el="S3a">
+          <rect x="108" y="54" width="118" height="390" fill="#f8e8c8" stroke="#8c7a5b" stroke-width="1"/>
+        </g>
+        <g class="hit" data-el="S3b">
+          <rect x="226" y="54" width="212" height="202" fill="#f8e8c8" stroke="#8c7a5b" stroke-width="1"/>
+        </g>
+        <g class="hit" data-el="S3c">
+          <rect x="226" y="256" width="212" height="188" fill="#f8e8c8" stroke="#8c7a5b" stroke-width="1"/>
+        </g>
+
+        <!-- Rebar overlay on Plan -->
+        <g class="layer-rebar">
+          <!-- S3a E-W 10mm main + N-S 8mm cross -->
+          <g stroke="#2E7D5B" stroke-width="2">
+            <line x1="104" y1="88" x2="262" y2="88"/><line x1="104" y1="120" x2="262" y2="120" stroke-dasharray="5,3"/>
+            <line x1="104" y1="168" x2="262" y2="168"/><line x1="104" y1="330" x2="262" y2="330" stroke-dasharray="5,3"/>
+            <line x1="104" y1="378" x2="262" y2="378"/><line x1="104" y1="414" x2="262" y2="414" stroke-dasharray="5,3"/>
+          </g>
+          <g stroke="#2E86AB" stroke-width="1.6">
+            <line x1="138" y1="48" x2="138" y2="448"/><line x1="192" y1="48" x2="192" y2="448" stroke-dasharray="4,2"/>
+          </g>
+          <!-- S3b E-W 10mm main crossing 2'5" into S3a + N-S 8mm cross crossing 2'5" into S3c -->
+          <g stroke="#2E7D5B" stroke-width="2">
+            <line x1="184" y1="74" x2="442" y2="74"/><line x1="184" y1="104" x2="442" y2="104" stroke-dasharray="5,3"/>
+            <line x1="184" y1="214" x2="442" y2="214"/><line x1="184" y1="236" x2="442" y2="236" stroke-dasharray="5,3"/>
+          </g>
+          <g stroke="#2E86AB" stroke-width="1.6">
+            <line x1="274" y1="48" x2="274" y2="306"/><line x1="398" y1="48" x2="398" y2="306" stroke-dasharray="4,2"/>
+          </g>
+          <!-- S3c ROTATED N-S 10mm main (crossing 2'1" into S3b) + E-W 8mm cross (crossing 2'5" into S3a) -->
+          <g stroke="#2E7D5B" stroke-width="2.1">
+            <line x1="254" y1="216" x2="254" y2="448"/><line x1="292" y1="216" x2="292" y2="448" stroke-dasharray="5,3"/>
+            <line x1="376" y1="216" x2="376" y2="448"/><line x1="414" y1="216" x2="414" y2="448" stroke-dasharray="5,3"/>
+          </g>
+          <g stroke="#2E86AB" stroke-width="1.6">
+            <line x1="184" y1="292" x2="442" y2="292"/><line x1="184" y1="416" x2="442" y2="416" stroke-dasharray="4,2"/>
+          </g>
+        </g>
+
+        <!-- 9" Walls + B5 Band (9"x9") around S0, E25, S15, E17, S8 -->
+        <g class="hit" data-el="B5">
+          <!-- S0 north wall + B5 -->
+          <rect x="98" y="34" width="356" height="20" fill="#a87c4f" stroke="#5c4226" stroke-width="1.2"/>
+          <!-- E25 east wall + B5 -->
+          <rect x="434" y="34" width="20" height="424" fill="#a87c4f" stroke="#5c4226" stroke-width="1.2"/>
+          <!-- S15 south wall + B5 -->
+          <rect x="114" y="438" width="340" height="20" fill="#a87c4f" stroke="#5c4226" stroke-width="1.2"/>
+          <!-- E17 partition wall + B5 (stops at +7'5") -->
+          <rect x="218" y="54" width="16" height="384" fill="#b88b5c" stroke="#5c4226" stroke-width="1.2"/>
+          <!-- S8 partition wall + B5 (stops at +7'5") -->
+          <rect x="234" y="248" width="200" height="16" fill="#b88b5c" stroke="#5c4226" stroke-width="1.2"/>
+        </g>
+
+        <!-- Doors & Windows (openings in walls below B5, 0'0" to 6'8") -->
+        <g class="hit" data-el="walls">
+          <!-- D2 in E17 (S1-S4) -->
+          <rect x="216" y="76" width="20" height="72" fill="#e8603c" stroke="#8a2c12" stroke-width="1.2"/>
+          <text x="226" y="115" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(-90 226,115)">D2 (3'×6'8")</text>
+          <!-- Passage door in E17 (S9.5-S12.5) -->
+          <rect x="216" y="294" width="20" height="72" fill="#e8603c" stroke="#8a2c12" stroke-width="1.2"/>
+          <text x="226" y="332" font-size="8.2" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(-90 226,332)">Door (3'×6'8")</text>
+          <!-- D3 in S8 (E19-E22) -->
+          <rect x="282" y="246" width="76" height="20" fill="#e8603c" stroke="#8a2c12" stroke-width="1.2"/>
+          <text x="320" y="259" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">D3 (3'×6'8")</text>
+          <!-- WS Store window in E25 -->
+          <rect x="432" y="120" width="24" height="72" fill="#4aa3df" stroke="#1b5d8a" stroke-width="1.2"/>
+          <text x="444" y="158" font-size="8" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(90 444,158)">WS (3'6"–6'8")</text>
+          <!-- DP Passage garden door in E25 -->
+          <rect x="432" y="294" width="24" height="72" fill="#e8603c" stroke="#8a2c12" stroke-width="1.2"/>
+          <text x="444" y="332" font-size="8" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(90 444,332)">DP (3'×6'8")</text>
+        </g>
+
+        <!-- B4 Upstand Beam (E12, no wall below) -->
+        <g class="hit" data-el="B4">
+          <rect x="98" y="54" width="20" height="384" fill="#c0392b" stroke="#6b1a12" stroke-width="1.5"/>
+          <text x="108" y="246" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(-90 108,246)">B4 Upstand 9"×12" (+7'0"–+8'0" · No wall)</text>
+        </g>
+
+        <!-- Columns: C1 (E12,S15) + embedded colc -->
+        <g fill="#5b44c8" stroke="#221866" stroke-width="1.2">
+          <rect x="96" y="436" width="24" height="24"/>
+          <text x="108" y="451" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">C1</text>
+          <rect x="98" y="34" width="18" height="18"/><rect x="217" y="34" width="18" height="18"/><rect x="436" y="34" width="18" height="18"/>
+          <rect x="217" y="438" width="18" height="18"/><rect x="436" y="438" width="18" height="18"/>
+        </g>
+
+        <!-- Panel Callout Badges -->
+        <g class="hit" data-el="S3a">
+          <rect x="122" y="206" width="88" height="72" rx="6" fill="#fffaf0" fill-opacity="0.93" stroke="#b89d72"/>
+          <text x="166" y="224" font-size="12" font-weight="800" text-anchor="middle">S3a Slab</text>
+          <text x="166" y="239" font-size="9.5" text-anchor="middle">5'0" × 15'0"</text>
+          <text x="166" y="252" font-size="9" text-anchor="middle">7'0"→7'5" (5")</text>
+          <text x="166" y="266" font-size="9" font-weight="800" fill="#2E7D5B" text-anchor="middle">10 mm: E–W ↔</text>
+        </g>
+        <g class="hit" data-el="S3b">
+          <rect x="275" y="112" width="114" height="72" rx="6" fill="#fffaf0" fill-opacity="0.93" stroke="#b89d72"/>
+          <text x="332" y="130" font-size="12" font-weight="800" text-anchor="middle">S3b (Store)</text>
+          <text x="332" y="145" font-size="9.5" text-anchor="middle">8'0" × 8'0"</text>
+          <text x="332" y="158" font-size="9" text-anchor="middle">7'0"→7'5" (5")</text>
+          <text x="332" y="172" font-size="9" font-weight="800" fill="#2E7D5B" text-anchor="middle">10 mm: E–W ↔</text>
+        </g>
+        <g class="hit" data-el="S3c">
+          <rect x="273" y="314" width="118" height="74" rx="6" fill="#fffaf0" fill-opacity="0.93" stroke="#c0392b" stroke-width="1.3"/>
+          <text x="332" y="332" font-size="12" font-weight="800" text-anchor="middle">S3c (Passage)</text>
+          <text x="332" y="347" font-size="9.5" text-anchor="middle">8'0" × 7'0"</text>
+          <text x="332" y="360" font-size="9" text-anchor="middle">7'0"→7'5" (5")</text>
+          <text x="332" y="374" font-size="9.2" font-weight="800" fill="#C0392B" text-anchor="middle">10 mm: N–S ↕ (7'!)</text>
+        </g>
+
+        <!-- Span dimension lines -->
+        <g class="layer-dims" font-size="9.5" font-weight="700" fill="#262523">
+          <line x1="108" y1="472" x2="226" y2="472" stroke="#555"/><text x="167" y="485" text-anchor="middle">5'0" (E12–E17)</text>
+          <line x1="226" y1="472" x2="444" y2="472" stroke="#555"/><text x="335" y="485" text-anchor="middle">8'0" (E17–E25)</text>
+          <line x1="108" y1="496" x2="444" y2="496" stroke="#262523" stroke-width="1.3"/><text x="276" y="510" text-anchor="middle">Total E–W Span = 13'0" · Total N–S Span = 15'0" (S0–S8 = 8', S8–S15 = 7')</text>
+          <text x="276" y="528" font-size="8.4" fill="#6b4e31" text-anchor="middle">SOUTH: S15 Shared Wall (B5 9×9" @ 6'8"–7'5" + B6 9×12" @ 10'–11' + Bedroom S5 @ +11')</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Right Column: Two True-Scale Vertical Sections -->
+    <div class="stack">
+      <!-- Cut A-A: West to East -->
+      <div class="card">
+        <h2>Section A–A (West → East): B4 Upstand, S3a Slab, E17 Partition &amp; B5, S3b/c, E25 Outer Wall</h2>
+        <div class="cap">True vertical elevation from Floor (+0'0") to Roof (+20'0"). Notice how B5 (9"×9") projects 4" below S3's 7'0" ceiling soffit while B4 (9"×12") rises 7" above S3's 7'5" top.</div>
+        <svg viewBox="0 0 650 282">
+          <!-- Vertical Elevation Ruler (scale: y_floor_0 = 250, 20ft = 10px/ft => y(h) = 250 - h*11) -->
+          <!-- h=0 -> y=250; h=3.5 -> 211.5; h=6.67 -> 176.7; h=7.0 -> 173; h=7.417 -> 168.4; h=8.0 -> 162; h=19.58 -> 34.6; h=20.0 -> 30 -->
+          <!-- Plinth / Ground -->
+          <rect x="65" y="250" width="560" height="24" fill="#d8d2c6" stroke="#888"/>
+          <text x="345" y="266" font-size="9" font-weight="700" fill="#444" text-anchor="middle">House Plinth Floor Level = +0'0" (Outside Garden Ground = -2'5½")</text>
+
+          <!-- Elevation horizontal dashed guides -->
+          <g class="layer-dims" stroke="#d5cfc3" stroke-dasharray="3,3" stroke-width="1">
+            <line x1="60" y1="176.7" x2="625" y2="176.7"/>
+            <line x1="60" y1="173" x2="625" y2="173"/>
+            <line x1="60" y1="168.4" x2="625" y2="168.4"/>
+            <line x1="60" y1="162" x2="625" y2="162"/>
+            <line x1="60" y1="30" x2="625" y2="30"/>
+          </g>
+
+          <!-- Entrance Hall open zone (x=65..170) -->
+          <rect x="65" y="34.6" width="105" height="215.4" fill="#eef3fc"/>
+          <text x="117" y="138" font-size="9.5" font-weight="700" fill="#3f5482" text-anchor="middle">Entrance Hall</text>
+          <text x="117" y="150" font-size="8.5" fill="#3f5482" text-anchor="middle">(Open to +20'0")</text>
+
+          <!-- Upper Roof (+20'0" over E12-E25 + Entrance) -->
+          <g class="layer-upper">
+            <rect x="65" y="30" width="540" height="5" fill="#d7d4cc" stroke="#666"/>
+            <text x="345" y="22" font-size="8.5" font-weight="700" fill="#555" text-anchor="middle">+20'0" Upper Roof Slab (5" thick · +19'7" Soffit to +20'0" Top) → Mezzanine Room Clear Height = 12'2"</text>
+            <!-- E25 Upper wall 7'5" to 20'0" (9" thick: x=578..598) -->
+            <rect x="578" y="35" width="20" height="133.4" fill="#b0a99f" stroke="#555"/>
+            <text x="588" y="105" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(90 588,105)">E25 Upper Wall (9" · 12'7" high)</text>
+          </g>
+
+          <!-- Ground Walls (9" thick, 0'0" to +6'8" = y 176.7..250) -->
+          <g class="hit" data-el="walls">
+            <!-- E17 Brick Wall (x=320..340) with D2 doorway dotted -->
+            <rect x="320" y="176.7" width="20" height="73.3" fill="#c67d57" stroke="#6b3c22"/>
+            <rect x="322" y="176.7" width="16" height="73.3" fill="#e8603c" fill-opacity="0.35" stroke="#8a2c12" stroke-dasharray="2,2"/>
+            <text x="312" y="216" font-size="8.5" font-weight="700" fill="#6b3c22" text-anchor="end">E17 Wall 9" (0'0"–6'8")</text>
+            <text x="312" y="228" font-size="8" fill="#8a2c12" text-anchor="end">Door D2 up to 6'8"</text>
+
+            <!-- E25 Brick Wall (x=578..598) with Window WS / Door DP -->
+            <rect x="578" y="176.7" width="20" height="73.3" fill="#c67d57" stroke="#6b3c22"/>
+            <rect x="580" y="176.7" width="16" height="34.8" fill="#4aa3df" stroke="#1b5d8a"/>
+            <text x="570" y="200" font-size="8" font-weight="700" fill="#1b5d8a" text-anchor="end">WS 3'6"–6'8"</text>
+            <text x="570" y="236" font-size="8.5" font-weight="700" fill="#6b3c22" text-anchor="end">E25 Wall 9" (0'0"–6'8")</text>
+          </g>
+
+          <!-- B5 Bands (9"x9", 6'8" to 7'5" = y 168.4..176.7) -->
+          <g class="hit" data-el="B5">
+            <rect x="320" y="168.4" width="20" height="8.3" fill="#8d6e63" stroke="#4e342e" stroke-width="1.2"/>
+            <rect x="578" y="168.4" width="20" height="8.3" fill="#8d6e63" stroke="#4e342e" stroke-width="1.2"/>
+          </g>
+
+          <!-- S3a & S3b/c Slabs (5", 7'0" to 7'5" = y 168.4..173) -->
+          <g class="hit" data-el="S3a">
+            <rect x="190" y="168.4" width="130" height="4.6" fill="#e9c98f" stroke="#6d5a3b"/>
+          </g>
+          <g class="hit" data-el="S3b">
+            <rect x="340" y="168.4" width="238" height="4.6" fill="#e9c98f" stroke="#6d5a3b"/>
+          </g>
+
+          <!-- B4 Upstand Beam (9"x12", 7'0" to 8'0" = y 162..173) at x=170..190 -->
+          <g class="hit" data-el="B4">
+            <rect x="170" y="162" width="20" height="11" fill="#c0392b" stroke="#6b1a12" stroke-width="1.3"/>
+            <line x1="170" y1="173" x2="170" y2="250" stroke="#c0392b" stroke-dasharray="3,3" stroke-width="1"/>
+          </g>
+
+          <!-- Rebar inside Section A-A -->
+          <g class="layer-rebar">
+            <polyline points="175,164 175,169.5 215,169.5 224,172 280,172 288,169.5 362,169.5" fill="none" stroke="#2E7D5B" stroke-width="1.8"/>
+            <polyline points="296,169.5 368,169.5 376,172 544,172 552,169.5 588,169.5 588,175" fill="none" stroke="#2E7D5B" stroke-width="1.8" stroke-dasharray="4,2"/>
+            <circle cx="176" cy="171.2" r="1.6" fill="#C0392B"/><circle cx="184" cy="171.2" r="1.6" fill="#C0392B"/>
+            <circle cx="176" cy="164" r="1.4" fill="#D68910"/><circle cx="184" cy="164" r="1.4" fill="#D68910"/>
+          </g>
+
+          <!-- Zoomed Callout Box in empty upper mezzanine air (x=200..555, y=48..148) showing exact zoomed B4 & B5 junctions! -->
+          <rect x="200" y="50" width="166" height="94" rx="5" fill="#fffaf3" stroke="#c0392b" stroke-width="1.1"/>
+          <text x="283" y="64" font-size="8.5" font-weight="800" fill="#c0392b" text-anchor="middle">DETAIL: B4 UPSTAND (E12)</text>
+          <rect x="220" y="74" width="24" height="52" fill="#e6b0aa" stroke="#c0392b"/>
+          <rect x="244" y="104" width="106" height="22" fill="#f8e8c8" stroke="#8c7a5b"/>
+          <polyline points="225,80 225,108 265,108 274,121 344,121" fill="none" stroke="#2E7D5B" stroke-width="2.2"/>
+          <text x="246" y="88" font-size="7.8" font-weight="700" fill="#c0392b">7" Upstand (7'5"→8'0")</text>
+          <text x="297" y="100" font-size="7.8" font-weight="700">S3a Top +7'5"</text>
+          <text x="297" y="138" font-size="7.8" font-weight="700" fill="#555" text-anchor="middle">B4 &amp; S3a Soffit Flush = +7'0"</text>
+
+          <rect x="382" y="50" width="178" height="94" rx="5" fill="#f8f5ef" stroke="#8d6e63" stroke-width="1.1"/>
+          <text x="471" y="64" font-size="8.5" font-weight="800" fill="#5c4226" text-anchor="middle">DETAIL: B5 BAND (9"×9") ON E17</text>
+          <rect x="460" y="114" width="22" height="26" fill="#c67d57"/>
+          <rect x="460" y="76" width="22" height="38" fill="#8d6e63" stroke="#4e342e"/>
+          <rect x="394" y="76" width="66" height="22" fill="#f8e8c8" stroke="#8c7a5b"/>
+          <rect x="482" y="76" width="66" height="22" fill="#f8e8c8" stroke="#8c7a5b"/>
+          <text x="427" y="90" font-size="7.8" font-weight="700" text-anchor="middle">5" Slab (7'0"–7'5")</text>
+          <text x="515" y="90" font-size="7.8" font-weight="700" text-anchor="middle">Stops at +7'5"</text>
+          <text x="415" y="116" font-size="7.4" font-weight="700" fill="#5c4226" text-anchor="middle">4" B5 Drop (6'8"–7'0")</text>
+          <text x="524" y="132" font-size="7.4" font-weight="700" fill="#5c4226" text-anchor="middle">9" Wall (0'0"–6'8")</text>
+
+          <!-- Left Elevation Ruler Labels (staggered with exact leader ticks) -->
+          <g class="layer-dims">
+            <g stroke="#888" stroke-width="0.9">
+              <line x1="58" y1="30" x2="65" y2="30"/>
+              <line x1="58" y1="152" x2="65" y2="162"/>
+              <line x1="58" y1="164" x2="65" y2="168.4"/>
+              <line x1="58" y1="176" x2="65" y2="173"/>
+              <line x1="58" y1="188" x2="65" y2="176.7"/>
+              <line x1="58" y1="250" x2="65" y2="250"/>
+            </g>
+            <g font-size="7.8" font-weight="700" fill="#262523" text-anchor="end">
+              <text x="56" y="33">+20'0" Roof</text>
+              <text x="56" y="155" fill="#c0392b">+8'0" B4 Top</text>
+              <text x="56" y="167" fill="#2E7D5B">+7'5" S3/B5</text>
+              <text x="56" y="179">+7'0" Soffit</text>
+              <text x="56" y="191" fill="#7a5718">+6'8" Wall</text>
+              <text x="56" y="253">+0'0" Floor</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Cut B-B: North to South -->
+      <div class="card">
+        <h2>Section B–B (North → South): S0 Outer Wall → S3b → S8 Partition → S3c → S15 Wall → B6 &amp; Bedroom S5</h2>
+        <div class="cap">Shows how North wall (S0) goes to +20'0", interior partition S8 stops at +7'5", and South wall S15 carries BOTH B5 (+6'8"–+7'5") AND Bedroom B6 (+10'0"–+11'0").</div>
+        <svg viewBox="0 0 650 225">
+          <!-- Scale: y(0)=200, y(20)=24 => 8.8 px/ft -->
+          <rect x="65" y="200" width="560" height="18" fill="#d8d2c6" stroke="#888"/>
+          <g class="layer-dims" stroke="#d8d2d6" stroke-dasharray="3,3" stroke-width="1">
+            <line x1="60" y1="141.3" x2="625" y2="141.3"/>
+            <line x1="60" y1="138.4" x2="625" y2="138.4"/>
+            <line x1="60" y1="134.7" x2="625" y2="134.7"/>
+            <line x1="60" y1="103.2" x2="625" y2="103.2"/>
+            <line x1="60" y1="24" x2="625" y2="24"/>
+          </g>
+
+          <!-- Upper Roof (+20'0" over S0 to S15 only) -->
+          <g class="layer-upper">
+            <rect x="85" y="24" width="335" height="4.5" fill="#d7d4cc" stroke="#666"/>
+            <rect x="85" y="28.5" width="18" height="106.2" fill="#b0a99f" stroke="#555"/>
+            <rect x="402" y="28.5" width="18" height="74.7" fill="#b0a99f" stroke="#555"/>
+            <text x="252" y="18" font-size="8.2" font-weight="700" fill="#555" text-anchor="middle">+20'0" Upper Roof ends at S15 Wall (Clear Height Above S3 = 12'2")</text>
+          </g>
+
+          <!-- Ground walls 0..6'8" (y=141.3..200) -->
+          <g class="hit" data-el="walls">
+            <rect x="85" y="141.3" width="18" height="58.7" fill="#c67d57" stroke="#6b3c22"/>
+            <rect x="258" y="141.3" width="18" height="58.7" fill="#c67d57" stroke="#6b3c22"/>
+            <rect x="260" y="141.3" width="14" height="58.7" fill="#e8603c" fill-opacity="0.4" stroke="#8a2c12" stroke-dasharray="2,2"/>
+            <rect x="402" y="141.3" width="18" height="58.7" fill="#c67d57" stroke="#6b3c22"/>
+            <text x="180" y="176" font-size="8.5" font-weight="700" fill="#555" text-anchor="middle">Store Room (0'0"–7'0")</text>
+            <text x="339" y="176" font-size="8.5" font-weight="700" fill="#555" text-anchor="middle">Passage (0'0"–7'0")</text>
+            <text x="515" y="176" font-size="8.5" font-weight="700" fill="#134e44" text-anchor="middle">Bedroom Ground (0'0"–10'7")</text>
+          </g>
+
+          <!-- B5 bands (6'8"–7'5": y=134.7..141.3) -->
+          <g class="hit" data-el="B5">
+            <rect x="85" y="134.7" width="18" height="6.6" fill="#8d6e63" stroke="#4e342e"/>
+            <rect x="258" y="134.7" width="18" height="6.6" fill="#8d6e63" stroke="#4e342e"/>
+            <rect x="402" y="134.7" width="18" height="6.6" fill="#8d6e63" stroke="#4e342e"/>
+          </g>
+
+          <!-- S3b (8'x8') & S3c (8'x7') slabs (7'0"–7'5": y=134.7..138.4) -->
+          <g class="hit" data-el="S3b">
+            <rect x="103" y="134.7" width="155" height="3.7" fill="#e9c98f" stroke="#6d5a3b"/>
+            <text x="180" y="128" font-size="8.5" font-weight="700" fill="#2E7D5B" text-anchor="middle">S3b (8'0" N–S · +7'5")</text>
+          </g>
+          <g class="hit" data-el="S3c">
+            <rect x="276" y="134.7" width="126" height="3.7" fill="#e9c98f" stroke="#6d5a3b"/>
+            <text x="339" y="128" font-size="8.5" font-weight="700" fill="#C0392B" text-anchor="middle">S3c (7'0" N–S · 10 mm Main)</text>
+          </g>
+
+          <!-- S15 wall 7'5"–10'0" + B6 (10'0"–11'0") + Bedroom Roof S5 (+11'0") -->
+          <rect x="402" y="112" width="18" height="22.7" fill="#c67d57" stroke="#6b3c22"/>
+          <rect x="402" y="103.2" width="18" height="8.8" fill="#9e1b52" stroke="#590d2e"/>
+          <rect x="420" y="103.2" width="185" height="3.7" fill="#8fcbba" stroke="#2c6b5d"/>
+          <text x="515" y="96" font-size="8.5" font-weight="700" fill="#134e44" text-anchor="middle">Bedroom Roof S5 (+11'0" Top · +10'7" Soffit)</text>
+          <text x="425" y="121" font-size="7.8" font-weight="700" fill="#9e1b52" text-anchor="start">← S15 B6 (9×12", 10'–11')</text>
+
+          <!-- Wall & partition tags -->
+          <text x="267" y="110" font-size="8" font-weight="700" fill="#5c4226" text-anchor="middle">S8 + B5 stops @ +7'5"</text>
+          <text x="252" y="80" font-size="9" font-weight="700" fill="#6b4e31" text-anchor="middle">Open Mezzanine Space Above S3 (+7'5" → +19'7")</text>
+
+          <!-- Left Ruler -->
+          <g class="layer-dims">
+            <g stroke="#888" stroke-width="0.9">
+              <line x1="58" y1="130" x2="65" y2="134.7"/>
+              <line x1="58" y1="143" x2="65" y2="141.3"/>
+            </g>
+            <g font-size="7.8" font-weight="700" fill="#262523" text-anchor="end">
+              <text x="56" y="27">+20'0"</text>
+              <text x="56" y="105" fill="#134e44">+11'0" Bed</text>
+              <text x="56" y="116" fill="#9e1b52">+10'0" B6</text>
+              <text x="56" y="133" fill="#2E7D5B">+7'5" S3</text>
+              <text x="56" y="146" fill="#7a5718">+6'8" Wall</text>
+              <text x="56" y="202">+0'0"</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tables Row -->
+  <div class="tables">
+    <div class="card">
+      <h2>1. Heights, Thicknesses &amp; Wall/Beam Relationship</h2>
+      <table>
+        <thead><tr><th>Element</th><th>Location</th><th class="num">Bottom Elev.</th><th class="num">Top Elev.</th><th class="num">Thickness / Size</th><th>Structural Relation</th></tr></thead>
+        <tbody>
+          <tr data-el="walls"><td><b>Ground Brick Walls</b></td><td>S0, E17, S8, S15, E25</td><td class="num">+0'0"</td><td class="num">+6'8"</td><td class="num">9" (229 mm)</td><td>Full brick masonry up to door/window lintel height</td></tr>
+          <tr data-el="walls"><td><b>Doors (D2, D3, DP)</b></td><td>E17, S8, E25</td><td class="num">+0'0"</td><td class="num">+6'8"</td><td class="num">3'0" wide × 9"</td><td>Spanning directly beneath B5 band (lintel integral with B5)</td></tr>
+          <tr data-el="walls"><td><b>Store Window (WS)</b></td><td>E25 (S3–S6)</td><td class="num">+3'6"</td><td class="num">+6'8"</td><td class="num">3'0" wide × 9"</td><td>Sill 3'6" above floor; lintel integral with B5 at +6'8"</td></tr>
+          <tr data-el="B5"><td><b>B5 Continuous Band</b></td><td>All 5 S3 walls</td><td class="num">+6'8"</td><td class="num">+7'5"</td><td class="num">9" × 9"</td><td>Bottom 4" projects below slab soffit; top 5" flush with S3 slab</td></tr>
+          <tr data-el="B4"><td><b>B4 Upstand Beam</b></td><td>E12 (S0→C1, 15' open)</td><td class="num">+7'0"</td><td class="num">+8'0"</td><td class="num">9" × 12"</td><td>No wall below; soffit flush with S3a (7'0"); rises 7" above S3 top</td></tr>
+          <tr data-el="S3a"><td><b>S3a, S3b, S3c Slabs</b></td><td>All 3 S3 panels (13×15')</td><td class="num">+7'0"</td><td class="num">+7'5"</td><td class="num">5" (127 mm)</td><td>Flat +7'0" ceiling across all 3 rooms; 20 mm concrete cover</td></tr>
+          <tr data-el="walls"><td><b>Partition E17 &amp; S8 Top</b></td><td>Inside S3 only</td><td class="num">+0'0"</td><td class="num">+7'5"</td><td class="num">9" thick</td><td><b>Stops at +7'5"</b>; mezzanine loft is open 13'×15' above</td></tr>
+          <tr data-el="walls"><td><b>S15 Wall + B6 Beam</b></td><td>South edge (E12–E25)</td><td class="num">+7'5"</td><td class="num">+11'0"</td><td class="num">9" wall + 9"×12" B6</td><td>2'7" brick lift (+7'5"–10'0") + B6 (10'–11') supporting S5 roof</td></tr>
+          <tr data-el="walls"><td><b>Upper Mezzanine Walls</b></td><td>S0, E25 &amp; S15 above S5</td><td class="num">+7'5" / +11'</td><td class="num">+20'0"</td><td class="num">9" brick</td><td>Supports +20'0" upper slab (5" thick: 19'7"–20'0"); clear height 12'2"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Complete Rebar Schedule — Only S3 Zone (X-Ray Color Code)</h2>
+      <table>
+        <thead><tr><th>Member</th><th>Mark</th><th>Role &amp; Crank Details</th><th class="ctr">Dia</th><th class="ctr">Qty</th><th>Cut Length</th><th class="num">kg</th></tr></thead>
+        <tbody>
+          <tr class="sec" data-el="B4"><td colspan="7">Beams Supporting S3 (B4 Upstand &amp; B5 Mezzanine Band)</td></tr>
+          <tr data-el="B4"><td><b>B4</b></td><td>B4-1</td><td>Bottom tension (9×12", sits over B3 bars at C1)</td><td class="ctr"><span class="badge b16">16 mm</span></td><td class="ctr">2</td><td><b>16'6"</b> (5.03 m)</td><td class="num">16.7</td></tr>
+          <tr data-el="B4"><td><b>B4</b></td><td>B4-2</td><td>Top hanger bars (9×12", under B3 top bars at C1)</td><td class="ctr"><span class="badge b12">12 mm</span></td><td class="ctr">2</td><td><b>16'6"</b> (5.03 m)</td><td class="num">9.4</td></tr>
+          <tr data-el="B4"><td><b>B4</b></td><td>B4-R</td><td>Closed stirrups @100 ends / @125 mid</td><td class="ctr"><span class="badge b8">8 mm</span></td><td class="ctr">43</td><td><b>3'5"</b> (1.03 m)</td><td class="num">18.4</td></tr>
+          <tr data-el="B5"><td><b>B5</b></td><td>B5M-1 / 2</td><td>2 bottom + 2 top continuous lines along S2 &amp; S3 walls</td><td class="ctr"><span class="badge b10">10 mm</span></td><td class="ctr">2+2</td><td>103' run (+8 laps)</td><td class="num">90.2</td></tr>
+          <tr data-el="B5"><td><b>B5</b></td><td>B5M-R</td><td>Rings 9×9" @200 on walls / @150 over D2, D3, D4</td><td class="ctr"><span class="badge b8">8 mm</span></td><td class="ctr">155</td><td><b>2'10"</b> (0.87 m)</td><td class="num">53.3</td></tr>
+
+          <tr class="sec" data-el="S3a"><td colspan="7">S3a Passage Mezzanine (5'0" × 15'0" · E12 B4 to E17 B5) — Main 10 mm E–W</td></tr>
+          <tr data-el="S3a"><td><b>S3a</b></td><td>S3a-M / MC</td><td>E–W straight (15) + cranked (16: B4 1'0", E17 1'3", +1'6")</td><td class="ctr"><span class="badge b10">10 mm</span></td><td class="ctr">15+16</td><td><b>6'0" / 7'8"</b> (1.83/2.34m)</td><td class="num">42.0</td></tr>
+          <tr data-el="S3a"><td><b>S3a</b></td><td>S3a-D / DC</td><td>N–S cross straight (5) + cranked (6: 2'2" both ends)</td><td class="ctr"><span class="badge b8">8 mm</span></td><td class="ctr">5+6</td><td><b>16'0" / 16'7"</b> (4.87/5.06m)</td><td class="num">22.7</td></tr>
+
+          <tr class="sec" data-el="S3b"><td colspan="7">S3b Store Mezzanine (8'0" × 8'0" · E17–E25, S0–S8) — Main 10 mm E–W</td></tr>
+          <tr data-el="S3b"><td><b>S3b</b></td><td>S3b-M / MC</td><td>E–W straight (9) + cranked (8: E17 2'0"/+2'5", E25 1'2")</td><td class="ctr"><span class="badge b10">10 mm</span></td><td class="ctr">9+8</td><td><b>9'0" / 11'7"</b> (2.74/3.53m)</td><td class="num">34.3</td></tr>
+          <tr data-el="S3b"><td><b>S3b</b></td><td>S3b-D / DC</td><td>N–S cross straight (9) + cranked (8: S0 1'2", S8 2'0"/+2'5")</td><td class="ctr"><span class="badge b8">8 mm</span></td><td class="ctr">9+8</td><td><b>9'0" / 11'6"</b> (2.74/3.51m)</td><td class="num">21.9</td></tr>
+
+          <tr class="sec" data-el="S3c"><td colspan="7">S3c Passage Mezzanine (8'0" × 7'0" · E17–E25, S8–S15) — Main 10 mm ROTATED N–S!</td></tr>
+          <tr data-el="S3c"><td><b>S3c</b></td><td>S3c-M / MC</td><td><b>N–S</b> straight (9) + cranked (8: S8 1'9"/+2'1", S15 1'0")</td><td class="ctr"><span class="badge b10">10 mm</span></td><td class="ctr">9+8</td><td><b>8'0" / 10'3"</b> (2.44/3.13m)</td><td class="num">30.4</td></tr>
+          <tr data-el="S3c"><td><b>S3c</b></td><td>S3c-D / DC</td><td>E–W cross straight (8) + cranked (7: E17 2'0"/+2'5", E25 1'2")</td><td class="ctr"><span class="badge b8">8 mm</span></td><td class="ctr">8+7</td><td><b>9'0" / 11'6"</b> (2.74/3.51m)</td><td class="num">19.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  const INFO = {
+    all: ['All S3 Elements Selected:', 'Click any slab panel (S3a, S3b, S3c), beam (B4, B5), or wall in the drawings or toolbar buttons above to spotlight its exact elevation, thickness, and steel details across all diagrams and tables.'],
+    S3a: ['S3a Slab (5\'0" × 15\'0", +7\'0" to +7\'5", 5" thick):', 'Main 10 mm steel spans East–West (5\'0" clear between B4 upstand and E17 wall). Straight bars S3a-M (15 × 6\'0") alternate @150 mm with cranked S3a-MC (16 × 7\'8"); West ends turn up inside B4 (7\'0"–8\'0"), East ends cross 1\'6" past E17 into S3b/S3c top layer.'],
+    S3b: ['S3b Store Slab (8\'0" × 8\'0", +7\'0" to +7\'5", 5" thick):', 'Main 10 mm steel runs East–West (S3b-M 9 × 9\'0" + S3b-MC 8 × 11\'7"), crossing E17 wall by 2\'5" into S3a top layer. N–S 8 mm cross steel crosses S8 wall by 2\'5" into S3c top layer.'],
+    S3c: ['S3c Passage Slab (8\'0" × 7\'0", +7\'0" to +7\'5", 5" thick):', 'Shorter span is 7\'0" North–South, so main 10 mm steel rotates N–S (unlike S3b!): S3c-M (9 × 8\'0") + S3c-MC (8 × 10\'3") cross S8 by 2\'1" into S3b. E–W 8 mm cross steel crosses E17 by 2\'5" into S3a.'],
+    B4: ['B4 Upstand Beam (E12 open edge, 9" × 12", +7\'0" to +8\'0"):', 'Spans 15\'0" clear with NO wall below between S0 wall and column C1 (E12, S15). Bottom soffit (+7\'0") is flush with S3a soffit; top (+8\'0") projects 7" above S3a as an upstand kerb. Heavy steel: 2–16 mm bottom (over B3 bars at C1), 2–12 mm top, 43 closed 8 mm rings.'],
+    B5: ['B5 Continuous Band on S3 Walls (9" × 9", +6\'8" to +7\'5"):', 'Rests directly atop all 5 brick walls (S0, E17, S8, S15, E25) and acts as lintel over D2, D3, DP and window WS. Bottom 4" (+6\'8"–+7\'0") hangs below the +7\'0" slab ceiling; top 5" is cast monolithic with the 5" S3 slab.'],
+    walls: ['9" Brick Walls & Openings (0\'0"–+6\'8" below, +7\'5"–+20\'0" above):', 'All walls supporting S3 are 9" (229 mm) thick. Ground walls stop at +6\'8" for doors/window head. Partitions E17 & S8 stop completely at B5 top (+7\'5") leaving an open 13\'×15\' mezzanine loft above. Outer walls S0 & E25 rise to +20\'0" (12\'2" clear height). S15 carries B6 (9"×12", 10\'–11\') for bedroom S5 before rising to +20\'0".']
+  };
+
+  let cur = 'all';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  function apply(){
+    $$('[data-sel]').forEach(b => b.classList.toggle('on', b.dataset.sel === cur));
+    const [t, body] = INFO[cur]; $('#inspTitle').textContent = t; $('#inspBody').textContent = body;
+    $$('.hit, tbody tr[data-el]').forEach(el => {
+      const k = el.dataset.el;
+      const match = cur === 'all' || k === cur;
+      el.classList.toggle('dimmed', !match);
+      el.classList.toggle('focused', cur !== 'all' && k === cur && el.tagName !== 'TR');
+      if (el.tagName === 'TR') el.classList.toggle('hl', cur !== 'all' && k === cur);
+    });
+  }
+  $$('[data-sel]').forEach(b => b.onclick = () => { cur = b.dataset.sel; apply(); });
+  $$('.hit, tbody tr[data-el]').forEach(el => el.onclick = () => { cur = cur === el.dataset.el ? 'all' : el.dataset.el; apply(); });
+
+  const toggle = (btnId, cls) => {
+    const b = $('#' + btnId);
+    b.onclick = () => {
+      const on = b.classList.toggle('on');
+      $$('.' + cls).forEach(el => el.style.display = on ? '' : 'none');
+    };
+  };
+  toggle('tRebar', 'layer-rebar');
+  toggle('tUpper', 'layer-upper');
+  toggle('tDims', 'layer-dims');
+  apply();
+}
+</script>
+</body>
+</html>

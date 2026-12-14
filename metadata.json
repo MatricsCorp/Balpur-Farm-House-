@@ -1,0 +1,6 @@
+{
+  "name": "Balpur House — 3D & Construction Hub",
+  "description": "Unified interactive 3D models, structural rebar X-ray, technical drawings, printable Hindi site guides, and pre-pour tools for the Balpur House project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
