@@ -351,11 +351,11 @@ export function HomeLandingPage({
                   cta: { en: 'Inside 3D', hi: 'इंटीरियर 3D' },
                 },
                 {
-                  title: { en: 'Main Entrance Wall (Beside D1)', hi: 'मुख्य दरवाज़े (D1) के पास दीवार' },
+                  title: { en: 'Main Entrance, Porch Jali & S2 Guard', hi: 'मुख्य प्रवेश, बरामदा जाली व S2 गार्ड' },
                   locked: true,
                   detail: {
-                    en: 'Solid masonry wall — jali beside entrance gate removed from Inside View 3D and exterior cladding cutouts.',
-                    hi: 'ठोस दीवार रहेगी — मुख्य दरवाज़े के पास कोई जाली प्रस्तावित नहीं है (3D व सूची से हटाया गया)।',
+                    en: 'Wall beside D1 stays solid (no jali); porch front west jali runs continuously across both 14′ bays (south entrance); S2 loft guard above kitchen uses framed glass panels.',
+                    hi: 'D1 के पास दीवार ठोस रहेगी; बरामदा फ्रंट जाली दोनों 14′ बे में पूरी चलेगी (प्रवेश दक्षिण से); किचन के ऊपर S2 लॉफ्ट गार्ड में फ्रेम्ड ग्लास पैनल रहेंगे।',
                   },
                   pov: 'interior' as PovId,
                   mod: 'inside-3d' as EmbeddedModuleId,

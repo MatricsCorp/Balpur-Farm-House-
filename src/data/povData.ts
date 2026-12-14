@@ -289,21 +289,21 @@ export const JALI_ZONES: JaliZone[] = [
     },
   },
   {
-    name: { en: 'Kitchen Stair Side & Divider', hi: 'किचन सीढ़ी व डिवाइडर जाली' },
-    location: { en: 'Stair steps to 7′0″ ceiling + S15 divider (2′0″ or 2′8″)', hi: 'सीढ़ी के साथ 7′0″ छत तक + S15 पर 2′0″ / 2′8″ डिवाइडर' },
-    size: 'Full height + 3′3″ loft guard',
+    name: { en: 'Kitchen Stair Side & Divider (S2 Guard: Glass)', hi: 'किचन सीढ़ी व डिवाइडर जाली (S2 ऊपर: ग्लास पैनल)' },
+    location: { en: 'Lower stair steps to 7′0″ ceiling + S15 divider (2′0″/2′8″); S2 loft guard above kitchen uses framed glass panels', hi: 'निचली सीढ़ी से 7′0″ छत तक + S15 डिवाइडर; किचन के ऊपर S2 लॉफ्ट गार्ड में फ्रेम्ड ग्लास पैनल' },
+    size: 'Lower jali · S2 glass panels',
     purpose: {
-      en: 'Softly screens the kitchen counter from the hall while letting warm light through.',
-      hi: 'हॉल से किचन काउंटर को सलीके से आड़ देता है और रोशनी आने देता है।',
+      en: 'Softly screens the kitchen counter below while keeping S2 above the kitchen bright and open with tempered glass panels.',
+      hi: 'नीचे किचन काउंटर को सलीके से आड़ देता है और किचन के ऊपर S2 को टेम्पर्ड ग्लास पैनल से खुला व रोशन रखता है।',
     },
   },
   {
-    name: { en: 'Porch Front Lower Half', hi: 'बरामदा फ्रंट निचली जाली' },
-    location: { en: 'West edge P1–P3, 1′ base + 4′ jali, 4′ entry opposite D1', hi: 'P1–P3 के बीच, 1′ बेस + 4′ जाली, D1 के सामने 4′ रास्ता' },
-    size: 'Two runs · 10′ + 14′',
+    name: { en: 'Porch Front Lower Half (Full West Edge)', hi: 'बरामदा फ्रंट निचली जाली (पूरी पश्चिमी किनारी)' },
+    location: { en: 'Continuous west edge P3–P2–P1, 1′ base + 4′ jali — no west gap opposite D1 (entrance is from south)', hi: 'P3–P2–P1 के बीच लगातार 1′ बेस + 4′ जाली — D1 के सामने कोई कट नहीं (प्रवेश दक्षिण से)' },
+    size: 'Two full bays · 14′ + 14′',
     purpose: {
-      en: 'Blocks low afternoon dust & glare while keeping the porch bright and open above eye level.',
-      hi: 'दोपहर की धूल व तेज धूप रोकता है और बरामदे को हवादार रखता है।',
+      en: 'Blocks low afternoon dust & glare across the entire west porch frontage while entry flows cleanly from the south.',
+      hi: 'पूरी पश्चिमी किनारी से दोपहर की धूल व तेज धूप रोकता है जबकि प्रवेश दक्षिण दिशा से सुगम रहता है।',
     },
   },
 ];

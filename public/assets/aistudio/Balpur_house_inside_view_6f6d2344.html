@@ -108,9 +108,9 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
       <button data-es="one" class="on">One field</button><button data-es="four">Four panels</button>
     </div>
     <label class="chk"><input type="checkbox" id="jS" checked> Screen under S3, no doors (locked)</label>
-    <label class="chk"><input type="checkbox" id="jSt" checked> Stair side in jali</label>
+    <label class="chk"><input type="checkbox" id="jSt" checked> Lower stair side in jali (S2 glass)</label>
     <label class="chk"><input type="checkbox" id="jN"> North-west band (earlier option)</label>
-    <label class="chk"><input type="checkbox" id="jP" checked> Porch front, lower half</label>
+    <label class="chk"><input type="checkbox" id="jP" checked> Porch front, lower half (full · south entry)</label>
     <h2 style="margin-top:8px">Kitchen divider beside the stair</h2>
     <div class="seg" role="group" aria-label="Kitchen divider">
       <button data-kd="0">None</button><button data-kd="2">2'0"</button><button data-kd="3" class="on">2'8"</button>
@@ -554,9 +554,13 @@ const nose = z => Math.min(POR, (Math.floor((z-15.5)/TREAD)+1)*RISE);
 // ================= RAILINGS (see-through steel, 3'3") =================
 railing(gRail, [0.3, 3.9, 7.5, 11.0, 14.5].map(z => [12, POR, z]), MZ + 3.25 - POR);   // on B4, S3 room edge
 railing(gRail, [0.25, 5.9, 11.55].map(x => [x, POR, 12.06]), 3.25);              // S4 gallery edge
-railing(gStairSteel, [15.45, 19.0, 22.6, 26.0].map(z => [3.5, POR, z]), MZ + 3.25 - POR);       // S2 edge over the stair (steel option)
-railing(gStairSteel, [15.7, 19.2, 22.7, 25.9].map(z => [3.42, nose(z), z]), 3);      // stair handrail (steel option)
-// stair side in jali, full height: from each tread up to the flat 7'0" ceiling (T1 is an upstand now), so no gap is left above the stair foot
+// S2 (above kitchen) loft guard over the stair: framed tempered glass panels on T1's 7 in kerb
+box(gRail, 3.44, 15.4, 3.58, 26.04, POR, POR + .12, mSteel);
+[15.4, 18.95, 22.5, 26.04].forEach(z => box(gRail, 3.44, z - .05, 3.58, z + .05, POR, MZ + 3.25, mSteel));
+[[15.45, 18.9], [19.0, 22.45], [22.55, 25.99]].forEach(([za, zb]) => box(gRail, 3.49, za, 3.53, zb, POR + .12, MZ + 3.23, mGlass, false));
+box(gRail, 3.42, 15.4, 3.68, 26.04, MZ + 3.25, MZ + 3.35, mWood);
+railing(gStairSteel, [15.7, 19.2, 22.7, 25.9].map(z => [3.42, nose(z), z]), 3);      // lower stair handrail (steel option)
+// stair side in jali (below 7'0" ceiling): from each tread up to the flat 7'0" ceiling (T1 is an upstand now), so no gap is left above the stair foot
 const T1B = MZS;
 for (let i = 0; i < 12; i++){
   const z0 = 15.5 + i*TREAD, z1 = z0 + TREAD, yb = (i+1)*RISE;
@@ -567,8 +571,6 @@ jaliW(gStairJ, 'x', 3.42, 15.0, 15.375, 1, MZS);                              //
 jaliW(gStairJ, 'x', 3.42, 15.375, 15.5, 1, T1B);                              // under T1
 box(gStairJ, 3.22, 14.8, 3.62, 15.2, 0, MZS, mRed);                           // red corner post where the divider meets the stair
 bar(gStairJ, V(.2, RISE + 3, 15.5), V(.2, 12*RISE + 3, 26.04), .2, mWood);     // handrail moves to the solid wall side
-jaliW(gStairJ, 'x', 3.5, 15.4, 26.04, POR, MZ + 3.25);   // stands on T1's 7 in kerb
-box(gStairJ, 3.42, 15.4, 3.7, 26.04, MZ + 3.25, MZ + 3.35, mWood);
 // kitchen divider on the S15 line, from the stair's edge: 1 ft solid base, jali up to B3 (7'0")
 [[gDiv2, 3], [gDiv3, 4]].forEach(([g, n]) => {
   const e1 = 3.5 + n*BLK;
@@ -697,9 +699,9 @@ shadeM.position.set(9.3, 6.0, 22.25); gKit.add(shadeM);                     // w
 bar(gKit, V(9.3, 6.7, 22.25), V(9.3, MZS, 22.25), .03, mKick);
 const lamp = new THREE.PointLight(C(0xffd9a0), .45, 14, 2); lamp.position.set(9.3, 6.15, 22.25); gKit.add(lamp);
 
-// ================= PORCH FRONT: 1 ft base, 4 ft of jali, 4 ft way in opposite D1 =================
+// ================= PORCH FRONT: 1 ft base, 4 ft of jali — full continuous front (entrance is from south) =================
 const gPorchJ = G();
-[[.5, 10.5], [15.5, 29.5]].forEach(([a, b]) => {
+[[.5, 14.5], [15.5, 29.5]].forEach(([a, b]) => {
   box(gPorchJ, -16.375, a, -15.625, b, -2, -1, mWall);
   jaliW(gPorchJ, 'x', -16, a, b, -1, 3);
 });
@@ -851,7 +853,7 @@ const deg = Math.PI/180;
 const GROUND = [[.35,16.6,.35,14.6],[6.4,11.3,14,15.6],[3.8,11.6,15,27.7],[-1.3,.6,10.3,13.2]];
 const PORCH = [-16.6,-1.1,-.6,30.6], SITE = [-80,80,-50,100], GRD = -2.45;
 const FOOT = [[-1.1,26.1,-1.1,31.1], PORCH];                        // house and porch: not "outside"
-const PILL = [0,15,30].map(z => [-16.6,-15.4,z-.7,z+.7]).concat([[-2.3,16.8,-38.8,-8],[-35,-33,-13,-11],[-31,-29,41,43],[43,45,-15,-13],[63,65,49,51]]), PJ = [[-16.45,-15.55,.4,10.5],[-16.45,-15.55,15.5,29.6]];
+const PILL = [0,15,30].map(z => [-16.6,-15.4,z-.7,z+.7]).concat([[-2.3,16.8,-38.8,-8],[-35,-33,-13,-11],[-31,-29,41,43],[43,45,-15,-13],[63,65,49,51]]), PJ = [[-16.45,-15.55,.4,14.6],[-16.45,-15.55,15.5,29.6]];
 const SCREEN = [[17.8,24.6,.4,7.6],[16.4,18.2,.4,3.1],[17.8,24.6,9.2,14.6],[16.4,18.2,11.6,14.6]];
 const UPPER = [[12.5,24.6,.4,14.6,MZ],[.35,11.6,12.1,14.6,POR],[3.95,11.6,15.5,29.6,MZ],[.35,3.9,26.1,29.6,POR],
   [-16.2,-.95,-.3,34.1,POR],[-.95,-.05,30.85,34.1,POR],[.05,7.3,30.9,34.1,MZ],[12.1,15.8,30.9,34.1,BED],[12.9,24.9,15.9,29.9,BED]];   // + porch roof, walkway, landing, bedroom roof
@@ -923,7 +925,7 @@ const gUp = el('g', {style:'display:none'});                                  //
 const cladMap = el('path', {fill:'none', stroke:'#b0533a', 'stroke-width':.7});
 const CLAD_PATH = {base:'M-.75,-.75 V30.75 H25.75', cover:'M-.75,-.75 V30.75 H12.75', wall:'M-.75,-.75 V30.75', upper:'M-.75,-.75 V30.75 H12.75 M12.75,15.75 H25.75', full:'M-.75,-.75 V30.75 H25.75 M12.75,15.75 H25.75'};
 function drawCladMap(){ cladMap.style.display = wt === 'plaster' ? 'none' : ''; if (CLAD_PATH[wt]) cladMap.setAttribute('d', CLAD_PATH[wt]); }
-const pjMap = el('path', {d:'M-16,.5 V10.5 M-16,15.5 V29.5', stroke:'#bb683d', 'stroke-width':.6, 'stroke-dasharray':'.5 .3'});
+const pjMap = el('path', {d:'M-16,.5 V14.5 M-16,15.5 V29.5', stroke:'#bb683d', 'stroke-width':.6, 'stroke-dasharray':'.5 .3'});
 [0,15,30].forEach(z => el('rect', {x:-16.4, y:z-.5, width:.8, height:1, fill:'#6d5d4e'}));
 const cone = el('path', {fill:'rgba(217,119,74,.35)', stroke:'#d9774a', 'stroke-width':.3});
 const me = el('circle', {r:.9, fill:'#d9774a', stroke:'#fff', 'stroke-width':.3});

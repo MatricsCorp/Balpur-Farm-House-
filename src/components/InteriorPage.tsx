@@ -139,8 +139,8 @@ export function InteriorPage({
             </h2>
             <p className="text-[12.5px] text-[#6B7280]">
               {lang === 'en'
-                ? 'Under-S3 screen (E17) is locked with a hidden slab beam; entrance-gate wall beside D1 stays solid (no jali proposed).'
-                : 'S3 के नीचे (E17) जाली स्क्रीन व हिडन बीम तय है; मुख्य दरवाज़े (D1) के पास की दीवार ठोस रहेगी (कोई जाली नहीं)।'}
+                ? 'Under-S3 screen (E17) is locked with a hidden beam; entrance wall beside D1 stays solid; porch front jali runs full (south entry); S2 loft guard uses glass panels.'
+                : 'S3 के नीचे (E17) जाली व हिडन बीम तय; D1 के पास दीवार ठोस; बरामदा फ्रंट जाली पूरी लगातार (प्रवेश दक्षिण से); S2 लॉफ्ट पर ग्लास पैनल।'}
             </p>
           </div>
           <div className="divide-y divide-[#ECEFF4] flex-1">
