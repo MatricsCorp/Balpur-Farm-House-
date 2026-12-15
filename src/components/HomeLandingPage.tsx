@@ -354,8 +354,8 @@ export function HomeLandingPage({
                   title: { en: 'Main Entrance, Porch Jali & S2 Guard', hi: 'मुख्य प्रवेश, बरामदा जाली व S2 गार्ड' },
                   locked: true,
                   detail: {
-                    en: 'Wall beside D1 stays solid (no jali); porch front west jali runs continuously across both 14′ bays (south entrance); S2 loft guard above kitchen uses framed glass panels.',
-                    hi: 'D1 के पास दीवार ठोस रहेगी; बरामदा फ्रंट जाली दोनों 14′ बे में पूरी चलेगी (प्रवेश दक्षिण से); किचन के ऊपर S2 लॉफ्ट गार्ड में फ्रेम्ड ग्लास पैनल रहेंगे।',
+                    en: 'Wall beside D1 stays solid; continuous west porch jali (south entrance); continuous E17 terracotta jali (no S8 pillar); Store NE exterior door DS + solid S8 with Guest Wash Basin; full east-wall bedroom wardrobe with window sitting seat & SE open library; S2 loft framed glass panels.',
+                    hi: 'D1 के पास दीवार ठोस; बरामदा पश्चिम जाली निरंतर (प्रवेश दक्षिण से); E17 जाली निरंतर (बिना S8 पिलर); स्टोर उत्तर-पूर्वी दरवाज़ा DS + ठोस S8 पर गेस्ट वॉश बेसिन; बेडरूम पूरी पूर्वी दीवार अलमारी, विंडो सीट व SE लाइब्रेरी; S2 लॉफ्ट ग्लास पैनल।',
                   },
                   pov: 'interior' as PovId,
                   mod: 'inside-3d' as EmbeddedModuleId,
@@ -387,8 +387,8 @@ export function HomeLandingPage({
                   title: { en: 'Audited Electrical Basis (C01–C20)', hi: 'ऑडिटेड इलेक्ट्रिकल प्लान (C01–C20)' },
                   locked: true,
                   detail: {
-                    en: 'Boundary Meter → Store S0 MDB/ELDB (3 kVA), 1.5 HP Borewell, 1.5T AC @ +8′9″, S2 cast-in kitchen profile lights + 6 COB spots (no kitchen fan), E17 jali S0/S15 switches, 0.5 HP V7 pump, No Geyser, Solar conduit.',
-                    hi: 'बाउंड्री मीटर → स्टोर S0 MDB/ELDB (3 kVA), 1.5 HP बोरवेल, +8′9″ पर 1.5T AC, S2 किचन प्रोफ़ाइल लाइट + 6 COB स्पॉट (बिना पंखा), S0/S15 स्विचबोर्ड, V7 पंप, बिना गीज़र, सोलर पाइप।',
+                    en: 'Boundary Meter → Store S0 MDB/ELDB (west of NE door DS, 3 kVA), Guest Wash Basin mirror light (PS-WB1), 1.5 HP Borewell, 1.5T AC on South Wall S30 @ +8′9″, S2 cast-in kitchen profile lights + 4 COB + 2 table projectors (no fan/pendant), V7 pump, No Geyser, Solar conduit.',
+                    hi: 'बाउंड्री मीटर → स्टोर S0 MDB/ELDB (DS दरवाज़े के पश्चिम, 3 kVA), गेस्ट वॉश बेसिन मिरर लाइट (PS-WB1), 1.5 HP बोरवेल, दक्षिणी दीवार S30 (+8′9″) पर 1.5T AC, S2 किचन प्रोफ़ाइल लाइट + 4 COB + 2 टेबल प्रोजेक्टर (बिना पंखा/पेंडेंट), V7 पंप, बिना गीज़र, सोलर पाइप।',
                   },
                   pov: 'wiring' as PovId,
                   mod: 'wiring-walk' as EmbeddedModuleId,

@@ -415,6 +415,33 @@ box(gStruct, XE+T+2.45, 12.75, XE+T+2.6, 12.9, G, G+3, matPipe);
   box(gFloors, 19.68, 8.82, 21.92, 8.85, 3.78, 5.92, mMir, false);
   box(gFloors, 20.05, 8.75, 21.55, 8.95, 6.18, 6.32, mGlow, false);
 })();
+// Bedroom full east-wall continuous wardrobe + window sitting space + SE open showcase/library + shifted bed + S30 Split AC
+(function addBedroomFitout(){
+  const mOak = M(0x9a6b3f, {roughness:.6}), mDoor = M(0xb48454, {roughness:.52}), mDark = M(0x5a3c24, {roughness:.62});
+  const mCush = M(0xe6dccb, {roughness:.88}), mLin = M(0xf0eadf, {roughness:.88}), mAC = M(0xf4f5f6, {roughness:.35});
+  box(gFloors, 23.0, 15.75, 25.0, 24.30, 0, 9.80, mOak);
+  box(gFloors, 23.0, 24.30, 25.0, 28.50, 0, 1.62, mOak);
+  box(gFloors, 23.02, 24.36, 24.92, 28.44, 1.62, 1.94, mCush);
+  box(gFloors, 23.0, 24.30, 25.0, 28.50, 6.80, 9.80, mOak);
+  box(gFloors, 23.0, 28.50, 25.0, 30.0, 0, 1.62, mOak);
+  box(gFloors, 24.88, 28.50, 25.0, 30.0, 1.62, 6.80, mDark);
+  box(gFloors, 23.0, 28.50, 25.0, 30.0, 6.80, 9.80, mOak);
+  box(gFloors, 21.65, 28.95, 23.0, 30.0, 0, 1.62, mOak);
+  box(gFloors, 21.65, 28.95, 21.74, 30.0, 1.62, 6.80, mOak);
+  box(gFloors, 21.65, 29.88, 23.0, 30.0, 1.62, 6.80, mDark);
+  box(gFloors, 21.65, 28.95, 23.0, 30.0, 6.72, 6.82, mOak);
+  [2.65, 3.70, 4.75, 5.80].forEach(sy => {
+    box(gFloors, 23.02, 28.52, 24.90, 29.90, sy, sy + 0.09, mDoor);
+    box(gFloors, 21.74, 28.97, 23.0, 29.90, sy, sy + 0.09, mDoor);
+  });
+  box(gFloors, 14.50, 23.35, 20.50, 29.85, 0, 1.35, mDark);
+  box(gFloors, 14.62, 23.48, 20.38, 29.55, 1.35, 1.98, mLin);
+  box(gFloors, 14.42, 29.58, 20.58, 29.95, 1.35, 3.60, mOak);
+  box(gFloors, 12.95, 28.35, 14.30, 29.85, 0, 1.72, mOak);
+  box(gFloors, 15.0, 15.75, 20.0, 16.95, 0, 1.85, mOak);
+  box(gFloors, 16.30, 29.15, 19.30, 29.96, 8.40, 9.25, mAC);
+  box(gFloors, 16.70, 30.85, 18.90, 31.95, 6.95, 8.55, mAC);
+})();
 
 // house labels (shown when looking inside)
 function plainLabel(group, text, x, y, z, w){
@@ -430,7 +457,8 @@ function rr(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r, y); g.arcTo(x+w, y, 
 plainLabel(gHouseLabels, 'PORCH', -8, 3.5, 15, 9);
 plainLabel(gHouseLabels, 'ENTRANCE 20 ft', 6, 16, 5, 12);
 plainLabel(gHouseLabels, 'KITCHEN', 7.5, 3.5, 23, 9);
-plainLabel(gHouseLabels, 'BEDROOM', 18.5, 4, 23, 9);
+plainLabel(gHouseLabels, 'BEDROOM', 17.5, 4, 22.2, 8.5);
+plainLabel(gHouseLabels, 'EAST WARDROBE & WINDOW SEAT', 23.4, 5.4, 24.0, 11);
 plainLabel(gHouseLabels, 'PASSAGE', 21, 3.5, 12.2, 7);
 plainLabel(gHouseLabels, 'GUEST WASH BASIN', 20.8, 4.8, 9.6, 8.5);
 plainLabel(gHouseLabels, 'STORE', 21, 3.5, 4, 6.5);

@@ -409,6 +409,33 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
     box(gFloors, 19.68, 8.82, 21.92, 8.85, 3.78, 5.92, mMir);
     box(gFloors, 20.05, 8.75, 21.55, 8.95, 6.18, 6.32, mGlow);
   })();
+  // Bedroom Full East-Wall Continuous Wardrobe + Window Sitting Space + SE Open Showcase/Library + Shifted Bed + S30 Split AC
+  (function addBedroomFitout(){
+    const mOak = M(0x9a6b3f, {roughness:.6}), mDoor = M(0xb48454, {roughness:.52}), mDark = M(0x5a3c24, {roughness:.62});
+    const mCush = M(0xe6dccb, {roughness:.88}), mLin = M(0xf0eadf, {roughness:.88}), mAC = M(0xf4f5f6, {roughness:.35});
+    box(gFloors, 23.0, 15.75, 25.0, 24.30, 0, 9.80, mOak);
+    box(gFloors, 23.0, 24.30, 25.0, 28.50, 0, 1.62, mOak);
+    box(gFloors, 23.02, 24.36, 24.92, 28.44, 1.62, 1.94, mCush);
+    box(gFloors, 23.0, 24.30, 25.0, 28.50, 6.80, 9.80, mOak);
+    box(gFloors, 23.0, 28.50, 25.0, 30.0, 0, 1.62, mOak);
+    box(gFloors, 24.88, 28.50, 25.0, 30.0, 1.62, 6.80, mDark);
+    box(gFloors, 23.0, 28.50, 25.0, 30.0, 6.80, 9.80, mOak);
+    box(gFloors, 21.65, 28.95, 23.0, 30.0, 0, 1.62, mOak);
+    box(gFloors, 21.65, 28.95, 21.74, 30.0, 1.62, 6.80, mOak);
+    box(gFloors, 21.65, 29.88, 23.0, 30.0, 1.62, 6.80, mDark);
+    box(gFloors, 21.65, 28.95, 23.0, 30.0, 6.72, 6.82, mOak);
+    [2.65, 3.70, 4.75, 5.80].forEach(sy => {
+      box(gFloors, 23.02, 28.52, 24.90, 29.90, sy, sy + 0.09, mDoor);
+      box(gFloors, 21.74, 28.97, 23.0, 29.90, sy, sy + 0.09, mDoor);
+    });
+    box(gFloors, 14.50, 23.35, 20.50, 29.85, 0, 1.35, mDark);
+    box(gFloors, 14.62, 23.48, 20.38, 29.55, 1.35, 1.98, mLin);
+    box(gFloors, 14.42, 29.58, 20.58, 29.95, 1.35, 3.60, mOak);
+    box(gFloors, 12.95, 28.35, 14.30, 29.85, 0, 1.72, mOak);
+    box(gFloors, 15.0, 15.75, 20.0, 16.95, 0, 1.85, mOak);
+    box(gFloors, 16.30, 29.15, 19.30, 29.96, 8.40, 9.25, mAC);
+    box(gFloors, 16.70, 30.85, 18.90, 31.95, 6.95, 8.55, mAC);
+  })();
 
   // Structural elements (pillars, beams, bands, C1)
   [0,15,30].forEach(z=>box(gStruct, -16.375,z-.5, -15.625,z+.5, -2, BAND, matConc));
@@ -460,7 +487,7 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
         'E17 under S3 is a continuous terracotta jali screen & S8 is a solid wall (Guest Wash Basin on Passage side): mount ST-SW1 on solid S0 (X=18.0), PS-SW1 on S15 (X=18.2), and PS-WB1 vanity sconce on solid S8 (X=20.8, Z=8.88, Y=6.2).',
         'Keep E12 kitchen/bedroom back-to-back switchboards (KT-SW1 & BR-SW1) staggered by >= 6 inches.',
         'Keep E12 loft zone Z=16–20.5 & Z=21.5–26 clear for future two-sided shelf openings.',
-        'Core/sleeve BR-AC1 (1.5T AC) through E25 masonry at Y = +8\'9" (well below B6 soffit at +10\'0").'
+        'Core/sleeve BR-AC1 (1.5T AC) through S30 south brick wall at X=17.8, Y = +8\'9" (well below B6 soffit at +10\'0", leaving full east wall free for continuous wardrobe & window seat).'
       ]},
     '3': { name:'Stage 3 — Pour 2 Bedroom Roof (S5 @ +11\')', col:'#0d9488', hex:0x0d9488,
       checklist:[
@@ -541,14 +568,14 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
     {id:'KT-IN1', name:'Induction 20A Power Point', stage:'2', zone:'Kitchen', type:'socket', ckt:'C12 (MDB)', cable:'4.0 mm² Cu', prot:'20A DP RCBO', x:10.6, z:29.9, y:3.8, affl:'3\'10" AFFL', note:'Dedicated 4 mm² cooking circuit C12.'},
     {id:'KT-CH1', name:'Chimney / Exhaust Point', stage:'2', zone:'Kitchen', type:'socket', ckt:'C13 (MDB)', cable:'2.5 mm² Cu', prot:'10/16A RCBO', x:10.6, z:29.9, y:6.2, affl:'6\'2" AFFL', note:'Keep below B5 band (Y=+6\'8").'},
     {id:'BR-SW1', name:'Bedroom Switchboard (8M)', stage:'2', zone:'Bedroom', type:'sw', ckt:'C03, C08', cable:'1.5 / 2.5 mm²', prot:'ELDB', x:12.8, z:20.3, y:4.5, affl:'4\'6" AFFL', note:'Stagger >= 6" from KT-SW1 on E12 opposite face.'},
-    {id:'BR-BL1', name:'Bedside Sconce Left', stage:'2', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:16.0, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'South wall Z=30 has no window — ideal headboard wall.'},
-    {id:'BR-BL2', name:'Bedside Sconce Right', stage:'2', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:21.5, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'Controlled from bedside boards BR-S1/S2.'},
-    {id:'BR-S1', name:'Bedside Board & Sockets Left', stage:'2', zone:'Bedroom', type:'socket', ckt:'C03, C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:15.0, z:29.9, y:2.5, affl:'2\'6" AFFL', note:'2-way light/fan + 2×6A sockets.'},
-    {id:'BR-S2', name:'Bedside Board & Sockets Right', stage:'2', zone:'Bedroom', type:'socket', ckt:'C03, C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:22.5, z:29.9, y:2.5, affl:'2\'6" AFFL', note:'2-way light/fan + 2×6A sockets.'},
-    {id:'BR-S3', name:'Bedroom Utility Socket East', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:24.9, z:18.0, y:1.5, affl:'1\'6" AFFL', note:'General desk/ironing outlet.'},
-    {id:'BR-S4', name:'Bedroom Utility Socket West', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:12.8, z:27.5, y:1.5, affl:'1\'6" AFFL', note:'Spare outlet near south-west corner.'},
-    {id:'BR-TV1', name:'Bedroom TV & Cat6 Data Point', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 + Data', cable:'2.5 mm² + Cat6', prot:'16A ELDB', x:18.75, z:15.8, y:3.8, affl:'3\'10" AFFL', note:'On S15 wall facing bed; separate 20 mm conduit for Cat6.'},
-    {id:'BR-AC1', name:'1.5 Ton Split AC Point + Sleeve', stage:'2', zone:'Bedroom', type:'ac', ckt:'C14 (MDB)', cable:'4.0 mm² Cu', prot:'20A Type-C DP RCBO', x:24.9, z:20.5, y:8.8, affl:'8\'9" AFFL (isolator @ 4\'6")', note:'Route outdoor sleeve through E25 brick at Y=+8\'9" (BELOW B6 beam at +10\'0"!).'},
+    {id:'BR-BL1', name:'Bedside Sconce Left', stage:'2', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:14.2, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'South wall Z=30 has no window — ideal headboard wall (shifted slightly west for east wardrobe clearance).'},
+    {id:'BR-BL2', name:'Bedside Sconce Right', stage:'2', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:20.8, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'Controlled from bedside boards BR-S1/S2; clear west of SE corner library.'},
+    {id:'BR-S1', name:'Bedside Board & Sockets Left', stage:'2', zone:'Bedroom', type:'socket', ckt:'C03, C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:13.7, z:29.9, y:2.5, affl:'2\'6" AFFL', note:'2-way light/fan + 2×6A sockets over west bedside table.'},
+    {id:'BR-S2', name:'Bedside Board & Sockets Right', stage:'2', zone:'Bedroom', type:'socket', ckt:'C03, C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:21.05, z:29.9, y:2.5, affl:'2\'6" AFFL', note:'2-way light/fan + 2×6A sockets cleanly between shifted bed (20.5) & SE open library (21.65).'},
+    {id:'BR-S3', name:'Window Seat Reading/Laptop Socket', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:24.9, z:24.6, y:2.2, affl:'2\'2" AFFL (window nook)', note:'Recessed inside the east window sitting space right beside the cushion (clear of wardrobe doors).'},
+    {id:'BR-S4', name:'Bedroom Utility Socket West', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:12.8, z:26.5, y:1.5, affl:'1\'6" AFFL', note:'General ironing/desk outlet on open west wall E12 (no wardrobe on west).'},
+    {id:'BR-TV1', name:'Bedroom TV & Cat6 Data Point', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 + Data', cable:'2.5 mm² + Cat6', prot:'16A ELDB', x:17.5, z:15.8, y:3.8, affl:'3\'10" AFFL', note:'Centered on S15 wall opposite shifted bed; separate 20 mm conduit for Cat6.'},
+    {id:'BR-AC1', name:'1.5 Ton Split AC Point + S30 Sleeve', stage:'2', zone:'Bedroom', type:'ac', ckt:'C14 (MDB)', cable:'4.0 mm² Cu', prot:'20A Type-C DP RCBO', x:17.8, z:29.9, y:8.8, affl:'8\'9" AFFL on S30 (isolator @ X=21.05, 4\'6")', note:'Fitted on windowless South Wall S30 @ Y=+8\'9" (BELOW B6 beam at +10\'0", clear east of S5L landing X=12–16, leaving full east wall free for wardrobe & window seat!).'},
     {id:'ST-SW1', name:'Store Switchboard + Socket', stage:'2', zone:'Store/Passage', type:'sw', ckt:'C04, C07', cable:'1.5 / 2.5 mm²', prot:'ELDB', x:18.0, z:0.15, y:4.5, affl:'4\'6" AFFL (Store S0)', note:'Mounted on solid S0 north brick wall right inside open store entry (clear of E17 jali & NE door DS).'},
     {id:'PS-SW1', name:'Passage 2-Way + Wash Basin Switch', stage:'2', zone:'Store/Passage', type:'sw', ckt:'C04 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:18.2, z:14.9, y:4.5, affl:'4\'6" AFFL (Passage S15)', note:'Mounted on solid S15 masonry inside open passage entry; controls passage lights (2-way with PS-SW2) & Guest Wash Basin mirror light.'},
     {id:'PS-SW2', name:'Passage 2-Way Switch (Garden DP side)', stage:'2', zone:'Store/Passage', type:'sw', ckt:'C04, C17', cable:'1.5 / 2.5 mm²', prot:'ELDB / MDB', x:24.9, z:13.0, y:4.5, affl:'4\'6" AFFL', note:'Controls passage + covered path lights.'},
@@ -618,8 +645,8 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
     {stage:'1', col:0x2563eb, pts:[[11.9,20.3,4.5],[11.9,20.3,7.2],[6.5,19,7.2],[9.5,24.5,7.2],[5.5,26.5,7.2]]},
     {stage:'1', col:0x2563eb, pts:[[18.2,14.9,4.5],[18.2,14.9,7.2],[20.5,10.5,7.2],[23.0,12.5,7.2],[24.9,13.0,4.5]]},
     {stage:'2', col:0xd97706, pts:[[20.5,10.5,7.2],[20.8,10.5,7.2],[20.8,8.88,7.2],[20.8,8.88,6.2]]},
-    // Stage 2 Store MDB to Bedroom AC sleeve at Y=+8'9" below B6 (above DS lintel in S3 slab)
-    {stage:'2', col:0xd97706, pts:[[19.2,0.15,5.0],[19.2,0.15,7.2],[24.9,0.15,7.2],[24.9,20.5,7.2],[24.9,20.5,8.8],[26.0,20.5,8.8]]},
+    // Stage 2 Store MDB to Bedroom AC sleeve on South Wall S30 (X=17.8, Y=+8'9" below B6)
+    {stage:'2', col:0xd97706, pts:[[19.2,0.15,5.0],[19.2,0.15,7.2],[17.8,0.35,7.2],[17.8,15.38,7.2],[17.8,15.38,10.75],[17.8,29.9,10.75],[17.8,29.9,8.8],[17.8,31.1,8.8]]},
     // Stage 3 Bedroom S5 Pour 2
     {stage:'3', col:0x0d9488, pts:[[12.8,20.3,4.5],[12.8,22.5,10.75],[16.0,22.5,10.75],[18.75,22.5,10.75],[21.5,22.5,10.75]]},
     // Stage 4 +20' Solar riser down S0 @ X=20.7 (west of DS) into Store + U-overhang lights

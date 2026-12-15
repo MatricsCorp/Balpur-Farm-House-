@@ -998,14 +998,49 @@ select.dockSel{
     });
   })();
 
-  // Bedroom Context Props (Queen Bed on windowless S30 + Side Tables + TV Console on S15 + Wardrobe on E12)
-  addBox(gProps, 15.6, 23.4, 21.9, 29.8, 0, 1.5, matWood, true);
-  addBox(gProps, 15.8, 23.6, 21.7, 29.6, 1.5, 2.0, matBedLin, false);
-  addBox(gProps, 15.6, 29.4, 21.9, 29.85, 2.0, 3.4, matWood, false);
-  addBox(gProps, 14.3, 28.4, 15.4, 29.8, 0, 1.8, matCab, false);
-  addBox(gProps, 22.1, 28.4, 23.2, 29.8, 0, 1.8, matCab, false);
-  addBox(gProps, 16.2, 15.8, 21.3, 17.0, 0, 2.0, matCab, true);
-  addBox(gProps, 12.8, 22.4, 14.4, 27.6, 0, 6.7, matCab, true);
+  // Bedroom Context Props: Full East-Wall Continuous Wardrobe + Window Sitting Space + SE Open Showcase/Library + Shifted Bed + S30 AC (No wardrobe on E12!)
+  (function buildBedroomFitout(){
+    const mDoor = new THREE.MeshStandardMaterial({ color: 0xb48454, roughness: 0.52 });
+    const mDark = new THREE.MeshStandardMaterial({ color: 0x5a3c24, roughness: 0.62 });
+    const mCush = new THREE.MeshStandardMaterial({ color: 0xe6dccb, roughness: 0.88 });
+    const mPil1 = new THREE.MeshStandardMaterial({ color: 0xc7835d, roughness: 0.85 });
+    const mPil2 = new THREE.MeshStandardMaterial({ color: 0x6d8476, roughness: 0.85 });
+    const mAC   = new THREE.MeshStandardMaterial({ color: 0xf4f5f6, roughness: 0.35 });
+    const mVent = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
+    // Continuous East-Wall Built-In Set (X=23.0..25.0, Z=15.75..30.0, Y=0..9.80 below B6)
+    addBox(gProps, 23.0, 15.75, 25.0, 24.30, 0, 9.80, matCab, true);          // North Almirah / Wardrobe (4 shutters + loft)
+    addBox(gProps, 22.96, 15.80, 23.02, 24.25, 0.38, 6.76, mDoor, false);
+    addBox(gProps, 22.96, 15.80, 23.02, 24.25, 6.84, 9.76, mDoor, false);
+    // Window Sitting Space (Z=24.30..28.50) — lower bench + cushion + pillows + overhead loft bridge leaving WB cutout open
+    addBox(gProps, 23.0, 24.30, 25.0, 28.50, 0, 1.50, matCab, true);
+    addBox(gProps, 22.94, 24.30, 25.0, 28.50, 1.50, 1.62, mDark, false);
+    addBox(gProps, 23.02, 24.36, 24.92, 28.44, 1.62, 1.94, mCush, false);
+    addBox(gProps, 23.22, 24.36, 24.84, 24.78, 1.94, 3.05, mPil1, false);
+    addBox(gProps, 23.22, 28.02, 24.84, 28.44, 1.94, 3.05, mPil2, false);
+    addBox(gProps, 23.0, 24.30, 25.0, 28.50, 6.80, 9.80, matCab, true);       // Continuous overhead loft bridge above WB
+    // SE Corner Open Showcase / Library (East bay Z=28.50..30.0 + slim South L-wrap X=21.65..23.0, Z=28.95..30.0)
+    addBox(gProps, 23.0, 28.50, 25.0, 30.0, 0, 1.62, matCab, true);
+    addBox(gProps, 24.88, 28.50, 25.0, 30.0, 1.62, 6.80, mDark, false);
+    addBox(gProps, 23.0, 28.50, 25.0, 30.0, 6.80, 9.80, matCab, true);
+    addBox(gProps, 21.65, 28.95, 23.0, 30.0, 0, 1.62, matCab, true);
+    addBox(gProps, 21.65, 28.95, 21.74, 30.0, 1.62, 6.80, matCab, false);
+    addBox(gProps, 21.65, 29.88, 23.0, 30.0, 1.62, 6.80, mDark, false);
+    addBox(gProps, 21.65, 28.95, 23.0, 30.0, 6.72, 6.82, matCab, false);
+    [2.65, 3.70, 4.75, 5.80].forEach(sy => {
+      addBox(gProps, 23.02, 28.52, 24.90, 29.90, sy, sy + 0.09, mDoor, false);
+      addBox(gProps, 21.74, 28.97, 23.0, 29.90, sy, sy + 0.09, mDoor, false);
+    });
+    // Shifted Queen Bed on South Wall S30 (X=14.5..20.5, Z=23.35..29.85 — 2'6" clear aisle to east wardrobe & window seat!)
+    addBox(gProps, 14.50, 23.35, 20.50, 29.85, 0, 1.35, matWood, true);
+    addBox(gProps, 14.62, 23.48, 20.38, 29.55, 1.35, 1.98, matBedLin, false);
+    addBox(gProps, 14.42, 29.58, 20.58, 29.95, 1.35, 3.60, matWood, false);
+    addBox(gProps, 12.95, 28.35, 14.30, 29.85, 0, 1.72, matCab, false);       // West bedside table (open E12 wall)
+    addBox(gProps, 15.0, 15.75, 20.0, 16.95, 0, 1.85, matCab, true);          // Centered TV console on S15
+    // 1.5T Split AC on South Wall S30 (indoor @ X=16.3..19.3, Y=8.4..9.25 + outdoor condenser on S30 exterior)
+    addBox(gProps, 16.30, 29.15, 19.30, 29.96, 8.40, 9.25, mAC, true);
+    addBox(gProps, 16.45, 29.13, 19.15, 29.22, 8.46, 8.62, mVent, false);
+    addBox(gProps, 16.70, 30.85, 18.90, 31.95, 6.95, 8.55, mAC, true);
+  })();
 
   // Store NE Exterior Entrance Steps (outside S0 at X=21.55..24.95) & Guest Wash Basin Area (Passage side of solid S8)
   addBox(gProps, 21.55, -T - 0.9, 24.95, -T, G, -0.82, matStep, true);
@@ -1100,15 +1135,15 @@ select.dockSel{
     { id:'KT-IN1', name:'Hob / Induction 20A DP Point (Stove Corner)', sys:'mdb', ckt:'C12', board:'MDB', cable:'4.0 mm² Cu (+2.5E)', prot:'20A DP 30mA RCBO', stage:2, x:2.3, z:29.88, y:3.8, face:'N', kind:'power', affl:'3′10″ AFFL on S30 (Left of WK)', note:'Blueprint-matched right beside the west hob corner (X=1.85–3.5), clear left of WK (X=3.0) and below 4′5″ spice shelf.' },
     { id:'KT-CH1', name:'Chimney Hood Exhaust Point (Above Hob)', sys:'mdb', ckt:'C13', board:'MDB', cable:'2.5 mm² Cu', prot:'10A/16A RCBO', stage:2, x:1.65, z:27.4, y:6.2, face:'E', kind:'socket', affl:'6′2″ AFFL on Stove Back Wall', note:'Blueprint-matched directly behind the box chimney hood (X=1.6, Z=26.15–28.65, Y=5.15–7.0), strictly below B5.' },
 
-    // Bedroom (C03, C08, C14)
-    { id:'BR-SW1', name:'Bedroom Main Switchboard (8M)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 / 2.5 mm² Cu', prot:'10A C03 / 16A C08', stage:2, x:12.88, z:20.9, y:4.5, face:'E', kind:'sw', affl:'4′6″ AFFL on E12', note:'Staggered ≥6″ south of KT-SW1 on opposite face of E12; clear north of wardrobe.' },
+    // Bedroom (C03, C08, C14 — full east-wall wardrobe/window-seat/SE library, shifted bed & S30 Split AC)
+    { id:'BR-SW1', name:'Bedroom Main Switchboard (8M)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 / 2.5 mm² Cu', prot:'10A C03 / 16A C08', stage:2, x:12.88, z:20.9, y:4.5, face:'E', kind:'sw', affl:'4′6″ AFFL on E12', note:'Staggered ≥6″ south of KT-SW1 on opposite face of open E12 wall (wardrobe is on full east wall).' },
     { id:'BR-L1', name:'Bedroom Ceiling Light 1 (S5)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:3, x:16.0, z:22.5, y:10.58, face:'C', kind:'light', affl:'10′7″ soffit (Pour 2)', note:'Cast in Pour 2 (S5) middle core, clear of 3×3′ SUG-C2 corners.' },
     { id:'BR-L2', name:'Bedroom Ceiling Light 2 (S5)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:3, x:21.5, z:22.5, y:10.58, face:'C', kind:'light', affl:'10′7″ soffit (Pour 2)', note:'Cast in Pour 2 (S5).' },
     { id:'BR-F1', name:'Bedroom Ceiling Fan (S5)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:3, x:18.75, z:22.5, y:10.58, face:'C', kind:'fan', affl:'10′7″ soffit (~9′3″ blades)', note:'Standard 12–15″ downrod from Pour 2 S5 slab.' },
-    { id:'BR-S1', name:'Bedside 2-Way Board Left', sys:'eldb', ckt:'C08', board:'ELDB', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', stage:2, x:15.0, z:29.88, y:2.5, face:'N', kind:'sw', affl:'2′6″ AFFL on S30', note:'2-way light/fan + 2×6A inverter sockets (windowless headboard wall).' },
-    { id:'BR-S2', name:'Bedside 2-Way Board Right', sys:'eldb', ckt:'C08', board:'ELDB', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', stage:2, x:22.5, z:29.88, y:2.5, face:'N', kind:'sw', affl:'2′6″ AFFL on S30', note:'2-way light/fan + 2×6A inverter sockets.' },
-    { id:'BR-TV1', name:'Bedroom TV & Cat6 Data Point', sys:'data', ckt:'C08', board:'ELDB + Data', cable:'2.5 mm² + Cat6', prot:'16A ELDB', stage:2, x:18.75, z:15.88, y:3.8, face:'S', kind:'socket', affl:'3′10″ AFFL on S15', note:'Separate 20 mm conduit for Cat6 back to Store/Entrance router.' },
-    { id:'BR-AC1', name:'1.5 Ton Split AC + E25 Sleeve @ +8′9″', sys:'mdb', ckt:'C14', board:'MDB', cable:'4.0 mm² Cu (+2.5E)', prot:'20A Type-C DP RCBO', stage:2, x:24.88, z:20.5, y:8.75, face:'W', kind:'ac', affl:'8′9″ AFFL (Isolator 4′6″)', note:'CRITICAL: Core outdoor refrigerant/cable sleeve through E25 brick at +8′9″ — strictly BELOW B6 beam (+10′0″) and north of WB window!' },
+    { id:'BR-S1', name:'Bedside 2-Way Board Left', sys:'eldb', ckt:'C08', board:'ELDB', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', stage:2, x:13.7, z:29.88, y:2.5, face:'N', kind:'sw', affl:'2′6″ AFFL on S30 (west of bed)', note:'2-way light/fan + 2×6A inverter sockets over west bedside table (X=12.95–14.3).' },
+    { id:'BR-S2', name:'Bedside 2-Way Board Right', sys:'eldb', ckt:'C08', board:'ELDB', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', stage:2, x:21.05, z:29.88, y:2.5, face:'N', kind:'sw', affl:'2′6″ AFFL on S30 (east aisle)', note:'2-way light/fan + 2×6A sockets cleanly between shifted bed (20.5) & SE corner open library (21.65).' },
+    { id:'BR-TV1', name:'Bedroom TV & Cat6 Data Point', sys:'data', ckt:'C08', board:'ELDB + Data', cable:'2.5 mm² + Cat6', prot:'16A ELDB', stage:2, x:17.5, z:15.88, y:3.8, face:'S', kind:'socket', affl:'3′10″ AFFL on S15', note:'Centered opposite shifted bed (X=17.5); separate 20 mm conduit for Cat6 back to router.' },
+    { id:'BR-AC1', name:'1.5 Ton Split AC + S30 Sleeve @ +8′9″', sys:'mdb', ckt:'C14', board:'MDB', cable:'4.0 mm² Cu (+2.5E)', prot:'20A Type-C DP RCBO', stage:2, x:17.8, z:29.88, y:8.75, face:'N', kind:'ac', affl:'8′9″ AFFL on S30 (Isolator 4′6″ @ X=21.05)', note:'CRITICAL: Fitted on windowless South Wall S30 @ +8′9″ — strictly BELOW B6 beam (+10′0″), east of S5L landing (X=12–16), leaving full east wall free for continuous wardrobe & window seat!' },
 
     // Porch & 1.5 HP Borewell (C05 Single Unified Riser from PC-SW1, C15, C18)
     { id:'PC-SW1', name:'Porch Unified Control Switchboard (12M)', sys:'eldb', ckt:'C05', board:'ELDB / MDB', cable:'1.5 / 2.5 mm² Cu', prot:'10A C05 / 16A C18', stage:2, x:-0.82, z:9.2, y:2.5, face:'W', kind:'sw', affl:'4′6″ above porch (−2′0″)', note:'Single unified control point for ALL porch lights (S1a + S1b + pillars P1–P3) and both porch fans via one vertical riser into S1 slab.' },
@@ -1365,18 +1400,18 @@ select.dockSel{
       pts:[[5.5,0.12,7.0],[5.5,0.12,-0.22],[5.5,0.5,-0.22],[-0.82,0.5,-0.22],[-0.82,0.5,-2.65],[-15.4,0.5,-2.65],[-15.4,0.5,6.4]] },
     { id:'C07', sys:'data', r:0.055, label:'Cat6 Data · Router → S3 Slab → S3 Loft TV, Bed TV & Garden CCTV',
       pts:[[5.5,0.12,7.0],[5.5,0.12,-0.22],[5.5,0.6,-0.22],[16.0,0.6,-0.22],[16.0,0.6,7.21],[18.5,0.6,7.21],[18.5,14.88,7.21],[18.5,14.88,11.5]] },
-    { id:'C07', sys:'data', r:0.055, label:'Cat6 Data · S15 Drop to BR-TV1',
-      pts:[[18.5,14.88,7.21],[18.75,14.88,7.21],[18.75,15.88,7.21],[18.75,15.88,3.8]] },
+    { id:'C07', sys:'data', r:0.055, label:'Cat6 Data · S15 Drop to BR-TV1 (Centered on Shifted Bed)',
+      pts:[[18.5,14.88,7.21],[17.5,14.88,7.21],[17.5,15.88,7.21],[17.5,15.88,3.8]] },
     { id:'C07', sys:'data', r:0.055, label:'Cat6 Data · Garden Door CCTV (PS-CCTV1 South of DP)',
       pts:[[18.5,13.5,7.21],[24.88,13.5,7.21],[25.85,13.5,7.21],[25.85,13.5,6.5]] },
 
     // C08: Bedroom TV, Bedside Boards & S3 Loft Sockets
     { id:'C08', sys:'eldb', r:0.07, label:'C08 · ELDB → S3 Slab → S15 → S3 Loft & Bedroom TV Socket',
       pts:[[20.7,0.12,4.6],[20.7,0.12,7.21],[20.7,0.35,7.21],[18.2,0.35,7.21],[18.2,14.88,7.21],[18.5,14.88,7.21],[18.5,14.88,11.5]] },
-    { id:'C08', sys:'eldb', r:0.07, label:'C08 · Bedroom TV → Under-Floor PCC → Bedside Boards BR-S1 & BR-S2',
-      pts:[[18.5,14.88,7.21],[18.75,14.88,7.21],[18.75,15.88,7.21],[18.75,15.88,3.8],[18.75,15.88,-0.22],[18.75,29.88,-0.22],[15.0,29.88,-0.22],[15.0,29.88,2.5]] },
-    { id:'C08', sys:'eldb', r:0.07, label:'C08 · Under-Floor Branch to Right Bedside BR-S2',
-      pts:[[18.75,29.88,-0.22],[22.5,29.88,-0.22],[22.5,29.88,2.5]] },
+    { id:'C08', sys:'eldb', r:0.07, label:'C08 · Bedroom TV → Under-Floor PCC → Bedside Board BR-S1 (X=13.7)',
+      pts:[[18.5,14.88,7.21],[17.5,14.88,7.21],[17.5,15.88,7.21],[17.5,15.88,3.8],[17.5,15.88,-0.22],[17.5,29.88,-0.22],[13.7,29.88,-0.22],[13.7,29.88,2.5]] },
+    { id:'C08', sys:'eldb', r:0.07, label:'C08 · Under-Floor Branch to Right Bedside BR-S2 (X=21.05, Clear of SE Library)',
+      pts:[[17.5,29.88,-0.22],[21.05,29.88,-0.22],[21.05,29.88,2.5]] },
 
     // C09–C13: Kitchen Heavy Power Circuits (Full Dedicated Home-Runs from Store MDB @ X=19.2!)
     { id:'C09', sys:'mdb', r:0.08, label:'C09 · Kitchen Counter Socket KT-S1 (Under-Plinth PCC → Right of WK)',
@@ -1392,11 +1427,11 @@ select.dockSel{
     { id:'C13', sys:'mdb', r:0.07, label:'C13 · Dedicated Chimney Hood Home-Run (MDB → Under-Plinth → Stove Back Wall)',
       pts:[[19.2,0.12,5.0],[18.68,0.12,5.0],[18.68,0.12,-0.22],[18.68,3.08,-0.22],[9.52,3.08,-0.22],[9.52,29.22,-0.22],[1.65,29.22,-0.22],[1.65,27.4,-0.22],[1.65,27.4,6.2]] },
 
-    // C14: Bedroom 1.5 Ton Split AC
-    { id:'C14', sys:'mdb', r:0.1, label:'C14 · 1.5T Bedroom AC (4.0mm² · Above DS/WS/DP → +8′9″ Brick Below B6)',
-      pts:[[19.2,0.12,5.0],[19.2,0.12,7.21],[19.2,0.35,7.21],[24.1,0.35,7.21],[24.1,14.5,7.21],[24.88,14.5,7.21],[24.88,14.5,8.75],[24.88,20.5,8.75],[26.2,20.5,8.75]] },
-    { id:'C14', sys:'mdb', r:0.075, label:'C14 · Vertical Drop on E25 to Bedroom AC 25A Isolator (+4′6″)',
-      pts:[[24.88,20.5,8.75],[24.88,20.5,4.5]] },
+    // C14: Bedroom 1.5 Ton Split AC on South Wall S30 (X=17.8, Y=+8'9" below B6 — full east wall free for wardrobe!)
+    { id:'C14', sys:'mdb', r:0.1, label:'C14 · 1.5T Bedroom AC (4.0mm² · MDB → S3 → S15 → S5 Core → S30 +8′9″ Sleeve)',
+      pts:[[19.2,0.12,5.0],[19.2,0.12,7.21],[19.2,0.35,7.21],[17.8,0.35,7.21],[17.8,15.38,7.21],[17.8,15.38,10.79],[17.8,29.88,10.79],[17.8,29.88,8.75],[17.8,31.1,8.75]] },
+    { id:'C14', sys:'mdb', r:0.075, label:'C14 · S30 Brick Drop to Bedroom AC 25A Isolator (X=21.05, +4′6″ Clear of Bed & Library)',
+      pts:[[17.8,29.88,8.75],[21.05,29.88,8.75],[21.05,29.88,4.5]] },
 
     // C15: 1.5 HP Borewell Dedicated 4.0mm² Feeder
     { id:'C15', sys:'site', r:0.1, label:'C15 · 1.5 HP Borewell (4.0mm² Under-Plinth → E0 DOL → Under-Porch)',
@@ -1512,7 +1547,7 @@ select.dockSel{
     hall:    { name:'Entrance Hall (E17 Jali & Store)', x:2.6, z:6.6, lvl:'g', yaw:10, pitch:4, orb:{ tx:11, ty:6, tz:13, r:46, th:2.45, ph:1.1 } },
     store:   { name:'Store S0 DB Hub (NE Door DS + MDB/ELDB)', x:20.4, z:5.6, lvl:'g', yaw:-90, pitch:4, orb:{ tx:20.5, ty:5, tz:4, r:20, th:1.6, ph:1.12 } },
     kitchen: { name:'Kitchen (Hob, SE Fridge & Bar Counter)', x:7.8, z:17.2, lvl:'g', yaw:102, pitch:-6, orb:{ tx:6.5, ty:4, tz:24, r:22, th:1.2, ph:1.05 } },
-    bedroom: { name:'Bedroom (1.5T AC @ +8′9″ & S5 Ceiling)', x:15.2, z:22.4, lvl:'g', yaw:-6, pitch:8, orb:{ tx:18.5, ty:5, tz:22.5, r:24, th:2.3, ph:1.05 } },
+    bedroom: { name:'Bedroom (East Wardrobe/Window Seat & S30 1.5T AC @ +8′9″)', x:14.2, z:18.6, lvl:'g', yaw:34, pitch:4, orb:{ tx:18.5, ty:5, tz:22.5, r:24, th:2.3, ph:1.05 } },
     passage: { name:'Garden Passage (Guest Wash Basin & V7 Pump)', x:18.8, z:12.6, lvl:'g', yaw:-24, pitch:0, orb:{ tx:21, ty:4, tz:11.5, r:20, th:1.9, ph:1.08 } },
     porch:   { name:'Open Porch (−2′0″ · Single Riser & Bore)', x:-6.5, z:15.5, lvl:'g', yaw:-130, pitch:6, orb:{ tx:-8, ty:4, tz:15, r:34, th:2.75, ph:1.1 } },
     lofts:   { name:'S3 Mezzanine Loft (+7′5″ · East Jali)', x:16.2, z:9.2, lvl:'u', yaw:-16, pitch:10, orb:{ tx:16, ty:12, tz:12, r:34, th:2.2, ph:0.98 } },
@@ -1688,6 +1723,13 @@ select.dockSel{
   el('rect', { x:3.0, y:30.0, width:5.5, height:0.75, fill:'#38bdf8' }); // WK
   el('rect', { x:25.0, y:24.3, width:0.75, height:4.2, fill:'#38bdf8' }); // WB
   el('rect', { x:25.0, y:3.0, width:0.75, height:3.0, fill:'#38bdf8' });  // WS
+  // Bedroom East-Wall Wardrobe + Window Sitting Space + SE Library + Shifted Bed + S30 AC on Mini-Map
+  el('rect', { x:23.0, y:15.75, width:2.0, height:8.55, fill:'#9a6b3f', stroke:'#475569', 'stroke-width':0.15 }); // East Wardrobe
+  el('rect', { x:23.0, y:24.3, width:2.0, height:4.2, fill:'#e6dccb', stroke:'#475569', 'stroke-width':0.15 });    // Window Seat
+  el('rect', { x:23.0, y:28.5, width:2.0, height:1.5, fill:'#b48454', stroke:'#475569', 'stroke-width':0.15 });    // SE Showcase E
+  el('rect', { x:21.65, y:28.95, width:1.35, height:1.05, fill:'#b48454', stroke:'#475569', 'stroke-width':0.15 }); // SE Library S
+  el('rect', { x:14.5, y:23.35, width:6.0, height:6.5, fill:'#64748b', opacity:0.45, stroke:'#94a3b8', 'stroke-width':0.15 }); // Shifted Bed
+  el('rect', { x:16.3, y:29.35, width:3.0, height:0.65, fill:'#f8fafc', stroke:'#38bdf8', 'stroke-width':0.18 }); // S30 Split AC
 
   // All 3 Jali Lines (E17 under S3, Porch Front Lower, S3 East) + Tank + Boundary Wall + MDB Hub (west of DS)
   el('line', { x1:17, y1:3.3, x2:17, y2:11.4, stroke:'#f97316', 'stroke-width':0.65, 'stroke-dasharray':'0.9 0.5' });

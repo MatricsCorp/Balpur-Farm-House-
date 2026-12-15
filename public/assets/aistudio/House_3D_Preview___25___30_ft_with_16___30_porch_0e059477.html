@@ -619,6 +619,37 @@ box(gFloors, 21.55,-T-1.8, 24.95,-T-0.9, -2.45,-1.64, matStep);
   box(gFloors, 19.68, 8.82, 21.92, 8.85, 3.78, 5.92, mMir, false);
   box(gFloors, 20.05, 8.75, 21.55, 8.95, 6.18, 6.32, mGlow, false);
 })();
+// Bedroom full east-wall continuous wardrobe + window sitting space + SE open showcase/library + shifted bed + S30 Split AC
+(function addBedroomFitout(){
+  const mOak = M(0x9a6b3f, {roughness:.6}), mDoor = M(0xb48454, {roughness:.52}), mDark = M(0x5a3c24, {roughness:.62});
+  const mCush = M(0xe6dccb, {roughness:.88}), mLin = M(0xf0eadf, {roughness:.88}), mAC = M(0xf4f5f6, {roughness:.35});
+  // Full east-wall continuous furniture (X=23.0..25.0, Z=15.75..30.0, Y=0..9.8) leaving WB window cutout
+  box(gFloors, 23.0, 15.75, 25.0, 24.30, 0, 9.80, mOak);          // North almirah (4 doors + loft)
+  box(gFloors, 23.0, 24.30, 25.0, 28.50, 0, 1.62, mOak);          // Window sitting bench cabinet
+  box(gFloors, 23.02, 24.36, 24.92, 28.44, 1.62, 1.94, mCush);    // Window seat cushion
+  box(gFloors, 23.0, 24.30, 25.0, 28.50, 6.80, 9.80, mOak);       // Continuous loft bridge above WB
+  // SE corner open showcase / library (east bay Z=28.5..30.0 + slim south L-wrap X=21.65..23.0)
+  box(gFloors, 23.0, 28.50, 25.0, 30.0, 0, 1.62, mOak);
+  box(gFloors, 24.88, 28.50, 25.0, 30.0, 1.62, 6.80, mDark);
+  box(gFloors, 23.0, 28.50, 25.0, 30.0, 6.80, 9.80, mOak);
+  box(gFloors, 21.65, 28.95, 23.0, 30.0, 0, 1.62, mOak);
+  box(gFloors, 21.65, 28.95, 21.74, 30.0, 1.62, 6.80, mOak);
+  box(gFloors, 21.65, 29.88, 23.0, 30.0, 1.62, 6.80, mDark);
+  box(gFloors, 21.65, 28.95, 23.0, 30.0, 6.72, 6.82, mOak);
+  [2.65, 3.70, 4.75, 5.80].forEach(sy => {
+    box(gFloors, 23.02, 28.52, 24.90, 29.90, sy, sy + 0.09, mDoor);
+    box(gFloors, 21.74, 28.97, 23.0, 29.90, sy, sy + 0.09, mDoor);
+  });
+  // Shifted Queen bed on south wall S30 (X=14.5..20.5) + west bedside + TV console on S15
+  box(gFloors, 14.50, 23.35, 20.50, 29.85, 0, 1.35, mDark);
+  box(gFloors, 14.62, 23.48, 20.38, 29.55, 1.35, 1.98, mLin);
+  box(gFloors, 14.42, 29.58, 20.58, 29.95, 1.35, 3.60, mOak);
+  box(gFloors, 12.95, 28.35, 14.30, 29.85, 0, 1.72, mOak);
+  box(gFloors, 15.0, 15.75, 20.0, 16.95, 0, 1.85, mOak);
+  // 1.5T Split AC on south wall S30 (indoor @ +8'9" + outdoor condenser on south exterior)
+  box(gFloors, 16.30, 29.15, 19.30, 29.96, 8.40, 9.25, mAC);
+  box(gFloors, 16.70, 30.85, 18.90, 31.95, 6.95, 8.55, mAC);
+})();
 
 // ---------- labels ----------
 function label(text, x,y,z, w){
@@ -637,7 +668,8 @@ function label(text, x,y,z, w){
 label('PORCH', -8, 3.5, 15, 9);
 label('ENTRANCE 20 ft', 6, 16, 5, 12);
 label('KITCHEN', 7.5, 3.5, 23, 9);
-label('BEDROOM', 18.5, 4, 23, 9);
+label('BEDROOM', 17.5, 4, 22.2, 8.5);
+label('EAST WARDROBE & WINDOW SEAT', 23.4, 5.4, 24.0, 11);
 label('PASSAGE', 21, 3.5, 12.2, 7);
 label('GUEST WASH BASIN', 20.8, 4.8, 9.6, 8.5);
 label('STORE', 21, 3.5, 4, 6.5);

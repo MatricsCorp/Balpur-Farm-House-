@@ -42,7 +42,8 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
       <button id="pNW" class="on">1 · NW<span class="lg"> corner</span></button>
       <button id="pD1">2 · <span class="lg">Main </span>door</button>
       <button id="pK">3 · Kitchen</button>
-      <button id="pOut">4 · Outside</button>
+      <button id="pB">4 · Bedroom</button>
+      <button id="pOut">5 · Outside</button>
     </div>
   </div>
   <div id="where"></div>
@@ -132,7 +133,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
     <p id="wtNote"></p>
     <h2 style="margin-top:8px">Show</h2>
     <label class="chk"><input type="checkbox" id="lab" checked> Room names</label>
-    <div class="next">Next to add: the bedroom, then the S3 room. Tell me what you want in them.</div>
+    <div class="next">Next to add: the S3 room. Tell me what you want in it.</div>
   </div>
   <button id="optBtn" aria-expanded="false">Options</button>
   <div id="err" hidden></div>
@@ -780,6 +781,140 @@ fronts('z', PZ1-.06, 1, PX+.3, 12, .36, PT-.03, 1.4);
   const wbl = new THREE.PointLight(C(0xffe4b8), .45, 9, 2); wbl.position.set(20.8, 5.85, 9.35); gWB.add(wbl);
 }
 
+// ================= BEDROOM: FULL EAST-WALL WARDROBE + WINDOW SITTING SPACE + SE OPEN SHOWCASE/LIBRARY + S30 AC =================
+{
+  const gBed = G();
+  const mOak     = M(0x9a6b3f, {roughness:.58});
+  const mDoor    = M(0xb48454, {roughness:.52});
+  const mDarkW   = M(0x5a3c24, {roughness:.62});
+  const mCush    = M(0xe6dccb, {roughness:.88});
+  const mPil1    = M(0xc7835d, {roughness:.85});
+  const mPil2    = M(0x6d8476, {roughness:.85});
+  const mBedLin  = M(0xf0eadf, {roughness:.88});
+  const mDuvet   = M(0xcfd7cf, {roughness:.88});
+  const mHandle  = M(0xc7a055, {roughness:.32, metalness:.75});
+  const mAC      = M(0xf4f5f6, {roughness:.35});
+  const mACVent  = M(0x30363d, {roughness:.5});
+  const mScreen  = M(0x16191d, {roughness:.18, metalness:.25});
+  const mCove    = new THREE.MeshBasicMaterial({color:C(0xfff1cf)});
+  const mBooks   = [M(0x9c4836,{roughness:.8}), M(0x46635b,{roughness:.8}), M(0xc2934b,{roughness:.8}), M(0x4a5d78,{roughness:.8}), M(0xd8cbb6,{roughness:.8})];
+
+  // 1. CONTINUOUS FULL EAST-WALL BUILT-IN FURNITURE SET (X = 23.0..25.0, Z = 15.75..30.0, Y = 0..9.80 below B6)
+  // Continuous recessed toe-kick plinth along the full east wall
+  box(gBed, 23.16, 15.75, 25.0, 30.0, 0, .35, mDarkW);
+
+  // 1A. North Almirah / Wardrobe section (Z = 15.75..24.30, 8'6" wide, 4 hinged shutters + continuous upper loft)
+  box(gBed, 23.06, 15.75, 25.0, 24.30, .35, 9.80, mOak);
+  const wZ0 = 15.78, wZ1 = 24.27, nDoors = 4, dW = (wZ1 - wZ0) / nDoors;
+  for (let i = 0; i < nDoors; i++) {
+    const za = wZ0 + i * dW + .03, zb = wZ0 + (i + 1) * dW - .03;
+    // Lower full-height wardrobe shutter (Y = 0.38..6.76)
+    box(gBed, 22.97, za, 23.06, zb, .38, 6.76, mDoor);
+    // Matching upper loft shutter (Y = 6.84..9.76)
+    box(gBed, 22.97, za, 23.06, zb, 6.84, 9.76, mDoor);
+    // Vertical brass handles paired in pairs of doors
+    const hz = (i % 2 === 0) ? zb - .16 : za + .16;
+    box(gBed, 22.91, hz - .03, 22.97, hz + .03, 3.15, 4.35, mHandle, false);
+    box(gBed, 22.91, hz - .03, 22.97, hz + .03, 7.20, 7.65, mHandle, false);
+  }
+
+  // 1B. Window Sitting Space / Nook (Z = 24.30..28.50, 4'2" wide, leaving WB opening open & framed in one continuous set)
+  // Lower sitting bench cabinet + 2 under-seat storage drawers (Y = 0.35..1.52)
+  box(gBed, 23.06, 24.30, 25.0, 28.50, .35, 1.50, mOak);
+  box(gBed, 22.97, 24.34, 23.06, 26.36, .40, 1.46, mDoor);
+  box(gBed, 22.97, 26.44, 23.06, 28.46, .40, 1.46, mDoor);
+  box(gBed, 22.91, 25.10, 22.97, 25.60, 1.24, 1.30, mHandle, false);
+  box(gBed, 22.91, 27.20, 22.97, 27.70, 1.24, 1.30, mHandle, false);
+  // Thick teak sitting bench top slab + plush upholstered seat cushion + backrest pillows
+  box(gBed, 22.94, 24.30, 25.0, 28.50, 1.50, 1.63, mDarkW);
+  box(gBed, 23.02, 24.36, 24.92, 28.44, 1.63, 1.94, mCush);
+  box(gBed, 23.22, 24.36, 24.84, 24.78, 1.94, 3.10, mPil1);
+  box(gBed, 23.22, 28.02, 24.84, 28.44, 1.94, 3.10, mPil2);
+  box(gBed, 23.48, 24.78, 24.68, 25.12, 1.94, 2.75, mPil2);
+  // Wood-lined window reveal cheek panels + sill trim + warm recessed nook light
+  box(gBed, 23.0, 24.28, 25.0, 24.38, 1.63, 6.80, mOak);
+  box(gBed, 23.0, 28.42, 25.0, 28.52, 1.63, 6.80, mOak);
+  box(gBed, 24.82, 24.36, 25.0, 28.44, 2.66, 2.76, mDarkW, false);
+  box(gBed, 23.60, 24.55, 23.75, 28.25, 6.75, 6.80, mCove, false);
+  const nookL = new THREE.PointLight(C(0xffe7c2), .35, 8, 2); nookL.position.set(23.8, 6.2, 26.4); gBed.add(nookL);
+  // Continuous overhead loft bridge over window nook (Y = 6.80..9.80, seamless with north wardrobe & SE corner!)
+  box(gBed, 23.06, 24.30, 25.0, 28.50, 6.80, 9.80, mOak);
+  box(gBed, 22.97, 24.34, 23.06, 26.36, 6.84, 9.76, mDoor);
+  box(gBed, 22.97, 26.44, 23.06, 28.46, 6.84, 9.76, mDoor);
+  box(gBed, 22.91, 26.18, 22.97, 26.24, 7.20, 7.65, mHandle, false);
+  box(gBed, 22.91, 26.56, 22.97, 26.62, 7.20, 7.65, mHandle, false);
+
+  // 1C. South-East Corner Open Showcase / Library (East bay Z = 28.50..30.0 + slim L-wrap on South wall X = 21.65..23.0, Z = 28.95..30.0)
+  // East bay lower cabinet flush with window bench + open shelves Y = 1.63..6.80 + continuous upper loft Y = 6.80..9.80
+  box(gBed, 23.06, 28.50, 25.0, 30.0, .35, 1.50, mOak);
+  box(gBed, 22.97, 28.54, 23.06, 29.96, .40, 1.46, mDoor);
+  box(gBed, 22.94, 28.50, 25.0, 30.0, 1.50, 1.63, mDarkW);
+  // Open showcase back panel (east E25 + south S30) & horizontal open library shelves
+  box(gBed, 24.88, 28.50, 25.0, 30.0, 1.63, 6.80, mDarkW);
+  box(gBed, 23.0, 29.88, 25.0, 30.0, 1.63, 6.80, mOak);
+  [2.65, 3.70, 4.75, 5.80].forEach((sy, idx) => {
+    box(gBed, 23.02, 28.52, 24.90, 29.90, sy, sy + .09, mDoor);
+    // Decorative books & showcase objects inside east open cubbies
+    for (let k = 0; k < 4; k++) {
+      const bz = 28.70 + k * .26, bh = .58 + ((idx + k) % 3) * .12;
+      box(gBed, 23.22, bz, 24.02, bz + .17, sy + .09, sy + .09 + bh, mBooks[(idx + k) % mBooks.length], false);
+    }
+  });
+  // Continuous overhead loft at SE corner (Y = 6.80..9.80)
+  box(gBed, 23.06, 28.50, 25.0, 30.0, 6.80, 9.80, mOak);
+  box(gBed, 22.97, 28.54, 23.06, 29.96, 6.84, 9.76, mDoor);
+  box(gBed, 22.91, 28.68, 22.97, 28.74, 7.20, 7.65, mHandle, false);
+
+  // Slim L-wrap SE corner open library/showcase return on South wall (X = 21.65..23.0, Z = 28.95..30.0, Y = 0..6.80)
+  box(gBed, 21.65, 29.05, 23.0, 30.0, 0, .35, mDarkW);
+  box(gBed, 21.65, 28.98, 23.0, 30.0, .35, 1.50, mOak);
+  box(gBed, 21.69, 28.92, 22.96, 28.98, .40, 1.46, mDoor);
+  box(gBed, 21.62, 28.92, 23.0, 30.0, 1.50, 1.63, mDarkW);
+  box(gBed, 21.65, 28.95, 21.74, 30.0, 1.63, 6.80, mOak);
+  box(gBed, 21.65, 29.88, 23.0, 30.0, 1.63, 6.80, mDarkW);
+  box(gBed, 21.65, 28.95, 23.0, 30.0, 6.72, 6.82, mOak);
+  [2.65, 3.70, 4.75, 5.80].forEach((sy, idx) => {
+    box(gBed, 21.74, 28.97, 23.0, 29.90, sy, sy + .09, mDoor);
+    if (idx % 2 === 0) {
+      for (let k = 0; k < 3; k++) {
+        const bx = 21.86 + k * .26, bh = .55 + ((idx + k) % 3) * .11;
+        box(gBed, bx, 29.15, bx + .17, 29.82, sy + .09, sy + .09 + bh, mBooks[(idx * 2 + k + 1) % mBooks.length], false);
+      }
+    } else {
+      const vase = new THREE.Mesh(new THREE.CylinderGeometry(.12, .16, .48, 14), mPil1);
+      vase.position.set(22.32, sy + .33, 29.45); gBed.add(vase);
+    }
+  });
+
+  // 2. SHIFTED QUEEN BED ON SOUTH WALL S30 (X = 14.5..20.5, Z = 23.35..29.85 — 2'6" clear aisle to east wardrobe/window seat!)
+  box(gBed, 14.50, 23.35, 20.50, 29.85, .35, 1.35, mDarkW);
+  // Corner legs
+  [[14.55,23.40],[20.30,23.40],[14.55,29.65],[20.30,29.65]].forEach(([lx,lz]) => box(gBed, lx, lz, lx+.18, lz+.18, 0, .35, mDarkW));
+  // Teak headboard against windowless S30
+  box(gBed, 14.42, 29.58, 20.58, 29.95, 1.35, 3.65, mOak);
+  // Mattress, folded duvet & twin pillows
+  box(gBed, 14.62, 23.48, 20.38, 29.55, 1.35, 1.98, mBedLin);
+  box(gBed, 14.58, 23.44, 20.42, 27.60, 1.98, 2.12, mDuvet);
+  box(gBed, 15.10, 28.05, 17.25, 29.35, 1.98, 2.38, mCush);
+  box(gBed, 17.75, 28.05, 19.90, 29.35, 1.98, 2.38, mCush);
+  // West bedside table (X = 12.95..14.30, Z = 28.35..29.85 — clean west wall E12, no wardrobe on west!)
+  box(gBed, 12.95, 28.35, 14.30, 29.85, .25, 1.72, mOak);
+  box(gBed, 12.98, 28.29, 14.27, 28.35, .32, 1.65, mDoor);
+
+  // 3. TV CONSOLE & WALL-MOUNTED TV ON NORTH WALL S15 (centered on shifted bed @ X = 17.5)
+  box(gBed, 15.0, 15.75, 20.0, 16.95, .35, 1.85, mOak);
+  fronts('z', 16.95, 1, 15.04, 19.96, .40, 1.80, 1.64, gBed);
+  box(gBed, 15.8, 15.78, 19.2, 15.92, 3.25, 5.20, mScreen, false);
+
+  // 4. 1.5T SPLIT AC INDOOR UNIT ON SOUTH WALL S30 (X = 16.3..19.3, Y = 8.40..9.25, strictly below B6 @ +10'0") + OUTDOOR UNIT
+  box(gBed, 16.30, 29.15, 19.30, 29.96, 8.40, 9.25, mAC);
+  box(gBed, 16.45, 29.13, 19.15, 29.22, 8.46, 8.62, mACVent, false);
+  // Exterior condenser bracket & unit on south outer wall (X = 16.7..18.9, clear east of S5L landing X=12..16)
+  box(gBed, 16.70, 30.85, 18.90, 31.95, 6.95, 8.55, mAC);
+  const fanRing = new THREE.Mesh(new THREE.CylinderGeometry(.56, .56, .06, 20), mACVent);
+  fanRing.rotation.x = Math.PI / 2; fanRing.position.set(17.55, 7.75, 31.96); gBed.add(fanRing);
+}
+
 // ================= PORCH FRONT: 1 ft base, 4 ft of jali — full continuous front (entrance is from south) =================
 const gPorchJ = G();
 [[.5, 14.5], [15.5, 29.5]].forEach(([a, b]) => {
@@ -902,7 +1037,10 @@ label('Stair to M1', 1.75, 4.6, 20, 3.6);
 label('Store', 16.3, 6.0, 2.2, 2.6);
 label('Guest wash basin', 20.8, 4.4, 9.6, 3.8);
 label('Passage to garden', 16.3, 6.0, 12.9, 4.6);
-label('Bedroom', 18.5, 2.4, 23, 3.2);
+label('Bedroom', 17.5, 2.8, 22.2, 3.2);
+label('East wardrobe & window seat', 23.4, 4.4, 23.5, 4.8);
+label('SE showcase / library', 22.8, 4.2, 29.1, 4.2);
+label('Split AC (south wall)', 17.8, 9.4, 29.1, 4.0);
 label('Porch', -8, 1.2, 12, 2.8);
 
 // ================= LIGHT =================
@@ -926,20 +1064,22 @@ const POV = {
   nw: {name:'North-west corner of the hall', x:1.6, z:1.6, lvl:'g', yaw:46, pitch:12, btn:'pNW'},
   d1: {name:'Just inside the main door', x:1.3, z:11.75, lvl:'g', yaw:0, pitch:10, btn:'pD1'},
   k:  {name:'Kitchen, from its entrance', x:8.6, z:16.4, lvl:'g', yaw:97, pitch:-8, btn:'pK'},
+  b:  {name:'Bedroom — east wardrobe, window seat & SE library', x:14.0, z:18.8, lvl:'g', yaw:34, pitch:2, btn:'pB'},
   out:{name:'Outside, south-west of the house', x:-27, z:51, lvl:'g', yaw:-50, pitch:8, btn:'pOut', fov:60, fovP:68}
 };
 let cur = 'nw', yaw = 0, pitch = 0, fov = 66, mapLvl = 'g';
 const here = {x:1.6, z:1.6, lvl:'g'};
 const deg = Math.PI/180;
-// where a person can stand: ground rooms, the store and passage through the screen, and the upper floors
-const GROUND = [[.35,16.6,.35,14.6],[6.4,11.3,14,15.6],[3.8,11.6,15,27.7],[-1.3,.6,10.3,13.2]];
+// where a person can stand: ground rooms (incl. bedroom via D4), the store and passage through the screen, and the upper floors
+const GROUND = [[.35,16.6,.35,14.6],[6.4,11.3,14,15.6],[3.8,11.6,15,27.7],[-1.3,.6,10.3,13.2],[11.4,13.4,16.4,19.6],[12.9,24.6,15.9,29.6]];
 const PORCH = [-16.6,-1.1,-.6,30.6], SITE = [-80,80,-50,100], GRD = -2.45;
 const FOOT = [[-1.1,26.1,-1.1,31.1], PORCH];                        // house and porch: not "outside"
 const PILL = [0,15,30].map(z => [-16.6,-15.4,z-.7,z+.7]).concat([[-2.3,16.8,-38.8,-8],[-35,-33,-13,-11],[-31,-29,41,43],[43,45,-15,-13],[63,65,49,51]]), PJ = [[-16.45,-15.55,.4,14.6],[-16.45,-15.55,15.5,29.6]];
 const SCREEN = [[17.8,24.6,.4,7.6],[16.4,18.2,.4,3.1],[17.8,24.6,9.2,14.6],[16.4,18.2,11.6,14.6],[21.9,24.5,-2.6,.5]];
 const UPPER = [[12.5,24.6,.4,14.6,MZ],[.35,11.6,12.1,14.6,POR],[3.95,11.6,15.5,29.6,MZ],[.35,3.9,26.1,29.6,POR],
   [-16.2,-.95,-.3,34.1,POR],[-.95,-.05,30.85,34.1,POR],[.05,7.3,30.9,34.1,MZ],[12.1,15.8,30.9,34.1,BED],[12.9,24.9,15.9,29.9,BED]];   // + porch roof, walkway, landing, bedroom roof
-const SOLID = [[0,3.6,15.4,26.05],[0,3.8,25.9,28.1],[0,9.75,27.6,30],[9.6,12,27.5,30],[6.3,12,20.8,23.7],[7.1,11.4,19.95,21.2],[3.4,6.4,14.55,15.45],[11.5,12.5,14.5,15.5],[18.85,22.75,8.65,10.6]];
+const SOLID = [[0,3.6,15.4,26.05],[0,3.8,25.9,28.1],[0,9.75,27.6,30],[9.6,12,27.5,30],[6.3,12,20.8,23.7],[7.1,11.4,19.95,21.2],[3.4,6.4,14.55,15.45],[11.5,12.5,14.5,15.5],[18.85,22.75,8.65,10.6],
+  [22.8,25.0,15.6,30.0],[21.5,23.1,28.8,30.0],[14.35,20.65,23.2,30.0],[12.85,14.4,28.2,30.0],[14.85,20.15,15.65,17.1]];
 const inR = (r, x, z) => x >= r[0] && x <= r[1] && z >= r[2] && z <= r[3];
 const isOut = () => here.lvl === 'g' && !FOOT.some(r => inR(r, here.x, here.z));
 function floorAt(x, z, lvl){
@@ -951,7 +1091,7 @@ function floorAt(x, z, lvl){
   return null;
 }
 function place(){ const y = floorAt(here.x, here.z, here.lvl); camera.position.set(here.x, (y === null ? 0 : y) + EYE, here.z); }
-const BTN = ['pNW','pD1','pK','pOut'];
+const BTN = ['pNW','pD1','pK','pB','pOut'];
 function goto(k){
   cur = k; const p = POV[k];
   Object.assign(here, {x:p.x, z:p.z, lvl:p.lvl}); yaw = p.yaw; pitch = p.pitch; fov = (camera.aspect < 1 && p.fovP) || p.fov || 66;
@@ -1004,6 +1144,16 @@ el('rect', {x:4.6, y:28.3, width:2.3, height:1.4, fill:'#eef3f6', stroke:'#5a4a3
 el('rect', {x:1.85, y:26.15, width:1.65, height:2.5, fill:'#222'}, gKm);
 el('rect', {x:3, y:30, width:5.5, height:.75, fill:'#7fb2d4'}, gKm);
 [7.75, 9.3, 10.85].forEach(x => el('circle', {cx:x, cy:20.6, r:.55, fill:'#8b5a31'}, gKm));
+// Bedroom furniture on plan: full east-wall wardrobe, window sitting bench, SE open library, shifted bed & TV console
+el('rect', {x:23.0, y:15.75, width:2.0, height:8.55, fill:'#9c6a3b', stroke:'#5a4a3c', 'stroke-width':.15}); // North almirah
+el('rect', {x:23.0, y:24.3, width:2.0, height:4.2, fill:'#dfd4c0', stroke:'#5a4a3c', 'stroke-width':.15});   // Window sitting space
+el('rect', {x:23.0, y:28.5, width:2.0, height:1.5, fill:'#b88652', stroke:'#5a4a3c', 'stroke-width':.15});   // SE showcase (east)
+el('rect', {x:21.65, y:28.95, width:1.35, height:1.05, fill:'#b88652', stroke:'#5a4a3c', 'stroke-width':.15}); // SE showcase L-wrap
+el('rect', {x:25.0, y:24.3, width:.75, height:4.2, fill:'#7fb2d4'});                                          // WB east window
+el('rect', {x:14.5, y:23.35, width:6.0, height:6.5, fill:'#d4d9ce', stroke:'#5a4a3c', 'stroke-width':.15});  // Shifted bed
+el('rect', {x:12.95, y:28.35, width:1.35, height:1.5, fill:'#9c6a3b', stroke:'#5a4a3c', 'stroke-width':.12}); // West bedside
+el('rect', {x:15.0, y:15.75, width:5.0, height:1.2, fill:'#9c6a3b', stroke:'#5a4a3c', 'stroke-width':.12});  // TV console
+el('rect', {x:16.3, y:29.35, width:3.0, height:.65, fill:'#f8fafc', stroke:'#0284c7', 'stroke-width':.15});  // S30 Split AC
 const gUp = el('g', {style:'display:none'});                                  // upper floors, shown when "Upper" is chosen
 [[12,0,13,15],[0,12,12,2.6],[3.5,15,8.5,15],[0,26,3.5,4],[-16,0,15.2,34.4],[-.75,30.75,.75,3.65],[0,30.75,7.4,3.65],[12,30.75,4,3.65],[12.75,15.75,12.25,14.2]].forEach(([x,y,w,h]) =>
   el('rect', {x, y, width:w, height:h, fill:'rgba(110,80,200,.28)', stroke:'#6b4fc0', 'stroke-width':.3}, gUp));
@@ -1090,6 +1240,7 @@ document.querySelectorAll('[data-sun]').forEach(b => b.addEventListener('click',
 document.getElementById('pNW').addEventListener('click', () => goto('nw'));
 document.getElementById('pD1').addEventListener('click', () => goto('d1'));
 document.getElementById('pK').addEventListener('click', () => goto('k'));
+document.getElementById('pB').addEventListener('click', () => goto('b'));
 document.getElementById('pOut').addEventListener('click', () => goto('out'));
 const optBtn = document.getElementById('optBtn'), opts = document.getElementById('opts');
 optBtn.addEventListener('click', () => { const s = opts.classList.toggle('show'); optBtn.setAttribute('aria-expanded', s); document.body.classList.toggle('optsopen', s); });
@@ -1109,7 +1260,7 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 canvas.addEventListener('wheel', e => { e.preventDefault(); fov *= Math.exp(e.deltaY*.0012); look(); }, {passive:false});
 addEventListener('keydown', e => {
   const k = e.key;
-  if (k === '1') goto('nw'); else if (k === '2') goto('d1'); else if (k === '3') goto('k'); else if (k === '4') goto('out');
+  if (k === '1') goto('nw'); else if (k === '2') goto('d1'); else if (k === '3') goto('k'); else if (k === '4') goto('b'); else if (k === '5') goto('out');
   else if (k === 'ArrowUp' || k === 'w' || k === 'W') walk(.6, 0); else if (k === 'ArrowDown' || k === 's' || k === 'S') walk(-.6, 0);
   else if (k === 'a' || k === 'A') walk(0, -.5); else if (k === 'd' || k === 'D') walk(0, .5);
   else if (k === 'ArrowLeft') { yaw -= 6; look(); } else if (k === 'ArrowRight') { yaw += 6; look(); }

@@ -116,9 +116,9 @@ export function WiringPage({
             sub: { en: '20A Type-C + DOL', hi: 'E0 पर सूखा स्टार्टर' },
           },
           {
-            label: { en: 'Bed AC (C14)', hi: 'बेडरूम AC (C14)' },
+            label: { en: 'Bed AC (C14 · S30)', hi: 'बेडरूम AC (C14 · S30)' },
             value: '1.5T @ +8′9″',
-            sub: { en: 'Below B6 (+10′0″)', hi: '4 mm² · 20A C-RCBO' },
+            sub: { en: 'South wall · Below B6', hi: 'दक्षिणी दीवार · B6 के नीचे' },
           },
           {
             label: { en: 'Future Solar', hi: 'भविष्य सोलर' },

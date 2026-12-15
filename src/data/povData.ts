@@ -45,8 +45,8 @@ export const ELECTRICAL_STAGES: ElectricalStage[] = [
     title: { en: 'Brick Wall Chasing', hi: 'ईंट दीवार कटिंग (झिरी)' },
     timing: { en: 'Before plastering', hi: 'प्लास्टर से पहले' },
     summary: {
-      en: 'Mount 36M MDB + 12W ELDB + 3 kVA Inverter on Store North Wall S0 (X=19.2–20.7, west of Store NE door DS); add Guest Wash Basin mirror light (PS-WB1) on solid S8; mount ST-SW1/PS-SW1 on solid S0/S15 clear of E17 jali; core 1.5T AC sleeve on E25 at Y=+8′9″.',
-      hi: 'स्टोर की उत्तरी दीवार S0 (X=19.2–20.7, उत्तरी-पूर्वी दरवाज़े DS के पश्चिम) पर 36M MDB + 12W ELDB + इन्वर्टर; ठोस S8 दीवार पर गेस्ट वॉश बेसिन मिरर लाइट (PS-WB1); E17 जाली से दूर S0/S15 पर स्विचबोर्ड; E25 में +8′9″ पर 1.5T AC स्लीव।',
+      en: 'Mount 36M MDB + 12W ELDB + 3 kVA Inverter on Store North Wall S0 (X=19.2–20.7, west of Store NE door DS); add Guest Wash Basin mirror light (PS-WB1) on solid S8; mount ST-SW1/PS-SW1 on solid S0/S15 clear of E17 jali; core 1.5T AC sleeve on South Wall S30 at Y=+8′9″.',
+      hi: 'स्टोर की उत्तरी दीवार S0 (X=19.2–20.7, उत्तरी-पूर्वी दरवाज़े DS के पश्चिम) पर 36M MDB + 12W ELDB + इन्वर्टर; ठोस S8 दीवार पर गेस्ट वॉश बेसिन मिरर लाइट (PS-WB1); E17 जाली से दूर S0/S15 पर स्विचबोर्ड; दक्षिणी दीवार S30 में +8′9″ पर 1.5T AC स्लीव।',
     },
   },
   {
@@ -105,7 +105,7 @@ export const ELECTRICAL_CIRCUITS: ElectricalCircuit[] = [
   { id: 'C11', desc: { en: 'Microwave / OTG Dedicated Point (KT-MW1)', hi: 'माइक्रोवेव / OTG समर्पित पॉइंट' }, board: 'MDB', cable: '2.5 mm² (+1.5E)', protection: '16A 30mA RCBO', inverter: 'No' },
   { id: 'C12', desc: { en: 'Induction Cooktop Dedicated 20A (KT-IN1)', hi: 'इंडक्शन कुकटॉप 20A समर्पित (KT-IN1)' }, board: 'MDB', cable: '4.0 mm² (+2.5E)', protection: '20A DP RCBO', inverter: 'No' },
   { id: 'C13', desc: { en: 'Kitchen Chimney / Exhaust Point (KT-CH1)', hi: 'किचन चिमनी / एग्जॉस्ट पॉइंट' }, board: 'MDB', cable: '2.5 mm² (+1.5E)', protection: '10A/16A RCBO', inverter: 'No' },
-  { id: 'C14', desc: { en: 'Bedroom 1.5 Ton Split AC @ E25 +8′9″ (BR-AC1)', hi: 'बेडरूम 1.5 टन AC (E25 +8′9″ पर)' }, board: 'MDB', cable: '4.0 mm² (+2.5E)', protection: '20A Type-C DP RCBO', inverter: 'No' },
+  { id: 'C14', desc: { en: 'Bedroom 1.5 Ton Split AC @ South Wall S30 +8′9″ (BR-AC1)', hi: 'बेडरूम 1.5 टन AC (दक्षिणी दीवार S30 +8′9″ पर)' }, board: 'MDB', cable: '4.0 mm² (+2.5E)', protection: '20A Type-C DP RCBO', inverter: 'No' },
   { id: 'C15', desc: { en: '1.5 HP Borewell Motor + DOL Starter (PW-BW1)', hi: '1.5 HP बोरवेल मोटर + DOL स्टार्टर' }, board: 'MDB', cable: '4.0 mm² (+2.5E)', protection: '20A Type-C RCBO', inverter: 'No' },
   { id: 'C16', desc: { en: 'Old-Tank Garden Pump via V7 · 0.5 HP (PS-P1)', hi: 'पुरानी टंकी V7 गार्डन पंप · 0.5 HP' }, board: 'MDB', cable: '2.5 mm² (+1.5E)', protection: '16A Type-C RCBO*', inverter: 'No' },
   { id: 'C17', desc: { en: 'Covered Path, Garden Lights & Bath Pavilion (No Geyser)', hi: 'कवर्ड पाथ, बगीचा व बाथरूम (बिना गीज़र)' }, board: 'MDB', cable: '2.5 mm² (+1.5E)', protection: '16A 30mA RCBO', inverter: 'No' },
@@ -189,20 +189,20 @@ export const WIRING_ZONES: WiringZone[] = [
   },
   {
     id: 'w-bedroom',
-    zone: { en: 'Bedroom (13 × 15 ft · S5 Pour 2 & 1.5T AC)', hi: 'बेडरूम (13 × 15 फीट · S5 पोर 2 व 1.5T AC)' },
+    zone: { en: 'Bedroom (East Wardrobe/Window Seat, S5 Pour 2 & S30 1.5T AC)', hi: 'बेडरूम (पूर्वी अलमारी/विंडो सीट, S5 पोर 2 व S30 1.5T AC)' },
     ceiling: '+10′7″ (S5)',
     timing: 'pre-slab',
     preSlabConduit: {
-      en: 'Stage 2: Core BR-AC1 (1.5T AC) outdoor sleeve through E25 brick at Y=+8′9″ (strictly below B6 soffit at +10′0″). Stage 3: Cast BR-L1, BR-L2 & BR-F1 in S5 middle core (clear of 3×3′ SUG-C2 corners).',
-      hi: 'स्टेज 2: E25 ईंट दीवार में +8′9″ पर 1.5T AC स्लीव (B6 +10′0″ के नीचे)। स्टेज 3: S5 स्लैब में BR-L1, BR-L2 व BR-F1 (SUG-C2 कोनों से दूर)।',
+      en: 'Stage 2: Core BR-AC1 (1.5T AC) outdoor sleeve through South Wall S30 brick at X=17.8, Y=+8′9″ (strictly below B6 soffit at +10′0″, leaving full east wall free for continuous wardrobe, window sitting bench & SE open library). Stage 3: Cast BR-L1, BR-L2 & BR-F1 in S5 middle core (clear of 3×3′ SUG-C2 corners).',
+      hi: 'स्टेज 2: दक्षिणी दीवार S30 (X=17.8, +8′9″) में 1.5T AC स्लीव (B6 +10′0″ के नीचे, जिससे पूरी पूर्वी दीवार अलमारी, विंडो सीट व SE लाइब्रेरी के लिए खाली रहे)। स्टेज 3: S5 स्लैब में BR-L1, BR-L2 व BR-F1 (SUG-C2 कोनों से दूर)।',
     },
     circuitsAndPoints: {
-      en: 'C03 (ELDB): Ceiling lights, fan & bedside sconces; C08 (ELDB): Bedside 2-way boards (BR-S1/S2 on south wall), TV + Cat6 on S15; C14 (MDB): 1.5T Split AC (4 mm² Cu + 20A Type-C DP RCBO).',
-      hi: 'C03: सीलिंग लाइट, पंखा व बेडसाइड लाइट; C08: दक्षिण दीवार पर बेडसाइड बोर्ड, S15 पर TV+Cat6; C14: 1.5T AC (4 mm² + 20A C-DP RCBO)।',
+      en: 'C03 (ELDB): Ceiling lights, fan & bedside sconces; C08 (ELDB): Bedside 2-way boards (BR-S1 @ X=13.7, BR-S2 @ X=21.05 clear of SE library), window-seat nook outlet (BR-S3), TV + Cat6 on S15 (X=17.5); C14 (MDB): 1.5T Split AC on S30 (4 mm² Cu + 20A Type-C DP RCBO, isolator @ X=21.05).',
+      hi: 'C03: सीलिंग लाइट, पंखा व बेडसाइड लाइट; C08: दक्षिण दीवार पर बेडसाइड बोर्ड (X=13.7 व 21.05), विंडो सीट सॉकेट, S15 पर TV+Cat6 (X=17.5); C14: S30 पर 1.5T AC (4 mm² + 20A C-DP RCBO)।',
     },
     caution: {
-      en: 'Never cut B6 ring beam (+10′0″–+11′0″) for AC piping, and keep E12 wall above +7′5″ clear of the two 4′6″ shelf openings (Z=16–20.5 & 21.5–26).',
-      hi: 'AC पाइप के लिए B6 बीम (+10′0″) कभी न काटें और E12 पर +7′5″ के ऊपर दो 4′6″ अलमारी खुलने वाली जगहें खाली रखें।',
+      en: 'Never cut B6 ring beam (+10′0″–+11′0″) for S30 AC piping; keep S30 sleeve east of S5L landing (X=12–16) and E12 wall above +7′5″ clear of the two 4′6″ shelf openings (Z=16–20.5 & 21.5–26).',
+      hi: 'S30 AC पाइप के लिए B6 बीम (+10′0″) कभी न काटें; स्लीव S5L लैंडिंग (X=12–16) के पूर्व रखें और E12 पर +7′5″ के ऊपर दो 4′6″ अलमारी खुलने वाली जगहें खाली रखें।',
     },
   },
   {
