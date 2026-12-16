@@ -75,8 +75,8 @@ export const ELECTRICAL_STAGES: ElectricalStage[] = [
     title: { en: 'Boundary, 1.5HP Bore & Garden', hi: 'बाउंड्री, 1.5HP बोरवेल व बगीचा' },
     timing: { en: 'After backfill & site walls', hi: 'भराव व बाहरी दीवार के बाद' },
     summary: {
-      en: 'IP65 Boundary Meter (63A DP + SPD) → 2C×16 mm² armoured trench to MDB; 1.5 HP Borewell DOL starter (4 mm²); Covered Path, Fired Brick Bath (no geyser), Tank Sump & Mushroom Shed.',
-      hi: 'IP65 बाउंड्री मीटर → 2C×16 mm² आर्मर्ड ट्रेंच; 1.5 HP बोरवेल स्टार्टर (4 mm²); कवर्ड पाथ, पक्की ईंट बाथरूम (बिना गीज़र), संप पंप व मशरूम शेड।',
+      en: 'IP65 Boundary Meter (63A DP + SPD) → armoured trench to MDB (2C×16 mm² if ≤5 kW 1-Ph; 4-core if >5 kW 3-Ph); 1.5 HP Borewell DOL starter (4 mm²); Covered Path, Fired Brick Bath (no geyser), Tank Sump & Mushroom Shed.',
+      hi: 'IP65 बाउंड्री मीटर → आर्मर्ड ट्रेंच (≤5 kW 1-फेज पर 2C×16 mm²; >5 kW 3-फेज पर 4-कोर); 1.5 HP बोरवेल स्टार्टर (4 mm²); कवर्ड पाथ, बाथरूम (बिना गीज़र), संप पंप व मशरूम शेड।',
     },
   },
   {
@@ -247,16 +247,16 @@ export const WIRING_ZONES: WiringZone[] = [
     ceiling: 'Site / Trench',
     timing: 'outdoor',
     preSlabConduit: {
-      en: 'Stage 5: Trench 2C×16 mm² Cu XLPE armoured incomer in 40 mm HDPE duct (≥600 mm deep) from IP65 Boundary Meter to Store MDB; route C19 along house east edge (X=26.5) to Tank Sump & Mushroom Shed.',
-      hi: 'स्टेज 5: बाउंड्री मीटर से स्टोर MDB तक 40 mm HDPE डक्ट में 2C×16 mm² आर्मर्ड केबल; पूर्वी किनारे (X=26.5) से टंकी पंप व मशरूम शेड तक C19।',
+      en: 'Stage 5: Trench 16 mm² Cu XLPE armoured incomer (2C for 1-Ph ≤5 kW or 4C for 3-Ph >5 kW) in 40 mm HDPE duct (≥600 mm deep) from IP65 Boundary Meter to Store MDB; route C19 along house east edge (X=26.5) to Tank Sump & Mushroom Shed.',
+      hi: 'स्टेज 5: बाउंड्री मीटर से स्टोर MDB तक 40 mm HDPE डक्ट में 16 mm² आर्मर्ड केबल (≤5 kW 1-फेज में 2C, >5 kW 3-फेज में 4C); पूर्वी किनारे (X=26.5) से टंकी पंप व मशरूम शेड तक C19।',
     },
     circuitsAndPoints: {
-      en: 'Boundary Box: CSPDCL 1-phase meter + 63A DP MCB + Type 2 SPD + Earth Pit + C20 future gate reserve. C19 (16A Type-C RCBO): Round tank sump isolator (GD-P1) + Mushroom Shed IP65 lights & IP55 mist/fan socket (GD-MS1).',
-      hi: 'बाउंड्री बॉक्स: CSPDCL मीटर + 63A DP + SPD + अर्थ पिट + C20 गेट रिज़र्व। C19: गोल टंकी संप आइसोलेटर + मशरूम शेड IP65 लाइट व IP55 सॉकेट।',
+      en: 'Boundary Box: CSPDCL meter (confirm 1-Ph ≤5 kW vs 3-Ph for ~9.6 kW load) + 63A DP/4P MCB + Type 2 SPD + Earth Pit + C20 future gate reserve. C19 (16A Type-C RCBO): Round tank sump isolator (GD-P1) + Mushroom Shed IP65 lights & IP55 mist/fan socket (GD-MS1).',
+      hi: 'बाउंड्री बॉक्स: CSPDCL मीटर (~9.6 kW के लिए 1-फेज ≤5 kW या 3-फेज तय करें) + 63A MCB + SPD + अर्थ पिट + C20 गेट रिज़र्व। C19: गोल टंकी संप आइसोलेटर + मशरूम शेड लाइट व सॉकेट।',
     },
     caution: {
-      en: 'Verify CSPDCL Chhattisgarh 1-phase sanction ceiling (~9.6 kW connected load) and confirm exact boundary pillar location before trenching. Bond earth pits per IS 3043.',
-      hi: 'CSPDCL सिंगल-फेज लोड सीमा (~9.6 kW कुल लोड) और बाउंड्री मीटर पिलर की सही जगह पहले तय करें। IS 3043 के अनुसार अर्थिंग जोड़ें।',
+      en: 'CSPDCL Chhattisgarh domestic single-phase limit is 5 kW (CSERC 2026–27 tariff); ~9.6 kW connected load requires 3-phase (400/415 V, 4-core cable) unless sanctioned load is reduced ≤5 kW. Settle phase, sanction & boundary pillar spot before trenching; bond earth pits per IS 3043.',
+      hi: 'CSPDCL छत्तीसगढ़ (CSERC 2026–27) में 1-फेज घरेलू सीमा केवल 5 kW है; ~9.6 kW कुल लोड के लिए 3-फेज (4-कोर केबल) या ≤5 kW स्वीकृति ज़रूरी है। ट्रेंचिंग से पहले फेज, लोड व बाउंड्री पिलर पक्का करें; IS 3043 अर्थिंग जोड़ें।',
     },
   },
 ];
@@ -280,12 +280,12 @@ export const JALI_ZONES: JaliZone[] = [
     },
   },
   {
-    name: { en: 'Under-S3 Screen (E17 · Continuous)', hi: 'S3 के नीचे लगातार जाली स्क्रीन (E17)' },
-    location: { en: 'Facing main door, 1′0″ base to flush 7′0″ soffit — no S8 pillar; open Store & Passage entries', hi: 'मुख्य दरवाज़े के सामने, 1′0″ बेस से 7′0″ छत तक — कोई पिलर नहीं; स्टोर व पैसेज प्रवेश खुले' },
-    size: '1 continuous screen (8′1″)',
+    name: { en: 'Under-S3 Screen (E17 · Engineer Check Open)', hi: 'S3 के नीचे जाली स्क्रीन (E17 · इंजीनियर जांच बाकी)' },
+    location: { en: 'Facing main door, 1′0″ base to flush 7′0″ soffit — S8 pier (8′+7′ spans) vs clear 15′ span with hidden beam', hi: 'मुख्य दरवाज़े के सामने, 1′0″ बेस से 7′0″ छत तक — S8 पिलर (8′+7′ स्पैन) बनाम 15′ स्पष्ट स्पैन व हिडन बीम' },
+    size: '8′1″ opening · Structural detail pending',
     purpose: {
-      en: 'Single uninterrupted terracotta jali screen dividing Hall from Store & Passage with zero visual break, while keeping Store & Passage entries open.',
-      hi: 'बिना किसी पिलर के हॉल और स्टोर/पैसेज के बीच एक लगातार टेराकोटा जाली स्क्रीन, जबकि स्टोर व पैसेज के रास्ते पहले जैसे खुले रहते हैं।',
+      en: 'Intended as an uninterrupted terracotta jali screen keeping Store & Passage entries open. Note: S3 drawing & Rebar X-ray still model the 9″ brick wall + B5 band (no hidden-beam rebar schedule yet)—confirm S8 pier & concealed-beam steel with structural engineer before casting S3 or removing props.',
+      hi: 'स्टोर व पैसेज के रास्ते खुले रखकर बिना रुकावट टेराकोटा जाली लगाने की योजना। ध्यान दें: S3 ड्राइंग व X-ray में अभी भी 9″ ईंट दीवार व B5 बैंड है (हिडन बीम सरिया विवरण नहीं)—ढलाई या बल्ली खोलने से पहले इंजीनियर से S8 पिलर व सरिया तय कराएं।',
     },
   },
   {

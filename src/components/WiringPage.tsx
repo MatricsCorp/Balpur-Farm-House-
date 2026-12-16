@@ -97,13 +97,13 @@ export function WiringPage({
         {[
           {
             label: { en: 'CSPDCL Supply', hi: 'बिजली सप्लाई' },
-            value: '230V · ~9.6 kW',
-            sub: { en: '1-Phase · Verify limit', hi: '1-फेज · सीमा जांचें' },
+            value: '5 kW (1-Ph Cap)',
+            sub: { en: '~9.6 kW load → 3-Ph >5 kW', hi: '~9.6 kW लोड → 3-फेज ज़रूरी' },
           },
           {
             label: { en: 'Boundary Incomer', hi: 'बाउंड्री इनकमर' },
-            value: '2C×16 mm² Cu',
-            sub: { en: 'IP65 63A DP + SPD', hi: '40 mm HDPE डक्ट' },
+            value: '2C / 4C × 16 mm²',
+            sub: { en: '2C (1-Ph ≤5kW) · 4C (3-Ph)', hi: '2C (1-फेज) · 4C (3-फेज)' },
           },
           {
             label: { en: 'Store S0 DB Hub', hi: 'स्टोर S0 DB हब' },
@@ -209,8 +209,8 @@ export function WiringPage({
           </div>
           <p className="text-[13px] text-[#4B5563] leading-relaxed">
             {lang === 'en'
-              ? '30 mA RCBO on all wet/outdoor/motor circuits + IS 3043 bonded earth pits (boundary & house). Confirm CSPDCL 1-phase load sanction limit (~9.6 kW connected) & exact boundary pillar position.'
-              : 'सभी मोटर व बाहरी सर्किट पर 30 mA RCBO और IS 3043 अर्थ पिट। काम से पहले CSPDCL 1-फेज लोड सीमा (~9.6 kW) व बाउंड्री मीटर पिलर की जगह तय करें।'}
+              ? '30 mA RCBO on all wet/outdoor/motor circuits + IS 3043 bonded earth pits (boundary & house). CSPDCL domestic 1-phase cap is 5 kW (CSERC 2026–27): settle 3-phase (400V, 4-core cable) or ≤5 kW sanctioned load before trenching ~9.6 kW connected load.'
+              : 'सभी मोटर व बाहरी सर्किट पर 30 mA RCBO और IS 3043 अर्थ पिट। CSPDCL में 1-फेज घरेलू सीमा 5 kW है (CSERC 2026–27): ~9.6 kW कुल लोड के लिए ट्रेंचिंग से पहले 3-फेज (4-कोर केबल) या ≤5 kW लोड तय करें।'}
           </p>
         </div>
       </section>
@@ -457,8 +457,8 @@ export function WiringPage({
           onChange={(e) => onChangeWiringNotes(e.target.value)}
           placeholder={
             lang === 'en'
-              ? 'Record exact CSPDCL boundary meter pillar spot, 1-phase sanctioned kW, 0.5 HP passage pump nameplate, and LiFePO4 battery specs...'
-              : 'बाउंड्री मीटर पिलर की सही जगह, CSPDCL स्वीकृत kW लोड, 0.5 HP पंप नेमप्लेट और LiFePO4 बैटरी के नोट्स लिखें...'
+              ? 'Record exact CSPDCL boundary meter pillar spot, 1-phase (≤5 kW) or 3-phase (>5 kW) sanction, 0.5 HP passage pump nameplate, and LiFePO4 battery specs...'
+              : 'बाउंड्री मीटर पिलर की जगह, CSPDCL 1-फेज (≤5 kW) या 3-फेज (>5 kW) स्वीकृति, 0.5 HP पंप नेमप्लेट और LiFePO4 बैटरी के नोट्स लिखें...'
           }
           className="w-full rounded-lg border border-[#D1D5DB] bg-[#FAFBFD] p-3 text-[13.5px] text-[#141619] focus:border-[#1D4ED8] focus:bg-white focus:outline-none"
         />

@@ -20,7 +20,7 @@ export function TopNav({
 }: TopNavProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#E2E6EC] bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-12 sm:h-14 lg:h-16 max-w-[1320px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-12 sm:h-14 lg:h-16 max-w-[1320px] items-center justify-between gap-2 sm:gap-3 xl:gap-4 px-3 sm:px-6 lg:px-4 xl:px-8">
         {/* Brand */}
         <button
           type="button"
@@ -35,21 +35,21 @@ export function TopNav({
             </svg>
           </div>
           <div>
-            <div className="font-display text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight text-[#141619] leading-none">
+            <div className="font-display text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight text-[#141619] leading-none whitespace-nowrap">
               {PROJECT_INFO.name[lang]}
             </div>
-            <div className="mt-0.5 text-[11px] text-[#6B7280] leading-none hidden sm:block">
+            <div className="mt-0.5 text-[11px] text-[#6B7280] leading-none hidden sm:block lg:hidden xl:block whitespace-nowrap">
               {PROJECT_INFO.revision[lang]}
             </div>
           </div>
         </button>
 
         {/* Desktop horizontal POV navigation */}
-        <nav aria-label="House perspectives" className="hidden lg:flex items-center gap-1 h-full">
+        <nav aria-label="House perspectives" className="hidden lg:flex items-center gap-0.5 xl:gap-1 h-full">
           <button
             type="button"
             onClick={() => onSelectPov('home')}
-            className={`relative flex h-full items-center px-3 text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+            className={`relative flex h-full items-center px-2 xl:px-3 text-[12.5px] xl:text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
               activePov === 'home'
                 ? 'text-[#1D4ED8]'
                 : 'text-[#4B5563] hover:text-[#141619]'
@@ -57,7 +57,7 @@ export function TopNav({
           >
             {lang === 'en' ? 'Overview' : 'मुख्य पृष्ठ'}
             {activePov === 'home' && (
-              <span className="absolute inset-x-2 bottom-0 h-[2px] bg-[#1D4ED8]" />
+              <span className="absolute inset-x-1.5 xl:inset-x-2 bottom-0 h-[2px] bg-[#1D4ED8]" />
             )}
           </button>
 
@@ -70,14 +70,14 @@ export function TopNav({
                 onClick={() => onSelectPov(pov.id)}
                 onMouseEnter={() => prefetchPov(pov.id)}
                 onFocus={() => prefetchPov(pov.id)}
-                className={`relative flex h-full items-center gap-1.5 px-3 text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`relative flex h-full items-center gap-1 xl:gap-1.5 px-2 xl:px-3 text-[12.5px] xl:text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   active ? 'text-[#1D4ED8]' : 'text-[#4B5563] hover:text-[#141619]'
                 }`}
               >
-                <span className="font-mono text-[11px] text-[#9CA3AF]">{pov.step}</span>
+                <span className="font-mono text-[10.5px] xl:text-[11px] text-[#9CA3AF]">{pov.step}</span>
                 <span>{pov.navLabel[lang]}</span>
                 {active && (
-                  <span className="absolute inset-x-2 bottom-0 h-[2px] bg-[#1D4ED8]" />
+                  <span className="absolute inset-x-1.5 xl:inset-x-2 bottom-0 h-[2px] bg-[#1D4ED8]" />
                 )}
               </button>
             );
@@ -90,13 +90,13 @@ export function TopNav({
             type="button"
             onClick={onOpenQuickRef}
             aria-label={lang === 'en' ? 'Quick Key' : 'रंग व नियम'}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E6EC] bg-white px-2.5 sm:px-3 text-[12.5px] sm:text-[13px] font-medium text-[#374151] hover:bg-[#F3F4F6] hover:text-[#141619] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E2E6EC] bg-white px-2.5 xl:px-3 text-[12.5px] xl:text-[13px] font-medium text-[#374151] hover:bg-[#F3F4F6] hover:text-[#141619] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <BookOpen className="h-3.5 w-3.5 text-[#1D4ED8]" />
             <span className="hidden xs:inline sm:inline">
               {lang === 'en' ? 'Key' : 'नियम'}
             </span>
-            <span className="hidden sm:inline">
+            <span className="hidden sm:inline lg:hidden xl:inline">
               {lang === 'en' ? ' · Quick Ref' : ' व रंग'}
             </span>
           </button>

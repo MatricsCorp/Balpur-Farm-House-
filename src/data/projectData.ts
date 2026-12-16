@@ -107,8 +107,8 @@ export const POV_LIST: PovMeta[] = [
     title: { en: 'Construction & Structural RCC', hi: 'निर्माण व आरसीसी संरचना' },
     audience: { en: 'Contractor, Mistri & Structural Engineer', hi: 'ठेकेदार, मिस्त्री और स्ट्रक्चरल इंजीनियर' },
     summary: {
-      en: '3D massing, full Fe500 rebar X-ray with 15 joint tours, S3 mezzanine engineering sheet, printable 6-sheet & 13-sheet Hindi site guides, pre-pour checklist & 21-day curing schedule.',
-      hi: 'घर का 3D मॉडल, 15 जॉइंट टूर वाला सरिया X-ray, S3 ड्राइंग, 6 व 13 शीट की प्रिंट योग्य हिंदी गाइड, 12-पॉइंट प्री-पोर चेकलिस्ट और 21 दिन की तराई सारणी।',
+      en: '3D massing, full Fe500 rebar X-ray with 15 joint tours, S3 mezzanine engineering sheet, printable 6-sheet & 13-sheet Hindi site guides, 13-point pre-pour checklist & 21-day curing schedule.',
+      hi: 'घर का 3D मॉडल, 15 जॉइंट टूर वाला सरिया X-ray, S3 ड्राइंग, 6 व 13 शीट की प्रिंट योग्य हिंदी गाइड, 13-पॉइंट प्री-पोर चेकलिस्ट और 21 दिन की तराई सारणी।',
     },
     status: { en: 'Phase 1 · Active Now', hi: 'चरण 1 · वर्तमान कार्य' },
     keyMetric: { en: '1,970 kg TMT · 192 bags cement', hi: '1,970 kg सरिया · 192 बोरी सीमेंट' },
@@ -547,12 +547,12 @@ export const PRE_POUR_CHECKLIST: ChecklistItem[] = [
     id: 'chk-9',
     category: { en: 'Cover & Levels', hi: 'कवर व लेवल' },
     title: {
-      en: 'Mortar cover blocks fixed: 20 mm slabs, 25 mm beams, 40 mm columns',
-      hi: 'सीमेंट कवर ब्लॉक लगे हों: स्लैब 20mm, बीम 25mm, कॉलम 40mm',
+      en: 'Cover blocks fixed: 20 mm slabs, 25 mm interior beams (B3–B6, T1), 40 mm porch beams (B1, B2) & columns',
+      hi: 'कवर ब्लॉक लगे हों: स्लैब 20mm, अंदरूनी बीम (B3–B6, T1) 25mm, बरामदा बीम (B1, B2) व कॉलम 40mm',
     },
     detail: {
-      en: 'Critical for slender 5″ porch slab S1 (15 × 16 ft). Never use brickbats or stone chips as cover blocks.',
-      hi: '5″ मोटे S1 बरामदा स्लैब में 20mm कवर बेहद ज़रूरी है। ईंट के टुकड़े या गिट्टी का इस्तेमाल बिल्कुल न करें।',
+      en: 'Per 13-sheet guide (Sheets 8, 10, 12): exposed porch beams B1/B2 & columns need 40 mm cover. Also verify with engineer whether 15 × 16 ft porch slab S1 stays 5″ or increases to 6″/7″ before pour; never use brickbats or stone chips.',
+      hi: '13-शीट गाइड (शीट 8, 10, 12) के अनुसार बाहरी बरामदा बीम B1/B2 व कॉलम में 40mm कवर ज़रूरी है। ढलाई से पहले इंजीनियर से S1 बरामदा स्लैब (15×16 फीट) की 5″ बनाम 6″/7″ मोटाई भी पक्की करें; ईंट या गिट्टी न लगाएं।',
     },
     linkModule: 'guide-13',
   },
@@ -560,12 +560,12 @@ export const PRE_POUR_CHECKLIST: ChecklistItem[] = [
     id: 'chk-10',
     category: { en: 'Shuttering & Conduit', hi: 'शटरिंग व बिजली पाइप' },
     title: {
-      en: '7″ step shuttered cleanly + slab electrical conduits & fan boxes fixed',
-      hi: '+8′0″ व +7′5″ का 7″ स्टेप जांच + स्लैब में बिजली पाइप व फैन बॉक्स फिट हों',
+      en: '7″ step shuttered cleanly + E17/S8 check & slab conduits fixed',
+      hi: '+8′0″ व +7′5″ 7″ स्टेप जांच + E17/S8 पुष्टि व स्लैब बिजली पाइप फिट हों',
     },
     detail: {
-      en: 'Check water-level across B1/B2/B5 (+8′0″) and S2/S3 soffit (+7′0″); confirm hidden beam steel in S3 over E17 jali screen + S8 pier. Lay PVC conduits before pour.',
-      hi: 'वॉटर लेवल से +8′0″ व +7′0″ जांचें; E17 जाली व S8 पिलर के ऊपर S3 हिडन बीम सरिया सुनिश्चित करें। ढलाई से पहले PVC बिजली पाइप बांधें।',
+      en: 'Check water-level across B1/B2/B5 (+8′0″) and S2/S3 soffit (+7′0″). OPEN engineer check: S3 drawing & Rebar X-ray still show the 9″ E17 brick wall baseline (no concealed-beam rebar size/count yet) and the S8 pier (8′+7′ vs 15′ span) is unresolved — obtain engineer bar detail before casting S3 or removing props.',
+      hi: 'वॉटर लेवल से +8′0″ व +7′0″ जांचें। खुली इंजीनियर जांच: S3 शीट व X-ray में अभी 9″ E17 ईंट दीवार वाला मॉडल है (हिडन बीम का सरिया आकार/संख्या तय नहीं) और S8 पिलर (8′+7′ बनाम 15′ स्पैन) अनिर्णीत है — S3 ढलाई या बल्ली खोलने से पहले इंजीनियर से विवरण लें।',
     },
     linkModule: 's3-drawing',
   },
@@ -592,6 +592,19 @@ export const PRE_POUR_CHECKLIST: ChecklistItem[] = [
     detail: {
       en: 'Pour beams first (especially C1, P2, T1–B3 joints) with 40 mm needle vibrator, then monolithic slab. Do not create cold joints at mid-span.',
       hi: 'पहले बीम (विशेषकर C1, P2, T1–B3) में वाइब्रेटर चलाएं, फिर साथ में स्लैब डालें। बीच स्पैन में ढलाई कभी न रोकें।',
+    },
+    linkModule: 'guide-13',
+  },
+  {
+    id: 'chk-13',
+    category: { en: 'Engineer Sign-Off', hi: 'इंजीनियर स्वीकृति' },
+    title: {
+      en: 'Mandatory structural engineer check: C1 joint, T1 upstand, S4 cantilever, E17/S8 & S1 thickness',
+      hi: 'स्ट्रक्चरल इंजीनियर से अनिवार्य जांच: C1 जोड़, T1 अपस्टैंड, S4 बालकनी, E17/S8 व S1 मोटाई',
+    },
+    detail: {
+      en: 'Per 13-sheet guide (Sheets 11–12): obtain engineer sign-off on C1 4-beam crossing, T1 9×12″ upstand into B3, S4 top cantilever bars, E17 hidden-beam steel / S8 pier (keep E17 props intact if already cast), and S1 porch slab thickness (5″ vs 6″/7″) prior to pour.',
+      hi: '13-शीट गाइड (शीट 11–12) के अनुसार ढलाई से पहले C1 कॉलम जोड़, T1 9×12″ अपस्टैंड, S4 कैंटीलीवर टॉप सरिया, E17 हिडन बीम / S8 पिलर (यदि ढलाई हो चुकी हो तो बल्लियां न खोलें) और S1 मोटाई (5″ बनाम 6″/7″) इंजीनियर से पास कराएं।',
     },
     linkModule: 'guide-13',
   },
@@ -673,6 +686,7 @@ export const CONCRETE_MIX_GUIDE = [
 
 export const COVER_SPECS = [
   { member: { en: 'Slabs & Stairs (S1–S5)', hi: 'स्लैब व सीढ़ी (S1–S5)' }, cover: '20 mm', inch: '¾″' },
-  { member: { en: 'Beams & Bands (B1–B6, T1)', hi: 'बीम व बैंड (B1–B6, T1)' }, cover: '25 mm', inch: '1″' },
+  { member: { en: 'Interior Beams & Bands (B3–B6, T1)', hi: 'अंदरूनी बीम व बैंड (B3–B6, T1)' }, cover: '25 mm', inch: '1″' },
+  { member: { en: 'Exposed Porch Beams (B1, B2)', hi: 'बाहरी बरामदा बीम (B1, B2)' }, cover: '40 mm', inch: '1½″' },
   { member: { en: 'Columns & Pillars (C1, P1–P3)', hi: 'कॉलम व पिलर (C1, P1–P3)' }, cover: '40 mm', inch: '1½″' },
 ];

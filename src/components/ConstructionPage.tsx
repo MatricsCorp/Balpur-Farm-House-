@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowRight,
   ArrowUpRight,
   Calendar,
@@ -136,10 +137,27 @@ export function ConstructionPage({
         </h1>
         <p className="max-w-3xl text-[13.5px] sm:text-[14.5px] text-[#4B5563] leading-relaxed">
           {lang === 'en'
-            ? 'Inspect the full 3D house shell and color-coded Fe500 rebar X-ray, print the Hindi 6-sheet joint manual and 13-sheet concreting guide, verify the 12-point pre-pour checklist, and track December/PPC curing and prop removal.'
-            : '3D घर और रंग-कोडित Fe500 सरिया X-ray देखें, 6-शीट जोड़ व 13-शीट ढलाई गाइड प्रिंट करें, 12-पॉइंट प्री-पोर जांच पूरी करें और दिसंबर/PPC तराई व शटरिंग कैलेंडर ट्रैक करें।'}
+            ? `Inspect the full 3D house shell and color-coded Fe500 rebar X-ray, print the Hindi 6-sheet joint manual and 13-sheet concreting guide, verify the ${totalCount}-point pre-pour checklist, and track December/PPC curing and prop removal.`
+            : `3D घर और रंग-कोडित Fe500 सरिया X-ray देखें, 6-शीट जोड़ व 13-शीट ढलाई गाइड प्रिंट करें, ${totalCount}-पॉइंट प्री-पोर जांच पूरी करें और दिसंबर/PPC तराई व शटरिंग कैलेंडर ट्रैक करें।`}
         </p>
       </header>
+
+      {/* Open Structural Engineer Verification Notice */}
+      <section className="rounded-xl border border-[#F59E0B]/45 bg-[#FFFBEB] p-4 sm:p-5 flex items-start gap-3">
+        <AlertTriangle className="h-5 w-5 text-[#B45309] shrink-0 mt-0.5" />
+        <div className="space-y-1 text-[13px] leading-relaxed text-[#78350F]">
+          <div className="font-semibold text-[#92400E]">
+            {lang === 'en'
+              ? 'Before Pour or Prop Removal — Engineer Verification Required'
+              : 'ढलाई या बल्ली खोलने से पहले — स्ट्रक्चरल इंजीनियर से अनिवार्य जांच'}
+          </div>
+          <p>
+            {lang === 'en'
+              ? '1) E17 & S8 Pier: S3 plan & Rebar X-ray still show the 9″ brick wall baseline (no concealed-beam bar schedule yet), and S8 pier (8′+7′ vs 15′ span) is unresolved — keep E17 props intact until engineer clears it. 2) Mandatory C1, T1, S4 & S1 check: Verify C1/T1/S4 steel, confirm S1 porch slab thickness (5″ vs 6″/7″), and maintain 40 mm cover on exposed porch beams B1/B2 (25 mm interior beams).'
+              : '1) E17 व S8 पिलर: S3 ड्राइंग व X-ray में अभी 9″ ईंट दीवार वाला मॉडल है (हिडन बीम सरिया विवरण तय नहीं) और S8 पिलर (8′+7′ बनाम 15′ स्पैन) अनिर्णीत है — इंजीनियर की मंजूरी तक E17 बल्लियां न खोलें। 2) C1, T1, S4 व S1 जांच: C1/T1/S4 सरिया व S1 मोटाई (5″ बनाम 6″/7″) पक्की करें तथा बाहरी बीम B1/B2 में 40 mm कवर रखें।'}
+          </p>
+        </div>
+      </section>
 
       {/* 4-column Structural Material Strip */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-xl border border-[#E2E6EC] bg-[#E2E6EC] overflow-hidden">
@@ -379,8 +397,8 @@ export function ConstructionPage({
             </h2>
             <p className="text-[13.5px] text-[#4B5563]">
               {lang === 'en'
-                ? 'Interactive 12-point pre-pour check, winter curing tracker, and batching-box recipes.'
-                : '12-पॉइंट प्री-पोर चेकलिस्ट, 21-दिवसीय तराई कैलेंडर और बक्सा माप मसाला तालिका।'}
+                ? `Interactive ${totalCount}-point pre-pour check, winter curing tracker, and batching-box recipes.`
+                : `${totalCount}-पॉइंट प्री-पोर चेकलिस्ट, 21-दिवसीय तराई कैलेंडर और बक्सा माप मसाला तालिका।`}
             </p>
           </div>
           <div
@@ -397,7 +415,7 @@ export function ConstructionPage({
               }`}
             >
               <CheckSquare className="h-3.5 w-3.5" />
-              {lang === 'en' ? '12-Point Check' : '12-पॉइंट जांच'}
+              {lang === 'en' ? `${totalCount}-Point Check` : `${totalCount}-पॉइंट जांच`}
             </button>
             <button
               type="button"
@@ -759,7 +777,7 @@ export function ConstructionPage({
                 </div>
                 <div className="divide-y divide-[#ECEFF4]">
                   {COVER_SPECS.map((c) => (
-                    <div key={c.cover} className="flex justify-between px-5 py-3 text-[13px]">
+                    <div key={c.member.en} className="flex justify-between px-5 py-3 text-[13px]">
                       <span className="text-[#374151]">{c.member[lang]}</span>
                       <span className="font-mono font-semibold">{c.cover} ({c.inch})</span>
                     </div>

@@ -119,7 +119,7 @@ export function QuickReferenceDrawer({ open, onClose, lang }: QuickReferenceDraw
                 </h3>
                 <div className="divide-y divide-[#ECEFF4] rounded-lg border border-[#E2E6EC] overflow-hidden">
                   {COVER_SPECS.map((item) => (
-                    <div key={item.cover} className="flex justify-between px-3.5 py-2.5 text-[13px]">
+                    <div key={item.member.en} className="flex justify-between px-3.5 py-2.5 text-[13px]">
                       <span className="text-[#374151]">{item.member[lang]}</span>
                       <span className="font-mono font-semibold tabular-nums">
                         {item.cover} ({item.inch})
@@ -155,13 +155,13 @@ export function QuickReferenceDrawer({ open, onClose, lang }: QuickReferenceDraw
               <section className="rounded-lg border border-[#E2E6EC] bg-[#FAFBFD] p-3.5 text-[12px] text-[#374151] space-y-1">
                 <div className="font-semibold text-[#141619]">
                   {lang === 'en'
-                    ? 'Incomer: Boundary Box → 2C×16 mm² Cu → Store S0'
-                    : 'इनकमर: बाउंड्री बॉक्स → 2C×16 mm² Cu → स्टोर S0'}
+                    ? 'Incomer: Boundary Box → 2C / 4C×16 mm² Cu → Store S0'
+                    : 'इनकमर: बाउंड्री बॉक्स → 2C / 4C×16 mm² Cu → स्टोर S0'}
                 </div>
                 <div>
                   {lang === 'en'
-                    ? '36M MDB + 12W ELDB (3 kVA Inverter) · 1.5 HP Bore (C15) · 1.5T AC @ +8′9″ (C14) · Kitchen Wall Fan · No Geyser'
-                    : '36M MDB + 12W ELDB (3 kVA इन्वर्टर) · 1.5 HP बोर (C15) · 1.5T AC +8′9″ (C14) · किचन वॉल फैन · बिना गीज़र'}
+                    ? 'CSPDCL 1-Ph cap is 5 kW (~9.6 kW load requires 3-Ph 4-core or ≤5 kW sanction) · 36M MDB + 12W ELDB (3 kVA Inverter) · 1.5 HP Bore (C15) · 1.5T AC @ +8′9″ (C14) · S2 Kitchen Profiles · No Geyser'
+                    : 'CSPDCL 1-फेज सीमा 5 kW (~9.6 kW लोड हेतु 3-फेज 4-कोर या ≤5 kW लोड तय करें) · 36M MDB + 12W ELDB · 1.5 HP बोर (C15) · 1.5T AC (C14) · S2 प्रोफ़ाइल लाइट · बिना गीज़र'}
                 </div>
               </section>
 
