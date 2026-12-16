@@ -17,10 +17,10 @@ export function GardenPage({ lang, onSelectPov }: GardenPageProps) {
   const totalLph = GARDEN_BEDS.reduce((acc, b) => acc + b.ratedLph, 0);
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="mx-auto max-w-[1320px] px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-7 sm:space-y-10">
       {/* POV Editorial Header */}
-      <header className="space-y-2 border-b border-[#E2E6EC] pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#6B7280]">
+      <header className="space-y-1.5 sm:space-y-2 border-b border-[#E2E6EC] pb-4 sm:pb-6">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] font-medium text-[#6B7280]">
           <span className="font-mono font-semibold text-[#1D4ED8]">04</span>
           <span>·</span>
           <span>
@@ -34,7 +34,7 @@ export function GardenPage({ lang, onSelectPov }: GardenPageProps) {
         <h1 className="font-display text-2xl sm:text-[34px] font-semibold tracking-tight text-[#141619]">
           {lang === 'en' ? 'Garden, Outdoor Bathroom & Site Setup' : 'बगीचा, बाहरी बाथरूम पवेलियन और साइट'}
         </h1>
-        <p className="max-w-3xl text-[14.5px] text-[#4B5563] leading-relaxed">
+        <p className="max-w-3xl text-[13.5px] sm:text-[14.5px] text-[#4B5563] leading-relaxed">
           {lang === 'en'
             ? 'Explore the 30 × 29 ft east garden diorama in 3D — synchronized with the 12 Dec outside roof stair, 4 ft rear walkway, E17 jali screen under S3, locked fired-brick bathroom pavilion, and old passage tank.'
             : '30 × 29 फीट पूर्वी बगीचे का 3D मॉडल देखें — 12 दिसंबर की बाहरी छत सीढ़ी, 4′ पिछले रास्ते, S3 के नीचे E17 जाली स्क्रीन, तय पक्की ईंट बाथरूम और पुराने टैंक के साथ सिंक।'}
@@ -48,7 +48,7 @@ export function GardenPage({ lang, onSelectPov }: GardenPageProps) {
           activeModuleId={activeMod}
           onSelectModule={setActiveMod}
           lang={lang}
-          heightClass="h-[74vh] min-h-[520px] max-h-[820px]"
+          heightClass="h-[62dvh] min-h-[380px] sm:h-[74vh] sm:min-h-[520px] max-h-[820px]"
         />
       </section>
 
@@ -102,8 +102,8 @@ export function GardenPage({ lang, onSelectPov }: GardenPageProps) {
             </h2>
             <p className="text-[12.5px] text-[#6B7280]">
               {lang === 'en'
-                ? 'Fed by gravity from the 500 L drip tank on the +11′ bedroom roof (~14 ft head). Plus nursery, compost bins & butterfly pea fence.'
-                : '+11′ बेडरूम छत पर लगी 500 L टंकी से ग्रैविटी ड्रिप (~14′ हेड)। साथ में नर्सरी, कम्पोस्ट बिन और अपराजिता बाड़।'}
+                ? 'Fed directly via V6 disc-filter + PRV head unit from Borewell (V3) & Old Tank (V7) — bedroom +11′ roof stays completely tank-free. Plus nursery, compost bins & butterfly pea fence.'
+                : 'बोरवेल (V3) व पुराने टैंक (V7) से सीधे V6 फ़िल्टर + PRV हेड यूनिट द्वारा ड्रिप सिंचाई — बेडरूम की +11′ छत पूरी तरह खाली रखी गई है।'}
             </p>
           </div>
           <button
@@ -174,8 +174,8 @@ export function GardenPage({ lang, onSelectPov }: GardenPageProps) {
             </div>
             <p className="mt-1 text-[#4B5563]">
               {lang === 'en'
-                ? '20 min on alternate days. Calibrate run time by checking a cup under one dripper (~⅔ rated flow at 14 ft head).'
-                : 'एक दिन छोड़कर 20 मिनट। एक ड्रिपर के नीचे कप रखकर सटीक समय जांचें।'}
+                ? '20 min on alternate days. Calibrate run time via V6 pressure regulator (~246 L/h rated system capacity).'
+                : 'एक दिन छोड़कर 20 मिनट। V6 प्रेशर रेगुलेटर के अनुसार समय जांचें (~246 L/h क्षमता)।'}
             </p>
           </div>
           <div className="p-4">
@@ -184,7 +184,7 @@ export function GardenPage({ lang, onSelectPov }: GardenPageProps) {
             </div>
             <p className="mt-1 text-[#4B5563]">
               {lang === 'en'
-                ? 'Off. Run only after 7 consecutive dry days. Valve V4 may top up the 500 L drip tank when main tank overflows.'
+                ? 'Off. Run only after 7 consecutive dry days. Valve V4 allows surplus rainwater crossover to V6 during tank overflow.'
                 : 'बंद। लगातार 7 सूखे दिन होने पर ही चलाएं।'}
             </p>
           </div>

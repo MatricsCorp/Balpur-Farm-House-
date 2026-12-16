@@ -97,11 +97,13 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
 
 #msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);pointer-events:none;font-size:14px}
 
-@media (max-width:740px){
-  #card{left:8px;right:8px;width:auto;top:auto;bottom:50px;max-height:44%}
-  #title{top:90px;max-width:72%}
+@media (max-width:768px){
+  #app{min-height:0}
+  #card{left:8px;right:8px;width:auto;top:auto;bottom:48px;max-height:38dvh;z-index:15}
+  #title{top:88px;left:8px;max-width:calc(100vw - 16px);font-size:10.5px}
+  #title b{font-size:13px}
   #legend{display:none}
-  #legend.show{display:block;bottom:auto;top:92px}
+  #legend.show{display:block;bottom:auto;top:88px;left:8px;right:8px;max-width:none;z-index:16}
 }
 </style>
 </head>
@@ -169,9 +171,9 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/assets/vendor/three.min.js"></script>
 <script>
-(function(){
+(function(){var __isSwGl=(function(){try{var c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl");if(!g)return true;var e=g.getExtension("WEBGL_debug_renderer_info"),r=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||"");if(g.getExtension("WEBGL_lose_context"))g.getExtension("WEBGL_lose_context").loseContext();return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(r);}catch(x){return false;}})();
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const msg = $('#msg');
   if (typeof THREE === 'undefined'){
@@ -181,7 +183,7 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
 
   let renderer;
   const canvas = $('#c');
-  try { renderer = new THREE.WebGLRenderer({canvas, antialias:true}); }
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias:!__isSwGl}); }
   catch(e){ msg.textContent = 'WebGL is unavailable in this browser.'; return; }
   msg.style.display = 'none';
 
@@ -190,7 +192,7 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
   function syncBg(){ scene.background = new THREE.Color(darkMQ.matches ? 0x14161a : 0xdfe7ef); }
   syncBg(); darkMQ.addEventListener('change', syncBg);
 
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.5 : 2));
   const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 1400);
   const target = new THREE.Vector3(6, 6, 15);
   let rad = 74, theta = 2.7, phi = 1.04;
@@ -560,8 +562,8 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
     {id:'KT-SW1', name:'Kitchen Switchboard (8M · No Fan)', stage:'2', zone:'Kitchen', type:'sw', ckt:'C02, C09', cable:'1.5 / 2.5 mm²', prot:'ELDB / MDB', x:11.9, z:20.3, y:4.5, affl:'4\'6" AFFL', note:'Controls S2 profile lights, 4 COB spots & 2 table projector lamps (no kitchen fan, no hanging lamp). Stagger >= 6" from BR-SW1.'},
     {id:'KT-DRV1', name:'Kitchen 24V Profile LED Driver Box', stage:'2', zone:'Kitchen', type:'sw', ckt:'C02 (ELDB)', cable:'1.5 mm² AC / 24V DC', prot:'10A MCB/RCBO', x:11.9, z:20.3, y:6.45, affl:'6\'5" AFFL on E12', note:'Accessible ventilated SMPS driver box high on E12 feeding S2 recessed profile channels.'},
     {id:'KT-CL1', name:'Kitchen Counter Task LED', stage:'2', zone:'Kitchen', type:'light', ckt:'C02 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:6.0, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'Over counter/sink below B5.'},
-    {id:'KT-S1', name:'Counter Socket 1 (Left of WK)', stage:'2', zone:'Kitchen', type:'socket', ckt:'C09 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:2.3, z:29.9, y:3.8, affl:'3\'10" AFFL', note:'Clear of WK window (X=3.0–8.5).'},
-    {id:'KT-S2', name:'Counter Socket 2 (Right of WK)', stage:'2', zone:'Kitchen', type:'socket', ckt:'C09 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:9.2, z:29.9, y:3.8, affl:'3\'10" AFFL', note:'6A/16A twin socket for mixer/kettle.'},
+    {id:'KT-S1', name:'Counter Socket 1 (Left of WK)', stage:'2', zone:'Kitchen', type:'socket', ckt:'C09 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:2.25, z:29.9, y:3.8, affl:'3\'10" AFFL', note:'Clear of 6\'0" WK window (X=2.75–8.75, Y=2\'8"–7\'0" soffit).'},
+    {id:'KT-S2', name:'Counter Socket 2 (Right of WK)', stage:'2', zone:'Kitchen', type:'socket', ckt:'C09 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:9.25, z:29.9, y:3.8, affl:'3\'10" AFFL', note:'6A/16A twin socket in clear masonry pier between WK (8.75) and fridge (9.72).'},
     {id:'KT-S3', name:'Water Purifier / Counter Socket 3', stage:'2', zone:'Kitchen', type:'socket', ckt:'C09 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:11.9, z:28.0, y:5.0, affl:'5\'0" AFFL', note:'Along E12 wall counter.'},
     {id:'KT-R1', name:'Refrigerator 16A Socket', stage:'2', zone:'Kitchen', type:'socket', ckt:'C10 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:11.9, z:22.0, y:1.5, affl:'1\'6" AFFL', note:'Dedicated circuit C10 on E12 masonry (B3 at Z=15 has no wall below!).'},
     {id:'KT-MW1', name:'Microwave / OTG 16A Socket', stage:'2', zone:'Kitchen', type:'socket', ckt:'C11 (MDB)', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', x:11.9, z:24.5, y:3.8, affl:'3\'10" AFFL', note:'Dedicated circuit C11.'},
@@ -572,7 +574,7 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
     {id:'BR-BL2', name:'Bedside Sconce Right', stage:'2', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:20.8, z:29.9, y:5.5, affl:'5\'6" AFFL', note:'Controlled from bedside boards BR-S1/S2; clear west of SE corner library.'},
     {id:'BR-S1', name:'Bedside Board & Sockets Left', stage:'2', zone:'Bedroom', type:'socket', ckt:'C03, C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:13.7, z:29.9, y:2.5, affl:'2\'6" AFFL', note:'2-way light/fan + 2×6A sockets over west bedside table.'},
     {id:'BR-S2', name:'Bedside Board & Sockets Right', stage:'2', zone:'Bedroom', type:'socket', ckt:'C03, C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:21.05, z:29.9, y:2.5, affl:'2\'6" AFFL', note:'2-way light/fan + 2×6A sockets cleanly between shifted bed (20.5) & SE open library (21.65).'},
-    {id:'BR-S3', name:'Window Seat Reading/Laptop Socket', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:24.9, z:24.6, y:2.2, affl:'2\'2" AFFL (window nook)', note:'Recessed inside the east window sitting space right beside the cushion (clear of wardrobe doors).'},
+    {id:'BR-S3', name:'Window Seat Reading/Laptop Socket', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:24.9, z:24.6, y:2.1, affl:'2\'1" AFFL (window nook)', note:'Recessed inside the 6\'0" east window sitting space (WB Z=22.42–28.42, sill 2\'3") right beside the cushion.'},
     {id:'BR-S4', name:'Bedroom Utility Socket West', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 (ELDB)', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', x:12.8, z:26.5, y:1.5, affl:'1\'6" AFFL', note:'General ironing/desk outlet on open west wall E12 (no wardrobe on west).'},
     {id:'BR-TV1', name:'Bedroom TV & Cat6 Data Point', stage:'2', zone:'Bedroom', type:'socket', ckt:'C08 + Data', cable:'2.5 mm² + Cat6', prot:'16A ELDB', x:17.5, z:15.8, y:3.8, affl:'3\'10" AFFL', note:'Centered on S15 wall opposite shifted bed; separate 20 mm conduit for Cat6.'},
     {id:'BR-AC1', name:'1.5 Ton Split AC Point + S30 Sleeve', stage:'2', zone:'Bedroom', type:'ac', ckt:'C14 (MDB)', cable:'4.0 mm² Cu', prot:'20A Type-C DP RCBO', x:17.8, z:29.9, y:8.8, affl:'8\'9" AFFL on S30 (isolator @ X=21.05, 4\'6")', note:'Fitted on windowless South Wall S30 @ Y=+8\'9" (BELOW B6 beam at +10\'0", clear east of S5L landing X=12–16, leaving full east wall free for wardrobe & window seat!).'},
@@ -584,10 +586,10 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
     {id:'PS-P1', name:'Old-Tank Garden Pump Box (0.5 HP via V7)', stage:'2', zone:'Store/Passage', type:'motor', ckt:'C16 (MDB)', cable:'2.5 mm² Cu', prot:'16A Type-C RCBO (verify nameplate)', x:24.9, z:12.5, y:4.5, affl:'4\'6" AFFL', note:'IP55 isolator beside pump pad (23.4–24.6, 12–13) for locked 0.5 HP Old-Tank Garden Pump via V7 (Apr–Jun drip backup); confirm nameplate before final breaker.'},
     {id:'PS-CCTV1', name:'Garden Door CCTV (Outside DP)', stage:'2', zone:'Store/Passage', type:'cctv', ckt:'C07 (ELDB)', cable:'Cat6 + 12V', prot:'ELDB', x:25.8, z:13.5, y:6.5, affl:'9\'0" above ground', note:'Sheltered under covered-path canopy.'},
 
-    // Stage 3: Pour 2 Bedroom Roof (+11'0")
-    {id:'BR-L1', name:'Bedroom Ceiling Light 1', stage:'3', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:16.0, z:22.5, y:10.58, affl:'10\'7" soffit', note:'Cast in Pour 2 (S5 slab); stay clear of 3×3 ft SUG-C2 corner meshes.'},
-    {id:'BR-L2', name:'Bedroom Ceiling Light 2', stage:'3', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:21.5, z:22.5, y:10.58, affl:'10\'7" soffit', note:'Cast in Pour 2 (S5 slab).'},
-    {id:'BR-F1', name:'Bedroom Ceiling Fan', stage:'3', zone:'Bedroom', type:'fan', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:18.75, z:22.5, y:10.58, affl:'10\'7" soffit', note:'Standard 12–15" downrod gives ~9\'3" blade height.'},
+    // Stage 3: Pour 2 Bedroom Roof (+11'0") — 4-Corner # Crisscross Recessed Profile Lights + Central Matte-Black Fan
+    {id:'BR-PL1', name:'Bedroom North # Crisscross Profile Pair (NW+NE)', stage:'3', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'24V DC 1.5 mm² Cu', prot:'10A MCB/RCBO', x:17.875, z:17.2, y:10.58, affl:'10\'7" soffit groove', note:'Pair of stepped 4-bar # crisscross recessed LED channels in NW & NE corners (clear of east wardrobe X=23–25; shallow 12mm cover groove, slab feeds clear of 3×3 ft SUG-C2).'},
+    {id:'BR-PL2', name:'Bedroom South # Crisscross Profile Pair (SW+SE)', stage:'3', zone:'Bedroom', type:'light', ckt:'C03 (ELDB)', cable:'24V DC 1.5 mm² Cu', prot:'10A MCB/RCBO', x:17.875, z:28.5, y:10.58, affl:'10\'7" soffit groove', note:'Pair of stepped 4-bar # crisscross recessed LED channels in SW & SE corners (24V driver tucked cleanly in north wardrobe loft).'},
+    {id:'BR-F1', name:'Bedroom Central Ceiling Fan (Matte Black)', stage:'3', zone:'Bedroom', type:'fan', ckt:'C03 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:17.875, z:22.875, y:10.58, affl:'10\'7" soffit', note:'Centered symmetrically between all 4 corner # crisscross profile motifs on 14" downrod (~9\'4" blade height, zero strobing).'},
 
     // Stage 4: +20' Upper Roof & Mezzanines
     {id:'EN-L1', name:'Entrance 20ft High Light 1', stage:'4', zone:'Entrance', type:'light', ckt:'C01 (ELDB)', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', x:4.0, z:4.0, y:19.58, affl:'19\'7" soffit', note:'Cast in +20\'0" roof; narrow-beam 12–15W LED.'},
@@ -896,13 +898,13 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
 
   function resize(){
     const app=$('#app'), w=app.clientWidth||innerWidth, h=app.clientHeight||innerHeight;
-    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); place();
+    renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov = camera.aspect < 0.85 ? Math.min(66, 42 + (0.85 - camera.aspect) * 34) : 42; camera.updateProjectionMatrix(); place();
   }
   addEventListener('resize', resize);
   if(window.ResizeObserver) new ResizeObserver(resize).observe($('#app'));
   resize();
   renderCard();
-  (function loop(){ requestAnimationFrame(loop); renderer.render(scene,camera); })();
+  let __dirty=6,__raf=0;function __kick(){__dirty=24;if(!__raf&&!document.hidden)__loop();}function __loop(){__raf=0;if(document.hidden||__dirty<=0)return;__dirty--;renderer.render(scene,camera);if(__dirty>0)__raf=requestAnimationFrame(__loop);}["pointerdown","pointermove","pointerup","wheel","touchstart","touchmove","click","change","input","keydown","resize"].forEach(ev=>window.addEventListener(ev,__kick,{passive:true}));document.addEventListener("visibilitychange",()=>{if(!document.hidden)__kick();});__kick();
 })();
 </script>
 </body>

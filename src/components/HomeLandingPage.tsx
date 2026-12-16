@@ -19,6 +19,7 @@ import {
   PovId,
   PROJECT_INFO,
 } from '../data/projectData';
+import { prefetchModule, prefetchPov } from '../utils/prefetch';
 
 interface HomeLandingPageProps {
   lang: Lang;
@@ -46,28 +47,30 @@ export function HomeLandingPage({
   wiringTotal,
 }: HomeLandingPageProps) {
   return (
-    <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+    <div className="mx-auto max-w-[1320px] px-3.5 sm:px-6 lg:px-8 py-5 sm:py-10 space-y-8 sm:space-y-12">
       {/* Editorial Hero */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#E2E6EC] pb-10">
-        <div className="lg:col-span-8 space-y-4">
-          <p className="text-[13px] font-medium text-[#4B5563]">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end border-b border-[#E2E6EC] pb-7 sm:pb-10">
+        <div className="lg:col-span-8 space-y-3.5 sm:space-y-4">
+          <p className="text-[12.5px] sm:text-[13px] font-medium text-[#4B5563]">
             {PROJECT_INFO.owner[lang]}
           </p>
-          <h1 className="font-display text-3xl sm:text-[42px] font-semibold tracking-tight text-[#141619] leading-[1.12]">
+          <h1 className="font-display text-[26px] sm:text-[42px] font-semibold tracking-tight text-[#141619] leading-[1.15]">
             {lang === 'en'
               ? 'One House, Five Perspectives — From RCC Framing to Water & Garden'
               : 'एक घर, पाँच दृष्टिकोण — आरसीसी निर्माण से जल प्रबंधन व बगीचे तक'}
           </h1>
-          <p className="max-w-2xl text-[15.5px] leading-relaxed text-[#4B5563]">
+          <p className="max-w-2xl text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#4B5563]">
             {lang === 'en'
               ? 'Every 3D model, rebar detail, room walkthrough, printable Hindi guide, and rainwater specification for the Balpur house — organized by build stage so the contractor, electrician, interior carpenter, gardener, and plumber each open the exact view they need.'
               : 'बालपुर घर के सभी 3D मॉडल, सरिया X-ray, कमरे का वॉकथ्रू, प्रिंट योग्य हिंदी गाइड और वर्षा जल योजना — निर्माण के चरणों के अनुसार व्यवस्थित ताकि ठेकेदार, इलेक्ट्रीशियन, मिस्त्री, बागवानी और प्लंबर को तुरंत सही जानकारी मिले।'}
           </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
             <button
               type="button"
               onClick={() => onSelectPov('construction', 'rebar-xray', 'whole')}
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#141619] px-5 text-[14px] font-medium text-white hover:bg-[#1D4ED8] transition-colors whitespace-nowrap cursor-pointer"
+              onMouseEnter={() => prefetchModule('rebar-xray')}
+              onFocus={() => prefetchModule('rebar-xray')}
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#141619] px-5 text-[14px] font-medium text-white hover:bg-[#1D4ED8] transition-colors whitespace-nowrap cursor-pointer"
             >
               <HardHat className="h-4 w-4" />
               {lang === 'en' ? 'Start with 01 Construction' : '01 निर्माण से शुरू करें'}
@@ -76,7 +79,9 @@ export function HomeLandingPage({
             <button
               type="button"
               onClick={() => onSelectPov('wiring', 'wiring-walk')}
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-5 text-[14px] font-medium text-[#141619] hover:border-[#141619] transition-colors whitespace-nowrap cursor-pointer"
+              onMouseEnter={() => prefetchModule('wiring-walk')}
+              onFocus={() => prefetchModule('wiring-walk')}
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-5 text-[14px] font-medium text-[#141619] hover:border-[#141619] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Zap className="h-4 w-4 text-[#D97706]" />
               {lang === 'en' ? 'Walk Wiring X-Ray 3D' : 'वायरिंग X-Ray 3D वॉक'}
@@ -84,7 +89,9 @@ export function HomeLandingPage({
             <button
               type="button"
               onClick={() => onSelectPov('interior', 'inside-3d')}
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-5 text-[14px] font-medium text-[#141619] hover:border-[#141619] transition-colors whitespace-nowrap cursor-pointer"
+              onMouseEnter={() => prefetchModule('inside-3d')}
+              onFocus={() => prefetchModule('inside-3d')}
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-5 text-[14px] font-medium text-[#141619] hover:border-[#141619] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Eye className="h-4 w-4 text-[#1D4ED8]" />
               {lang === 'en' ? 'Walk Inside in 3D' : 'घर के अंदर 3D वॉक'}
@@ -92,7 +99,9 @@ export function HomeLandingPage({
             <button
               type="button"
               onClick={() => onSelectPov('water')}
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-5 text-[14px] font-medium text-[#141619] hover:border-[#141619] transition-colors whitespace-nowrap cursor-pointer"
+              onMouseEnter={() => prefetchPov('water')}
+              onFocus={() => prefetchPov('water')}
+              className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-5 text-[14px] font-medium text-[#141619] hover:border-[#141619] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Droplets className="h-4 w-4 text-[#0284C7]" />
               {lang === 'en' ? 'Water Plan & Tank Simulator' : 'जल प्रबंधन सिम्युलेटर'}
@@ -131,48 +140,48 @@ export function HomeLandingPage({
       </section>
 
       {/* Master Quantitative Snapshot Strip */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-[#E2E6EC] bg-white divide-y lg:divide-y-0 divide-x divide-[#E2E6EC] overflow-hidden">
-        <div className="p-4 sm:p-5">
-          <div className="text-[12px] font-medium text-[#6B7280]">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-xl border border-[#E2E6EC] bg-[#E2E6EC] overflow-hidden">
+        <div className="bg-white p-3.5 sm:p-5">
+          <div className="text-[11.5px] sm:text-[12px] font-medium text-[#6B7280]">
             {lang === 'en' ? 'RCC Structure (Lot 1 + 2)' : 'आरसीसी सामग्री (लॉट 1 + 2)'}
           </div>
-          <div className="mt-1 font-mono text-xl sm:text-2xl font-semibold tabular-nums text-[#141619]">
+          <div className="mt-1 font-mono text-lg sm:text-2xl font-semibold tabular-nums text-[#141619]">
             1,970 kg TMT
           </div>
-          <div className="mt-1 text-[12.5px] text-[#4B5563] tabular-nums">
+          <div className="mt-1 text-[11.5px] sm:text-[12.5px] text-[#4B5563] tabular-nums">
             {lang === 'en' ? '192 cement bags · 648 rings' : '192 बोरी सीमेंट · 648 रिंग'}
           </div>
         </div>
-        <div className="p-4 sm:p-5">
-          <div className="text-[12px] font-medium text-[#6B7280]">
+        <div className="bg-white p-3.5 sm:p-5">
+          <div className="text-[11.5px] sm:text-[12px] font-medium text-[#6B7280]">
             {lang === 'en' ? 'Rainwater Storage' : 'वर्षा जल भंडारण'}
           </div>
-          <div className="mt-1 font-mono text-xl sm:text-2xl font-semibold tabular-nums text-[#141619]">
+          <div className="mt-1 font-mono text-lg sm:text-2xl font-semibold tabular-nums text-[#141619]">
             30,000 L
           </div>
-          <div className="mt-1 text-[12.5px] text-[#4B5563] tabular-nums">
+          <div className="mt-1 text-[11.5px] sm:text-[12.5px] text-[#4B5563] tabular-nums">
             {lang === 'en' ? '20k round + 10k old tank' : '20k गोल + 10k पुरानी टंकी'}
           </div>
         </div>
-        <div className="p-4 sm:p-5">
-          <div className="text-[12px] font-medium text-[#6B7280]">
+        <div className="bg-white p-3.5 sm:p-5">
+          <div className="text-[11.5px] sm:text-[12px] font-medium text-[#6B7280]">
             {lang === 'en' ? 'Garden Gravity Drip' : 'बगीचा ड्रिप सिंचाई'}
           </div>
-          <div className="mt-1 font-mono text-xl sm:text-2xl font-semibold tabular-nums text-[#141619]">
+          <div className="mt-1 font-mono text-lg sm:text-2xl font-semibold tabular-nums text-[#141619]">
             109 drippers
           </div>
-          <div className="mt-1 text-[12.5px] text-[#4B5563] tabular-nums">
-            {lang === 'en' ? '500 L roof tank · 14′ head' : '500 L छत टंकी · 14′ हेड'}
+          <div className="mt-1 text-[11.5px] sm:text-[12.5px] text-[#4B5563] tabular-nums">
+            {lang === 'en' ? 'V3 Borewell + V7 Old Tank' : 'V3 बोरवेल + V7 पुराना टैंक'}
           </div>
         </div>
-        <div className="p-4 sm:p-5">
-          <div className="text-[12px] font-medium text-[#6B7280]">
+        <div className="bg-white p-3.5 sm:p-5">
+          <div className="text-[11.5px] sm:text-[12px] font-medium text-[#6B7280]">
             {lang === 'en' ? 'Live Site Readiness' : 'साइट कार्य प्रगति'}
           </div>
-          <div className="mt-1 font-mono text-xl sm:text-2xl font-semibold tabular-nums text-[#16A34A]">
+          <div className="mt-1 font-mono text-lg sm:text-2xl font-semibold tabular-nums text-[#16A34A]">
             {checklistDoneCount}/{checklistTotal} · {wiringDoneCount}/{wiringTotal}
           </div>
-          <div className="mt-1 text-[12.5px] text-[#4B5563]">
+          <div className="mt-1 text-[11.5px] sm:text-[12.5px] text-[#4B5563]">
             {lang === 'en' ? 'Pre-pour checks · Wiring zones' : 'ढलाई जांच · वायरिंग ज़ोन'}
           </div>
         </div>
@@ -254,8 +263,8 @@ export function HomeLandingPage({
           <div>
             <h2 className="font-display text-[17px] font-semibold text-[#141619]">
               {lang === 'en'
-                ? 'Direct Access to All 10 Interactive Models & Printable Sheets'
-                : 'सभी 10 इंटरैक्टिव 3D मॉडल व प्रिंट शीट तक सीधा लिंक'}
+                ? 'Direct Access to All 11 Interactive Models & Printable Sheets'
+                : 'सभी 11 इंटरैक्टिव 3D मॉडल व प्रिंट शीट तक सीधा लिंक'}
             </h2>
             <p className="text-[13px] text-[#6B7280]">
               {lang === 'en'
@@ -277,7 +286,7 @@ export function HomeLandingPage({
             { icon: FileText, pov: 'wiring' as PovId, mod: 'elec-plans' as EmbeddedModuleId, label: { en: 'Electrical Plans E-01–05', hi: 'इलेक्ट्रिकल प्लान E-01–05' }, sub: '02 Wiring' },
             { icon: Eye, pov: 'interior' as PovId, mod: 'inside-3d' as EmbeddedModuleId, label: { en: 'Inside Walkthrough 3D', hi: 'इंटीरियर 3D वॉकथ्रू' }, sub: '03 Interior' },
             { icon: Trees, pov: 'garden' as PovId, mod: 'garden-3d' as EmbeddedModuleId, label: { en: 'Garden & Bathroom 3D', hi: 'बगीचा व बाथरूम 3D' }, sub: '04 Garden' },
-            { icon: Droplets, pov: 'water' as PovId, mod: undefined, label: { en: 'Water Tank & Pipe Plan', hi: 'जल व पाइप योजना' }, sub: '05 Water' },
+            { icon: Droplets, pov: 'water' as PovId, mod: 'water-walk' as EmbeddedModuleId, label: { en: 'Water, Pumps & RWH 3D', hi: 'जल, पंप व RWH 3D' }, sub: '05 Water' },
           ].map((item) => {
             const Icon = item.icon;
             return (
@@ -285,6 +294,8 @@ export function HomeLandingPage({
                 key={item.label.en}
                 type="button"
                 onClick={() => onSelectPov(item.pov, item.mod)}
+                onMouseEnter={() => item.mod && prefetchModule(item.mod)}
+                onFocus={() => item.mod && prefetchModule(item.mod)}
                 className="group flex items-center gap-3 rounded-lg border border-[#ECEFF4] bg-[#FAFBFD] px-3.5 py-3 text-left hover:border-[#1D4ED8]/50 hover:bg-white transition-all cursor-pointer"
               >
                 <Icon className="h-4.5 w-4.5 shrink-0 text-[#4B5563] group-hover:text-[#1D4ED8] transition-colors" />
@@ -376,8 +387,8 @@ export function HomeLandingPage({
                   title: { en: 'Old Underground Tank (Under Passage)', hi: 'पैसेज के नीचे पुराना टैंक' },
                   locked: true,
                   detail: {
-                    en: 'Garden Summer Store via 3-way Valve V7 (feeds 500 L drip tank Apr–Jun; 20,000 L round tank stays 100% for house).',
-                    hi: 'वाल्व V7 द्वारा बगीचे का ग्रीष्म भंडार (अप्रैल–जून ड्रिप टंकी; 20,000 L गोल टंकी पूरी तरह घर के लिए)।',
+                    en: 'Garden Summer Store via 3-way Valve V7 (feeds 109 drippers via V6 Apr–Jun; 20,000 L round tank stays 100% for house).',
+                    hi: 'वाल्व V7 द्वारा बगीचे का ग्रीष्म भंडार (अप्रैल–जून V6 द्वारा 109 ड्रिपर; 20,000 L गोल टंकी पूरी तरह घर के लिए)।',
                   },
                   pov: 'water' as PovId,
                   mod: undefined,

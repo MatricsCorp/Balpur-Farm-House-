@@ -126,6 +126,15 @@ tbody th{position:sticky;inset-inline-start:0;z-index:1;background:var(--card);f
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 
+@media(max-width:640px){
+  .wrap{padding:10px 10px 24px;gap:10px}
+  header{padding:10px 12px}
+  header h1{font-size:1.05rem}
+  .sheet-card{padding:10px 12px;gap:10px}
+  .box{padding:10px 11px}
+  .btn,select{min-height:38px}
+}
+
 /* Print all 5 sheets cleanly */
 @media print{
   body{background:#fff;color:#000}
@@ -264,8 +273,8 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
             <text x="623" y="214" font-size="7.5" font-weight="800" fill="#0369a1" text-anchor="middle">Guest Wash Basin</text>
             <rect x="688" y="197" width="16" height="48" fill="#fef3c7" stroke="#d97706"/><text x="708" y="224" font-size="9" font-weight="800">DP</text>
             <rect x="474" y="305" width="16" height="56" fill="#fef3c7" stroke="#d97706"/><text x="494" y="336" font-size="9" font-weight="800">D4</text>
-            <rect x="338" y="524" width="88" height="14" fill="#bae6fd" stroke="#0284c7"/><text x="382" y="549" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">WK Window (3'–6'8")</text>
-            <rect x="688" y="434" width="16" height="67" fill="#bae6fd" stroke="#0284c7"/><text x="708" y="470" font-size="9" font-weight="800" fill="#0369a1">WB</text>
+            <rect x="334" y="524" width="96" height="14" fill="#bae6fd" stroke="#0284c7"/><text x="382" y="549" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">WK 6'×52" (2'8"–7'0" soffit)</text>
+            <rect x="688" y="403.7" width="16" height="96" fill="#bae6fd" stroke="#0284c7"/><text x="708" y="455" font-size="9" font-weight="800" fill="#0369a1">WB 6'×55"</text>
             <rect x="688" y="93" width="16" height="48" fill="#bae6fd" stroke="#0284c7"/><text x="708" y="120" font-size="9" font-weight="800" fill="#0369a1">WS</text>
             <!-- C1 joint -->
             <rect x="474" y="279" width="16" height="16" fill="#dc2626"/><text x="468" y="275" font-size="9" font-weight="800" fill="#dc2626" text-anchor="end">C1</text>
@@ -303,11 +312,11 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
 
             <!-- Stage 2 (Amber): DBs, Switches, Sockets, AC sleeve -->
             <!-- Bedroom Built-in Full East-Wall Wardrobe + Window Sitting Seat + SE Open Showcase/Library -->
-            <rect x="658" y="297" width="32" height="137" fill="#d6b48c" fill-opacity=".42" stroke="#92400e" stroke-width="1"/>
-            <text x="674" y="368" font-size="7" font-weight="800" fill="#78350f" text-anchor="middle" transform="rotate(-90 674,368)">East Wardrobe</text>
-            <rect x="658" y="434" width="32" height="67" fill="#fef3c7" fill-opacity=".65" stroke="#92400e" stroke-width="1"/>
-            <text x="674" y="470" font-size="6.5" font-weight="800" fill="#78350f" text-anchor="middle" transform="rotate(-90 674,470)">Seat</text>
-            <rect x="658" y="501" width="32" height="24" fill="#e7c69c" fill-opacity=".55" stroke="#92400e" stroke-width="1"/>
+            <rect x="658" y="297" width="32" height="106.7" fill="#d6b48c" fill-opacity=".42" stroke="#92400e" stroke-width="1"/>
+            <text x="674" y="350" font-size="7" font-weight="800" fill="#78350f" text-anchor="middle" transform="rotate(-90 674,350)">East Wardrobe</text>
+            <rect x="658" y="403.7" width="32" height="96" fill="#fef3c7" fill-opacity=".65" stroke="#92400e" stroke-width="1"/>
+            <text x="674" y="452" font-size="6.5" font-weight="800" fill="#78350f" text-anchor="middle" transform="rotate(-90 674,452)">Window Seat</text>
+            <rect x="658" y="499.7" width="32" height="25.3" fill="#e7c69c" fill-opacity=".55" stroke="#92400e" stroke-width="1"/>
             <rect x="636" y="508" width="22" height="17" fill="#e7c69c" fill-opacity=".55" stroke="#92400e" stroke-width="1"/>
 
             <!-- Stage 2 (Amber): DBs, Switches, Sockets, AC sleeve -->
@@ -328,7 +337,7 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
               <circle cx="472" cy="437" r="5"/> <!-- KT-MW1 -->
               <circle cx="458" cy="518" r="5"/> <!-- KT-IN1 -->
               <circle cx="326" cy="518" r="5"/> <!-- KT-S1 -->
-              <circle cx="434" cy="518" r="5"/> <!-- KT-S2 -->
+              <circle cx="438" cy="518" r="5"/> <!-- KT-S2 -->
               <circle cx="509" cy="518" r="5"/><circle cx="627" cy="518" r="5"/> <!-- BR-S1/S2 (shifted for east wardrobe & SE library) -->
               <circle cx="570" cy="297" r="5"/> <!-- BR-TV1 (centered on shifted bed) -->
             </g>
@@ -343,7 +352,7 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
               <text x="466" y="440" text-anchor="end">KT-MW1</text>
               <text x="458" y="510" text-anchor="middle">KT-IN1 (20A)</text>
               <text x="322" y="510" text-anchor="middle">KT-S1</text>
-              <text x="428" y="510" text-anchor="middle">KT-S2</text>
+              <text x="434" y="510" text-anchor="middle">KT-S2</text>
               <text x="509" y="509" text-anchor="middle">BR-S1</text>
               <text x="627" y="509" text-anchor="middle">BR-S2</text>
               <text x="570" y="311" text-anchor="middle">BR-TV1+Data</text>
@@ -354,12 +363,20 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
               <text x="623" y="164" text-anchor="middle">PS-WB1</text>
             </g>
 
-            <!-- Stage 3 (Teal): Bedroom S5 Pour 2 -->
-            <g fill="#0d9488" stroke="#fff" stroke-width="1.5">
-              <circle cx="546" cy="405" r="6"/><circle cx="634" cy="405" r="6"/><circle cx="590" cy="405" r="8"/>
+            <!-- Stage 3 (Teal): Bedroom S5 Pour 2 — 4-Corner # Crisscross Recessed Profile Lights + Central Matte-Black Fan -->
+            <g fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="square" opacity="0.92">
+              <path d="M503.6,314.6 H555.6 M503.6,328.2 H539.6 M511.6,306.6 V377.8 M525.2,306.6 V355.4"/>
+              <path d="M648.4,314.6 H596.4 M648.4,328.2 H612.4 M640.4,306.6 V377.8 M626.8,306.6 V355.4"/>
+              <path d="M503.6,507.4 H555.6 M503.6,493.8 H539.6 M511.6,515.4 V444.2 M525.2,515.4 V466.6"/>
+              <path d="M648.4,507.4 H596.4 M648.4,493.8 H612.4 M640.4,515.4 V444.2 M626.8,515.4 V466.6"/>
             </g>
-            <g font-size="8.5" font-weight="800" fill="#115e59" text-anchor="middle">
-              <text x="546" y="395">BR-L1</text><text x="590" y="423">BR-F1</text><text x="634" y="395">BR-L2</text>
+            <g fill="#0d9488" stroke="#fff" stroke-width="1.5">
+              <circle cx="576" cy="411" r="8"/>
+            </g>
+            <g font-size="8" font-weight="800" fill="#115e59" text-anchor="middle">
+              <text x="576" y="429">BR-F1 (Center Fan)</text>
+              <text x="576" y="344">BR-PL1 (4-Corner # Profile)</text>
+              <text x="576" y="484">BR-PL2 (# Profile)</text>
             </g>
 
             <!-- Stage 4 (Purple): 20ft Entrance lights -->
@@ -549,7 +566,7 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
             <div class="box"><span class="st s2">Stage 2 · Brick Chasing (BEFORE Plaster)</span>
               <p>Mount <b>MDB + ELDB + Inverter</b> on <b>Store North wall S0</b> (keep 3 ft clear space &amp; LiFePO4/ventilation); chase ground boxes in 9" brick only; core <b>1.5T AC sleeve at Y=+8'9"</b> below B6; stagger KT-SW1 &amp; BR-SW1 ≥ 6".</p></div>
             <div class="box"><span class="st s3">Stage 3 · Pour 2 Bed Roof (S5 @ +11')</span>
-              <p>Cast <b>BR-L1, BR-L2, BR-F1</b> in S5 middle core; drop into Stage 2 vertical wall sleeves. Keep clear of <b>SUG-C2</b> 3×3' corner meshes &amp; outside stair waist.</p></div>
+              <p>Cast <b>BR-F1 (centered @ X=17.88, Z=22.88)</b> &amp; <b>4-corner # crisscross recessed profile feeds (BR-PL1/PL2)</b> in S5 middle core; drop into Stage 2 vertical sleeves. Keep conduits clear of <b>SUG-C2</b> 3×3' corner meshes (profile channels stay strictly inside shallow 12mm plaster/cover zone).</p></div>
             <div class="box"><span class="st s4">Stage 4 · +20' Upper Roof &amp; Lofts</span>
               <p>Cast <b>EN-L1/2, EN-F1, MZ3, MZ2</b> &amp; <b>RF-L1–L4</b> under +19'7" U-overhang. Install empty <b>32–40 mm Solar conduit</b> down S0 to Inverter. Keep MZ2 boxes south of Z=26.5.</p></div>
             <div class="box"><span class="st s5">Stage 5 · Boundary, 1.5HP Bore &amp; Garden</span>
@@ -805,14 +822,14 @@ select{font:600 0.8rem/1 inherit;padding:7px 10px;border-radius:8px;border:1px s
     ['PC-SW1 / S1–S2','Porch Control & 2 IP55 Sockets','2','Porch','X=-0.8, Z=9.2 / 4 / 24, Y=+2.5\' / +1.5\'','C05, C18','Outer face of E0 wall.'],
     ['PC-W1–W3','Porch Pillar Lights (P3, P2, P1)','2','Porch','X=-15.6, Z=0 / 15 / 30, Y=+4.5\'','C05','NEVER chase RCC pillars; surface/plaster clip only.'],
     ['KT-SW1 / DRV1','Kitchen Switchboard & 24V LED Driver','2','Kitchen','X=11.9, Z=20.3, Y=+4.5\' / +6.5\'','C02, C09','Controls S2 profiles, 4 COB spots & 2 table projector lamps (no fan, no hanging lamp); stagger ≥6" from BR-SW1.'],
-    ['KT-S1–S3','Kitchen Counter Sockets (3)','2','Kitchen','X=2.3 / 9.2 / 11.9, Z=29.9 / 28, Y=+3.8\' / +5\'','C09','Keep clear of WK window (X=3–8.5).'],
+    ['KT-S1–S3','Kitchen Counter Sockets (3)','2','Kitchen','X=2.25 / 9.25 / 11.9, Z=29.9 / 28, Y=+3.8\' / +5\'','C09','Keep clear of 6\'0" WK window (X=2.75–8.75, 2\'8"–7\'0" soffit).'],
     ['KT-R1 / MW1 / IN1 / CH1','Fridge, Microwave, Induction, Chimney','2','Kitchen','E12 (Z=22, 24.5) & S30 (X=10.6)','C10–C13','Induction 4mm² 20A; Fridge independent.'],
     ['BR-SW1 / S1–S4 / TV1','Bedroom Switchboard, Bedside, Window Nook & TV','2','Bedroom','E12 (Z=20.9), S30 (X=13.7, 21.05), S15 (17.5), Nook (24.9, 24.6)','C03, C08','Bed shifted slightly west (X=14.5–20.5) for full east-wall wardrobe, window sitting space & SE open library; separate Cat6 conduit.'],
     ['BR-AC1','1.5 Ton Bedroom AC + S30 Sleeve','2','Bedroom','X=17.8, Z=29.9, Y=+8.8\' on S30 (isolator X=21.05 @ +4.5\')','C14','Fitted on South Wall S30 @ Y=+8\'9" BELOW B6 (+10\'0"), clear east of S5L landing & leaving east wall free for wardrobe!'],
     ['ST-SW1 / PS-SW1','Store & Passage Entry Switchboards','2','Store/Passage','S0 (X=18.0, Z=0.15) & S15 (X=18.2, Z=14.9), Y=+4.5\'','C04, C07','Mounted on solid masonry clear of continuous E17 terracotta jali & Store NE door DS.'],
     ['PS-WB1','Guest Wash Basin Mirror Sconce Light','2','Store/Passage','X=20.8, Z=8.88, Y=+6.2\' (solid S8 south face)','C04','Centered over Guest Wash Basin vanity on solid S8 (no Store-to-Passage door); fed from PS-L1 via S3c.'],
     ['PS-P1','Old-Tank Garden Pump (0.5 HP via V7)','2','Store/Passage','X=24.9, Z=12.5, Y=+4.5\'','C16','IP55 isolator for Apr–Jun V7 garden pump; verify nameplate before final breaker.'],
-    ['BR-L1–L2 / F1','Bedroom Ceiling Lights & Fan','3','Bedroom','X=16/21.5/18.75, Z=22.5, Y=+10.58\'','C03','Cast in Pour 2 (S5); avoid SUG-C2 corners.'],
+    ['BR-PL1–PL2 / F1','Bedroom 4-Corner # Crisscross Profile Lights & Central Fan','3','Bedroom','4-Corner # (X=13.35–22.4, Z=16.35–29.4) + Fan (17.88, 22.88), Y=+10.58\'','C03','Stepped 4-bar # crisscross recessed LED channels aligned clear of east wardrobe + centered matte-black fan; keep slab conduits clear of SUG-C2 corners.'],
     ['EN-L1–L2 / F1','Entrance 20ft Lights & Fan','4','Entrance','X=4/9/6, Z=4/6, Y=+19.58\'','C01','Fan needs 7–8\' GI structural rod.'],
     ['MZ3 / MZ2 / S4','S3 Loft, S2 Loft & S4 Gallery Points','4','Lofts/Roofs','Above +7\'5" & +8\'0"','C06, C08','Keep MZ2 boxes south of Z=26.5 (E12 shelves).'],
     ['RF-L1–L4 / RF-S1','+20\' Overhang Walkway Lights & Socket','4','Lofts/Roofs','Under +19\'7" U-overhang & E12','C18','Zero chasing in PX/SX/S5L cantilevers!'],

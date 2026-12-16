@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balpur House — Whole-House Wiring Walkthrough 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#12161f;
@@ -154,12 +154,25 @@ select.dockSel{
   #mapWrap{bottom:auto;top:12px;right:12px;left:auto;width:176px}
   #insp{top:auto;bottom:136px;right:12px}
   #dockWrap{width:calc(100vw - 24px);bottom:10px}
-  #walkPad{display:none}
+}
+@media (max-width:768px){
+  #mapWrap{top:8px;right:8px;bottom:auto;left:auto;width:min(184px,calc(100vw - 24px))}
+  #mapWrap.min{width:auto}
+  #mapToggle{min-height:32px;padding:3px 9px}
+  #dockWrap{width:calc(100vw - 16px);bottom:8px}
+  #dock{padding:6px 8px;gap:5px}
+  .dockRow{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
+  .dockRow::-webkit-scrollbar{display:none}
+  .dockBtn,.segGrp button,select.dockSel{min-height:34px}
+  #walkPad{right:8px;bottom:112px;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px)}
+  body.inspopen #walkPad{display:none}
+  #insp{left:8px;right:8px;width:auto;top:auto;bottom:110px;max-height:40dvh;overflow:auto;z-index:15}
 }
 @media (max-width:640px){
-  #hudTop{max-width:calc(100vw - 110px);padding:7px 10px}
-  #hudTop h1{font-size:13px}
-  #mapWrap{width:146px}
+  #hudTop{top:8px;left:8px;max-width:calc(100vw - 92px);padding:6px 10px}
+  #hudTop h1{font-size:12.5px}
+  #hudTop .sub{display:none}
+  #where{margin-top:3px;padding-top:3px;font-size:11px}
 }
 </style>
 </head>
@@ -246,6 +259,24 @@ select.dockSel{
         <select class="dockSel" id="cktSelect" aria-label="Trace single circuit">
           <option value="all">Trace Circuit: All (C01–C19)</option>
         </select>
+        <select class="dockSel" id="floorSelect" aria-label="Floor tile colour">
+          <option value="zones" selected>Floor: Room Zones</option>
+          <option value="oxide">Floor: Red Oxide</option>
+          <option value="terracotta">Floor: Terracotta</option>
+          <option value="ivory">Floor: Warm Ivory</option>
+          <option value="sandstone">Floor: Sandstone</option>
+          <option value="kota">Floor: Kota Green</option>
+          <option value="slate">Floor: Slate Grey</option>
+          <option value="teak">Floor: Teak Wood</option>
+          <option value="terrazzo">Floor: Terrazzo</option>
+          <option value="custom">Floor: Custom</option>
+        </select>
+        <input type="color" id="floorColor" value="#8e3f2e" title="Pick custom floor tile colour" aria-label="Custom floor tile colour" style="width:26px;height:26px;padding:1px;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer;flex:0 0 auto">
+        <select class="dockSel" id="terraceSelect" aria-label="Porch roof terrace sitting option">
+          <option value="ne" selected>Lounge: NE Corner (9')</option>
+          <option value="east">Lounge: East 7' Jali (S–N)</option>
+          <option value="off">Lounge: Off</option>
+        </select>
       </div>
     </div>
   </div>
@@ -261,7 +292,7 @@ select.dockSel{
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/assets/vendor/three.min.js"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -293,7 +324,7 @@ select.dockSel{
     return;
   }
   msg.style.display = 'none';
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -316,22 +347,25 @@ select.dockSel{
   scene.background = BG_DARK.clone();
   scene.fog = new THREE.FogExp2(0x12161f, 0.0046);
 
-  // Procedural Studio Environment Map (PMREMGenerator — realistic sheen on DB cabinets, stainless sink & conduits)
-  try {
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x283244);
-    const addPanel = (col, x, y, z, sx, sy, sz) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshBasicMaterial({ color: col }));
-      m.position.set(x, y, z); envScene.add(m);
-    };
-    addPanel(0xfff4e0, 12, 16, 10, 14, 1, 14);
-    addPanel(0xc8e0ff, -14, 10, -10, 10, 8, 1);
-    addPanel(0xffe4c4, 14, 4, -12, 1, 8, 12);
-    addPanel(0x3a404c, 0, -12, 0, 28, 1, 28);
-    scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-    pmrem.dispose();
-  } catch { /* fallback to direct lights */ }
+  // Procedural Studio Environment Map deferred until after first paint
+  const initEnvMap = () => {
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x283244);
+      const addPanel = (col, x, y, z, sx, sy, sz) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshBasicMaterial({ color: col }));
+        m.position.set(x, y, z); envScene.add(m);
+      };
+      addPanel(0xfff4e0, 12, 16, 10, 14, 1, 14);
+      addPanel(0xc8e0ff, -14, 10, -10, 10, 8, 1);
+      addPanel(0xffe4c4, 14, 4, -12, 1, 8, 12);
+      addPanel(0x3a404c, 0, -12, 0, 28, 1, 28);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+      requestRender();
+    } catch { /* fallback to direct lights */ }
+  };
 
   const camera = new THREE.PerspectiveCamera(64, 1, 0.15, 360);
 
@@ -342,7 +376,7 @@ select.dockSel{
   key.position.set(42, 64, 30);
   if (!isSoftwareGl) {
     key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.mapSize.set(1024, 1024);
     Object.assign(key.shadow.camera, { left: -45, right: 55, top: 45, bottom: -45, near: 2, far: 210 });
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.02;
@@ -363,13 +397,16 @@ select.dockSel{
   const gSlabs = new THREE.Group();
   const gRails = new THREE.Group();
   const gProps = new THREE.Group();
+  const gTerrNE = new THREE.Group();
+  const gTerrEast = new THREE.Group();
   const gEdges = new THREE.Group();
   const gNogo = new THREE.Group();
   const gWires = new THREE.Group();
   const gPulses = new THREE.Group();
   const gDevices = new THREE.Group();
   const gTags = new THREE.Group();
-  scene.add(gSite, gUnder, gFloors, gWalls, gJali, gStruct, gSlabs, gRails, gProps, gEdges, gNogo, gWires, gPulses, gDevices, gTags);
+  scene.add(gSite, gUnder, gFloors, gWalls, gJali, gStruct, gSlabs, gRails, gProps, gTerrNE, gTerrEast, gEdges, gNogo, gWires, gPulses, gDevices, gTags);
+  gTerrEast.visible = false;
   gNogo.visible = false;
 
   // Exact Balpur House Blueprint Coordinates (feet): X West->East, Z North->South, Y Up above House Floor (+0'0")
@@ -578,12 +615,22 @@ select.dockSel{
   addBar(gRails, V3(XE + T + 2.5, G, 12.85), V3(XE + T + 2.5, G + 3, 12.85), 0.11);
   addBar(gRails, V3(XE + T + 0.15, 3, 12.85), V3(XE + T + 2.5, G + 3, 12.85), 0.09);
 
-  // Room Floors (+0'0" with clean offset to prevent z-fighting)
-  addBox(gFloors, XW, ZN, 17, 15, -0.02, 0.02, matFloorOxide, true);   // Entrance Hall
-  addBox(gFloors, 17, ZN, XE, 8, -0.02, 0.02, matFloorStore, true);    // Store
-  addBox(gFloors, 17, 8, XE, 15, -0.02, 0.02, matFloorOxide, true);    // Garden Passage
-  addBox(gFloors, XW, 15, 12, ZS, -0.02, 0.02, matFloorStore, true);   // Kitchen
-  addBox(gFloors, 12, 15, XE, ZS, -0.02, 0.02, matFloorBed, true);     // Bedroom
+  // Room Floors (+0'0" with world-scaled top UVs for crisp 2x2 ft tile patterns)
+  function addFloorBox(x1, z1, x2, z2, mat){
+    const m = addBox(gFloors, x1, z1, x2, z2, -0.02, 0.02, mat, true);
+    if (!m) return null;
+    const pos = m.geometry.attributes.position, nrm = m.geometry.attributes.normal, uv = m.geometry.attributes.uv;
+    const cx = (x1 + x2) / 2, cz = (z1 + z2) / 2;
+    for (let i = 0; i < uv.count; i++){
+      if (nrm.getY(i) > 0.5) uv.setXY(i, (cx + pos.getX(i)) / 4, (cz + pos.getZ(i)) / 4);
+    }
+    return m;
+  }
+  addFloorBox(XW, ZN, 17, 15, matFloorOxide);   // Entrance Hall
+  addFloorBox(17, ZN, XE, 8, matFloorStore);    // Store
+  addFloorBox(17, 8, XE, 15, matFloorOxide);    // Garden Passage
+  addFloorBox(XW, 15, 12, ZS, matFloorStore);   // Kitchen
+  addFloorBox(12, 15, XE, ZS, matFloorBed);     // Bedroom
 
   // Passage Old-Tank Manhole + 0.5 HP V7 Pump Pad
   addBox(gProps, 21.0, 11.0, 23.0, 13.0, 0.02, 0.12, new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 }), true);
@@ -749,8 +796,8 @@ select.dockSel{
 
   // Exact Site Openings (Dec 2026 Blueprint)
   const D1  = [10, 13.5, 0, BAND];
-  const WK  = [3, 8.5, 3, BAND];
-  const WB  = [24.3, 28.5, 2.75, BAND];
+  const WK  = [2.75, 8.75, 2.667, MZS];
+  const WB  = [22.417, 28.417, 2.25, 6.833];
   const WS  = [3, 6, 3.5, BAND];
   const DP  = [9.5, 12.5, 0, BAND];
   const DS  = [21.75, 24.75, 0, BAND];         // Store Room North-East Exterior Door (3'0")
@@ -827,11 +874,13 @@ select.dockSel{
   [[15, 16], [20.5, 21.5], [26, ZS]].forEach(([a, b]) => wallSeg(12, a, 12 + T, b, MZ, B6B)); // E12 Shelf piers
   wallSeg(12, 15, 12 + T, ZS, B6B, TOP);                                  // E12 Solid above B6
 
-  // Porch Pillars P3, P2, P1 + Continuous Porch Front Lower Terracotta Jali (Entrance is from South — full 14' + 14' bays)
+  // Porch Pillars P3, P2, P1 + Full-Height West Porch Jali P3–P2–P1 up to B1 soffit (12" base + 5 courses + 4" tie band + 6 courses = 8'8")
   [0, 15, 30].forEach(z => addBox(gStruct, -16.375, z - 0.5, -15.625, z + 0.5, -2.0, BAND, matStructBeam, true));
   [[0.5, 14.5], [15.5, 29.5]].forEach(([za, zb]) => {
     addBox(gWalls, -16.375, za, -15.625, zb, -2.0, -1.0, matWallPlaster, true, matJaliEdge);
-    addJaliW(gJali, 'x', -16.0, za, zb, -1.0, 3.0);
+    addJaliW(gJali, 'x', -16.0, za, zb, -1.0, 2.333);
+    addBox(gStruct, -16.25, za, -15.75, zb, 2.333, 2.667, matStructBeam, true);
+    addJaliW(gJali, 'x', -16.0, za, zb, 2.667, BAND);
   });
 
   // Structural Beams & Column (subtle architectural display; bright red in No-Go mode)
@@ -898,6 +947,107 @@ select.dockSel{
   addRail(gRails, [[0.1,MZ,RZ],[3.8,MZ,RZ],[SX0,MZ,RZ],[12,BED,RZ],[15.9,BED,RZ],[15.9,BED,ZS+T+0.1]], 3.0);
   addRail(gRails, [[-16.5,POR,RZ],[-16.5,POR,29.9],[-16.5,POR,25.6],[-16.5,POR,21.3],[-16.5,POR,17],[-16.5,POR,12.7],[-16.5,POR,8.4],[-16.5,POR,4.1],[-16.5,POR,-0.5]], 3.0);
   addRail(gRails, [[-16.5,POR,-0.5],[-12.4,POR,-0.5],[-8.3,POR,-0.5],[-4.2,POR,-0.5],[-0.85,POR,-0.5]], 3.0);
+
+  // Porch Roof Terrace Sitting Options (+8'0" S1): NE Lounge (recommended) & Full East 6'0" S->N Terracotta Jali
+  (function buildPorchTerrace(){
+    const mCem = new THREE.MeshStandardMaterial({ color: 0xcfd1ce, roughness: 0.88 });
+    const mCope = new THREE.MeshStandardMaterial({ color: 0x373a40, roughness: 0.65 });
+    const mBlk = new THREE.MeshStandardMaterial({ color: 0x1f2226, roughness: 0.42, metalness: 0.6 });
+    const mDeck = new THREE.MeshStandardMaterial({ color: 0x9a6d43, roughness: 0.62 });
+    const mSoil = new THREE.MeshStandardMaterial({ color: 0x3b2c22, roughness: 0.96 });
+    const mLeafA = new THREE.MeshStandardMaterial({ color: 0x3e7d34, roughness: 0.78 });
+    const mLeafB = new THREE.MeshStandardMaterial({ color: 0x5a9e43, roughness: 0.74 });
+    const mPot = new THREE.MeshStandardMaterial({ color: 0xb85f3c, roughness: 0.84 });
+    const mWater = new THREE.MeshStandardMaterial({ color: 0x1c4a6b, roughness: 0.15, metalness: 0.25 });
+    const mLed = new THREE.MeshBasicMaterial({ color: 0xffcb74 });
+    const mBulb = new THREE.MeshBasicMaterial({ color: 0xfff0c4 });
+
+    function addPlant(g, x, y, z, s){
+      for (let k = 0; k < 4; k++){
+        const a = k * 1.57 + x * 0.5;
+        const b = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32 * s, 0), k % 2 ? mLeafA : mLeafB);
+        b.position.set(x + Math.cos(a) * 0.25 * s, y + (0.6 + (k % 2) * 0.35) * s, z + Math.sin(a) * 0.25 * s);
+        b.scale.set(1.1, 1.35, 0.9);
+        g.add(b);
+      }
+    }
+    function buildCore(g, xMin, planW, benchW){
+      const xE = XW - T, zN = -0.45, zS = 10.0, xB = xE - planW - benchW, zP = zN + 0.6 + planW, zB = zP + benchW;
+      addBox(g, xMin, zN, xE, zN + 0.6, POR, POR + 5.5, mCem, false);
+      addBox(g, xMin - 0.04, zN - 0.04, xE + 0.04, zN + 0.64, POR + 5.5, POR + 5.75, mCope, false);
+      addPlant(g, xMin + 0.25, POR + 4.3, zN + 0.6, 0.95);
+      addPlant(g, xMin + 0.1, POR + 2.2, zN + 0.3, 0.9);
+      addBox(g, xE - planW, zN + 0.6, xE, zS - 0.15, POR, POR + 2.35, mCem, false);
+      addBox(g, xE - planW + 0.08, zN + 0.68, xE - 0.06, zS - 0.23, POR + 2.1, POR + 2.26, mSoil, false);
+      addBox(g, xMin + 0.15, zN + 0.6, xE - planW, zP, POR, POR + 2.35, mCem, false);
+      addBox(g, xMin + 0.23, zN + 0.68, xE - planW, zP - 0.08, POR + 2.1, POR + 2.26, mSoil, false);
+      for (let pz = zN + 1.6; pz <= zS - 0.9; pz += 1.75) addPlant(g, xE - planW / 2, POR + 2.25, pz, 0.92);
+      for (let px = xMin + 1.0; px < xE - planW - 0.4; px += 1.65) addPlant(g, px, POR + 2.25, zN + 0.6 + planW / 2, 0.88);
+      addBox(g, xB + 0.35, zB, xE - planW, zS - 0.15, POR, POR + 1.32, mCem, false);
+      addBox(g, xMin + 0.15, zP, xE - planW, zB - 0.35, POR, POR + 1.32, mCem, false);
+      addBox(g, xB + 0.15, zB, xE - planW, zS - 0.15, POR + 1.24, POR + 1.30, mLed, false);
+      addBox(g, xMin + 0.15, zP, xB + 0.15, zB - 0.15, POR + 1.24, POR + 1.30, mLed, false);
+      addBox(g, xB, zP, xE - planW, zS - 0.15, POR + 1.32, POR + 1.65, mCem, false);
+      addBox(g, xMin + 0.15, zP, xB, zB, POR + 1.32, POR + 1.65, mCem, false);
+      addBox(g, xE - planW - 0.38, zP, xE - planW, zS - 0.15, POR + 1.65, POR + 2.68, mCem, false);
+      addBox(g, xMin + 0.15, zP, xE - planW - 0.38, zP + 0.38, POR + 1.65, POR + 2.68, mCem, false);
+      const dX0 = xMin + 0.15, dX1 = xB, dZ0 = zB, dZ1 = zS - 0.15;
+      addBox(g, dX0 + 0.04, dZ0 + 0.02, dX1 - 0.02, dZ1 - 0.04, POR + 0.18, POR + 0.24, mLed, false);
+      addBox(g, dX0, dZ0, dX1, dZ1, POR + 0.24, POR + 0.34, mDeck, false);
+      const nSpan = xE - xMin;
+      [xMin + nSpan * 0.22, xMin + nSpan * 0.52, xMin + nSpan * 0.82].forEach(sx => {
+        addBox(g, sx - 0.14, zN + 0.6, sx + 0.14, zN + 0.78, POR + 3.85, POR + 4.35, mBlk, false);
+        addBox(g, sx - 0.10, zN + 0.62, sx + 0.10, zN + 0.76, POR + 4.35, POR + 4.39, mLed, false);
+        addBox(g, sx - 0.10, zN + 0.62, sx + 0.10, zN + 0.76, POR + 3.81, POR + 3.85, mLed, false);
+      });
+      const tx0 = xMin + 0.15, tx1 = Math.min(xB + 0.6, xE - 2.4), tz0 = zS + 0.75, tz1 = zS + 2.10;
+      addBox(g, tx0, tz0, tx1, tz1, POR, POR + 1.25, mCope, false);
+      addBox(g, tx0 + 0.16, tz0 + 0.16, tx1 - 0.16, tz1 - 0.16, POR + 1.15, POR + 1.27, mWater, false);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.30, 0.75, 14), mPot);
+      pot.position.set(xMin + 0.35, POR + 0.375, zS - 0.45); g.add(pot);
+      addPlant(g, xMin + 0.35, POR + 0.70, zS - 0.45, 1.0);
+      const pcx = (dX0 + dX1) / 2, pcz = (dZ0 + dZ1) / 2, py = POR + 8.15;
+      [[-0.34, 1.45], [0, 1.85], [0.34, 1.25]].forEach(([dx, dr]) => {
+        addBox(g, pcx + dx - 0.02, pcz - 0.02, pcx + dx + 0.02, pcz + 0.02, py - dr, py, mBlk, false);
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), mBulb);
+        b.position.set(pcx + dx, py - dr - 0.14, pcz); g.add(b);
+      });
+    }
+
+    buildCore(gTerrNE, -9.75, 1.12, 1.95);
+    {
+      const x0 = -9.75, x1 = XW - T, z0 = -0.45, z1 = 10.0, yTop = POR + 8.25;
+      addBox(gTerrNE, x0, z1 - 0.28, x0 + 0.28, z1, POR, yTop, mBlk, false);
+      addBox(gTerrNE, x0, z0, x0 + 0.28, z0 + 0.28, POR + 5.5, yTop, mBlk, false);
+      addBox(gTerrNE, x0, z0, x0 + 0.25, z1, yTop - 0.38, yTop, mBlk, false);
+      addBox(gTerrNE, x1 - 0.20, z0, x1, z1, yTop - 0.38, yTop, mBlk, false);
+      addBox(gTerrNE, x0, z0, x1, z0 + 0.25, yTop - 0.38, yTop, mBlk, false);
+      addBox(gTerrNE, x0, z1 - 0.25, x1, z1, yTop - 0.38, yTop, mBlk, false);
+      for (let ly = POR + 5.85; ly < yTop - 0.45; ly += 0.42) addBox(gTerrNE, x0 + 0.05, z0 + 0.28, x0 + 0.20, z1 - 0.28, ly, ly + 0.14, mBlk, false);
+      for (let lz = z0 + 0.55; lz < z1 - 0.35; lz += 0.62){
+        const luv = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 - 0.48, 0.07, 0.32), mBlk);
+        luv.position.set((x0 + x1) / 2, yTop - 0.18, lz); luv.rotation.x = 0.38; gTerrNE.add(luv);
+      }
+    }
+
+    buildCore(gTerrEast, -7.75, 0.92, 1.82);
+    {
+      const x0 = -7.75, x1 = XW - T, z0 = -0.45, z1 = 33.8, yTop = POR + 8.25;
+      [-0.25, 10.0, 15.0, 25.8, 30.0].forEach(pz => addBox(gTerrEast, x0, pz - 0.14, x0 + 0.28, pz + 0.14, POR, yTop, mBlk, false));
+      addBox(gTerrEast, x0, z0, x0 + 0.26, z1, yTop - 0.38, yTop, mBlk, false);
+      addBox(gTerrEast, x1 - 0.18, z0, x1, z1, yTop - 0.38, yTop, mBlk, false);
+      [-0.35, 3.2, 6.6, 10.0, 13.6, 17.2, 20.8, 24.4, 26.6, 30.0, 33.68].forEach(rz =>
+        addBox(gTerrEast, x0 + 0.24, rz - 0.09, x1 - 0.16, rz + 0.09, yTop - 0.34, yTop - 0.02, mBlk, false)
+      );
+      const jW = (x1 - 0.20) - (x0 + 0.28), jL = (z1 - 0.18) - (z0 + 0.18);
+      const jGeo = new THREE.PlaneGeometry(jW, jL), uv = jGeo.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.round(jW / BLK), uv.getY(i) * Math.round(jL / BLK));
+      const jRoof = new THREE.Mesh(jGeo, matJali);
+      jRoof.rotation.x = -Math.PI / 2;
+      jRoof.position.set((x0 + 0.28 + x1 - 0.20) / 2, yTop - 0.12, (z0 + 0.18 + z1 - 0.18) / 2);
+      gTerrEast.add(jRoof);
+    }
+  })();
 
   // ---------- 2B. EXACT BLUEPRINT KITCHEN FIT-OUT & BEDROOM LAYOUT ----------
   // Matches Balpur_house_inside_view_6f6d2344.html to the inch!
@@ -1008,26 +1158,26 @@ select.dockSel{
     const mAC   = new THREE.MeshStandardMaterial({ color: 0xf4f5f6, roughness: 0.35 });
     const mVent = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
     // Continuous East-Wall Built-In Set (X=23.0..25.0, Z=15.75..30.0, Y=0..9.80 below B6)
-    addBox(gProps, 23.0, 15.75, 25.0, 24.30, 0, 9.80, matCab, true);          // North Almirah / Wardrobe (4 shutters + loft)
-    addBox(gProps, 22.96, 15.80, 23.02, 24.25, 0.38, 6.76, mDoor, false);
-    addBox(gProps, 22.96, 15.80, 23.02, 24.25, 6.84, 9.76, mDoor, false);
-    // Window Sitting Space (Z=24.30..28.50) — lower bench + cushion + pillows + overhead loft bridge leaving WB cutout open
-    addBox(gProps, 23.0, 24.30, 25.0, 28.50, 0, 1.50, matCab, true);
-    addBox(gProps, 22.94, 24.30, 25.0, 28.50, 1.50, 1.62, mDark, false);
-    addBox(gProps, 23.02, 24.36, 24.92, 28.44, 1.62, 1.94, mCush, false);
-    addBox(gProps, 23.22, 24.36, 24.84, 24.78, 1.94, 3.05, mPil1, false);
-    addBox(gProps, 23.22, 28.02, 24.84, 28.44, 1.94, 3.05, mPil2, false);
-    addBox(gProps, 23.0, 24.30, 25.0, 28.50, 6.80, 9.80, matCab, true);       // Continuous overhead loft bridge above WB
-    // SE Corner Open Showcase / Library (East bay Z=28.50..30.0 + slim South L-wrap X=21.65..23.0, Z=28.95..30.0)
-    addBox(gProps, 23.0, 28.50, 25.0, 30.0, 0, 1.62, matCab, true);
-    addBox(gProps, 24.88, 28.50, 25.0, 30.0, 1.62, 6.80, mDark, false);
-    addBox(gProps, 23.0, 28.50, 25.0, 30.0, 6.80, 9.80, matCab, true);
+    addBox(gProps, 23.0, 15.75, 25.0, 22.417, 0, 9.80, matCab, true);         // North Almirah / Wardrobe (3 shutters + loft)
+    addBox(gProps, 22.96, 15.80, 23.02, 22.36, 0.38, 6.81, mDoor, false);
+    addBox(gProps, 22.96, 15.80, 23.02, 22.36, 6.89, 9.76, mDoor, false);
+    // Window Sitting Space (Z=22.417..28.417) — lower bench + cushion + pillows + overhead loft bridge leaving 6'0" WB cutout open
+    addBox(gProps, 23.0, 22.417, 25.0, 28.417, 0, 1.50, matCab, true);
+    addBox(gProps, 22.94, 22.417, 25.0, 28.417, 1.50, 1.62, mDark, false);
+    addBox(gProps, 23.02, 22.48, 24.92, 28.36, 1.62, 1.94, mCush, false);
+    addBox(gProps, 23.22, 22.48, 24.84, 22.90, 1.94, 3.05, mPil1, false);
+    addBox(gProps, 23.22, 27.94, 24.84, 28.36, 1.94, 3.05, mPil2, false);
+    addBox(gProps, 23.0, 22.417, 25.0, 28.417, 6.86, 9.80, matCab, true);      // Continuous overhead loft bridge above WB (6'10")
+    // SE Corner Open Showcase / Library (19" East bay Z=28.417..30.0 + slim South L-wrap X=21.65..23.0, Z=28.95..30.0)
+    addBox(gProps, 23.0, 28.417, 25.0, 30.0, 0, 1.62, matCab, true);
+    addBox(gProps, 24.88, 28.417, 25.0, 30.0, 1.62, 6.86, mDark, false);
+    addBox(gProps, 23.0, 28.417, 25.0, 30.0, 6.86, 9.80, matCab, true);
     addBox(gProps, 21.65, 28.95, 23.0, 30.0, 0, 1.62, matCab, true);
-    addBox(gProps, 21.65, 28.95, 21.74, 30.0, 1.62, 6.80, matCab, false);
-    addBox(gProps, 21.65, 29.88, 23.0, 30.0, 1.62, 6.80, mDark, false);
-    addBox(gProps, 21.65, 28.95, 23.0, 30.0, 6.72, 6.82, matCab, false);
+    addBox(gProps, 21.65, 28.95, 21.74, 30.0, 1.62, 6.86, matCab, false);
+    addBox(gProps, 21.65, 29.88, 23.0, 30.0, 1.62, 6.86, mDark, false);
+    addBox(gProps, 21.65, 28.95, 23.0, 30.0, 6.72, 6.86, matCab, false);
     [2.65, 3.70, 4.75, 5.80].forEach(sy => {
-      addBox(gProps, 23.02, 28.52, 24.90, 29.90, sy, sy + 0.09, mDoor, false);
+      addBox(gProps, 23.02, 28.44, 24.90, 29.90, sy, sy + 0.09, mDoor, false);
       addBox(gProps, 21.74, 28.97, 23.0, 29.90, sy, sy + 0.09, mDoor, false);
     });
     // Shifted Queen Bed on South Wall S30 (X=14.5..20.5, Z=23.35..29.85 — 2'6" clear aisle to east wardrobe & window seat!)
@@ -1040,6 +1190,47 @@ select.dockSel{
     addBox(gProps, 16.30, 29.15, 19.30, 29.96, 8.40, 9.25, mAC, true);
     addBox(gProps, 16.45, 29.13, 19.15, 29.22, 8.46, 8.62, mVent, false);
     addBox(gProps, 16.70, 30.85, 18.90, 31.95, 6.95, 8.55, mAC, true);
+    // Bedroom Ceiling Recessed Profile Lights (4 symmetrical stepped # crisscross corner motifs) + Central Matte-Black Ceiling Fan (S5 @ +10'7")
+    (() => {
+      const Yc = BED - ST; // 10.58 ft true S5 soffit
+      const mBTrim = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.36, metalness: 0.58 });
+      const mBGlow = new THREE.MeshBasicMaterial({ color: 0xfff4de });
+      const mFan   = new THREE.MeshStandardMaterial({ color: 0x1e2024, roughness: 0.38, metalness: 0.45 });
+      const addBProf = (x1, z1, x2, z2) => {
+        const xa = Math.min(x1, x2), xb = Math.max(x1, x2), za = Math.min(z1, z2), zb = Math.max(z1, z2);
+        const wt = 0.052, wg = 0.034;
+        addBox(gProps, xa - wt, za - wt, xb + wt, zb + wt, Yc - 0.018, Yc, mBTrim, false);
+        addBox(gProps, xa - wg, za - wg, xb + wg, zb + wg, Yc - 0.028, Yc - 0.008, mBGlow, false);
+      };
+      const x0 = 13.35, x1 = 22.40, z0 = 16.35, z1 = 29.40;
+      const tail = 0.50, gap = 0.85, lenXO = 3.25, lenXI = 2.25, lenZO = 4.45, lenZI = 3.05;
+      [[x0, z0, 1, 1], [x1, z0, -1, 1], [x0, z1, 1, -1], [x1, z1, -1, -1]].forEach(([cx, cz, sx, sz]) => {
+        addBProf(cx, cz + sz * tail, cx + sx * lenXO, cz + sz * tail);
+        addBProf(cx, cz + sz * (tail + gap), cx + sx * lenXI, cz + sz * (tail + gap));
+        addBProf(cx + sx * tail, cz, cx + sx * tail, cz + sz * lenZO);
+        addBProf(cx + sx * (tail + gap), cz, cx + sx * (tail + gap), cz + sz * lenZI);
+      });
+      // Central Matte-Black 3-Blade Ceiling Fan (BR-F1 @ X=17.875, Z=22.875, 14 in downrod)
+      const fx = (x0 + x1) / 2, fz = (z0 + z1) / 2, fy = Yc - 1.18;
+      const gFan = new THREE.Group();
+      gFan.position.set(fx, 0, fz);
+      const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.16, 18), mFan);
+      canopy.position.y = Yc - 0.08; gFan.add(canopy);
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.12, 10), mFan);
+      rod.position.y = Yc - 0.62; gFan.add(rod);
+      const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.22, 20), mFan);
+      motor.position.y = fy; gFan.add(motor);
+      for (let i = 0; i < 3; i++){
+        const bw = new THREE.Group();
+        bw.position.y = fy; bw.rotation.y = (i * 2 * Math.PI) / 3 + 0.35;
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 0.10), mFan);
+        arm.position.x = 0.46; bw.add(arm);
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.025, 0.40), mFan);
+        blade.position.x = 1.24; blade.rotation.x = 0.12; bw.add(blade);
+        gFan.add(bw);
+      }
+      gProps.add(gFan);
+    })();
   })();
 
   // Store NE Exterior Entrance Steps (outside S0 at X=21.55..24.95) & Guest Wash Basin Area (Passage side of solid S8)
@@ -1128,18 +1319,18 @@ select.dockSel{
     { id:'KT-SP2', name:'Kitchen COB Spot — South Center (Sink)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu (S2 Core)', prot:'10A MCB/RCBO', stage:1, x:7.75, z:28.8, y:7.0, face:'C', kind:'light', affl:'7′0″ flat S2 soffit', note:'Centered in 1′5″ south profile gap illuminating double sink & WK counter.' },
     { id:'KT-SP3', name:'Kitchen West Twin COB Spots (×2)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu (S2 Core)', prot:'10A MCB/RCBO', stage:1, x:4.55, z:22.5, y:7.0, face:'C', kind:'light', affl:'7′0″ soffit (Z=21.8 & 23.2)', note:'Pair of flush recessed COB spots between the west outer L-corners.' },
     { id:'KT-PRJ', name:'Breakfast Table Twin Small Projector Lamps (×2)', sys:'eldb', ckt:'C02', board:'ELDB', cable:'1.5 mm² Cu (S2 Core)', prot:'10A MCB/RCBO', stage:1, x:10.95, z:22.5, y:7.0, face:'C', kind:'light', affl:'7′0″ soffit (Z=21.8 & 23.2)', note:'Pair of compact directional ceiling projector lamps at the east profile dot spots aimed down onto the breakfast table — replaces hanging lamp.' },
-    { id:'KT-S1', name:'Window Counter 6A/16A Socket (Right of WK)', sys:'mdb', ckt:'C09', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:9.05, z:29.88, y:3.8, face:'N', kind:'socket', affl:'3′10″ AFFL on S30', note:'Clear masonry pier between WK window (X=8.5) and SE corner fridge (X=9.72).' },
+    { id:'KT-S1', name:'Window Counter 6A/16A Socket (Right of WK)', sys:'mdb', ckt:'C09', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:9.25, z:29.88, y:3.8, face:'N', kind:'socket', affl:'3′10″ AFFL on S30', note:'Clear masonry pier between 6′ WK window (X=8.75) and SE corner fridge (X=9.72).' },
     { id:'KT-S2', name:'Breakfast Counter Twin 6A/16A Socket', sys:'mdb', ckt:'C09', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:11.88, z:22.3, y:3.8, face:'W', kind:'socket', affl:'3′10″ AFFL on E12', note:'Mounted directly above the 5′6″ breakfast counter (Z=21.0–23.5) for kettle/toaster.' },
     { id:'KT-R1', name:'Refrigerator Dedicated 16A (SE Corner)', sys:'mdb', ckt:'C10', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:11.88, z:28.8, y:1.5, face:'W', kind:'socket', affl:'1′6″ AFFL on E12 (SE Fridge)', note:'Blueprint-matched directly behind the SE corner fridge (X=9.72–11.88, Z=27.75–29.95); dedicated C10 circuit.' },
     { id:'KT-MW1', name:'Microwave / OTG Dedicated 16A', sys:'mdb', ckt:'C11', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:11.88, z:25.0, y:3.8, face:'W', kind:'socket', affl:'3′10″ AFFL on E12', note:'Dedicated C11 circuit on E12 between breakfast counter and SE fridge.' },
-    { id:'KT-IN1', name:'Hob / Induction 20A DP Point (Stove Corner)', sys:'mdb', ckt:'C12', board:'MDB', cable:'4.0 mm² Cu (+2.5E)', prot:'20A DP 30mA RCBO', stage:2, x:2.3, z:29.88, y:3.8, face:'N', kind:'power', affl:'3′10″ AFFL on S30 (Left of WK)', note:'Blueprint-matched right beside the west hob corner (X=1.85–3.5), clear left of WK (X=3.0) and below 4′5″ spice shelf.' },
+    { id:'KT-IN1', name:'Hob / Induction 20A DP Point (Stove Corner)', sys:'mdb', ckt:'C12', board:'MDB', cable:'4.0 mm² Cu (+2.5E)', prot:'20A DP 30mA RCBO', stage:2, x:2.25, z:29.88, y:3.8, face:'N', kind:'power', affl:'3′10″ AFFL on S30 (Left of WK)', note:'Blueprint-matched right beside the west hob corner (X=1.85–3.5), clear left of WK (X=2.75) and below 4′5″ spice shelf.' },
     { id:'KT-CH1', name:'Chimney Hood Exhaust Point (Above Hob)', sys:'mdb', ckt:'C13', board:'MDB', cable:'2.5 mm² Cu', prot:'10A/16A RCBO', stage:2, x:1.65, z:27.4, y:6.2, face:'E', kind:'socket', affl:'6′2″ AFFL on Stove Back Wall', note:'Blueprint-matched directly behind the box chimney hood (X=1.6, Z=26.15–28.65, Y=5.15–7.0), strictly below B5.' },
 
     // Bedroom (C03, C08, C14 — full east-wall wardrobe/window-seat/SE library, shifted bed & S30 Split AC)
-    { id:'BR-SW1', name:'Bedroom Main Switchboard (8M)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 / 2.5 mm² Cu', prot:'10A C03 / 16A C08', stage:2, x:12.88, z:20.9, y:4.5, face:'E', kind:'sw', affl:'4′6″ AFFL on E12', note:'Staggered ≥6″ south of KT-SW1 on opposite face of open E12 wall (wardrobe is on full east wall).' },
-    { id:'BR-L1', name:'Bedroom Ceiling Light 1 (S5)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:3, x:16.0, z:22.5, y:10.58, face:'C', kind:'light', affl:'10′7″ soffit (Pour 2)', note:'Cast in Pour 2 (S5) middle core, clear of 3×3′ SUG-C2 corners.' },
-    { id:'BR-L2', name:'Bedroom Ceiling Light 2 (S5)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:3, x:21.5, z:22.5, y:10.58, face:'C', kind:'light', affl:'10′7″ soffit (Pour 2)', note:'Cast in Pour 2 (S5).' },
-    { id:'BR-F1', name:'Bedroom Ceiling Fan (S5)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:3, x:18.75, z:22.5, y:10.58, face:'C', kind:'fan', affl:'10′7″ soffit (~9′3″ blades)', note:'Standard 12–15″ downrod from Pour 2 S5 slab.' },
+    { id:'BR-SW1', name:'Bedroom Main Switchboard (8M)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 / 2.5 mm² Cu', prot:'10A C03 / 16A C08', stage:2, x:12.88, z:20.9, y:4.5, face:'E', kind:'sw', affl:'4′6″ AFFL on E12', note:'Controls 4-corner # crisscross ceiling profile lights (North & South pairs), central matte-black fan (BR-F1) & window nook light. Staggered ≥6″ south of KT-SW1.' },
+    { id:'BR-PL1', name:'Bedroom North Pair # Crisscross Profile Lights (NW+NE)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'24V DC Twin 1.5 mm² via S5 Core', prot:'10A MCB/RCBO', stage:3, x:17.875, z:17.2, y:10.58, face:'C', kind:'light', affl:'10′7″ S5 plaster/cover groove', note:'Pair of stepped 4-bar # crisscross recessed LED profile motifs in NW & NE bedroom ceiling corners (aligned clear of east wardrobe X=23..25; shallow 12mm cover groove, never cutting SUG-C2 rebar).' },
+    { id:'BR-PL2', name:'Bedroom South Pair # Crisscross Profile Lights (SW+SE)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'24V DC Twin 1.5 mm² via S5 Core', prot:'10A MCB/RCBO', stage:3, x:17.875, z:28.5, y:10.58, face:'C', kind:'light', affl:'10′7″ S5 plaster/cover groove', note:'Pair of stepped 4-bar # crisscross recessed LED profile motifs in SW & SE bedroom ceiling corners (matching NW/NE symmetrically; 24V driver tucked cleanly in north wardrobe loft).' },
+    { id:'BR-F1', name:'Bedroom Central Matte-Black Ceiling Fan (S5)', sys:'eldb', ckt:'C03', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:3, x:17.875, z:22.875, y:10.58, face:'C', kind:'fan', affl:'10′7″ soffit (~9′4″ blades)', note:'Centered cleanly in the clear ceiling between all 4 corner # crisscross profile motifs (X=17.875, Z=22.875) on 14″ downrod — zero blade strobing.' },
     { id:'BR-S1', name:'Bedside 2-Way Board Left', sys:'eldb', ckt:'C08', board:'ELDB', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', stage:2, x:13.7, z:29.88, y:2.5, face:'N', kind:'sw', affl:'2′6″ AFFL on S30 (west of bed)', note:'2-way light/fan + 2×6A inverter sockets over west bedside table (X=12.95–14.3).' },
     { id:'BR-S2', name:'Bedside 2-Way Board Right', sys:'eldb', ckt:'C08', board:'ELDB', cable:'2.5 mm² Cu', prot:'16A MCB/RCBO', stage:2, x:21.05, z:29.88, y:2.5, face:'N', kind:'sw', affl:'2′6″ AFFL on S30 (east aisle)', note:'2-way light/fan + 2×6A sockets cleanly between shifted bed (20.5) & SE corner open library (21.65).' },
     { id:'BR-TV1', name:'Bedroom TV & Cat6 Data Point', sys:'data', ckt:'C08', board:'ELDB + Data', cable:'2.5 mm² + Cat6', prot:'16A ELDB', stage:2, x:17.5, z:15.88, y:3.8, face:'S', kind:'socket', affl:'3′10″ AFFL on S15', note:'Centered opposite shifted bed (X=17.5); separate 20 mm conduit for Cat6 back to router.' },
@@ -1157,9 +1348,9 @@ select.dockSel{
     { id:'PC-L6', name:'Porch Bay Light 6 (S1b)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:1, x:-4.5, z:19.0, y:7.58, face:'C', kind:'light', affl:'9′7″ above porch', note:'Single pre-cast 20mm pipe crosses above B2 web in S1 slab core.' },
     { id:'PC-L7', name:'Porch Bay Light 7 (S1b)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:1, x:-12.0, z:26.0, y:7.58, face:'C', kind:'light', affl:'9′7″ above porch', note:'Outside 3×3′ SUG-C mesh at P1.' },
     { id:'PC-L8', name:'Porch Bay Light 8 (S1b)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:1, x:-4.5, z:26.0, y:7.58, face:'C', kind:'light', affl:'9′7″ above porch', note:'S1b middle core.' },
-    { id:'PC-W1', name:'Porch Pillar P3 Light (IP54)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:2, x:-15.55, z:0.0, y:4.5, face:'E', kind:'light', affl:'6′6″ above porch', note:'Controlled from PC-SW1; surface/plaster drop on P3 inner face above 3′ porch jali (never chase RCC).' },
-    { id:'PC-W2', name:'Porch Pillar P2 Light (IP54)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:2, x:-15.55, z:15.0, y:4.5, face:'E', kind:'light', affl:'6′6″ above porch', note:'Controlled from PC-SW1; surface/plaster drop on P2 inner face (never chase RCC).' },
-    { id:'PC-W3', name:'Porch Pillar P1 Light (IP54)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:2, x:-15.55, z:30.0, y:4.5, face:'E', kind:'light', affl:'6′6″ above porch', note:'Controlled from PC-SW1; surface/plaster drop on P1 inner face above 3′ porch jali (never chase RCC).' },
+    { id:'PC-W1', name:'Porch Pillar P3 Light (IP54)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:2, x:-15.55, z:0.0, y:4.5, face:'E', kind:'light', affl:'6′6″ above porch', note:'Controlled from PC-SW1; surface/plaster drop on P3 inner face clear of full-height porch jali (never chase RCC).' },
+    { id:'PC-W2', name:'Porch Pillar P2 Light (IP54)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:2, x:-15.55, z:15.0, y:4.5, face:'E', kind:'light', affl:'6′6″ above porch', note:'Controlled from PC-SW1; surface/plaster drop on P2 inner face clear of full-height porch jali (never chase RCC).' },
+    { id:'PC-W3', name:'Porch Pillar P1 Light (IP54)', sys:'eldb', ckt:'C05', board:'ELDB', cable:'1.5 mm² Cu', prot:'10A MCB/RCBO', stage:2, x:-15.55, z:30.0, y:4.5, face:'E', kind:'light', affl:'6′6″ above porch', note:'Controlled from PC-SW1; surface/plaster drop on P1 inner face clear of full-height porch jali (never chase RCC).' },
     { id:'PC-S1', name:'Porch Weatherproof IP55 Socket N', sys:'site', ckt:'C18', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:-0.82, z:4.0, y:1.5, face:'W', kind:'socket', affl:'3′6″ above porch', note:'IP55/IP66 enclosure on outer E0 wall.' },
     { id:'PC-S2', name:'Porch Weatherproof IP55 Socket S', sys:'site', ckt:'C18', board:'MDB', cable:'2.5 mm² Cu', prot:'16A 30mA RCBO', stage:2, x:-0.82, z:24.0, y:1.5, face:'W', kind:'socket', affl:'3′6″ above porch', note:'IP55/IP66 utility/washer outlet.' },
     { id:'PW-BW1', name:'1.5 HP Borewell Motor + DOL Starter', sys:'site', ckt:'C15', board:'MDB', cable:'4.0 mm² Cu (+2.5E)', prot:'20A Type-C 30mA RCBO', stage:5, x:-14.0, z:1.5, y:-0.6, face:'F', kind:'motor', affl:'Starter dry on E0 (−0.8, 1.5)', note:'CONFIRMED 1.5 HP: 4.0 mm² dedicated feeder + DOL starter (9–11A overload + dry-run guard) + earth wire.' },
@@ -1357,11 +1548,13 @@ select.dockSel{
     { id:'C02', sys:'eldb', r:0.062, label:'C02 · 24V DC Profile Driver Drop → Inner Frame Bars (KT-PL2)',
       pts:[[7.75,16.2,7.21],[7.75,17.75,7.21],[5.70,17.75,7.21],[5.70,27.25,7.21],[9.80,27.25,7.21],[9.80,17.75,7.21]] },
 
-    // C03: Bedroom Lights & Fan (Pour 2 S5 Slab)
-    { id:'C03', sys:'eldb', r:0.075, label:'C03 · ELDB → S3b/S3c → S15 Solid Brick → Pour 2 S5 Ceiling',
-      pts:[[20.7,0.12,4.6],[20.7,0.12,7.21],[20.7,0.35,7.21],[18.75,0.35,7.21],[18.75,14.8,7.21],[18.75,15.38,7.21],[18.75,15.38,10.79],[18.75,22.5,10.79],[21.5,22.5,10.79]] },
-    { id:'C03', sys:'eldb', r:0.07, label:'C03 · S5 Slab → Solid E12 Pier (Z=20.9, Clear of Shelves) → BR-SW1',
-      pts:[[18.75,22.5,10.79],[16.0,22.5,10.79],[12.88,22.5,10.79],[12.88,20.9,10.79],[12.88,20.9,4.5]] },
+    // C03: Bedroom 4-Corner # Crisscross Recessed Profile Lights & Central Fan (Pour 2 S5 Slab)
+    { id:'C03', sys:'eldb', r:0.075, label:'C03 · ELDB → S3b/S3c → S15 Solid Brick → Pour 2 S5 Fan Box & North/South # Profile Feeds',
+      pts:[[20.7,0.12,4.6],[20.7,0.12,7.21],[20.7,0.35,7.21],[17.875,0.35,7.21],[17.875,14.8,7.21],[17.875,15.38,7.21],[17.875,15.38,10.79],[17.875,17.2,10.79],[17.875,22.875,10.79],[17.875,28.5,10.79]] },
+    { id:'C03', sys:'eldb', r:0.068, label:'C03 · S5 Slab Core → NW/NE & SW/SE # Crisscross Corner Feeds & E12 Drop to BR-SW1',
+      pts:[[14.7,17.2,10.79],[21.05,17.2,10.79],[17.875,17.2,10.79],[17.875,22.875,10.79],[12.88,22.875,10.79],[12.88,20.9,10.79],[12.88,20.9,4.5]] },
+    { id:'C03', sys:'eldb', r:0.062, label:'C03 · S5 South # Crisscross Profile Branch (SW ↔ SE Corners)',
+      pts:[[14.7,28.5,10.79],[21.05,28.5,10.79]] },
 
     // C04: Store, Passage & Guest Wash Basin Lights (Clear of E17 Jali & Store NE Door DS)
     { id:'C04', sys:'eldb', r:0.075, label:'C04 · Store S0 Switch (ST-SW1 @ X=18.0) & S3b/S3c Feed',
@@ -1547,7 +1740,7 @@ select.dockSel{
     hall:    { name:'Entrance Hall (E17 Jali & Store)', x:2.6, z:6.6, lvl:'g', yaw:10, pitch:4, orb:{ tx:11, ty:6, tz:13, r:46, th:2.45, ph:1.1 } },
     store:   { name:'Store S0 DB Hub (NE Door DS + MDB/ELDB)', x:20.4, z:5.6, lvl:'g', yaw:-90, pitch:4, orb:{ tx:20.5, ty:5, tz:4, r:20, th:1.6, ph:1.12 } },
     kitchen: { name:'Kitchen (Hob, SE Fridge & Bar Counter)', x:7.8, z:17.2, lvl:'g', yaw:102, pitch:-6, orb:{ tx:6.5, ty:4, tz:24, r:22, th:1.2, ph:1.05 } },
-    bedroom: { name:'Bedroom (East Wardrobe/Window Seat & S30 1.5T AC @ +8′9″)', x:14.2, z:18.6, lvl:'g', yaw:34, pitch:4, orb:{ tx:18.5, ty:5, tz:22.5, r:24, th:2.3, ph:1.05 } },
+    bedroom: { name:'Bedroom (4-Corner # Crisscross Ceiling Profile, East Wardrobe & S30 AC)', x:13.9, z:18.0, lvl:'g', yaw:40, pitch:10, orb:{ tx:18.5, ty:5.5, tz:22.8, r:24, th:2.3, ph:1.05 } },
     passage: { name:'Garden Passage (Guest Wash Basin & V7 Pump)', x:18.8, z:12.6, lvl:'g', yaw:-24, pitch:0, orb:{ tx:21, ty:4, tz:11.5, r:20, th:1.9, ph:1.08 } },
     porch:   { name:'Open Porch (−2′0″ · Single Riser & Bore)', x:-6.5, z:15.5, lvl:'g', yaw:-130, pitch:6, orb:{ tx:-8, ty:4, tz:15, r:34, th:2.75, ph:1.1 } },
     lofts:   { name:'S3 Mezzanine Loft (+7′5″ · East Jali)', x:16.2, z:9.2, lvl:'u', yaw:-16, pitch:10, orb:{ tx:16, ty:12, tz:12, r:34, th:2.2, ph:0.98 } },
@@ -1599,6 +1792,7 @@ select.dockSel{
   const _lookVec = new THREE.Vector3();
 
   function applyCamera(){
+    const wide = camera.aspect < 0.9 ? Math.min(1.45, Math.pow(Math.max(0.45, camera.aspect), -0.52)) : 1;
     if (camMode === 'orbit') {
       const sp = Math.sin(curOrb.ph);
       camera.position.set(
@@ -1607,7 +1801,7 @@ select.dockSel{
         curOrb.tz + curOrb.r * sp * Math.sin(curOrb.th)
       );
       camera.lookAt(curOrb.tx, curOrb.ty, curOrb.tz);
-      camera.fov = 48;
+      camera.fov = Math.min(84, 48 * wide);
       camera.updateProjectionMatrix();
       $('#where').textContent = `Orbit 3D Dollhouse · focusing ${roomLabelAt(curOrb.tx, curOrb.tz, 'g')}`;
       drawMiniMap();
@@ -1621,7 +1815,7 @@ select.dockSel{
       curState.z + Math.sin(curState.yaw * deg) * cp
     );
     camera.lookAt(_lookVec);
-    camera.fov = curState.fov;
+    camera.fov = Math.min(104, curState.fov * wide);
     camera.updateProjectionMatrix();
     const dirIdx = ((Math.round(curState.yaw / 45) % 8) + 8) % 8;
     $('#where').textContent = `${roomLabelAt(curState.x, curState.z, mapLvl)} · facing ${DIRS[dirIdx]}`;
@@ -1720,16 +1914,22 @@ select.dockSel{
   el('rect', { x:12.0, y:16.25, width:0.75, height:3.5, fill:'#b45309' }); // D4
   el('rect', { x:19.0, y:8.75, width:3.6, height:1.7, fill:'#94a3b8', stroke:'#475569', 'stroke-width':0.18 }); // Guest Wash Basin Counter
   el('ellipse', { cx:20.8, cy:9.6, rx:0.75, ry:0.52, fill:'#e2e8f0', stroke:'#475569', 'stroke-width':0.15 }); // Wash Basin Bowl
-  el('rect', { x:3.0, y:30.0, width:5.5, height:0.75, fill:'#38bdf8' }); // WK
-  el('rect', { x:25.0, y:24.3, width:0.75, height:4.2, fill:'#38bdf8' }); // WB
+  el('rect', { x:2.75, y:30.0, width:6.0, height:0.75, fill:'#38bdf8' }); // WK (6'0")
+  el('rect', { x:25.0, y:22.42, width:0.75, height:6.0, fill:'#38bdf8' }); // WB (6'0", 19" from south)
   el('rect', { x:25.0, y:3.0, width:0.75, height:3.0, fill:'#38bdf8' });  // WS
   // Bedroom East-Wall Wardrobe + Window Sitting Space + SE Library + Shifted Bed + S30 AC on Mini-Map
-  el('rect', { x:23.0, y:15.75, width:2.0, height:8.55, fill:'#9a6b3f', stroke:'#475569', 'stroke-width':0.15 }); // East Wardrobe
-  el('rect', { x:23.0, y:24.3, width:2.0, height:4.2, fill:'#e6dccb', stroke:'#475569', 'stroke-width':0.15 });    // Window Seat
-  el('rect', { x:23.0, y:28.5, width:2.0, height:1.5, fill:'#b48454', stroke:'#475569', 'stroke-width':0.15 });    // SE Showcase E
+  el('rect', { x:23.0, y:15.75, width:2.0, height:6.67, fill:'#9a6b3f', stroke:'#475569', 'stroke-width':0.15 }); // East Wardrobe
+  el('rect', { x:23.0, y:22.42, width:2.0, height:6.0, fill:'#e6dccb', stroke:'#475569', 'stroke-width':0.15 });    // Window Seat
+  el('rect', { x:23.0, y:28.42, width:2.0, height:1.58, fill:'#b48454', stroke:'#475569', 'stroke-width':0.15 });   // SE Showcase E (19")
   el('rect', { x:21.65, y:28.95, width:1.35, height:1.05, fill:'#b48454', stroke:'#475569', 'stroke-width':0.15 }); // SE Library S
   el('rect', { x:14.5, y:23.35, width:6.0, height:6.5, fill:'#64748b', opacity:0.45, stroke:'#94a3b8', 'stroke-width':0.15 }); // Shifted Bed
   el('rect', { x:16.3, y:29.35, width:3.0, height:0.65, fill:'#f8fafc', stroke:'#38bdf8', 'stroke-width':0.18 }); // S30 Split AC
+  // Bedroom S5 4-Corner # Crisscross Recessed Profile Lights + Central Fan on Mini-Map
+  [[13.35,16.35,1,1],[22.40,16.35,-1,1],[13.35,29.40,1,-1],[22.40,29.40,-1,-1]].forEach(([cx,cz,sx,sz]) => {
+    const d = `M${cx},${cz+sz*0.5} H${cx+sx*3.25} M${cx},${cz+sz*1.35} H${cx+sx*2.25} M${cx+sx*0.5},${cz} V${cz+sz*4.45} M${cx+sx*1.35},${cz} V${cz+sz*3.05}`;
+    el('path', { d, fill:'none', stroke:'#fde047', 'stroke-width':0.22, opacity:0.88 });
+  });
+  el('circle', { cx:17.875, cy:22.875, r:0.65, fill:'none', stroke:'#94a3b8', 'stroke-width':0.2 });
 
   // All 3 Jali Lines (E17 under S3, Porch Front Lower, S3 East) + Tank + Boundary Wall + MDB Hub (west of DS)
   el('line', { x1:17, y1:3.3, x2:17, y2:11.4, stroke:'#f97316', 'stroke-width':0.65, 'stroke-dasharray':'0.9 0.5' });
@@ -1744,6 +1944,14 @@ select.dockSel{
   [[12,0,13,15],[0,12,12,2.6],[3.5,15,8.5,15],[0,26,3.5,4],[-16,0,15.3,34.4],[0,30.75,7.4,3.65],[12,30.75,4,3.65],[12.75,15.75,12.25,14.2]].forEach(([x,y,w,h]) =>
     el('rect', { x, y, width: w, height: h, fill:'rgba(139,92,246,.22)', stroke:'#8b5cf6', 'stroke-width':0.3 }, gUpPlan)
   );
+  const gTerPlanNE = el('g', {}, gUpPlan), gTerPlanE = el('g', { style:'display:none' }, gUpPlan);
+  el('rect', { x:-9.6, y:3.3, width:5.7, height:6.5, fill:'#9a6d43', opacity:0.78 }, gTerPlanNE);
+  el('path', { d:'M-9.75,-.45 H-.75 V10 H-3.8 V3.3 H-9.75 Z', fill:'#cbd5e1', stroke:'#334155', 'stroke-width':0.22 }, gTerPlanNE);
+  el('rect', { x:-9.6, y:10.75, width:6.0, height:1.35, fill:'#334155' }, gTerPlanNE);
+  el('rect', { x:-7.75, y:-.45, width:7.0, height:34.25, fill:'rgba(249,115,22,.28)', stroke:'#f97316', 'stroke-width':0.3, 'stroke-dasharray':'0.7 0.35' }, gTerPlanE);
+  el('rect', { x:-7.6, y:2.9, width:4.1, height:6.9, fill:'#9a6d43', opacity:0.8 }, gTerPlanE);
+  el('path', { d:'M-7.75,-.45 H-.75 V10 H-3.5 V2.9 H-7.75 Z', fill:'#cbd5e1', stroke:'#334155', 'stroke-width':0.22 }, gTerPlanE);
+  el('rect', { x:-7.6, y:10.75, width:4.8, height:1.35, fill:'#334155' }, gTerPlanE);
 
   // Live Circuit Trace Overlay on 2D Blueprint Plan!
   const gTracePlan = el('g', {});
@@ -1973,8 +2181,92 @@ select.dockSel{
     if (activeCkt === 'all') halo.visible = false;
     applyFilters();
   };
+
+  // Floor Tile Colour Switcher
+  (function initFloorTiles(){
+    const PRESETS = {
+      oxide:      { hex:'#93402f', rough:0.52, mode:'2x2' },
+      terracotta: { hex:'#b66242', rough:0.80, mode:'2x2' },
+      ivory:      { hex:'#e6dfd1', rough:0.28, mode:'2x2' },
+      sandstone:  { hex:'#cbb696', rough:0.78, mode:'2x2' },
+      kota:       { hex:'#5c6b57', rough:0.54, mode:'2x2' },
+      slate:      { hex:'#6e747a', rough:0.78, mode:'2x2' },
+      teak:       { hex:'#8b5e39', rough:0.54, mode:'plank' },
+      terrazzo:   { hex:'#d8d1c5', rough:0.28, mode:'terrazzo' }
+    };
+    const ZONE_DEFAULTS = [[matFloorOxide, 0x8e3f2e, 0.56], [matFloorStore, 0x7c6850, 0.78], [matFloorBed, 0x4c6860, 0.74]];
+    const ROOM_MATS = [matFloorOxide, matFloorStore, matFloorBed];
+    let tileTex = null;
+    const fSel = $('#floorSelect'), fCol = $('#floorColor');
+    function makeTileTex(hex, mode){
+      const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S;
+      const g = cv.getContext('2d');
+      const n = parseInt(hex.replace('#',''), 16), rgb = [(n>>16)&255, (n>>8)&255, n&255];
+      const sh = d => `rgb(${Math.max(0,Math.min(255,rgb[0]+d))},${Math.max(0,Math.min(255,rgb[1]+d))},${Math.max(0,Math.min(255,rgb[2]+d))})`;
+      const lum = (rgb[0]*299 + rgb[1]*587 + rgb[2]*114) / 1000;
+      g.fillStyle = sh(lum > 135 ? -40 : -24); g.fillRect(0, 0, S, S);
+      if (mode === 'plank'){
+        const rh = S / 4;
+        for (let r = 0; r < 4; r++){
+          const off = (r & 1) ? S / 2 : 0;
+          for (let c = -1; c <= 1; c++){
+            g.fillStyle = sh(((r*5 + c*3) % 5 - 2) * 4);
+            g.fillRect(c*S + off + 1.5, r*rh + 1.5, S - 3, rh - 3);
+          }
+        }
+      } else {
+        const cell = S / 2;
+        for (let ry = 0; ry < 2; ry++) for (let rx = 0; rx < 2; rx++){
+          g.fillStyle = sh(((rx + ry*2) % 2 ? 4 : -4));
+          g.fillRect(rx*cell + 2, ry*cell + 2, cell - 4, cell - 4);
+        }
+        if (mode === 'terrazzo'){
+          const chips = ['#9b5239','#5a5853','#ebe4d6','#c49a6c','#3d4044'];
+          for (let i = 0; i < 240; i++){
+            g.fillStyle = chips[i % chips.length];
+            g.fillRect((i*73) % 251, (i*137) % 251, 2 + (i % 3), 2 + ((i + 1) % 3));
+          }
+        }
+      }
+      const t = new THREE.CanvasTexture(cv);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      return t;
+    }
+    function applyTile(hex, rough, mode){
+      if (tileTex) tileTex.dispose();
+      tileTex = makeTileTex(hex, mode || '2x2');
+      ROOM_MATS.forEach(m => { m.map = tileTex; m.color.setHex(0xffffff); m.roughness = rough; m.needsUpdate = true; });
+      requestRender();
+    }
+    fSel.onchange = () => {
+      const v = fSel.value;
+      if (v === 'zones'){
+        if (tileTex){ tileTex.dispose(); tileTex = null; }
+        ZONE_DEFAULTS.forEach(([m, c, r]) => { m.map = null; m.color.setHex(c); m.roughness = r; m.needsUpdate = true; });
+        requestRender();
+        return;
+      }
+      const p = PRESETS[v];
+      if (!p){ applyTile(fCol.value, 0.56, '2x2'); return; }
+      fCol.value = p.hex;
+      applyTile(p.hex, p.rough, p.mode);
+    };
+    fCol.oninput = () => {
+      fSel.value = 'custom';
+      applyTile(fCol.value, 0.56, '2x2');
+    };
+  })();
+  $('#terraceSelect').onchange = function(){
+    const v = this.value;
+    gTerrNE.visible = v === 'ne';
+    gTerrEast.visible = v === 'east';
+    gTerPlanNE.style.display = v === 'ne' ? '' : 'none';
+    gTerPlanE.style.display = v === 'east' ? '' : 'none';
+    requestRender();
+  };
   $('#inspClose').onclick = () => {
     $('#insp').classList.remove('show');
+    document.body.classList.remove('inspopen');
     halo.visible = false;
     activeCkt = 'all';
     cktSelect.value = 'all';
@@ -2208,11 +2500,18 @@ select.dockSel{
     const app = $('#app'), w = app.clientWidth || innerWidth, h = app.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
-    camera.updateProjectionMatrix();
+    applyCamera();
     requestRender();
   }
   window.addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe($('#app'));
+  if (window.innerWidth <= 768){
+    $('#mapWrap').classList.add('min');
+    $('#mapToggle').textContent = 'Plan';
+  }
+  new MutationObserver(() => {
+    document.body.classList.toggle('inspopen', $('#insp').classList.contains('show'));
+  }).observe($('#insp'), { attributes: true, attributeFilter: ['class'] });
 
   // Initialize: X-Ray 24% Walls + Sub-Floor X-Ray ON inside Entrance Hall
   applyFloorOpacity();
@@ -2220,6 +2519,7 @@ select.dockSel{
   applyFilters();
   resize();
   gotoPov('hall');
+  requestAnimationFrame(() => initEnvMap());
 })();
 </script>
 </body>

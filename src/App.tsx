@@ -1,21 +1,39 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   EmbeddedModuleId,
   Lang,
   POV_LIST,
   PovId,
-  PRE_POUR_CHECKLIST,
   PROJECT_INFO,
 } from './data/projectData';
-import { OldTankPlan, WIRING_ZONES } from './data/povData';
+import type { OldTankPlan } from './data/povData';
 import { TopNav } from './components/TopNav';
-import { HomeLandingPage } from './components/HomeLandingPage';
-import { ConstructionPage } from './components/ConstructionPage';
-import { WiringPage } from './components/WiringPage';
-import { InteriorPage } from './components/InteriorPage';
-import { GardenPage } from './components/GardenPage';
-import { WaterPage } from './components/WaterPage';
-import { QuickReferenceDrawer } from './components/QuickReferenceDrawer';
+import { prefetchThreeVendor } from './utils/prefetch';
+
+const HomeLandingPage = lazy(() =>
+  import('./components/HomeLandingPage').then((m) => ({ default: m.HomeLandingPage }))
+);
+const ConstructionPage = lazy(() =>
+  import('./components/ConstructionPage').then((m) => ({ default: m.ConstructionPage }))
+);
+const WiringPage = lazy(() =>
+  import('./components/WiringPage').then((m) => ({ default: m.WiringPage }))
+);
+const InteriorPage = lazy(() =>
+  import('./components/InteriorPage').then((m) => ({ default: m.InteriorPage }))
+);
+const GardenPage = lazy(() =>
+  import('./components/GardenPage').then((m) => ({ default: m.GardenPage }))
+);
+const WaterPage = lazy(() =>
+  import('./components/WaterPage').then((m) => ({ default: m.WaterPage }))
+);
+const QuickReferenceDrawer = lazy(() =>
+  import('./components/QuickReferenceDrawer').then((m) => ({ default: m.QuickReferenceDrawer }))
+);
+
+const CHECKLIST_TOTAL = 12;
+const WIRING_ZONE_TOTAL = 8;
 
 const STORAGE_KEYS = {
   lang: 'balpur-hub-lang-v1',
@@ -59,6 +77,7 @@ export default function App() {
   const [activePov, setActivePov] = useState<PovId>(getInitialPov);
   const [constructionModule, setConstructionModule] = useState<EmbeddedModuleId>('rebar-xray');
   const [wiringModule, setWiringModule] = useState<EmbeddedModuleId>('wiring-walk');
+  const [waterModule, setWaterModule] = useState<EmbeddedModuleId>('water-walk');
   const [activeTourId, setActiveTourId] = useState<string>('whole');
   const [quickRefOpen, setQuickRefOpen] = useState(false);
 
@@ -87,6 +106,17 @@ export default function App() {
   const [sealingChecked, setSealingChecked] = useState<Record<string, boolean>>(() =>
     readStorage(STORAGE_KEYS.sealingChecks, {})
   );
+
+  // Warm local Three.js vendor script during idle time so 3D views open immediately
+  useEffect(() => {
+    const win = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (win.requestIdleCallback) {
+      win.requestIdleCallback(() => prefetchThreeVendor());
+    } else {
+      const t = window.setTimeout(prefetchThreeVendor, 600);
+      return () => window.clearTimeout(t);
+    }
+  }, []);
 
   // Persist to localStorage
   useEffect(() => writeStorage(STORAGE_KEYS.lang, lang), [lang]);
@@ -130,6 +160,9 @@ export default function App() {
       if (pov === 'wiring' && moduleId) {
         setWiringModule(moduleId);
       }
+      if (pov === 'water' && moduleId) {
+        setWaterModule(moduleId);
+      }
       if (tourId) {
         setActiveTourId(tourId);
       }
@@ -146,12 +179,18 @@ export default function App() {
   );
 
   const checklistDoneCount = useMemo(
-    () => PRE_POUR_CHECKLIST.filter((i) => checkedIds[i.id]).length,
+    () => Math.min(CHECKLIST_TOTAL, Object.values(checkedIds).filter(Boolean).length),
     [checkedIds]
   );
   const wiringDoneCount = useMemo(
-    () => WIRING_ZONES.filter((z) => wiringChecked[z.id]).length,
+    () => Math.min(WIRING_ZONE_TOTAL, Object.values(wiringChecked).filter(Boolean).length),
     [wiringChecked]
+  );
+
+  const pageFallback = (
+    <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-12">
+      <div className="h-[520px] rounded-xl border border-[#E2E6EC] bg-white/80 animate-pulse" />
+    </div>
   );
 
   return (
@@ -165,74 +204,78 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {activePov === 'home' && (
-          <HomeLandingPage
-            lang={lang}
-            onSelectPov={handleSelectPov}
-            checklistDoneCount={checklistDoneCount}
-            checklistTotal={PRE_POUR_CHECKLIST.length}
-            wiringDoneCount={wiringDoneCount}
-            wiringTotal={WIRING_ZONES.length}
-          />
-        )}
+        <Suspense fallback={pageFallback}>
+          {activePov === 'home' && (
+            <HomeLandingPage
+              lang={lang}
+              onSelectPov={handleSelectPov}
+              checklistDoneCount={checklistDoneCount}
+              checklistTotal={CHECKLIST_TOTAL}
+              wiringDoneCount={wiringDoneCount}
+              wiringTotal={WIRING_ZONE_TOTAL}
+            />
+          )}
 
-        {activePov === 'construction' && (
-          <ConstructionPage
-            lang={lang}
-            activeModule={constructionModule}
-            onSelectModule={setConstructionModule}
-            activeTourId={activeTourId}
-            onChangeTour={setActiveTourId}
-            checkedIds={checkedIds}
-            onToggleCheck={(id) => setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
-            onResetChecks={() => setCheckedIds({})}
-            pourDate={pourDate}
-            onChangePourDate={setPourDate}
-            curingDays={curingDays}
-            onToggleCuringDay={(day) =>
-              setCuringDays((prev) => ({ ...prev, [day]: !prev[day] }))
-            }
-            onResetCuring={() => setCuringDays({})}
-          />
-        )}
+          {activePov === 'construction' && (
+            <ConstructionPage
+              lang={lang}
+              activeModule={constructionModule}
+              onSelectModule={setConstructionModule}
+              activeTourId={activeTourId}
+              onChangeTour={setActiveTourId}
+              checkedIds={checkedIds}
+              onToggleCheck={(id) => setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+              onResetChecks={() => setCheckedIds({})}
+              pourDate={pourDate}
+              onChangePourDate={setPourDate}
+              curingDays={curingDays}
+              onToggleCuringDay={(day) =>
+                setCuringDays((prev) => ({ ...prev, [day]: !prev[day] }))
+              }
+              onResetCuring={() => setCuringDays({})}
+            />
+          )}
 
-        {activePov === 'wiring' && (
-          <WiringPage
-            lang={lang}
-            activeModule={wiringModule}
-            onSelectModule={setWiringModule}
-            wiringChecked={wiringChecked}
-            onToggleWiringZone={(id) =>
-              setWiringChecked((prev) => ({ ...prev, [id]: !prev[id] }))
-            }
-            wiringNotes={wiringNotes}
-            onChangeWiringNotes={setWiringNotes}
-          />
-        )}
+          {activePov === 'wiring' && (
+            <WiringPage
+              lang={lang}
+              activeModule={wiringModule}
+              onSelectModule={setWiringModule}
+              wiringChecked={wiringChecked}
+              onToggleWiringZone={(id) =>
+                setWiringChecked((prev) => ({ ...prev, [id]: !prev[id] }))
+              }
+              wiringNotes={wiringNotes}
+              onChangeWiringNotes={setWiringNotes}
+            />
+          )}
 
-        {activePov === 'interior' && (
-          <InteriorPage
-            lang={lang}
-            interiorNotes={interiorNotes}
-            onChangeInteriorNotes={setInteriorNotes}
-          />
-        )}
+          {activePov === 'interior' && (
+            <InteriorPage
+              lang={lang}
+              interiorNotes={interiorNotes}
+              onChangeInteriorNotes={setInteriorNotes}
+            />
+          )}
 
-        {activePov === 'garden' && (
-          <GardenPage lang={lang} onSelectPov={(pov) => handleSelectPov(pov)} />
-        )}
+          {activePov === 'garden' && (
+            <GardenPage lang={lang} onSelectPov={(pov) => handleSelectPov(pov)} />
+          )}
 
-        {activePov === 'water' && (
-          <WaterPage
-            lang={lang}
-            oldTankPlan={oldTankPlan}
-            onChangeOldTankPlan={setOldTankPlan}
-            sealingChecked={sealingChecked}
-            onToggleSealingStep={(id) =>
-              setSealingChecked((prev) => ({ ...prev, [id]: !prev[id] }))
-            }
-          />
-        )}
+          {activePov === 'water' && (
+            <WaterPage
+              lang={lang}
+              activeModule={waterModule}
+              onSelectModule={setWaterModule}
+              oldTankPlan={oldTankPlan}
+              onChangeOldTankPlan={setOldTankPlan}
+              sealingChecked={sealingChecked}
+              onToggleSealingStep={(id) =>
+                setSealingChecked((prev) => ({ ...prev, [id]: !prev[id] }))
+              }
+            />
+          )}
+        </Suspense>
       </main>
 
       {/* Clean Architectural Web Page Footer with POV Quick Navigation */}
@@ -260,11 +303,15 @@ export default function App() {
         </div>
       </footer>
 
-      <QuickReferenceDrawer
-        open={quickRefOpen}
-        onClose={() => setQuickRefOpen(false)}
-        lang={lang}
-      />
+      {quickRefOpen && (
+        <Suspense fallback={null}>
+          <QuickReferenceDrawer
+            open={quickRefOpen}
+            onClose={() => setQuickRefOpen(false)}
+            lang={lang}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -55,8 +55,8 @@ export const ELECTRICAL_STAGES: ElectricalStage[] = [
     title: { en: 'Pour 2 Bedroom Roof (S5)', hi: 'पोर 2 बेडरूम छत (S5)' },
     timing: { en: 'Before Lot 2 (+11′)', hi: 'लॉट 2 (+11′) से पहले' },
     summary: {
-      en: 'Cast BR-L1, BR-L2 & BR-F1 in S5 middle core, dropping into Stage 2 vertical wall sleeves. Keep outside 3×3 ft SUG-C2 corners & outside stair waist.',
-      hi: 'S5 के मध्य भाग में BR-L1, BR-L2 व BR-F1 बॉक्स डालें। 3×3′ SUG-C2 कोनों और बाहरी सीढ़ी वेस्ट से दूर रखें।',
+      en: 'Cast centered BR-F1 fan box & 4-corner # crisscross recessed profile feeds (BR-PL1/PL2) in S5 middle core, dropping into Stage 2 vertical sleeves. Keep slab conduits clear of 3×3 ft SUG-C2 corners & outside stair waist.',
+      hi: 'S5 के मध्य भाग में सेंटर्ड BR-F1 पंखा बॉक्स व 4-कोनों की # क्रिसक्रॉस प्रोफ़ाइल लाइट फीड (BR-PL1/PL2) डालें। स्लैब पाइप 3×3′ SUG-C2 कोनों और बाहरी सीढ़ी वेस्ट से दूर रखें।',
     },
   },
   {
@@ -193,12 +193,12 @@ export const WIRING_ZONES: WiringZone[] = [
     ceiling: '+10′7″ (S5)',
     timing: 'pre-slab',
     preSlabConduit: {
-      en: 'Stage 2: Core BR-AC1 (1.5T AC) outdoor sleeve through South Wall S30 brick at X=17.8, Y=+8′9″ (strictly below B6 soffit at +10′0″, leaving full east wall free for continuous wardrobe, window sitting bench & SE open library). Stage 3: Cast BR-L1, BR-L2 & BR-F1 in S5 middle core (clear of 3×3′ SUG-C2 corners).',
-      hi: 'स्टेज 2: दक्षिणी दीवार S30 (X=17.8, +8′9″) में 1.5T AC स्लीव (B6 +10′0″ के नीचे, जिससे पूरी पूर्वी दीवार अलमारी, विंडो सीट व SE लाइब्रेरी के लिए खाली रहे)। स्टेज 3: S5 स्लैब में BR-L1, BR-L2 व BR-F1 (SUG-C2 कोनों से दूर)।',
+      en: 'Stage 2: Core BR-AC1 (1.5T AC) outdoor sleeve through South Wall S30 brick at X=17.8, Y=+8′9″ (strictly below B6 soffit at +10′0″, leaving full east wall free for continuous wardrobe, window sitting bench & SE open library). Stage 3: Cast centered BR-F1 fan (X=17.88, Z=22.88) & 4-corner # crisscross recessed LED profile feeds (BR-PL1/PL2, aligned clear of east wardrobe; shallow 12mm cover grooves, slab conduits clear of SUG-C2).',
+      hi: 'स्टेज 2: दक्षिणी दीवार S30 (X=17.8, +8′9″) में 1.5T AC स्लीव (B6 +10′0″ के नीचे, जिससे पूरी पूर्वी दीवार अलमारी, विंडो सीट व SE लाइब्रेरी के लिए खाली रहे)। स्टेज 3: S5 छत में सेंटर्ड BR-F1 पंखा व 4 कोनों की # क्रिसक्रॉस रिसेस्ड प्रोफ़ाइल लाइटें (पूर्वी अलमारी से साफ)।',
     },
     circuitsAndPoints: {
-      en: 'C03 (ELDB): Ceiling lights, fan & bedside sconces; C08 (ELDB): Bedside 2-way boards (BR-S1 @ X=13.7, BR-S2 @ X=21.05 clear of SE library), window-seat nook outlet (BR-S3), TV + Cat6 on S15 (X=17.5); C14 (MDB): 1.5T Split AC on S30 (4 mm² Cu + 20A Type-C DP RCBO, isolator @ X=21.05).',
-      hi: 'C03: सीलिंग लाइट, पंखा व बेडसाइड लाइट; C08: दक्षिण दीवार पर बेडसाइड बोर्ड (X=13.7 व 21.05), विंडो सीट सॉकेट, S15 पर TV+Cat6 (X=17.5); C14: S30 पर 1.5T AC (4 mm² + 20A C-DP RCBO)।',
+      en: 'C03 (ELDB): 4-corner # crisscross recessed ceiling profile lights (NW/NE & SW/SE pairs + 24V driver in north wardrobe loft) & central matte-black fan (BR-F1); C08 (ELDB): Bedside 2-way boards (BR-S1 @ X=13.7, BR-S2 @ X=21.05), window-seat nook outlet (BR-S3), TV + Cat6 on S15 (X=17.5); C14 (MDB): 1.5T Split AC on S30 (4 mm² Cu + 20A Type-C DP RCBO).',
+      hi: 'C03: 4 कोनों की # क्रिसक्रॉस सीलिंग प्रोफ़ाइल लाइटें (24V ड्राइवर लॉफ्ट में) व सेंट्रल पंखा (BR-F1); C08: बेडसाइड बोर्ड (X=13.7 व 21.05), विंडो सीट सॉकेट, S15 पर TV+Cat6; C14: S30 पर 1.5T AC (4 mm² + 20A C-DP RCBO)।',
     },
     caution: {
       en: 'Never cut B6 ring beam (+10′0″–+11′0″) for S30 AC piping; keep S30 sleeve east of S5L landing (X=12–16) and E12 wall above +7′5″ clear of the two 4′6″ shelf openings (Z=16–20.5 & 21.5–26).',
@@ -298,12 +298,21 @@ export const JALI_ZONES: JaliZone[] = [
     },
   },
   {
-    name: { en: 'Porch Front Lower Half (Full West Edge)', hi: 'बरामदा फ्रंट निचली जाली (पूरी पश्चिमी किनारी)' },
-    location: { en: 'Continuous west edge P3–P2–P1, 1′ base + 4′ jali — no west gap opposite D1 (entrance is from south)', hi: 'P3–P2–P1 के बीच लगातार 1′ बेस + 4′ जाली — D1 के सामने कोई कट नहीं (प्रवेश दक्षिण से)' },
-    size: 'Two full bays · 14′ + 14′',
+    name: { en: 'Porch Front Full Height (West Edge P3–P2–P1)', hi: 'बरामदा फ्रंट पूरी ऊंचाई जाली (पश्चिमी किनारी P3–P2–P1)' },
+    location: { en: 'Continuous west edge P3–P2–P1 up to B1 soffit (+6′8″): 12″ base + 5 courses + 4″ RCC tie band + 6 courses (8′8″ exact)', hi: 'P3–P2–P1 के बीच B1 बीम (+6′8″) तक पूरी 8′8″ जाली: 12″ बेस + 5 रद्दे + 4″ RCC टाई बैंड + 6 रद्दे' },
+    size: 'Two full bays · 14′ × 8′8″ each',
     purpose: {
-      en: 'Blocks low afternoon dust & glare across the entire west porch frontage while entry flows cleanly from the south.',
-      hi: 'पूरी पश्चिमी किनारी से दोपहर की धूल व तेज धूप रोकता है जबकि प्रवेश दक्षिण दिशा से सुगम रहता है।',
+      en: 'Screens low afternoon west sun and driving monsoon rain across the entire 8′8″ porch height while entry flows openly from the south.',
+      hi: 'पूरी 8′8″ ऊंचाई तक तेज पश्चिमी धूप व बारिश से सुरक्षा देता है जबकि दक्षिण प्रवेश पूरी तरह खुला रहता है।',
+    },
+  },
+  {
+    name: { en: 'Porch Roof Terrace Sitting (+8′0″ S1 · 2 Switch Options)', hi: 'बरामदा छत सिटिंग लाउंज (+8′0″ S1 · 2 स्विच विकल्प)' },
+    location: { en: 'NE Corner (E0 + North edge): floating cement L-bench, recessed planters, wood slat deck, LEDs, trough & 8′3″ black steel pergola', hi: 'उत्तर-पूर्व कोना (E0 + उत्तर किनारा): सीमेंट L-बेंच, पीछे प्लान्टर, लकड़ी डेक, LED व काला स्टील पर्गोला' },
+    size: 'NE Lounge 9′×10′6″ · East 7′×34′ Jali',
+    purpose: {
+      en: 'Option 1 (Recommended NE Lounge 9′×10′6″): black louvered pergola over the NE corner. Option 2 (East 7′ S→N Frame): full 34′ black steel frame covered mostly with pierced terracotta jali to shade the PRD door too, keeping the sitting lounge tucked cleanly in the NE corner.',
+      hi: 'विकल्प 1 (NE लाउंज 9′×10′6″): उत्तर-पूर्व कोने में लूवर वाला काला स्टील पर्गोला। विकल्प 2 (पूर्वी 7′ S→N जाली): दक्षिण से उत्तर तक पूरा 7′ फ्रेम और ऊपर टेराकोटा जाली ताकि PRD प्रवेश पर भी छाया रहे और सिटिंग कोना केवल NE में रहे।',
     },
   },
 ];
@@ -471,7 +480,7 @@ export const WATER_MONTHS: MonthlyWaterPoint[] = [
     flowsGarden: ['round-house', 'drip'],
     flowsHouse: ['old-house', 'drip'],
     noteGarden: { en: 'Summer drip ramps up (30–40 min daily from borewell). Round tank steadily supplies house.', hi: 'गर्मी की ड्रिप बढ़कर रोज़ 30–40 मिनट होती है। गोल टंकी घर की आपूर्ति करती है।' },
-    noteHouse: { en: 'Old tank continues carrying house through March; borewell supplies drip tank (V3 open).', hi: 'मार्च में भी पुराना टैंक घर की जरूरत पूरी करता है; बोरवेल ड्रिप टंकी भरता है।' },
+    noteHouse: { en: 'Old tank continues carrying house through March; borewell supplies garden drip directly (V3 open).', hi: 'मार्च में भी पुराना टैंक घर की जरूरत पूरी करता है; बोरवेल सीधे बगीचे की ड्रिप चलाता है।' },
   },
   {
     month: 'Apr',
@@ -482,7 +491,7 @@ export const WATER_MONTHS: MonthlyWaterPoint[] = [
     oldHousePlan: 0,
     flowsGarden: ['round-house', 'old-drip', 'drip'],
     flowsHouse: ['round-house', 'drip'],
-    noteGarden: { en: 'Borewell slows — Old Tank starts feeding 500 L drip tank via V7 (~175 L/day) for 8 weeks of garden support.', hi: 'बोरवेल कम होने पर पुराना टैंक V7 द्वारा 500 L ड्रिप टंकी (175 L/दिन) को पानी देता है।' },
+    noteGarden: { en: 'Borewell slows — Old Tank starts feeding V6 garden drip directly via V7 (~175 L/day) for 8 weeks of garden support.', hi: 'बोरवेल कम होने पर पुराना टैंक V7 द्वारा सीधे V6 ड्रिप हेड (175 L/दिन) को पानी देता है।' },
     noteHouse: { en: 'Old tank finishes in early April; house switches seamlessly to the full 20,000 L Round Tank.', hi: 'अप्रैल की शुरुआत में पुराना टैंक खाली होता है और घर पूरी भरी 20,000 L गोल टंकी पर शिफ्ट हो जाता है।' },
   },
   {
@@ -531,7 +540,7 @@ export const WATER_MONTHS: MonthlyWaterPoint[] = [
     flowsGarden: ['roof-fill', 'borewell-house', 'recharge'],
     flowsHouse: ['roof-fill', 'borewell-house', 'recharge'],
     noteGarden: { en: 'Both tanks 100% full; 85–110 m³ seasonal overflow recharges borewell (V5 open). Optional V4 drip top-up.', hi: 'दोनों टैंक 100% भरे; अतिरिक्त वर्षा जल V5 द्वारा बोरवेल को गहराई तक रिचार्ज करता है।' },
-    noteHouse: { en: 'Peak monsoon recharge to borewell (V5 open); V4 crossover may top up drip tank only while spilling.', hi: 'मानसून का अधिकतम ओवरफ्लो बोरवेल रिचार्ज (V5 खुला) में जाता है।' },
+    noteHouse: { en: 'Peak monsoon recharge to borewell (V5 open); V4 crossover may feed V6 drip only while spilling.', hi: 'मानसून का अधिकतम ओवरफ्लो बोरवेल रिचार्ज (V5 खुला) में जाता है।' },
   },
   {
     month: 'Sep',
@@ -554,7 +563,7 @@ export const WATER_MONTHS: MonthlyWaterPoint[] = [
     oldHousePlan: 100,
     flowsGarden: ['borewell-house', 'drip'],
     flowsHouse: ['borewell-house', 'drip'],
-    noteGarden: { en: 'Rains end; borewell serves house & resumes drip tank fills (V3 open). Stored rainwater rests sealed.', hi: 'बारिश समाप्त; बोरवेल घर व ड्रिप टंकी (V3 खुला) चलाता है। संग्रहित वर्षा जल सुरक्षित।' },
+    noteGarden: { en: 'Rains end; borewell serves house & feeds V6 garden drip directly (V3 open). Stored rainwater rests sealed.', hi: 'बारिश समाप्त; बोरवेल घर व सीधे V6 ड्रिप (V3 खुला) चलाता है। संग्रहित वर्षा जल सुरक्षित।' },
     noteHouse: { en: 'Borewell carries all demand post-monsoon; both rainwater tanks stay 100% full.', hi: 'मानसून के बाद बोरवेल पूरी मांग उठाता है; दोनों टैंक 100% भरे रहते हैं।' },
   },
   {
@@ -631,14 +640,14 @@ export interface ValveSpec {
 }
 
 export const WATER_VALVES: ValveSpec[] = [
-  { id: 'V1', where: { en: 'Rainwater main, +20′ roof east edge', hi: 'रेनवॉटर मेन, +20′ छत पूर्वी किनारा' }, whenOpen: { en: 'Open Feb–Jun when sump pump fills overhead tank', hi: 'फरवरी–जून खुला, जब संप पंप ऊपरी टंकी भरता है' }, seasonTag: 'Feb–Jun' },
-  { id: 'V2', where: { en: 'Borewell line, upper roof before overhead tank', hi: 'बोरवेल लाइन, ऊपरी टंकी से पहले' }, whenOpen: { en: 'Open Jul–Jan; shut while rainwater pump is in use', hi: 'जुलाई–जनवरी खुला; रेनवॉटर पंप चलते समय बंद' }, seasonTag: 'Jul–Jan' },
-  { id: 'V3', where: { en: 'Borewell branch to 500 L drip tank, +20′ roof', hi: '500 L ड्रिप टंकी के लिए बोरवेल ब्रांच (+20′ छत)' }, whenOpen: { en: 'Open whenever drip tank needs filling (Oct–Jun)', hi: 'अक्टूबर–जून ड्रिप टंकी भरते समय खुला' }, seasonTag: 'Oct–Jun' },
-  { id: 'V4', where: { en: 'Crossover on +11′ bedroom roof', hi: '+11′ बेडरूम छत पर क्रॉसओवर' }, whenOpen: { en: 'Normally shut. Open only Aug–Sep while tank overflows', hi: 'सामान्यतः बंद। केवल अगस्त–सितंबर ओवरफ्लो में खुला' }, seasonTag: 'Aug–Sep only' },
-  { id: 'V5', where: { en: 'Recharge entry to borewell, under porch', hi: 'बरामदे के नीचे बोरवेल रिचार्ज एंट्री' }, whenOpen: { en: 'Open in rains; shut immediately if water runs muddy', hi: 'बारिश में खुला; मटमैला पानी आने पर तुरंत बंद' }, seasonTag: 'Monsoon' },
-  { id: 'V6', where: { en: 'Drip head unit, beside grow bags', hi: 'ग्रो बैग के पास ड्रिप हेड यूनिट' }, whenOpen: { en: 'Daily on/off for morning drip irrigation runs', hi: 'सुबह की ड्रिप सिंचाई के लिए रोज़ चालू/बंद' }, seasonTag: 'Daily' },
-  { id: 'V7', where: { en: '3-way valve on old tank riser, east wall (+11′)', hi: 'पूर्वी दीवार (+11′) पर पुराने टैंक का 3-वे वाल्व' }, whenOpen: { en: 'Locked to Garden Summer Store: Apr–Jun → 500 L drip tank (keeps round tank 100% for house)', hi: 'तय योजना (बगीचा भंडार): अप्रैल–जून → 500 L ड्रिप टंकी (गोल टंकी पूरी तरह घर के लिए सुरक्षित)' }, seasonTag: 'Locked · Apr–Jun' },
-  { id: 'V8', where: { en: 'Old tank inlet off RDP-1, valve box east wall', hi: 'पूर्वी दीवार बॉक्स में RDP-1 से पुराने टैंक का इनलेट' }, whenOpen: { en: 'Open in rains after first 2–3 roof-washing showers; shut for repairs', hi: 'पहली 2–3 बारिश के बाद खुला; मरम्मत के समय बंद' }, seasonTag: 'Post-Flush' },
+  { id: 'V1', where: { en: 'Rainwater main, +20′ NE roof east edge', hi: 'रेनवॉटर मेन, +20′ NE छत पूर्वी किनारा' }, whenOpen: { en: 'Open Feb–Jun when sump pump fills overhead tank', hi: 'फरवरी–जून खुला, जब संप पंप ऊपरी टंकी भरता है' }, seasonTag: 'Feb–Jun' },
+  { id: 'V2', where: { en: 'Borewell line (+20′ NE roof before OHT)', hi: 'बोरवेल लाइन (+20′ NE छत, टंकी से पहले)' }, whenOpen: { en: 'Open Jul–Jan; shut while rainwater pump is in use', hi: 'जुलाई–जनवरी खुला; रेनवॉटर पंप चलते समय बंद' }, seasonTag: 'Jul–Jan' },
+  { id: 'V3', where: { en: 'Borewell garden branch (NW curb → south perimeter to V6)', hi: 'बोरवेल ड्रिप ब्रांच (NW किनारा → दक्षिण सीमा से V6)' }, whenOpen: { en: 'Open during morning drip cycle (Oct–Mar · zero roof tank)', hi: 'सुबह की ड्रिप सिंचाई के समय खुला (अक्टूबर–मार्च)' }, seasonTag: 'Oct–Mar' },
+  { id: 'V4', where: { en: 'Crossover tie on E25 pier (+2′ above plinth)', hi: 'पूर्वी दीवार E25 (+2′ ऊँचाई) पर क्रॉसओवर टाई' }, whenOpen: { en: 'Normally shut. Open only Aug–Sep surplus for V6', hi: 'सामान्यतः बंद। केवल अगस्त–सितंबर अतिरिक्त बारिश में खुला' }, seasonTag: 'Aug–Sep only' },
+  { id: 'V5', where: { en: 'Recharge entry to borewell, porch NW chamber', hi: 'बरामदा NW चैंबर से बोरवेल रिचार्ज एंट्री' }, whenOpen: { en: 'Open in rains; shut immediately if water runs muddy', hi: 'बारिश में खुला; मटमैला पानी आने पर तुरंत बंद' }, seasonTag: 'Monsoon' },
+  { id: 'V6', where: { en: 'Drip head unit (disc filter + PRV), beside grow bags', hi: 'ग्रो बैग के पास ड्रिप हेड यूनिट (फ़िल्टर + PRV)' }, whenOpen: { en: 'Daily on/off for morning drip irrigation runs', hi: 'सुबह की ड्रिप सिंचाई के लिए रोज़ चालू/बंद' }, seasonTag: 'Daily' },
+  { id: 'V7', where: { en: '3-way valve on old tank E25 solid pier (+2′ eye height)', hi: 'पूर्वी दीवार E25 ठोस कोने (+2′ ऊँचाई) पर पुराने टैंक का 3-वे वाल्व' }, whenOpen: { en: 'Locked to Garden Summer Store: Apr–Jun → direct to V6 drip head (keeps round tank 100% for house)', hi: 'तय योजना (बगीचा भंडार): अप्रैल–जून → सीधे V6 ड्रिप हेड (गोल टंकी पूरी तरह घर के लिए सुरक्षित)' }, seasonTag: 'Locked · Apr–Jun' },
+  { id: 'V8', where: { en: 'Old tank inlet off RDP-1, exterior E25 box (Z=14, -1.2′ core)', hi: 'पूर्वी दीवार के बाहर (Z=14, दरवाज़े के दक्षिण) पुराने टैंक का इनलेट' }, whenOpen: { en: 'Open in rains after first 2–3 roof-washing showers; shut for repairs', hi: 'पहली 2–3 बारिश के बाद खुला; मरम्मत के समय बंद' }, seasonTag: 'Post-Flush' },
 ];
 
 export interface PipeScheduleItem {
@@ -651,34 +660,34 @@ export interface PipeScheduleItem {
 }
 
 export const PIPE_SCHEDULE: PipeScheduleItem[] = [
-  { category: 'rain', item: 'Rain down-pipes', size: '110 mm PVC', lengthFt: 84, orderM: 29, note: 'With steel leaf guards at outlets' },
-  { category: 'rain', item: 'Rain collector, buried', size: '110 mm PVC', lengthFt: 57, orderM: 20, note: 'Runs along south strip to filter' },
-  { category: 'rain', item: 'First-flush branch', size: '110 mm PVC', lengthFt: 3, orderM: 2, note: 'To 200 L float-ball drum' },
+  { category: 'rain', item: 'Corner rain down-pipes (RDP-1/2/3 + Porch)', size: '110 mm PVC', lengthFt: 69, orderM: 24, note: 'Clear of windows & stairs + leaf guards' },
+  { category: 'rain', item: 'Rain collector, buried south & east edge', size: '110 mm PVC', lengthFt: 64, orderM: 22, note: 'Runs along S30 Z=31.8 outside concrete apron' },
+  { category: 'rain', item: 'First-flush branch', size: '110 mm PVC', lengthFt: 4, orderM: 2, note: 'Vertical tee into 200 L float-ball drum' },
   { category: 'rain', item: 'First-flush slow drain', size: '25 mm PVC', lengthFt: 1, orderM: 1, note: 'Half-open tap empties in ~12 h' },
   { category: 'rain', item: 'Filter drain & calming inlet', size: '63 mm PVC (perforated)', lengthFt: 7, orderM: 3, note: 'Keep open, no valve' },
-  { category: 'rain', item: 'Tank overflow to borewell', size: '90 mm PVC', lengthFt: 91, orderM: 31, note: '85–110 m³/yr recharge' },
+  { category: 'rain', item: 'Tank overflow to borewell (west soil perimeter)', size: '90 mm PVC', lengthFt: 86, orderM: 29, note: 'Z=34.8 & outside porch west curb — no tunneling' },
   { category: 'rain', item: 'Recharge entry to borewell', size: '63 mm PVC', lengthFt: 2, orderM: 1, note: 'Controlled by Valve V5' },
-  { category: 'rain', item: 'Chamber spill to rubble trench', size: '90 mm PVC', lengthFt: 8, orderM: 3, note: 'Emergency storm spill' },
+  { category: 'rain', item: 'Chamber spill to rubble trench', size: '90 mm PVC', lengthFt: 4, orderM: 2, note: 'Direct emergency spill outside porch west' },
   { category: 'rain', item: 'Rubble soak trench (recharge spill)', size: '2 ft wide × 2 ft deep', lengthFt: 7, orderM: 3, note: 'West of porch' },
-  { category: 'rain', item: 'Old tank inlet, branch off RDP-1', size: '75 mm PVC + mesh box', lengthFt: 3, orderM: 1, note: 'Controlled by Valve V8' },
-  { category: 'supply', item: 'Pump suction with foot valve (round tank)', size: '32 mm (1¼ in)', lengthFt: 7, orderM: 3, note: 'Sump pump suction' },
-  { category: 'supply', item: 'Rainwater rising main to overhead tank', size: '25 mm (1 in)', lengthFt: 62, orderM: 21, note: 'Valve V1 at +20′ roof' },
-  { category: 'supply', item: 'Crossover V4, monsoon only', size: '25 mm (1 in)', lengthFt: 7, orderM: 3, note: 'Bedroom roof' },
-  { category: 'supply', item: 'Borewell rising main, above bore', size: '25 mm (1 in)', lengthFt: 110, orderM: 38, note: 'Plus existing 450 ft drop pipe' },
-  { category: 'supply', item: 'Kitchen down-take', size: '20 mm (¾ in) CPVC', lengthFt: 65, orderM: 22, note: 'Gravity feed from overhead tank' },
+  { category: 'rain', item: 'Old tank inlet, V8 below-threshold drop', size: '75 mm PVC + mesh box', lengthFt: 6, orderM: 2, note: 'Drops outside footing (-1.2′) clear of DP door' },
+  { category: 'supply', item: 'Pump suction with foot valve (round tank)', size: '32 mm (1¼ in)', lengthFt: 8, orderM: 3, note: 'Drops outside 5′ brick filter ring' },
+  { category: 'supply', item: 'Rainwater rising main to NE OHT (E25 pier)', size: '25 mm (1 in)', lengthFt: 58, orderM: 20, note: 'Below WB sill → E25 pier → east edge → V1 (+20′ NE)' },
+  { category: 'supply', item: 'Crossover V4, monsoon only (E25 pier)', size: '25 mm (1 in)', lengthFt: 6, orderM: 2, note: 'Ties Round-Tank E25 stack to V7/V6 at +2′' },
+  { category: 'supply', item: 'Borewell rising main, W0 + north roof edge', size: '25 mm (1 in)', lengthFt: 96, orderM: 32, note: 'Porch curb → W0 → +20′ N edge → V2 (NE OHT)' },
+  { category: 'supply', item: 'Kitchen down-take (N/W parapet → W0 chase)', size: '20 mm (¾ in) CPVC', lengthFt: 90, orderM: 31, note: 'NE OHT → N/W roof edge → W0 brick chase → sink' },
   { category: 'supply', item: 'Drinking-water branch', size: '15 mm (½ in) CPVC', lengthFt: 5, orderM: 2, note: 'To UV + candle filter' },
-  { category: 'supply', item: 'Bathroom supply, buried across garden', size: '20 mm (¾ in) CPVC', lengthFt: 66, orderM: 23, note: 'To outdoor pavilion' },
-  { category: 'supply', item: 'Bathroom branches inside plinth', size: '15 mm (½ in) CPVC', lengthFt: 11, orderM: 4, note: 'Pavilion internal' },
-  { category: 'supply', item: 'Old tank pump suction with foot valve', size: '32 mm (1¼ in)', lengthFt: 12, orderM: 4, note: '0.5 HP pump' },
-  { category: 'supply', item: 'Old tank riser up east wall to V7', size: '25 mm (1 in)', lengthFt: 13, orderM: 5, note: 'Rises to +11′ roof height' },
-  { category: 'supply', item: 'V7 to drip tank (garden plan)', size: '25 mm (1 in)', lengthFt: 14, orderM: 5, note: 'Apr–Jun garden backup' },
-  { category: 'supply', item: 'V7 to rainwater main on +20′ roof (house plan)', size: '25 mm (1 in)', lengthFt: 11, orderM: 4, note: 'Feb–Apr house backup' },
-  { category: 'drip', item: 'Drip tank to head unit', size: '25 mm LLDPE', lengthFt: 19, orderM: 7, note: '14 ft gravity head from +11′' },
-  { category: 'drip', item: 'Drip main and sub-main', size: '25 mm LLDPE', lengthFt: 44, orderM: 15, note: 'Valve V6 at head unit' },
+  { category: 'supply', item: 'Bathroom supply (direct under NE OHT → S8)', size: '20 mm (¾ in) CPVC', lengthFt: 60, orderM: 21, note: 'Straight down Store S8/E17 → north of septic' },
+  { category: 'supply', item: 'Bathroom branches inside plinth', size: '15 mm (½ in) CPVC', lengthFt: 15, orderM: 5, note: 'Pavilion vanity, WC & curved shower' },
+  { category: 'supply', item: 'Old tank pump suction with foot valve', size: '32 mm (1¼ in)', lengthFt: 12, orderM: 4, note: '0.5 HP pump inside passage' },
+  { category: 'supply', item: 'Old tank riser to exterior V7 on E25', size: '25 mm (1 in)', lengthFt: 6, orderM: 2, note: 'Steps south of DP door jamb to +2′ eye-height V7' },
+  { category: 'supply', item: 'V7 to V6 drip head (garden plan)', size: '25 mm (1 in)', lengthFt: 20, orderM: 7, note: 'Apr–Jun direct feed along E25 plinth edge (zero roof tank)' },
+  { category: 'supply', item: 'V7 to rainwater main on +20′ roof (house plan)', size: '25 mm (1 in)', lengthFt: 20, orderM: 7, note: 'Feb–Apr house backup up E25 pier' },
+  { category: 'drip', item: 'Borewell V3 perimeter branch to V6 head', size: '25 mm (1 in) HDPE', lengthFt: 85, orderM: 29, note: 'Buried outside Porch W/S edge (Z=35.5) → V6 PRV' },
+  { category: 'drip', item: 'Drip main and sub-main', size: '25 mm LLDPE', lengthFt: 44, orderM: 15, note: 'Orthogonal spine Z=28.2 via Valve V6 (+ PRV)' },
   { category: 'drip', item: 'Drip laterals, beds 2–4 & greens', size: '16 mm inline (2 L/h @ 30 cm)', lengthFt: 77, orderM: 26, note: '72 drippers total' },
   { category: 'drip', item: 'Drip line, perennial strip', size: '16 mm blank (2×4 L/h/plant)', lengthFt: 11, orderM: 4, note: '14 online drippers' },
   { category: 'drip', item: 'Drip line, grow bags & trellis', size: '16 mm blank + micro-tubes', lengthFt: 17, orderM: 6, note: '18 bags + 5 trellis' },
-  { category: 'waste', item: 'Kitchen waste pipes', size: '50 mm PVC', lengthFt: 47, orderM: 16, note: 'Through grease trap' },
+  { category: 'waste', item: 'Kitchen greywater bypass (tank-clear)', size: '50 mm PVC', lengthFt: 58, orderM: 20, note: 'Grease trap (Z=33.4) → detours NORTH of round tank' },
   { category: 'waste', item: 'Greywater mulch trench', size: '12 in wide × 14 in deep', lengthFt: 12, orderM: 4, note: 'Wood-chip filled beside perennial strip' },
 ];
 
@@ -725,7 +734,7 @@ export const WATER_GOVERNANCE = {
     { en: 'Round tank 14 ft Ø × 6.6 ft deep in garden SW corner + 7 × 8 ft mushroom shed on its slab (1 Dec 2026).', hi: 'बगीचे के SW कोने में 14′ गोल × 6.6′ गहरा टैंक व उस पर 7×8′ मशरूम शेड (1 दिसंबर 2026)।' },
     { en: '5 ft internal brick filter ring under inlet leaving ~20,000 L clean storage purely for the house.', hi: 'इनलेट के नीचे 5′ अंदरूनी ईंट फ़िल्टर रिंग और चारों ओर ~20,000 L स्वच्छ भंडार पूरी तरह घर के लिए।' },
     { en: 'Curved-wall bathroom pavilion locked in Fired Brick + Lime Plaster at half size (14½ × 10½ ft) over septic tank.', hi: 'सेप्टिक टैंक के ऊपर आधे आकार (14½ × 10½ फीट) का बाथरूम पवेलियन पक्की ईंट व चूना प्लास्टर में तय।' },
-    { en: 'Old passage tank (~10,000 L) locked to Garden Summer Store via Valve V7 (feeds 500 L drip tank Apr–Jun).', hi: 'पैसेज के नीचे पुराना टैंक (~10,000 L) वाल्व V7 द्वारा बगीचे के ग्रीष्म भंडार के लिए तय।' },
+    { en: 'Old passage tank (~10,000 L) locked to Garden Summer Store via Valve V7 (feeds V6 drip head directly Apr–Jun — bedroom roof stays clear).', hi: 'पैसेज के नीचे पुराना टैंक (~10,000 L) वाल्व V7 द्वारा बगीचे के ग्रीष्म भंडार के लिए तय (अप्रैल–जून सीधे V6 ड्रिप हेड)।' },
     { en: 'South strip behind bedroom used for first-flush drum, soak pit, and buried rain/greywater/overflow lines.', hi: 'बेडरूम के दक्षिण की पट्टी में फर्स्ट-फ्लश ड्रम व सभी भूमिगत पाइप।' },
   ],
   assumed: [

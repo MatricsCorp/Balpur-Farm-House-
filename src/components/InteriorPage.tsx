@@ -28,10 +28,10 @@ export function InteriorPage({
   const [activeMod, setActiveMod] = useState<EmbeddedModuleId>('inside-3d');
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="mx-auto max-w-[1320px] px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-7 sm:space-y-10">
       {/* POV Editorial Header */}
-      <header className="space-y-2 border-b border-[#E2E6EC] pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#6B7280]">
+      <header className="space-y-1.5 sm:space-y-2 border-b border-[#E2E6EC] pb-4 sm:pb-6">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] font-medium text-[#6B7280]">
           <span className="font-mono font-semibold text-[#1D4ED8]">03</span>
           <span>·</span>
           <span>
@@ -45,7 +45,7 @@ export function InteriorPage({
         <h1 className="font-display text-2xl sm:text-[34px] font-semibold tracking-tight text-[#141619]">
           {lang === 'en' ? 'Interior Walkthrough, Jali & Finishes' : 'इंटीरियर वॉकथ्रू, जाली और फिनिशिंग'}
         </h1>
-        <p className="max-w-3xl text-[14.5px] text-[#4B5563] leading-relaxed">
+        <p className="max-w-3xl text-[13.5px] sm:text-[14.5px] text-[#4B5563] leading-relaxed">
           {lang === 'en'
             ? 'Stand inside the lime-washed 20 ft hall, walk upstairs onto the +7′5″ mezzanine and +8′0″ porch roof, toggle terracotta jali screens and morning/noon/evening sunlight, compare the improved kitchen stove corner, and test outer brick-cladding tile patterns.'
             : '20 फीट ऊँचे हॉल, किचन और ऊपरी मंजिल (+7′5″ व +8′0″) के अंदर चलकर देखें, सुबह-दोपहर-शाम की धूप में टेराकोटा जाली जांचें, बेहतर किचन स्टोव कॉर्नर और बाहरी ईंट-टाइल के पैटर्न की तुलना करें।'}
@@ -59,7 +59,7 @@ export function InteriorPage({
           activeModuleId={activeMod}
           onSelectModule={setActiveMod}
           lang={lang}
-          heightClass="h-[78vh] min-h-[540px] max-h-[860px]"
+          heightClass="h-[64dvh] min-h-[400px] sm:h-[78vh] sm:min-h-[540px] max-h-[860px]"
         />
       </section>
 
@@ -98,7 +98,11 @@ export function InteriorPage({
           <div className="divide-y divide-[#ECEFF4] text-[13.5px]">
             <div className="py-2.5 flex justify-between gap-4">
               <span className="font-medium text-[#141619]">{lang === 'en' ? 'Worktop Height' : 'काउंटर ऊँचाई'}</span>
-              <span className="font-mono text-[#4B5563] text-right">2′11″ (below 3′0″ window sill)</span>
+              <span className="font-mono text-[#4B5563] text-right">
+                {lang === 'en'
+                  ? '2′11″ (tucks neatly against 2′8″ unplastered WK sill · 6′0″ × 52″ up to 7′0″ S2 soffit)'
+                  : '2′11″ (2′8″ कच्ची चौखट/सिल से सटा हुआ · 6′0″ × 52″ खिड़की 7′0″ S2 छत तक)'}
+              </span>
             </div>
             <div className="py-2.5 flex justify-between gap-4">
               <span className="font-medium text-[#141619]">{lang === 'en' ? 'Ceiling & Profile Lights' : 'छत व प्रोफ़ाइल लाइट'}</span>
@@ -139,12 +143,12 @@ export function InteriorPage({
         <div className="lg:col-span-6 rounded-xl border border-[#E2E6EC] bg-white overflow-hidden flex flex-col">
           <div className="border-b border-[#E2E6EC] px-5 py-4 bg-[#FAFBFD]">
             <h2 className="font-display text-[17px] font-semibold text-[#141619]">
-              {lang === 'en' ? 'Terracotta Jali Screen Schedule (4 Zones)' : 'टेराकोटा जाली स्क्रीन सूची (4 क्षेत्र)'}
+              {lang === 'en' ? 'Terracotta Jali & Porch Terrace Shade (5 Zones)' : 'टेराकोटा जाली व बरामदा छत छाया सूची (5 क्षेत्र)'}
             </h2>
             <p className="text-[12.5px] text-[#6B7280]">
               {lang === 'en'
-                ? 'Under-S3 screen (E17) runs continuously with no S8 pillar (hidden beam in S3, open Store & Passage entries); porch front jali runs full (south entry); S2 loft guard uses glass panels.'
-                : 'S3 के नीचे (E17) जाली बिना किसी S8 पिलर के लगातार चलती है (स्टोर व पैसेज प्रवेश खुले); बरामदा फ्रंट जाली पूरी लगातार (प्रवेश दक्षिण से); S2 लॉफ्ट पर ग्लास पैनल।'}
+                ? 'Includes Under-S3 E17 continuous screen, full-height porch front jali, S2 glass guard, and two switchable +8′0″ porch roof sitting (9′×10′6″) / full east 7′ terracotta jali shade options.'
+                : 'S3 के नीचे (E17) जाली, बरामदा फ्रंट पूरी जाली, S2 ग्लास पैनल और +8′0″ बरामदा छत पर NE लाउंज (9′×10′6″) / पूर्वी 7′ टेराकोटा जाली छाया के दोनों स्विच विकल्प शामिल हैं।'}
             </p>
           </div>
           <div className="divide-y divide-[#ECEFF4] flex-1">

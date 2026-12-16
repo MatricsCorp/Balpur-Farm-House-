@@ -12,7 +12,8 @@ export type EmbeddedModuleId =
   | 'elec-3d'
   | 'elec-plans'
   | 'inside-3d'
-  | 'garden-3d';
+  | 'garden-3d'
+  | 'water-walk';
 
 export interface BiText {
   en: string;
@@ -158,8 +159,8 @@ export const POV_LIST: PovMeta[] = [
     title: { en: 'Water Management & Harvesting', hi: 'वर्षा जल व सिंचाई प्रबंधन' },
     audience: { en: 'Plumber, Waterproofing & Annual Operations', hi: 'प्लंबर, वॉटरप्रूफिंग व वार्षिक संचालन' },
     summary: {
-      en: 'Complete rainwater-to-borewell plan: 1,454 sq ft roof catchment, 20,000 L round tank + 10,000 L old tank simulator, 5-layer brick filter ring, 109 garden drippers, 29 pipes & valves V1–V8.',
-      hi: 'संपूर्ण जल योजना: 1,454 वर्ग फीट छत संचयन, 20,000 L गोल + 10,000 L पुरानी टंकी सिम्युलेटर, 5-परत फ़िल्टर रिंग, 109 ड्रिपर, 29 पाइप व V1–V8 वाल्व।',
+      en: 'See-through 3D plumbing & rainwater walkthrough, 1,454 sq ft catchment, 20,000 L + 10,000 L tanks, 1 existing + 2 additional motor pumps, 5-layer brick filter ring, 109 drippers & valves V1–V8.',
+      hi: 'पारदर्शी 3D प्लंबिंग व वर्षा जल वॉकथ्रू, 1,454 वर्ग फीट छत संचयन, 20,000 L + 10,000 L टैंक, 1 मौजूदा + 2 अतिरिक्त मोटर पंप, 5-परत फ़िल्टर रिंग, 109 ड्रिपर व V1–V8 वाल्व।',
     },
     status: { en: 'Cross-Cutting · Underground to Roof', hi: 'समग्र प्रणाली · भूमिगत से छत तक' },
     keyMetric: { en: '30,000 L Storage · 109 Drippers', hi: '30,000 L भंडारण · 109 ड्रिपर' },
@@ -282,6 +283,17 @@ export const MODULES: Record<EmbeddedModuleId, DocumentModule> = {
     },
     meta: { en: '3D Diorama · Synced 12 Dec House', hi: '3D डायोरामा · 12 दिसंबर सिंक' },
   },
+  'water-walk': {
+    id: 'water-walk',
+    filePath: '/assets/aistudio/Balpur_water_walkthrough_3D.html',
+    shortTitle: { en: 'Water & RWH 3D', hi: 'जल व RWH 3D' },
+    title: { en: 'Water, Plumbing, Pumps & Rainwater Harvesting 3D (X-Ray)', hi: 'जल, प्लंबिंग, पंप व वर्षा जल संचयन 3D (X-Ray)' },
+    subtitle: {
+      en: 'See-through X-Ray pipes from roof down-pipes → 20k L & 10k L tanks → 3 pumps → +20′ NE OHT → kitchen, bath, 109 drippers & borewell recharge',
+      hi: 'छत के पाइप → 20,000 L व 10,000 L टैंक → 3 मोटर पंप → +20′ NE टंकी → किचन, बाथरूम, 109 ड्रिपर व बोरवेल रिचार्ज का 3D X-Ray',
+    },
+    meta: { en: 'Eye-Height 3D · 12 Pipe Loops · 3 Pumps · V1–V8', hi: 'आँख की ऊँचाई 3D · 12 पाइप लूप · 3 पंप · V1–V8' },
+  },
 };
 
 export const XRAY_TOURS: XrayTour[] = [
@@ -369,8 +381,8 @@ export const ELEVATION_ZONES: ElevationZone[] = [
     level: '+11′0″',
     label: { en: 'S5 Bedroom Roof & B6 Beams (Lot 2)', hi: 'S5 बेडरूम छत व B6 बीम (लॉट 2)' },
     detail: {
-      en: '13′ span east–west slab, 37 bags cement, holds 500 L drip tank, reached via outside stair.',
-      hi: '13′ स्पैन स्लैब, 37 बोरी सीमेंट, इस पर 500 L ड्रिप टंकी और बाहरी सीढ़ी से रास्ता।',
+      en: '13′ span east–west slab, 37 bags cement, open terrace slab reached via outside stair (no overhead tank).',
+      hi: '13′ स्पैन स्लैब, 37 बोरी सीमेंट, खुली छत जिस पर बाहरी सीढ़ी से रास्ता है (बिना टंकी)।',
     },
     targetModule: 'rebar-xray',
     targetTour: 'b6-roof',

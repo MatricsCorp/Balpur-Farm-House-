@@ -2,6 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>बालपुर घर — बीम जोड़ और सीढ़ी विवरण गाइड (6 शीट · कलर कोड सहित)</title>
 <style>
   @page { size: A4 landscape; margin: 0; }
@@ -18,6 +19,15 @@
     position: relative; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.15);
   }
   @media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; } }
+  @media screen and (max-width: 960px) {
+    .sheet { width: auto; height: auto; min-height: 0; margin: 8px; padding: 12px; overflow: visible; }
+    .hdr { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .hdr h1 { font-size: 13pt; line-height: 1.3; }
+    .ftr { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .grid4, .grid3, .grid2 { grid-template-columns: 1fr; }
+    .row { flex-direction: column; }
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  }
   .hdr {
     display: flex; justify-content: space-between; align-items: baseline;
     border-bottom: 1.5px solid #262523; padding-bottom: 3px; margin-bottom: 4px;

@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balpur House — Water Supply, Pumps & Rainwater Harvesting 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#0f1722;
+  --panel:rgba(15,23,34,.95);
+  --panel-hi:rgba(24,35,51,.98);
+  --ink:#f1f5f9;
+  --mut:#94a3b8;
+  --line:rgba(255,255,255,.14);
+  --acc:#0284c7;
+  --acc-soft:rgba(2,132,199,.22);
+}
+body.day{
+  --bg:#d4e5f3;
+  --panel:rgba(255,255,255,.95);
+  --panel-hi:rgba(241,245,249,.98);
+  --ink:#0f172a;
+  --mut:#475569;
+  --line:rgba(15,23,42,.14);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:13px/1.4 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+
+#app{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+
+/* Top-Left Title & Live Context Readout (no backdrop-filter over WebGL) */
+#hudTop{
+  position:absolute;top:12px;left:12px;z-index:10;
+  background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  padding:9px 13px;max-width:min(430px,calc(100vw - 24px));
+  box-shadow:0 6px 20px rgba(0,0,0,.28);
+}
+#hudTop h1{margin:0;font-size:14px;font-weight:700;letter-spacing:-.015em}
+#hudTop .sub{margin-top:2px;font-size:11.5px;color:var(--mut)}
+#where{margin-top:5px;padding-top:5px;border-top:1px solid var(--line);font-size:12px;color:#38bdf8;font-weight:600}
+body.day #where{color:#0369a1}
+
+/* On-Demand Top-Right Pipe / Pump / Valve Inspector */
+#insp{
+  position:absolute;top:12px;right:12px;z-index:12;
+  width:min(350px,calc(100vw - 24px));
+  background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  padding:11px 13px;box-shadow:0 8px 24px rgba(0,0,0,.36);
+  display:none;
+}
+#insp.show{display:block}
+#insp .ihd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#insp h3{margin:0;font-size:13.5px;font-weight:700}
+#insp .close{border:0;background:transparent;color:var(--mut);font-size:18px;line-height:1;padding:0 4px}
+#insp .close:hover{color:var(--ink)}
+#insp .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;
+  font:600 11px/1.3 "JetBrains Mono",ui-monospace,monospace;color:var(--mut)}
+#insp .cbadge{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:700}
+#insp .grid{display:grid;grid-template-columns:86px 1fr;gap:4px 8px;font-size:11.5px;
+  margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+#insp .k{color:var(--mut)}
+#insp .v{color:var(--ink);font-weight:500}
+#insp .note{margin-top:8px;padding:7px 9px;border-radius:7px;background:rgba(2,132,199,.14);
+  border:1px solid rgba(56,189,248,.34);font-size:11.5px;color:#7dd3fc;line-height:1.4}
+body.day #insp .note{background:#e0f2fe;border-color:#0284c7;color:#0c4a6e}
+
+/* Collapsible Bottom-Left Blueprint Mini Plan */
+#mapWrap{
+  position:absolute;left:12px;bottom:14px;z-index:11;
+  width:226px;background:var(--panel);border:1px solid var(--line);border-radius:11px;
+  padding:7px 7px 6px;box-shadow:0 6px 20px rgba(0,0,0,.28);
+}
+#mapWrap.min{width:auto;padding:0}
+#mapWrap.min #mapBody{display:none}
+#mapHd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:1px 4px 5px}
+#mapWrap.min #mapHd{padding:6px 10px}
+#mapHd span{font-size:11.5px;font-weight:700}
+#mapToggle{border:1px solid var(--line);background:rgba(128,128,128,.12);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:600}
+#map{display:block;width:100%;height:auto;cursor:crosshair;border-radius:7px;background:#172130}
+body.day #map{background:#ede8de}
+#map text{font:700 1.65px "Plus Jakarta Sans",sans-serif;fill:#cbd5e1;pointer-events:none}
+body.day #map text{fill:#334155}
+#lvlRow{display:flex;gap:4px;margin-top:5px}
+#lvlRow button{flex:1;border:1px solid var(--line);background:rgba(128,128,128,.10);border-radius:7px;padding:4px 6px;font-size:11px;font-weight:600}
+#lvlRow button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#mapHint{display:block;margin-top:4px;font-size:10.5px;color:var(--mut);text-align:center}
+
+/* Unified Collapsible Bottom Control Dock */
+#dockWrap{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:12;
+  width:min(900px,calc(100vw - 266px));
+  display:flex;flex-direction:column;align-items:center;
+}
+#dockWrap.collapsed #dock{display:none}
+#dockToggle{
+  border:1px solid var(--line);border-bottom:0;background:var(--panel);
+  border-radius:9px 9px 0 0;padding:4px 14px;font-size:11.5px;font-weight:600;color:#7dd3fc;
+}
+body.day #dockToggle{color:#0369a1}
+#dockWrap.collapsed #dockToggle{border-bottom:1px solid var(--line);border-radius:9px;padding:6px 16px}
+#dock{
+  width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:8px 11px;box-shadow:0 10px 28px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;gap:7px;
+}
+.dockRow{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.dockRow.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.dockRow.scroll::-webkit-scrollbar{display:none}
+.segGrp{display:inline-flex;padding:2px;border-radius:8px;background:rgba(128,128,128,.14);border:1px solid var(--line);gap:2px;flex:none}
+.segGrp button{border:0;background:transparent;border-radius:6px;padding:4px 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.segGrp button.on{background:var(--acc);color:#fff}
+.dockBtn{
+  flex:none;border:1px solid var(--line);background:rgba(128,128,128,.10);
+  border-radius:7px;padding:4px 8px;font-size:11.5px;font-weight:600;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;transition:background .15s ease;
+}
+.dockBtn:hover{background:rgba(128,128,128,.22)}
+.dockBtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sw{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}
+.sep{width:1px;height:18px;background:var(--line);flex:none;margin:0 2px}
+.sliderGrp{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.sliderGrp input[type="range"]{width:78px;accent-color:#0284c7;cursor:pointer}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+select.dockSel{
+  border:1px solid var(--line);background:var(--panel-hi);color:var(--ink);
+  border-radius:7px;padding:4px 8px;font-size:11.5px;font-weight:600;max-width:200px;
+}
+
+/* Floating Pipe Color Customizer Popover */
+#colorPop{
+  position:absolute;left:50%;bottom:112px;transform:translateX(-50%);z-index:16;
+  width:min(450px,calc(100vw - 24px));max-height:min(62dvh,420px);overflow:auto;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.42);display:none;
+}
+#colorPop.show{display:block}
+#colorPop .chd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:7px;margin-bottom:7px;border-bottom:1px solid var(--line)}
+#colorPop .chd h3{margin:0;font-size:13px;font-weight:700}
+#colorPop .cacts{display:flex;align-items:center;gap:6px}
+#colorPop .creset{border:1px solid var(--line);background:rgba(128,128,128,.12);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600}
+#colorPop .cclose{border:0;background:transparent;color:var(--mut);font-size:18px;line-height:1;padding:0 4px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(128,128,128,.10)}
+.crow:last-child{border-bottom:0}
+.clbl{min-width:0;flex:1}
+.clbl strong{display:block;font-size:12px;font-weight:700}
+.clbl span{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpicks{display:flex;align-items:center;gap:4px;flex:none}
+.cchip{width:17px;height:17px;border-radius:5px;border:1.5px solid rgba(255,255,255,.25);padding:0;flex:none}
+.cchip.on{outline:2px solid #fff;outline-offset:1px}
+body.day .cchip{border-color:rgba(15,23,42,.25)}
+body.day .cchip.on{outline-color:#0f172a}
+.cinput{width:24px;height:20px;border:1px solid var(--line);border-radius:5px;background:transparent;padding:0;cursor:pointer}
+
+/* On-Screen Walk Pad (bottom-right, hidden in Orbit mode) */
+#walkPad{
+  position:absolute;right:12px;bottom:14px;z-index:11;
+  display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,36px);gap:4px;
+}
+#walkPad.hide{display:none}
+#walkPad button{
+  border:1px solid var(--line);background:var(--panel);border-radius:8px;
+  font-size:14px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+#walkPad button:active{background:var(--acc);color:#fff}
+
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;pointer-events:none;z-index:20}
+
+@media (max-width:1040px){
+  #mapWrap{bottom:auto;top:12px;right:12px;left:auto;width:176px}
+  #insp{top:auto;bottom:136px;right:12px}
+  #dockWrap{width:calc(100vw - 24px);bottom:10px}
+}
+@media (max-width:768px){
+  #mapWrap{top:8px;right:8px;bottom:auto;left:auto;width:min(184px,calc(100vw - 24px))}
+  #mapWrap.min{width:auto}
+  #mapToggle{min-height:32px;padding:3px 9px}
+  #dockWrap{width:calc(100vw - 16px);bottom:8px}
+  #dock{padding:6px 8px;gap:5px}
+  .dockRow{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
+  .dockRow::-webkit-scrollbar{display:none}
+  .dockBtn,.segGrp button,select.dockSel{min-height:34px}
+  #colorPop{bottom:108px;width:calc(100vw - 16px);max-height:52dvh}
+  #walkPad{right:8px;bottom:112px;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(2,40px)}
+  body.inspopen #walkPad{display:none}
+  #insp{left:8px;right:8px;width:auto;top:auto;bottom:110px;max-height:40dvh;overflow:auto;z-index:15}
+}
+@media (max-width:640px){
+  #hudTop{top:8px;left:8px;max-width:calc(100vw - 92px);padding:6px 10px}
+  #hudTop h1{font-size:12.5px}
+  #hudTop .sub{display:none}
+  #where{margin-top:3px;padding-top:3px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" aria-label="Blueprint-accurate 3D plumbing, pumps and rainwater harvesting walkthrough of Balpur House"></canvas>
+  <div id="msg">Loading Balpur House 3D Plumbing &amp; Rainwater System…</div>
+
+  <div id="hudTop">
+    <h1>Balpur House — Water Supply, Pumps &amp; RWH 3D</h1>
+    <div class="sub" id="hudSub">Drag to orbit/look · WASD to walk · Click any pipe, pump, tank or valve V1–V8</div>
+    <div id="where">Whole-Plot Pipe &amp; Rainwater Overview · All Active Loops</div>
+  </div>
+
+  <div id="insp" role="region" aria-live="polite">
+    <div class="ihd">
+      <h3 id="inspTitle">—</h3>
+      <button type="button" class="close" id="inspClose" aria-label="Close inspector">×</button>
+    </div>
+    <div class="meta" id="inspMeta"></div>
+    <div class="grid" id="inspGrid"></div>
+    <div class="note" id="inspNote"></div>
+  </div>
+
+  <div id="mapWrap">
+    <div id="mapHd">
+      <span>Plumbing Plan (Tap to Stand)</span>
+      <button type="button" id="mapToggle">Hide</button>
+    </div>
+    <div id="mapBody">
+      <svg id="map" viewBox="-21 -7 80 53" aria-label="Interactive plumbing blueprint floor plan"></svg>
+      <div id="lvlRow">
+        <button type="button" data-lv="g" class="on">Ground / Pipes</button>
+        <button type="button" data-lv="u">Roof +8′ / +20′</button>
+      </div>
+      <small id="mapHint">Tap any floor to stand · Coloured trace = active pipe</small>
+    </div>
+  </div>
+
+  <div id="dockWrap">
+    <button type="button" id="dockToggle">▾ Hide Controls (H)</button>
+    <div id="dock">
+      <!-- Row 1: Camera Mode & 8 Guided Water Presets -->
+      <div class="dockRow scroll" id="povRow" aria-label="Camera mode and water presets">
+        <div class="segGrp" role="group" aria-label="Navigation mode">
+          <button type="button" id="modeOrbit" class="on" title="360° Dollhouse orbit around house, roof & garden pipes">Orbit 3D</button>
+          <button type="button" id="modeWalk" title="First-person eye-height walkthrough (5′4″)">Walk 5′4″</button>
+        </div>
+        <span class="sep"></span>
+        <button type="button" class="dockBtn on" data-pov="overview">1 · Full System</button>
+        <button type="button" class="dockBtn" data-pov="roof">2 · +20′ Tank &amp; V1–V2</button>
+        <button type="button" class="dockBtn" data-pov="kitchen">3 · Kitchen &amp; Waste</button>
+        <button type="button" class="dockBtn" data-pov="roundtank">4 · 20k L Tank &amp; Pump #1</button>
+        <button type="button" class="dockBtn" data-pov="oldtank">5 · Old Tank &amp; Pump #2</button>
+        <button type="button" class="dockBtn" data-pov="borewell">6 · Borewell &amp; Recharge</button>
+        <button type="button" class="dockBtn" data-pov="drip">7 · V6 Drip &amp; Trench</button>
+        <button type="button" class="dockBtn" data-pov="bath">8 · Bath &amp; Septic</button>
+      </div>
+
+      <!-- Row 2: Wall Transparency, Sub-Floor, Pipe Loop Filters & Season Simulator -->
+      <div class="dockRow">
+        <label class="sliderGrp" title="See through plaster walls and concrete slabs">
+          <span>Walls</span>
+          <input type="range" id="wallAlpha" min="0" max="100" value="22">
+          <span id="wallPct" class="mono" style="min-width:30px">22%</span>
+        </label>
+        <button type="button" class="dockBtn on" id="btnXray">X-Ray</button>
+        <button type="button" class="dockBtn" id="btnSolid">Solid</button>
+        <button type="button" class="dockBtn on" id="btnSub" title="Show underground storage tanks, 5-layer filter ring & buried pipes">Sub-Floor</button>
+        <button type="button" class="dockBtn" id="btnTheme" title="Toggle Dark X-Ray / Daylight Blueprint">Daylight</button>
+        <span class="sep"></span>
+        <button type="button" class="dockBtn on" data-sys="rain"><span class="sw" style="background:#0ea5e9"></span>Rain Catch</button>
+        <button type="button" class="dockBtn on" data-sys="recharge"><span class="sw" style="background:#6366f1"></span>Recharge</button>
+        <button type="button" class="dockBtn on" data-sys="pumps"><span class="sw" style="background:#ec4899"></span>Pump Mains</button>
+        <button type="button" class="dockBtn on" data-sys="supply"><span class="sw" style="background:#14b8a6"></span>House Supply</button>
+        <button type="button" class="dockBtn on" data-sys="drip"><span class="sw" style="background:#22c55e"></span>Garden Drip</button>
+        <button type="button" class="dockBtn on" data-sys="waste"><span class="sw" style="background:#f97316"></span>Waste Outlet</button>
+        <button type="button" class="dockBtn" id="btnColors" title="Pick custom colors for incoming water, outlet, rainwater &amp; drip">Colors</button>
+        <button type="button" class="dockBtn on" id="btnTags">Tags</button>
+        <select class="dockSel" id="seasonSelect" aria-label="Simulate active water season">
+          <option value="all" selected>Season: All Flows Active</option>
+          <option value="monsoon">Jul–Sep · Monsoon Fill + V5 Recharge</option>
+          <option value="winter">Oct–Jan · Borewell (V2) + Drip (V3)</option>
+          <option value="summer">Feb–Jun · Sump Pump #1 (V1) + Old Tank #2 (V7)</option>
+        </select>
+        <select class="dockSel" id="loopSelect" aria-label="Highlight single pipe line">
+          <option value="all">Highlight Line: All Loops</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="colorPop" role="dialog" aria-label="Customize pipe flow colors">
+    <div class="chd">
+      <h3>Pipe Flow Colors (Tap Swatch or Picker)</h3>
+      <div class="cacts">
+        <button type="button" class="creset" id="btnResetColors">Reset</button>
+        <button type="button" class="cclose" id="btnCloseColors" aria-label="Close colors panel">×</button>
+      </div>
+    </div>
+    <div id="colorRows"></div>
+  </div>
+
+  <div id="walkPad" class="hide" aria-label="Walk controls">
+    <button type="button" data-mv="tl" title="Turn Left">⟲</button>
+    <button type="button" data-mv="f" title="Walk Forward">▲</button>
+    <button type="button" data-mv="tr" title="Turn Right">⟳</button>
+    <button type="button" data-mv="l" title="Step Left">◀</button>
+    <button type="button" data-mv="b" title="Walk Back">▼</button>
+    <button type="button" data-mv="r" title="Step Right">▶</button>
+  </div>
+</div>
+
+<script src="/assets/vendor/three.min.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const msg = $('#msg');
+  if (typeof THREE === 'undefined'){
+    msg.textContent = '3D engine (Three.js) could not load. Check network connectivity.';
+    return;
+  }
+
+  // Software WebGL Guard (rendering cost only; identical geometry & logic)
+  const isSoftwareGl = (() => {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl');
+      if (!gl) return true;
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+      const gpu = String(gl.getParameter(param) || '');
+      if (gl.getExtension('WEBGL_lose_context')) gl.getExtension('WEBGL_lose_context').loseContext();
+      return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    } catch { return false; }
+  })();
+
+  const canvas = $('#c');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !isSoftwareGl, powerPreference: 'high-performance' });
+  } catch {
+    msg.textContent = 'WebGL is unavailable in this browser.';
+    return;
+  }
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    msg.textContent = '3D graphics context paused — restoring…';
+    msg.style.display = 'grid';
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    msg.style.display = 'none';
+    if (typeof requestRender === 'function') requestRender();
+  });
+  try {
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = !isSoftwareGl;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const BG_DARK = new THREE.Color(0x0f1722);
+  const BG_DAY  = new THREE.Color(0xd4e5f3);
+  scene.background = BG_DARK.clone();
+  scene.fog = new THREE.FogExp2(0x0f1722, 0.0042);
+
+  // Studio Environment Map (PMREM) deferred after first frame so initial render appears immediately
+  const initEnvMap = () => {
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x223044);
+      const addPanel = (col, x, y, z, sx, sy, sz) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshBasicMaterial({ color: col }));
+        m.position.set(x, y, z); envScene.add(m);
+      };
+      addPanel(0xfff5e4, 14, 18, 12, 16, 1, 16);
+      addPanel(0xbae6fd, -16, 12, -12, 12, 8, 1);
+      addPanel(0xfde68a, 16, 5, -14, 1, 8, 14);
+      addPanel(0x334155, 0, -14, 0, 30, 1, 30);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+    } catch {}
+  };
+
+  const camera = new THREE.PerspectiveCamera(58, 1, 0.15, 360);
+
+  // Warm / Cool Architectural Three-Point Lighting Rig
+  const hemi = new THREE.HemisphereLight(0xdbeafe, 0x3b3228, 1.05);
+  scene.add(hemi);
+  const key = new THREE.DirectionalLight(0xfff1dc, 1.25);
+  key.position.set(44, 68, 32);
+  if (!isSoftwareGl) {
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    Object.assign(key.shadow.camera, { left: -48, right: 62, top: 48, bottom: -48, near: 2, far: 220 });
+    key.shadow.bias = -0.0004;
+    key.shadow.normalBias = 0.02;
+  }
+  key.target.position.set(16, 4, 18);
+  scene.add(key, key.target);
+  const rim = new THREE.DirectionalLight(0x7dd3fc, 0.5);
+  rim.position.set(-48, 28, -24);
+  scene.add(rim);
+
+  // Scene Groups
+  const gSite = new THREE.Group();
+  const gUnder = new THREE.Group();
+  const gFloors = new THREE.Group();
+  const gWalls = new THREE.Group();
+  const gJali = new THREE.Group();
+  const gStruct = new THREE.Group();
+  const gSlabs = new THREE.Group();
+  const gRails = new THREE.Group();
+  const gProps = new THREE.Group();
+  const gGarden = new THREE.Group();
+  const gEdges = new THREE.Group();
+  const gPipes = new THREE.Group();
+  const gPulses = new THREE.Group();
+  const gEquipment = new THREE.Group();
+  const gValves = new THREE.Group();
+  const gTags = new THREE.Group();
+  scene.add(gSite, gUnder, gFloors, gWalls, gJali, gStruct, gSlabs, gRails, gProps, gGarden, gEdges, gPipes, gPulses, gEquipment, gValves, gTags);
+
+  // Exact Balpur House Blueprint Coordinates (feet): X West->East, Z North->South, Y Up above House Floor (+0'0")
+  const T = 0.75, XW = 0, XE = 25, ZN = 0, ZS = 30, TOP = 20, BED = 11, ST = 0.42;
+  const POR = 8.0, MZ = 7.417, MZS = 7.0, BAND = 6.667, B6B = 10.0, G = -2.45, EYE = 5 + 4/12, BLK = 8/12;
+  const ZX = 34.4, OH = 4, RISE = POR / 13, TREAD = (26.04 - 15.5) / 12;
+  const PX = X => 25.75 + X, PZ = Y => 15 + Y;
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+  // Materials
+  const wallMats = [];
+  function mkWallMat(hex, rough, op){
+    const m = new THREE.MeshStandardMaterial({ color: hex, roughness: rough || 0.85, metalness: 0.04, transparent: true, opacity: op || 0.22, depthWrite: false });
+    wallMats.push(m);
+    return m;
+  }
+  const matWallPlaster = mkWallMat(0xe5ddd0, 0.90, 0.22);
+  const matWallRed     = mkWallMat(0xc4795a, 0.86, 0.24);
+  const matPavPlaster  = mkWallMat(0xead9c3, 0.88, 0.26);
+  const matPavRoof     = mkWallMat(0xbd5330, 0.72, 0.24);
+  const matSlab        = mkWallMat(0xbec6d0, 0.82, 0.20);
+  const matRoof        = mkWallMat(0xc5cdd6, 0.84, 0.16);
+  const matStructBeam  = mkWallMat(0x64748b, 0.72, 0.28);
+  const matGlass       = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.30, depthWrite: false });
+  const matGround      = new THREE.MeshStandardMaterial({ color: 0x16202e, roughness: 0.96, metalness: 0.02 });
+  const matPlotSoil    = new THREE.MeshStandardMaterial({ color: 0x3b2f23, roughness: 0.95 });
+  const matPorch       = new THREE.MeshStandardMaterial({ color: 0x7c7163, roughness: 0.86 });
+  const matFloorHall   = new THREE.MeshStandardMaterial({ color: 0x7c3e32, roughness: 0.56 });
+  const matFloorKit    = new THREE.MeshStandardMaterial({ color: 0x877b6a, roughness: 0.64 });
+  const matFloorBed    = new THREE.MeshStandardMaterial({ color: 0x627462, roughness: 0.64 });
+  const matStep        = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.72 });
+  const matWood        = new THREE.MeshStandardMaterial({ color: 0x8a5b32, roughness: 0.65 });
+  const matGranite     = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.35, metalness: 0.08 });
+  const matSS          = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.24, metalness: 0.86 });
+  const matRail        = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.45, metalness: 0.65 });
+  const matCanopy      = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, transparent: true, opacity: 0.34, depthWrite: false });
+  const matEdge        = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.30 });
+
+  // Procedural Jali texture
+  const matJali = (() => {
+    const s = 96, cv = document.createElement('canvas'); cv.width = cv.height = s;
+    const g = cv.getContext('2d');
+    g.fillStyle = '#bd683e'; g.fillRect(0, 0, s, s);
+    g.strokeStyle = '#7c391d'; g.lineWidth = 6; g.strokeRect(3, 3, s-6, s-6);
+    g.globalCompositeOperation = 'destination-out';
+    const r = s*0.15, o = s*0.15;
+    [[o,0],[-o,0],[0,o],[0,-o],[0,0]].forEach(([dx,dy]) => { g.beginPath(); g.arc(s/2+dx, s/2+dy, r, 0, Math.PI*2); g.fill(); });
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding;
+    return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.42, opacity: 0.78, roughness: 0.82, side: THREE.DoubleSide });
+  })();
+
+  function addBox(grp, x1, z1, x2, z2, y1, y2, mat, addEdge){
+    const w = Math.abs(x2 - x1), h = Math.abs(y2 - y1), d = Math.abs(z2 - z1);
+    if (w < 1e-4 || h < 1e-4 || d < 1e-4) return null;
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2);
+    mesh.receiveShadow = true;
+    grp.add(mesh);
+    if (addEdge) {
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), matEdge);
+      e.position.copy(mesh.position); gEdges.add(e);
+    }
+    return mesh;
+  }
+  function addBar(grp, a, b, t, mat){
+    const d = new THREE.Vector3().subVectors(b, a), L = d.length();
+    if (L < 1e-4) return;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(L, t, t), mat || matRail);
+    m.position.copy(a).add(b).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(V3(1, 0, 0), d.normalize());
+    grp.add(m);
+  }
+  function addRail(grp, pts, h){
+    pts.forEach(([x, y, z], i) => {
+      addBar(grp, V3(x, y, z), V3(x, y + h, z), 0.11);
+      if (!i) return;
+      const [x0, y0, z0] = pts[i - 1];
+      addBar(grp, V3(x0, y0 + h, z0), V3(x, y + h, z), 0.12);
+      addBar(grp, V3(x0, y0 + h * 0.5, z0), V3(x, y + h * 0.5, z), 0.05);
+    });
+  }
+  function addJaliW(grp, axis, c, a0, a1, y0, y1){
+    const w = a1 - a0, h = y1 - y0;
+    if (w < 1e-3 || h < 1e-3) return;
+    const geo = new THREE.PlaneGeometry(w, h), pos = geo.attributes.position, uv = geo.attributes.uv;
+    const ac = (a0 + a1) / 2, yc = (y0 + y1) / 2;
+    for (let i = 0; i < uv.count; i++){
+      const along = axis === 'x' ? ac - pos.getX(i) : ac + pos.getX(i);
+      uv.setXY(i, along / BLK, (yc + pos.getY(i)) / BLK);
+    }
+    const m = new THREE.Mesh(geo, matJali);
+    if (axis === 'x') { m.rotation.y = Math.PI / 2; m.position.set(c, yc, ac); }
+    else m.position.set(ac, yc, c);
+    grp.add(m);
+  }
+
+  // ---------- 1. HOUSE ARCHITECTURAL SHELL (Synced 100% with Master Blueprint) ----------
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), matGround);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(18, G - 0.03, 18); ground.receiveShadow = true; gSite.add(ground);
+  const grid = new THREE.GridHelper(130, 52, 0x334155, 0x1e293b);
+  grid.position.set(16, G + 0.01, 18); gSite.add(grid);
+
+  // Porch (-2') & Room Floors (+0')
+  addBox(gFloors, -16.5, -0.6, XW - T, 30.6, G, -2.0, matPorch, true);
+  addBox(gFloors, XW - T, ZN - T, XE + T, ZS + T, G, -0.05, new THREE.MeshStandardMaterial({ color: 0x3f4752, roughness: 0.9, transparent: true, opacity: 0.35 }), false);
+  addBox(gFloors, -4.6, 8.0, XW - T, 15.5, G, -1.5, matStep, true);
+  addBox(gFloors, -2.6, 9.25, XW - T, 14.25, -1.5, -0.6, matStep, true);
+  addBox(gFloors, XE + T, 9.3, XE + T + 0.9, 12.7, G, -0.82, matStep, true);
+  addBox(gFloors, XE + T + 0.9, 9.3, XE + T + 1.8, 12.7, G, -1.64, matStep, true);
+  addBox(gFloors, XW, ZN, 17, 15, -0.02, 0.02, matFloorHall, true);
+  addBox(gFloors, 17, ZN, XE, 8, -0.02, 0.02, matFloorKit, true);
+  addBox(gFloors, 17, 8, XE, 15, -0.02, 0.02, matFloorHall, true);
+  addBox(gFloors, XW, 15, 12, ZS, -0.02, 0.02, matFloorKit, true);
+  addBox(gFloors, 12, 15, XE, ZS, -0.02, 0.02, matFloorBed, true);
+
+  // East Garden Plot, Boundary Wall & Covered Path
+  addBox(gSite, PX(0), PZ(0), PX(30), PZ(29), G, G + 0.04, matPlotSoil, true);
+  addBox(gWalls, PX(0), PZ(-6.3), PX(30.3), PZ(-6.0), G, G + 6.0, matWallRed, true);
+  addBox(gFloors, XE + T + 2.6, PZ(-5.3), PX(12.75), PZ(-2.2), G, G + 0.08, matPorch, false);
+  addBox(gFloors, PX(10.75), PZ(-2.2), PX(12.75), 18.5, G, G + 0.08, matPorch, false);
+  [[3.2,-2.05],[7.2,-2.05],[11.3,1.55]].forEach(([X,Y]) => addBox(gStruct, PX(X), PZ(Y), PX(X)+0.25, PZ(Y)+0.25, G, G+7.1, matRail, false));
+  addBox(gSlabs, PX(0.2), PZ(-6.0), PX(13.5), PZ(-1.6), G + 7.1, G + 7.28, matCanopy, true);
+  addBox(gSlabs, PX(11.1), PZ(-1.6), PX(13.5), PZ(1.9), G + 7.1, G + 7.28, matCanopy, true);
+
+  // House Walls & Openings
+  function wallSeg(x1, z1, x2, z2, y0, y1){ addBox(gWalls, x1, z1, x2, z2, y0, y1, matWallPlaster, true); }
+  function wallO(x1, z1, x2, z2, y0, y1, ops){
+    const alongX = (x2 - x1) >= (z2 - z1), a0 = alongX ? x1 : z1, a1 = alongX ? x2 : z2, cuts = [a0, a1];
+    ops.forEach(o => { cuts.push(Math.max(a0, Math.min(a1, o[0]))); cuts.push(Math.max(a0, Math.min(a1, o[1]))); });
+    cuts.sort((p, q) => p - q);
+    for (let i = 0; i < cuts.length - 1; i++){
+      const p = cuts[i], q = cuts[i + 1]; if (q - p < 1e-3) continue;
+      const m = (p + q) / 2, hit = ops.filter(o => o[0] < m && m < o[1]);
+      let spans = [[y0, y1]];
+      hit.forEach(o => { spans = spans.flatMap(([u, v]) => { const out = []; if (o[2] > u) out.push([u, Math.min(v, o[2])]); if (o[3] < v) out.push([Math.max(u, o[3]), v]); return out; }); });
+      spans.forEach(([u, v]) => { if (v - u > 1e-3) alongX ? wallSeg(p, z1, q, z2, u, v) : wallSeg(x1, p, x2, q, u, v); });
+    }
+  }
+  const D1=[10,13.5,0,BAND], WK=[2.75,8.75,2.667,MZS], WB=[22.417,28.417,2.25,6.833], WS=[3,6,3.5,BAND];
+  const DP=[9.5,12.5,0,BAND], DS=[21.75,24.75,0,BAND], PRD=[26.65,29.9,POR,POR+7], E1J=[2.167,12.833,11.333,18.667];
+  wallO(XW - T, ZN - T, XE + T, ZN, 0, TOP, [DS]);
+  wallO(XE, ZN, XE + T, 15, 0, TOP, [WS, DP, E1J]);
+  addJaliW(gJali, 'x', XE + T / 2, E1J[0], E1J[1], E1J[2], E1J[3]);
+  wallO(XE, 15, XE + T, ZS + T, 0, B6B, [WB]);
+  wallO(XW, ZS, 12, ZS + T, 0, TOP, [WK]);
+  wallSeg(12, ZS, XE, ZS + T, 0, B6B);
+  wallO(XW - T, ZN - T, XW, ZS + T, 0, BAND, [D1]);
+  wallSeg(XW - T, ZN - T, XW, ZS + T, BAND, POR);
+  wallO(XW - T, ZN - T, XW, ZS + T, POR, TOP, [PRD]);
+  addBox(gWalls, 17, 3.333, 17 + T, 11.417, 0, 1.0, matWallPlaster, true);
+  addJaliW(gJali, 'x', 17 + T / 2, 3.333, 11.417, 1.0, MZS);
+  wallSeg(17 + T, 8, XE, 8 + T, 0, MZS);
+  wallSeg(12, 15, XE, 15 + T, 0, BED);
+  wallSeg(12, 15, XE + T, 15 + T, BED, TOP);
+  wallO(12, 15, 12 + T, ZS, 0, MZ, [[16.25, 19.75, 0, BAND]]);
+  [[15,16],[20.5,21.5],[26,ZS]].forEach(([a,b]) => wallSeg(12, a, 12+T, b, MZ, B6B));
+  wallSeg(12, 15, 12 + T, ZS, B6B, TOP);
+
+  // Porch Pillars & Full Front Jali
+  [0, 15, 30].forEach(z => addBox(gStruct, -16.375, z - 0.5, -15.625, z + 0.5, -2.0, BAND, matStructBeam, true));
+  [[0.5,14.5],[15.5,29.5]].forEach(([za, zb]) => {
+    addBox(gWalls, -16.375, za, -15.625, zb, -2.0, -1.0, matWallPlaster, false);
+    addJaliW(gJali, 'x', -16.0, za, zb, -1.0, 2.333);
+    addBox(gStruct, -16.25, za, -15.75, zb, 2.333, 2.667, matStructBeam, false);
+    addJaliW(gJali, 'x', -16.0, za, zb, 2.667, BAND);
+  });
+
+  // Structural Beams & Slabs (S1..S5 + +20' Overhang Roofs)
+  addBox(gStruct, -16.375, -0.5, -15.625, 30.5, BAND, POR - ST, matStructBeam, true);
+  [0, 15, 30].forEach(z => addBox(gStruct, -16.0, z - 0.375, -T, z + 0.375, BAND, POR - ST, matStructBeam, true));
+  addBox(gStruct, 11.625, 14.625, 12.375, 15.375, 0, TOP, matStructBeam, true);
+  addBox(gSlabs, -16.6, -0.6, XW - T, 30.6, POR - ST, POR, matSlab, true);
+  addBox(gSlabs, 3.5, 15, 12, ZS, MZS, MZ, matSlab, true);
+  addBox(gSlabs, XW, 26.04, 3.125, ZS, POR - ST, POR, matSlab, true);
+  addBox(gSlabs, 12, ZN, XE, 15, MZS, MZ, matSlab, true);
+  addBox(gSlabs, XW, 12, 12, 14.625, POR - ST, POR, matSlab, true);
+  addBox(gSlabs, 12, 15, XE, ZS, BED - ST, BED, matSlab, true);
+  addBox(gSlabs, -16.6, 30.6, XW, ZX, POR - ST, POR, matSlab, true);
+  addBox(gSlabs, XW, ZS + T, 12 - 5 * 11 / 12, ZX, MZS, MZ, matSlab, true);
+  addBox(gSlabs, 12, ZS + T, 16, ZX, BED - ST, BED, matSlab, true);
+  addBox(gSlabs, XW - T, ZN - T, XE + T, 15, TOP - ST, TOP, matRoof, true);
+  addBox(gSlabs, XW - T, 15, 12 + T, ZS + T, TOP - ST, TOP, matRoof, true);
+  addBox(gSlabs, XW - T - OH, ZN - T, XW - T, ZX, TOP - ST, TOP, matRoof, true);
+  addBox(gSlabs, XW - T, ZS + T, 12 + T + OH, ZX, TOP - ST, TOP, matRoof, true);
+  addBox(gSlabs, 12 + T, 15, 12 + T + OH, ZS + T, TOP - ST, TOP, matRoof, true);
+
+  // Railings, Internal Stair & Rear Roof Stair
+  for (let i = 0; i < 12; i++){
+    const lo = i * RISE - 0.45;
+    addBox(gFloors, XW, 15.5 + i * TREAD, 3.5, 15.5 + (i + 1) * TREAD, lo < 0.6 ? 0 : lo, (i + 1) * RISE, matStep, false);
+  }
+  const RR = (BED - MZ) / 6, RT = 11 / 12, SX0 = 12 - 5 * RT;
+  for (let i = 0; i < 5; i++) addBox(gFloors, SX0 + i * RT, ZS + T, SX0 + (i + 1) * RT, ZX, MZ + i * RR - 0.4, MZ + (i + 1) * RR, matStep, false);
+  const RZ = ZX - 0.12;
+  addRail(gRails, [[-16.5,POR,RZ],[-12.4,POR,RZ],[-8.3,POR,RZ],[-4.2,POR,RZ],[-0.1,POR,RZ]], 3.0);
+  addRail(gRails, [[0.1,MZ,RZ],[3.8,MZ,RZ],[SX0,MZ,RZ],[12,BED,RZ],[15.9,BED,RZ],[15.9,BED,ZS+T+0.1]], 3.0);
+  addRail(gRails, [[-16.5,POR,RZ],[-16.5,POR,29.9],[-16.5,POR,-0.5],[-0.85,POR,-0.5]], 3.0);
+
+  // Kitchen Counter, Stainless Double Sink & UV Purifier + Guest Wash Basin + Bedroom Key Props
+  const KB = 2.75, KT = 2.917, BW = 1.6;
+  addBox(gWalls, BW - 0.17, 26.0, BW, 30.0, 0, MZS, matWallPlaster, true);
+  addBox(gProps, 1.6, 28.0, 9.6, 30.0, 0.25, KB, matWood, true);
+  addBox(gProps, 1.6, 26.0, 3.7, 28.0, 0.25, KB, matWood, true);
+  addBox(gProps, 1.55, 28.0, 9.65, 30.0, KB, KT, matGranite, true);
+  addBox(gProps, 1.55, 26.0, 3.75, 28.0, KB, KT, matGranite, true);
+  addBox(gProps, 4.6, 28.25, 6.9, 29.75, KT, KT + 0.04, matSS, true); // Stainless Sink
+  addBox(gProps, 4.95, 29.82, 6.55, 29.96, KT + 0.04, KT + 1.05, matSS, false); // Faucet column
+  addBox(gProps, 7.6, 29.35, 8.8, 29.92, 4.4, 5.95, new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25 }), true); // UV + Candle Purifier
+  addBox(gProps, 6.5, 21.0, 12.0, 23.5, 2.8, 2.98, matWood, true); // Breakfast Table
+  // Guest Wash Basin on Passage side of S8
+  addBox(gProps, 19.0, 8.75, 22.6, 10.32, 0.55, 2.55, matWood, true);
+  addBox(gProps, 18.95, 8.75, 22.65, 10.45, 2.55, 2.75, matGranite, true);
+  const gBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.54, 0.45, 20), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 }));
+  gBowl.position.set(20.8, 2.98, 9.65); gBowl.scale.set(1.2, 1, 0.85); gProps.add(gBowl);
+
+  // Curved Fired-Brick Bathroom Pavilion (Layout 4 Half-Size over Septic)
+  (function buildBathPavilion(){
+    const PAV = { x0: 39.5, z0: 10.3 }, S = 1 / 12, FFL = 18;
+    const PV = (x, y, z) => V3(x * S, z * S, -y * S);
+    const gPav = new THREE.Group();
+    gPav.position.set(PAV.x0, G, PAV.z0); gPav.rotation.y = -Math.PI / 2;
+    gWalls.add(gPav);
+    const pbox = (x, y, z, w, d, h, mat) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w * S, h * S, d * S), mat);
+      m.position.set((x + w / 2) * S, (z + h / 2) * S, -(y + d / 2) * S);
+      gPav.add(m); return m;
+    };
+    pbox(0, 0, 0, 174, 124.8, FFL, matFloorKit);
+    pbox(58, -12, 0, 40, 6, 9, matStep); pbox(58, -6, 0, 40, 6, FFL, matStep);
+    [[6,6],[168,6],[6,118.8],[168,118.8]].forEach(([px,py]) => pbox(px-2.5,py-2.5,FFL,5,5,103,matWood));
+    const curves = [
+      [[39.8,106.6,87],[28.8,107.7,87],[18.5,102.7,87],[11.2,92.7,87],[8.4,79.9,87],[10.7,66.9,87],[17.6,56.5,87],[27.7,51.0,87],[38.7,51.4,87],[48.5,57.8,87],[54.8,68.7,87],[55.9,85.2,87]],
+      [[98.3,87.3,75],[95.8,71.3,84],[97.0,55.1,84],[101.8,40.2,85],[109.7,28.3,86],[120.0,20.7,88],[131.4,18.0,89],[142.8,20.7,89],[153.1,28.3,90],[161.0,40.2,90],[165.8,55.1,89],[167.0,71.3,88],[164.5,87.3,87],[158.5,101.2,86],[149.6,111.8,85],[138.8,117.7,84],[127.3,118.5,84],[113.6,112.0,75]],
+      [[9.8,69.3,54],[8.5,50.6,45],[11.8,27.1,41],[21.6,16.8,40],[44.2,16.8,42],[61.2,16.8,48]],
+      [[30.0,108.0,87],[49.9,118.6,79],[76.5,118.6,72],[103.2,118.6,83],[120.4,116.3,87]]
+    ];
+    curves.forEach(pts => {
+      for (let i = 0; i < pts.length - 1; i++){
+        const [x0,y0,h0]=pts[i], [x1,y1,h1]=pts[i+1], dx=x1-x0, dy=y1-y0, segL=Math.hypot(dx,dy);
+        const hAvg = (h0+h1)*0.5;
+        const m = new THREE.Mesh(new THREE.BoxGeometry((segL+1.2)*S, hAvg*S, 9*S), matPavPlaster);
+        m.position.copy(PV((x0+x1)/2, (y0+y1)/2, FFL+hAvg/2)); m.rotation.y = Math.atan2(dy, dx);
+        gPav.add(m);
+      }
+    });
+    // Vanity, Shower Tray & WC fixture inside pavilion
+    pbox(11.7, 22.8, FFL, 13.2, 18, 33, matPavPlaster);
+    const tray = new THREE.Mesh(new THREE.CircleGeometry(19*S, 24), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35, transparent: true, opacity: 0.72 }));
+    tray.rotation.x = -Math.PI / 2; tray.position.copy(PV(136.8, 86.4, FFL + 0.2)); gPav.add(tray);
+    pbox(24, 58, FFL, 17, 26, 15, new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+    // Hip roof
+    const R = {x0:-12,y0:-12,x1:186,y1:136.8,ze:120,zr:157.2,xr0:62.4,xr1:111.6,yr:62.4};
+    const pts=[], pushT=(a,b,c)=>pts.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z), pushQ=(a,b,c,d)=>{pushT(a,b,c);pushT(a,c,d);};
+    const cs=[PV(R.x0,R.y0,R.ze),PV(R.x1,R.y0,R.ze),PV(R.x1,R.y1,R.ze),PV(R.x0,R.y1,R.ze)], r0=PV(R.xr0,R.yr,R.zr), r1=PV(R.xr1,R.yr,R.zr);
+    pushQ(cs[0],cs[1],r1,r0); pushT(cs[1],cs[2],r1); pushQ(cs[2],cs[3],r0,r1); pushT(cs[3],cs[0],r0);
+    const rGeo = new THREE.BufferGeometry(); rGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts,3)); rGeo.computeVertexNormals();
+    gPav.add(new THREE.Mesh(rGeo, matPavRoof));
+  })();
+
+  // Garden Beds, Grow Bags, Perennial Strip & Trellis (Instanced foliage so water drips read clearly!)
+  const matBedBrick = new THREE.MeshStandardMaterial({ color: 0x9a4d34, roughness: 0.88 });
+  const matSoilTop  = new THREE.MeshStandardMaterial({ color: 0x4b3828, roughness: 0.95 });
+  const matLeaf     = new THREE.MeshStandardMaterial({ color: 0x2f6b2f, roughness: 0.78 });
+  const matBag      = new THREE.MeshStandardMaterial({ color: 0x2a313b, roughness: 0.85 });
+  const BT = G + 0.55;
+  function addBed(X1, Y1, X2, Y2){
+    const x1 = PX(X1), x2 = PX(X2), z1 = PZ(Y1), z2 = PZ(Y2);
+    addBox(gGarden, x1, z1, x2, z2, G, BT - 0.08, matBedBrick, true);
+    addBox(gGarden, x1 + 0.22, z1 + 0.22, x2 - 0.22, z2 - 0.22, BT - 0.08, BT, matSoilTop, false);
+  }
+  addBed(3, 2.5, 6.5, 12.5); addBed(8, 2.5, 11.5, 12.5); addBed(25.25, 18.5, 28.75, 28.5);
+  addBed(20, 19, 23.5, 28); addBed(17.5, 9.8, 24, 12.6);
+  // Perennial Strip (Chilli, Brinjal, Curry Leaf) + Grow Bags + Gourd Trellis
+  addBox(gGarden, PX(18), PZ(14), PX(29.5), PZ(17.5), G, BT - 0.16, matBedBrick, true);
+  addBox(gGarden, PX(18.2), PZ(14.2), PX(29.3), PZ(17.3), BT - 0.16, BT - 0.08, matSoilTop, false);
+  const bagGeo = new THREE.CylinderGeometry(0.45, 0.45, 0.9, 12), leafGeo = new THREE.SphereGeometry(0.42, 8, 6);
+  for (const X of [0.75, 2.05]) for (let Y = 3; Y < 19; Y += 1.85){
+    const bag = new THREE.Mesh(bagGeo, matBag); bag.position.set(PX(X), G + 0.45, PZ(Y)); gGarden.add(bag);
+    const lf = new THREE.Mesh(leafGeo, matLeaf); lf.position.set(PX(X), G + 1.05, PZ(Y)); lf.scale.set(1, 0.7, 1); gGarden.add(lf);
+  }
+  [3, 5.67, 8.33, 11].forEach(X => addBox(gGarden, PX(X)-0.1, PZ(1.05)-0.1, PX(X)+0.1, PZ(1.05)+0.1, G, G+6.0, matWood, false));
+  addBox(gGarden, PX(3), PZ(1.0), PX(11), PZ(1.1), G+5.9, G+6.1, matWood, false);
+
+  // ---------- 2. TANKS, 5-LAYER FILTER RING, CHAMBERS & THREE MOTOR PUMPS ----------
+  const matTankConc  = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.78, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false });
+  const matBrickRing = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.85, transparent: true, opacity: 0.52, side: THREE.DoubleSide, depthWrite: false });
+  const matWaterLive = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.15, metalness: 0.15, transparent: true, opacity: 0.45, depthWrite: false });
+  const matOldWat    = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.15, metalness: 0.15, transparent: true, opacity: 0.42, depthWrite: false });
+  const matSepWat    = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.65, transparent: true, opacity: 0.50, depthWrite: false });
+
+  // Helper for hollow cylinders
+  function makeRingMesh(ro, ri, h, mat, hx, hz){
+    const sh = new THREE.Shape(); sh.absarc(0, 0, ro, 0, Math.PI*2, false);
+    if (ri > 0){ const hole = new THREE.Path(); hole.absarc(hx||0, -(hz||0), ri, 0, Math.PI*2, true); sh.holes.push(hole); }
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 44 });
+    geo.rotateX(-Math.PI/2);
+    return new THREE.Mesh(geo, mat);
+  }
+
+  // A) Round Underground Water Tank (14' ID x 6.6' deep) + 5-Layer Brick Filter Ring (5' ID) + Mushroom Shed
+  const TANKC = { x: PX(11), z: PZ(21.5), ro: 7.5, ri: 7.0 };
+  const RING  = { x: TANKC.x - 4.125, z: TANKC.z };
+  const rtBaseY = G - 6.6;
+  const rtShell = makeRingMesh(TANKC.ro, TANKC.ri, 6.6, matTankConc);
+  rtShell.position.set(TANKC.x, rtBaseY, TANKC.z); gUnder.add(rtShell);
+  const rtFloor = makeRingMesh(TANKC.ro, 0, 0.3, matTankConc);
+  rtFloor.position.set(TANKC.x, rtBaseY - 0.3, TANKC.z); gUnder.add(rtFloor);
+
+  // Dynamic Water Mesh for Round Tank (scales smoothly with selected season!)
+  const rtWaterMesh = makeRingMesh(TANKC.ri - 0.06, 2.92, 1.0, matWaterLive, RING.x - TANKC.x, 0);
+  rtWaterMesh.position.set(TANKC.x, rtBaseY + 0.05, TANKC.z);
+  rtWaterMesh.scale.y = 5.2;
+  gUnder.add(rtWaterMesh);
+
+  // 5-Layer Brick Filter Ring inside Round Tank (Visible through X-ray slab!)
+  const ringWall = makeRingMesh(2.88, 2.50, 6.6, matBrickRing);
+  ringWall.position.set(RING.x, rtBaseY, RING.z); gUnder.add(ringWall);
+  const FILTER_SPEC = [
+    { h: 0.66, col: 0x475569 }, // 40mm gravel + 63mm outlet (20 cm)
+    { h: 0.33, col: 0x94a3b8 }, // Pea gravel (10 cm)
+    { h: 0.50, col: 0x1e293b }, // Charcoal (15 cm)
+    { h: 1.00, col: 0xfde047 }, // Fine washed sand (30 cm)
+    { h: 0.25, col: 0xcbd5e1 }  // Coarse top gravel (7.5 cm)
+  ];
+  let fy = rtBaseY + 0.04;
+  FILTER_SPEC.forEach(lay => {
+    const lm = new THREE.Mesh(new THREE.CylinderGeometry(2.46, 2.46, lay.h, 28), new THREE.MeshStandardMaterial({ color: lay.col, roughness: 0.85, transparent: true, opacity: 0.72 }));
+    lm.position.set(RING.x, fy + lay.h / 2, RING.z);
+    gUnder.add(lm);
+    fy += lay.h;
+  });
+
+  // Tank Top Concrete Slab + Manholes + 7x8 ft Mushroom Shed
+  const rtSlabMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.72, transparent: true, opacity: 0.28, depthWrite: false });
+  wallMats.push(rtSlabMat);
+  const rtSlab = new THREE.Mesh(new THREE.CylinderGeometry(TANKC.ro, TANKC.ro, 0.5, 48), rtSlabMat);
+  rtSlab.position.set(TANKC.x, G + 0.25, TANKC.z); gGarden.add(rtSlab);
+  addBox(gGarden, RING.x - 1, RING.z - 1, RING.x + 1, RING.z + 1, G + 0.5, G + 1.0, matRail, true); // Filter manhole
+  addBox(gGarden, PX(9.25), PZ(14.9), PX(11.25), PZ(16.9), G + 0.5, G + 1.0, matRail, true); // Storage manhole
+  addBox(gWalls, PX(10), PZ(17.5), PX(17), PZ(25.5), G + 0.5, G + 7.5, matWallPlaster, true); // Mushroom shed walls
+  addBox(gSlabs, PX(9.6), PZ(17.1), PX(17.4), PZ(25.9), G + 7.5, G + 7.8, matSlab, true);
+
+  // B) Old Underground Tank under Passage (6x8 ft, 8 ft deep)
+  addBox(gUnder, 17, 8.5, 25, 14.5, G - 8, G, matBrickRing, true);
+  const oldWaterMesh = addBox(gUnder, 17.2, 8.7, 24.8, 14.3, G - 7.8, G - 1.2, matOldWat, false);
+  addBox(gProps, 21.0, 11.0, 23.0, 13.0, 0.02, 0.12, matRail, true); // Manhole
+
+  // C) Overhead Drinking & Domestic Tank (1,000 L HDPE Blue on +20' North-East Roof over Store)
+  const OHT = { x: 22.6, y: TOP, z: 2.6 };
+  // Raised RCC / steel bearer plinth (+20' -> +21') directly over 8×8 Store walls S0/E25/S8
+  addBox(gEquipment, OHT.x - 2.3, OHT.z - 2.3, OHT.x + 2.3, OHT.z + 2.3, TOP, TOP + 0.8, matStructBeam, true);
+  const ohtBodyMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.35, transparent: true, opacity: 0.72, depthWrite: false });
+  const ohtTank = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.05, 4.1, 28), ohtBodyMat);
+  ohtTank.position.set(OHT.x, TOP + 0.8 + 2.05, OHT.z); gEquipment.add(ohtTank);
+  const ohtWater = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 3.3, 24), matWaterLive);
+  ohtWater.position.set(OHT.x, TOP + 0.85 + 1.65, OHT.z); gEquipment.add(ohtWater);
+  const ohtLid = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.0, 0.3, 20), new THREE.MeshStandardMaterial({ color: 0x0c4a6e, roughness: 0.4 }));
+  ohtLid.position.set(OHT.x, TOP + 5.05, OHT.z); gEquipment.add(ohtLid);
+
+  // (+11' Bedroom roof S5 remains clear — 500 L drip tank removed; V6 drip head fed directly via V3 Borewell & V7 Old Tank pump)
+
+  // E) 200 L First-Flush Float-Ball Separator Drum (South Strip: X=25.0, Z=32.2)
+  const FFD = { x: 25.0, z: 32.2 };
+  const ffdMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 3.1, 20), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.38, transparent: true, opacity: 0.78 }));
+  ffdMesh.position.set(FFD.x, G + 1.55, FFD.z); gEquipment.add(ffdMesh);
+  const ffdBall = new THREE.Mesh(new THREE.SphereGeometry(0.38, 14, 10), new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.3 }));
+  ffdBall.position.set(FFD.x, G + 2.65, FFD.z); gEquipment.add(ffdBall);
+
+  // F) Borewell Casing & Recharge Chamber + Rubble Soak Trench under/west of Porch
+  const BORE = { x: -14.0, z: 1.5 };
+  const bwShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 10.6, 16), new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45 }));
+  bwShaft.position.set(BORE.x, G - 4.0, BORE.z); gUnder.add(bwShaft); // visible deep drop!
+  const bwCap = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.35, 16), new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.42 }));
+  bwCap.position.set(BORE.x, -2.0 + 0.675, BORE.z); gEquipment.add(bwCap);
+  // Recharge Chamber (brick/gravel pit beside borewell)
+  addBox(gUnder, -14.6, 2.7, -12.6, 4.7, G - 3.8, -2.0, matBrickRing, true);
+  addBox(gUnder, -14.4, 2.9, -12.8, 4.5, G - 3.6, G - 1.2, new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.9 }), false);
+  // Rubble Soak Trench west of porch
+  addBox(gUnder, -20.5, 2.5, -16.6, 4.5, G - 2.0, G, new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.92, transparent: true, opacity: 0.55 }), true);
+
+  // G) Kitchen Grease Trap Chamber + Greywater Mulch Trench + Septic Tank + Soak Pit
+  const GREASE = { x: 6.2, z: 33.4 };
+  addBox(gUnder, GREASE.x - 1.0, GREASE.z - 0.85, GREASE.x + 1.0, GREASE.z + 0.85, G - 1.8, G + 0.1, matRail, true);
+  addBox(gUnder, GREASE.x - 0.85, GREASE.z - 0.7, GREASE.x + 0.85, GREASE.z + 0.7, G - 1.6, G - 0.3, matSepWat, false);
+  // 12 ft Wood-Chip Greywater Mulch Trench along Perennial Strip
+  addBox(gUnder, PX(18.0), PZ(17.7), PX(29.8), PZ(18.9), G - 1.2, G + 0.05, new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.95, transparent: true, opacity: 0.72 }), true);
+  // Septic Tank & NE Soak Pit
+  addBox(gUnder, PX(11.5), PZ(-5.5), PX(20.0), PZ(-1.5), G - 5.6, G, matBrickRing, true);
+  addBox(gUnder, PX(11.8), PZ(-5.2), PX(19.7), PZ(-1.8), G - 5.4, G - 1.0, matSepWat, false);
+  addBox(gSite, PX(11.5), PZ(-5.5), PX(13.5), PZ(-1.5), G, G + 0.14, new THREE.MeshStandardMaterial({ color: 0x7f4f42, roughness: 0.85 }), true);
+  addBox(gEquipment, PX(11.75), PZ(-5.35), PX(12.0), PZ(-5.1), G + 0.15, G + 12.8, matRail, false); // Septic vent pipe
+  const soakCyl = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 7.0, 20), new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.9, transparent: true, opacity: 0.45 }));
+  soakCyl.position.set(PX(27), G - 3.6, PZ(-3)); gUnder.add(soakCyl);
+  const soakLid = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.3, 22), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 }));
+  soakLid.position.set(PX(27), G + 0.15, PZ(-3)); gSite.add(soakLid);
+
+  // H) Composite Multi-Part Motor Pump Builder (Baseplate + Impeller Volute + Finned Motor Body + Brass Flanges)
+  function buildMotorPump(x, y, z, rotY, colHex, isSubmersible){
+    const g = new THREE.Group();
+    const mBase  = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.6 });
+    const mMotor = new THREE.MeshStandardMaterial({ color: colHex, roughness: 0.35, metalness: 0.65 });
+    const mBrass = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.25, metalness: 0.88 });
+    const mFin   = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45, metalness: 0.7 });
+    if (isSubmersible){
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 2.2, 16), matSS);
+      body.position.set(0, 1.1, 0); g.add(body);
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.35, 16), mBrass);
+      collar.position.set(0, 2.2, 0); g.add(collar);
+    } else {
+      const skid = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.14, 0.85), mBase);
+      skid.position.set(0, 0.07, 0); g.add(skid);
+      const mot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.78, 16), mMotor);
+      mot.rotation.z = Math.PI / 2; mot.position.set(-0.2, 0.48, 0); g.add(mot);
+      const fanCover = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.30, 0.22, 16), mFin);
+      fanCover.rotation.z = Math.PI / 2; fanCover.position.set(-0.62, 0.48, 0); g.add(fanCover);
+      const volute = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.26, 18), mBrass);
+      volute.rotation.z = Math.PI / 2; volute.position.set(0.32, 0.48, 0); g.add(volute);
+      const tBox = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.16, 0.22), mFin);
+      tBox.position.set(-0.18, 0.84, 0); g.add(tBox);
+    }
+    g.position.set(x, y, z); g.rotation.y = rotY;
+    gEquipment.add(g);
+    return g;
+  }
+
+  // Pump 1 (Existing Borewell 1.5 HP), Pump 2 (Additional Round-Tank 0.5-1.0 HP), Pump 3 (Additional Old-Tank 0.5 HP)
+  buildMotorPump(BORE.x, G - 7.5, BORE.z, 0, 0x2563eb, true);
+  // Concrete pad + Pump 2 beside Round Tank
+  addBox(gEquipment, PX(6.3), PZ(16.1), PX(8.2), PZ(17.7), G, G + 0.52, matStep, true);
+  const pumpRT = buildMotorPump(PX(7.25), G + 0.52, PZ(16.9), Math.PI * 0.5, 0x0d9488, false);
+  // Concrete pad + Pump 3 inside Passage corner (Old Tank)
+  addBox(gEquipment, 23.2, 11.8, 24.8, 13.2, 0.02, 0.32, matStep, true);
+  const pumpOT = buildMotorPump(24.0, 0.32, 12.5, 0, 0xdb2777, false);
+
+  // Drip Head Unit + Disc Filter (beside grow bags: PX(2.2), PZ(14.5))
+  addBox(gEquipment, PX(1.7), PZ(14.0), PX(2.9), PZ(15.2), G, G + 1.2, matStep, true);
+  const discFilt = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.85, 14), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.4 }));
+  discFilt.rotation.z = Math.PI / 2; discFilt.position.set(PX(2.3), G + 1.55, PZ(14.6)); gEquipment.add(discFilt);
+
+  // ---------- 3. INTERACTIVE WATER PIPE LOOPS, ANIMATED PULSES & VALVES V1–V8 ----------
+  const SYS_DEFAULTS = {
+    rain:     '#0ea5e9',
+    recharge: '#6366f1',
+    pumps:    '#ec4899',
+    supply:   '#14b8a6',
+    drip:     '#22c55e',
+    waste:    '#f97316'
+  };
+  const SYS_META = {
+    rain:     { title: 'Rain Water',      sub: 'Roof gutters → 200 L drum → 20k L / Old tank', hex: 0x0ea5e9, css: '#0ea5e9' },
+    recharge: { title: 'Recharge Flow',   sub: 'Round-tank overflow → Borewell chamber',       hex: 0x6366f1, css: '#6366f1' },
+    pumps:    { title: 'Pump Incoming',   sub: 'Borewell & sump pumps → +20′ roof tank',       hex: 0xec4899, css: '#ec4899' },
+    supply:   { title: 'House Supply',    sub: 'Incoming gravity line → Kitchen, Basin & Bath', hex: 0x14b8a6, css: '#14b8a6' },
+    drip:     { title: 'Garden Drip',     sub: 'V3 / V7 → V6 filter head → 109 drippers',      hex: 0x22c55e, css: '#22c55e' },
+    waste:    { title: 'Waste Outlet',    sub: 'Kitchen greywater trench & Septic / Soak pit',  hex: 0xf97316, css: '#f97316' }
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem('balpur_water_colors_v1') || '{}');
+    Object.keys(SYS_META).forEach(k => {
+      if (typeof saved[k] === 'string' && /^#[0-9a-f]{6}$/i.test(saved[k])){
+        SYS_META[k].css = saved[k];
+        SYS_META[k].hex = parseInt(saved[k].slice(1), 16);
+      }
+    });
+  } catch {}
+
+  const pipeMeshes = {};
+  const pipeMaterials = {};
+  const pulseMaterials = {};
+  const loopDefs = {};
+  const pulseEntries = [];
+  const valveRecords = [];
+  const pickables = [];
+
+  Object.keys(SYS_META).forEach(k => {
+    const c = new THREE.Color(SYS_META[k].css).lerp(new THREE.Color(0xffffff), 0.45);
+    pulseMaterials[k] = new THREE.MeshBasicMaterial({ color: c });
+  });
+
+  function registerLoop(id, sys, title, spec, season, flowRate, note, radius, ptsList){
+    const meta = SYS_META[sys];
+    const mat = new THREE.MeshStandardMaterial({
+      color: meta.hex, emissive: meta.hex, emissiveIntensity: 0.28,
+      roughness: 0.34, metalness: 0.16, transparent: true, opacity: 0.94
+    });
+    pipeMaterials[id] = mat;
+    const grp = new THREE.Group();
+    grp.userData = { sys, loopId: id };
+    gPipes.add(grp);
+    pipeMeshes[id] = grp;
+
+    const paths = Array.isArray(ptsList[0][0]) ? ptsList : [ptsList];
+    paths.forEach(pts => {
+      const vecs = pts.map(p => V3(p[0], p[1], p[2]));
+      const curve = new THREE.CatmullRomCurve3(vecs, false, 'catmullrom', 0.05);
+      const segs = Math.max(18, pts.length * 10);
+      const geo = new THREE.TubeGeometry(curve, segs, radius, 10, false);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.userData.inspect = { id, sys, title, spec, season, flowRate, note };
+      grp.add(mesh);
+      pickables.push(mesh);
+
+      // Pre-sample curve points once for zero-cost per-frame directional flow arrowheads
+      const ptsLut = curve.getSpacedPoints(24);
+      const pCount = Math.max(1, Math.min(3, Math.floor(curve.getLength() / 16)));
+      for (let i = 0; i < pCount; i++){
+        const pGeo = new THREE.ConeGeometry(Math.max(radius * 1.9, 0.2), Math.max(radius * 4.2, 0.46), 8);
+        const pm = new THREE.Mesh(pGeo, pulseMaterials[sys]);
+        pm.userData.sys = sys;
+        gPulses.add(pm);
+        pulseEntries.push({ mesh: pm, ptsLut, sys, loopId: id, offset: i / pCount, speed: 0.16 });
+      }
+    });
+    loopDefs[id] = { id, sys, title, spec, season, flowRate, note };
+  }
+
+  function addValveMarker(id, x, y, z, title, spec, season, note){
+    const g = new THREE.Group();
+    const mRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x991b1b, emissiveIntensity: 0.25, roughness: 0.35, metalness: 0.45 });
+    const mBrass = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.28, metalness: 0.85 });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.46, 12), mBrass);
+    body.rotation.z = Math.PI / 2; g.add(body);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.36, 8), mBrass);
+    stem.position.set(0, 0.22, 0); g.add(stem);
+    const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.055, 8, 18), mRed);
+    wheel.rotation.x = Math.PI / 2; wheel.position.set(0, 0.42, 0); g.add(wheel);
+    g.position.set(x, y, z);
+    g.userData.inspect = { id, sys: 'pumps', title: `Valve ${id} · ${title}`, spec, season, flowRate: 'Manual / Lockable', note };
+    g.traverse(ch => { if (ch.isMesh) { ch.userData.inspect = g.userData.inspect; pickables.push(ch); } });
+    gValves.add(g);
+    valveRecords.push({ id, x, y, z, grp: g });
+  }
+
+  // ---- LOOP 1: ROOF RAINWATER HARVESTING, FIRST-FLUSH & BRICK FILTER RING ----
+  registerLoop('L01_RDP', 'rain', 'Corner Down-Pipes (RDP-1/2/3) → Collector', '110 mm PVC · Corner-hugging + S30 Trench', 'Jul–Sep (Monsoon)', 'Gravity 1,454 sq ft catchment',
+    'Practical corner-hugging 110 mm stacks keep every door, window, and stair clear: RDP-1 drops straight down the solid E25 masonry corner (Z=14.8, south of Passage door DP), skirting outside the concrete apron at X=27.0 to join the South strip; RDP-2 drops at Kitchen SW corner (X=1.2, west of window WK & rear stair) picking up Porch +8′ scupper; RDP-3 drops at Bedroom SE corner (Z=30.4) to the First-Flush Tee.',
+    0.16,
+    [
+      [[25.7, 20.0, 14.8], [26.1, 19.6, 14.8], [26.1, G + 0.3, 14.8], [27.1, G - 0.6, 14.8], [27.1, G - 0.8, 31.8], [25.0, G - 0.8, 31.8]], // RDP-1 solid E25 corner -> outside apron
+      [[1.2, 20.0, 31.1], [1.2, 19.6, 31.8], [1.2, G - 0.6, 31.8], [25.0, G - 0.8, 31.8]],                                                // RDP-2 Kitchen SW corner (clear of WK/SX) -> Z=31.8
+      [[24.8, 11.0, 30.2], [26.1, 10.6, 30.4], [26.1, G - 0.8, 30.4], [25.0, G - 0.8, 31.8]],                                             // RDP-3 Bedroom SE corner
+      [[-1.1, 8.0, 30.9], [-1.1, 7.6, 31.8], [-1.1, G - 0.6, 31.8], [1.2, G - 0.6, 31.8]]                                                 // Porch +8' scupper -> joins RDP-2
+    ]
+  );
+
+  registerLoop('L02_OLDIN', 'rain', 'V8 Branch → Old Tank Under Passage (10,000 L)', '75 mm PVC + Mesh Box · Below threshold (-1.2′)', 'Jul–Sep (After 2–3 washes)', 'Gravity divert via V8',
+    'Practical zero-doorway drop: branches off RDP-1 at exterior Valve Box V8 (Z=14.0, south of Passage door DP), drops outside the footing down to Y=G-1.2 ft, and cores straight west through the Old Tank wall — never crossing a doorway or threshold.',
+    0.13,
+    [[26.1, G + 1.5, 14.8], [26.1, G + 1.5, 14.0], [26.1, G - 1.2, 14.0], [24.2, G - 1.2, 14.0]]
+  );
+
+  registerLoop('L03_COLLECT', 'rain', 'First-Flush 200 L Drum → Buried Collector → Brick Filter Ring', '110 mm + 63 mm Perforated · 64 ft', 'Jul–Sep (Continuous)', '200 L flush → 5-layer bed',
+    'First ~1.5 mm dirty wash fills the 200 L float-ball drum (25 mm slow drain empties in 12 h); clean rainwater passes horizontally out the top tee into the buried 110 mm collector (slope 1:60 along South border Z=31.8 → 36.5), spilling onto the splash stone inside the 5 ft Brick Filter Ring and turning UP via an unvalved 63 mm perforated pipe into the 20,000 L Round Tank.',
+    0.16,
+    [
+      [[25.0, G - 0.8, 31.8], [25.0, G + 2.6, 32.0], [25.0, G + 1.4, 32.2]],                                                   // First-flush Tee drop into 200 L drum
+      [[25.0, G + 2.6, 32.0], [26.6, G - 0.9, 32.0], [28.0, G - 0.9, 36.5], [RING.x, G - 0.9, RING.z], [RING.x, G - 2.3, RING.z]], // Clean overflow -> 5 ft Brick Filter Ring ponding
+      [[RING.x + 1.8, rtBaseY + 0.5, RING.z], [RING.x + 3.6, rtBaseY + 0.5, RING.z], [RING.x + 3.6, rtBaseY + 2.2, RING.z]]        // Perforated 63mm clean upturned outlet
+    ]
+  );
+
+  // ---- LOOP 2: OVERFLOW & BOREWELL RECHARGE ----
+  registerLoop('L04_RECHARGE', 'recharge', 'Round Tank Overflow → West Soil Perimeter → Borewell Recharge', '90 mm PVC (86 ft) + 63 mm Entry (V5)', 'Aug–Sep (Peak Monsoon)', '85–110 m³/yr aquifer recharge',
+    'Excavation-friendly route: exits Round Tank West (-1.1′ below slab) into South parallel trench Z=34.8 (well south of Rain Collector & Greywater), turns North in open soil just OUTSIDE the Porch West plinth (X=-17.3, zero tunneling under Porch slab!), passes the 7×2×2′ Rubble Soak Trench spill tee, and enters Porch Recharge Chamber (-13.6, 3.6) → V5 → Borewell.',
+    0.15,
+    [
+      [[TANKC.x - 7.1, G - 1.1, 34.8], [10.0, G - 1.1, 34.8], [-17.3, G - 1.1, 34.8], [-17.3, G - 1.2, 3.6], [-13.6, G - 1.2, 3.6]], // Parallel Z=34.8 + West Porch soil edge
+      [[-13.6, G - 1.8, 3.4], [BORE.x, G - 1.8, BORE.z]],                                                                           // 63 mm V5 Borewell recharge entry
+      [[-17.3, G - 0.9, 3.6], [-19.5, G - 0.9, 3.6]]                                                                                // 90 mm emergency storm spill to West rubble trench
+    ]
+  );
+
+  // ---- LOOP 3: ALL THREE PUMPS & RISING MAINS ----
+  registerLoop('L05_PUMP_BW', 'pumps', 'Pump #1 (Existing): Borewell 1.5 HP → +20′ NE OHT (V2) & V6 Drip (V3)', '25 mm (1") Clipped W0 Main + South Drip Branch', 'Jul–Jan (House) · Oct–Mar (Drip)', 'Circuit C15 (20A Type-C + DOL)',
+    'Main line runs buried along Porch north curb (Z=1.0) to NW exterior wall W0 (-0.95, 1.0), clipped vertically up W0 to +20′ North parapet sleepers (Z=1.6), East to Valve V2 → +20′ NE Corner OHT. Garden branch leaves Borewell via Valve V3 (-14.8, 1.5), trenches cleanly outside Porch West curb (X=-16.6) and South perimeter (Z=35.5, clear of Recharge & Grease Trap) straight to V6 Drip Head Unit (zero tank on Bedroom roof).',
+    0.11,
+    [
+      [[BORE.x, -2.0, BORE.z], [BORE.x, -2.35, 1.0], [-0.95, -2.35, 1.0], [-0.95, TOP + 0.4, 1.0], [-0.95, TOP + 0.4, 1.6], [19.2, TOP + 0.4, 2.2], [OHT.x - 1.4, TOP + 5.0, OHT.z]], // Buried porch curb -> W0 vertical -> +20' North edge -> NE OHT (V2)
+      [[BORE.x, -2.0, BORE.z], [-14.8, G + 0.25, 1.5], [-16.6, G - 1.0, 1.5], [-16.6, G - 1.0, 35.5], [PX(2.3), G - 1.0, 35.5], [PX(2.3), G + 1.55, PZ(14.6)]]                            // V3 -> outside W/S perimeter -> V6 Head Unit
+    ]
+  );
+
+  registerLoop('L06_PUMP_RT', 'pumps', 'Pump #2 (Additional #1): Round Tank → E25 Pier → +20′ NE OHT (V1)', '32 mm Suction + 25 mm E25 Clipped Main · 58 ft', 'Feb–Jun (Summer Reserve)', 'Circuit C19 / IP55 + NRV + Float',
+    'Straight-shot riser into NE Corner OHT: 32 mm suction drops clear of 5′ filter ring at PX(8.2), PZ(17.5); 25 mm discharge runs below Bedroom window WB sill along Z=29.8 → 14.4, climbs straight up solid E25 masonry pier (Z=14.4) to +20′ roof East edge (X=25.4), and runs straight North to Valve V1 → NE Corner OHT. Crossover Valve V4 on E25 (+2′) links to V6 drip line only during peak monsoon spill.',
+    0.11,
+    [
+      [[PX(8.2), rtBaseY + 0.7, PZ(17.5)], [PX(8.2), G + 0.9, PZ(17.2)], [PX(7.25), G + 0.95, PZ(16.9)]],                                                        // 32mm clean water suction
+      [[PX(7.6), G + 0.95, PZ(16.9)], [PX(7.6), G - 0.5, 30.2], [26.15, G - 0.5, 30.2], [26.15, G + 0.55, 29.8], [26.15, G + 0.55, 14.4], [26.15, TOP + 0.4, 14.4], [25.4, TOP + 0.4, 14.4], [25.4, TOP + 0.4, 6.2], [24.2, TOP + 0.45, 6.2], [OHT.x, TOP + 5.0, OHT.z + 1.4]], // E25 pier -> East roof edge -> V1 -> NE OHT
+      [[26.15, G + 1.8, 14.4], [26.35, G + 1.8, 13.8]]                                                                                                          // V4 monsoon crossover tie to E25 drip header
+    ]
+  );
+
+  registerLoop('L07_PUMP_OT', 'pumps', 'Pump #3 (Additional #2): Old Tank → E25 Pier → 3-Way Valve V7 → V6', '32 mm Suction (12 ft) + 25 mm E25 Delivery', 'Apr–Jun (Garden) / Feb–Apr (House opt)', 'Circuit C16 (PS-P1 · 16A RCBO)',
+    'Exits Passage SE corner (24.0, 12.5) stepping south to Z=13.8 (clear of Passage door DP) to eye-height 3-Way Valve V7 on exterior E25 solid pier (25.95, G+1.8, 13.8 — reachable from ground, no Bedroom roof tank needed). Branch A feeds V6 Drip Head Unit directly along East plinth edge (Z=13.8 → 29.6); Branch B climbs E25 to +20′ NE V1 Main.',
+    0.10,
+    [
+      [[22.0, G - 7.0, 12.4], [22.0, 0.75, 12.4], [24.0, 0.75, 12.5]],                                                                                         // 32mm suction from Old Tank
+      [[24.0, 0.75, 12.5], [24.0, 0.75, 13.8], [25.95, G + 1.8, 13.8], [26.35, G + 0.55, 13.8], [26.35, G + 0.55, 29.6], [PX(2.3), G + 1.55, PZ(14.6)]],      // V7 Branch A -> East plinth -> direct to V6 Drip Head Unit
+      [[25.95, G + 1.8, 13.8], [25.95, TOP + 0.4, 13.8], [25.2, TOP + 0.4, 13.8], [25.2, TOP + 0.4, 6.2], [24.2, TOP + 0.45, 6.2]]                             // V7 Branch B -> +20' NE Rainwater Main
+    ]
+  );
+
+  // ---- LOOP 4: GRAVITY DOMESTIC SUPPLY (NE OVERHEAD TANK -> KITCHEN, GUEST BASIN, OUTDOOR BATH) ----
+  registerLoop('L08_KITCHEN', 'supply', 'NE Overhead Tank (+20′) → North/West Parapet → W0 Chase → Kitchen', '20 mm CPVC (90 ft) + 15 mm UV (5 ft)', 'Year-Round (Gravity)', '~13–17 ft static head',
+    'Leaves the NE Corner OHT along +20′ North & West parapet sleepers (Z=0.2 → X=-0.2 → Z=25.6, keeping the center roof clear!), drops vertically concealed inside the solid W0 brick wall chase down to +1.8′ cabinet void behind the Kitchen counter, then runs inside the L-counter to Sink mixer (5.75, 29.85) and 15 mm UV purifier (8.2, 4.4, 29.7).',
+    0.095,
+    [
+      [[OHT.x - 1.4, TOP + 0.85, OHT.z - 0.5], [20.2, TOP + 0.4, 0.2], [-0.2, TOP + 0.4, 0.2], [-0.2, TOP + 0.4, 25.6], [-0.2, 1.8, 25.6], [1.75, 1.8, 26.2], [1.75, 1.8, 29.55], [5.75, 1.8, 29.55], [5.75, KT + 0.9, 29.85]], // NE OHT -> N/W parapet -> W0 solid chase -> Sink
+      [[5.75, 1.8, 29.55], [8.2, 1.8, 29.7], [8.2, 4.4, 29.7]]                                                                                                                                                                     // 15mm branch to UV + Candle Purifier
+    ]
+  );
+
+  registerLoop('L09_BATH_SUP', 'supply', 'NE Overhead Tank (+20′) → Direct S8 Chase → Guest Basin & Outdoor Bath', '20 mm CPVC (60 ft) + 15 mm Pavilion (15 ft)', 'Year-Round (Gravity)', '~18–20 ft static head to Bath',
+    'Direct short drop directly beneath the NE Corner OHT into the solid Store S8/E17 wall junction (17.4, 8.6) to serve the Guest Wash Basin (20.8, 9.0), then exits E25 at Z=8.4 north of the Septic Tank straight into the Bathroom Pavilion Vanity (42.15, 11.82), WC cistern (45.4, 13.0), and Shower mixer (46.7, 21.7).',
+    0.095,
+    [
+      [[OHT.x - 0.6, TOP + 0.85, OHT.z + 1.4], [17.4, TOP + 0.4, 8.6], [17.4, 2.0, 8.6], [20.8, 2.0, 8.9], [20.8, 3.2, 9.0]],                                                            // Direct drop beneath NE OHT -> S8/E17 -> Guest Wash Basin
+      [[17.4, 2.0, 8.6], [25.9, 2.0, 8.4], [25.9, G - 1.1, 8.4], [42.15, G - 1.1, 8.4], [42.15, G + 1.6, 11.82], [45.4, G + 2.2, 13.0], [46.7, G + 4.2, 21.7]]                           // North of septic -> Pavilion Vanity -> WC -> Shower
+    ]
+  );
+
+  // ---- LOOP 5: GARDEN DRIP IRRIGATION ----
+  registerLoop('L10_DRIP', 'drip', 'V6 Disc-Filter & PRV Head Unit → 109 Drippers (Clear Bedroom Roof)', '25 mm LLDPE (44 ft) + 16 mm Laterals (105 ft)', 'Oct–Jun (30 min morning)', '246 L/h rated · Direct pumped drip',
+    'No tank on the +11′ Bedroom roof — terrace stays completely open. Borewell (Oct–Mar via V3) and Old-Tank Pump #3 (Apr–Jun via V7) feed V6 Disc-Filter + Pressure Regulator (PX(2.3), PZ(14.6)) directly, distributing through an orthogonal 25 mm sub-main along Z=28.2 into Grow Bags, Trellis, Beds 2–4 & Greens Bed.',
+    0.085,
+    [
+      [[PX(2.3), G + 1.55, PZ(14.6)], [PX(2.3), G + 0.3, PZ(13.2)], [PX(11.0), G + 0.3, PZ(13.2)], [PX(27.0), G + 0.3, PZ(13.2)], [PX(27.0), G + 0.3, PZ(18.5)]], // Orthogonal sub-main spine from V6
+      [[PX(1.4), G + 0.3, PZ(18.0)], [PX(1.4), G + 0.3, PZ(3.0)], [PX(3.5), G + 0.3, PZ(1.1)], [PX(10.8), G + 0.3, PZ(1.1)]], // Grow bags & Trellis
+      [[PX(4.7), G + 0.3, PZ(12.5)], [PX(4.7), G + 0.3, PZ(2.8)]],                                                             // Bed 3 laterals
+      [[PX(9.7), G + 0.3, PZ(12.5)], [PX(9.7), G + 0.3, PZ(2.8)]],                                                             // Bed 2 laterals
+      [[PX(27.0), G + 0.3, PZ(18.5)], [PX(27.0), G + 0.3, PZ(28.0)]]                                                           // Bed 4 laterals
+    ]
+  );
+
+  // ---- LOOP 6: KITCHEN GREYWATER TRENCH & BATHROOM SEPTIC / SOAK ----
+  registerLoop('L11_GREYWATER', 'waste', 'Kitchen Sink → Grease Trap → Tank-Clear Detour → Mulch Trench', '50 mm PVC (58 ft) + 12×14″ Mulch Trench', 'Year-Round (30–45 L/day)', '100% greywater reuse (zero tank clash)',
+    'Sanitary separation: drops under sink cabinet (below WK window sill) straight to buried Grease Trap (6.2, 33.4 — cleanly south of the 110 mm Rain Collector), runs East at Z=33.4 only to X=27.2, detours NORTH (Z=33.4 → 28.1) west of the 20,000 L Round Tank, crosses safely NORTH of the drinking-water tank (Z=28.1) to X=44.3, then drops into the 12′ Wood-Chip Mulch Trench.',
+    0.125,
+    [
+      [[5.75, KT - 0.5, 29.2], [5.75, G - 0.6, 30.8], [GREASE.x, G - 0.8, GREASE.z]],                                                                                                     // Sink -> Grease Trap (below WK)
+      [[GREASE.x + 0.9, G - 0.9, GREASE.z], [27.2, G - 0.95, 33.4], [27.2, G - 1.0, 28.1], [PX(18.55), G - 1.05, 28.1], [PX(18.55), G - 0.9, PZ(18.3)], [PX(28.5), G - 0.8, PZ(18.3)]] // Tank-clear northern bypass -> Mulch Trench
+    ]
+  );
+
+  registerLoop('L12_SEPTIC', 'waste', 'Pavilion WC → 2-Chamber Septic → NE Soak Pit + Basin Soap Bypass', '110 mm SWV (WC) + 50 mm Soak Bypass', 'Year-Round', 'Blackwater isolated >18 m from Bore',
+    'Pavilion WC (X=45.4, Z=13.0) drops directly into the 2-Chamber Septic Tank beneath its West apron and overflows east into the NE Soak Pit (PX(27), PZ(-3)). Soap greywater from Guest Wash Basin & Pavilion Vanity/Shower travels in a parallel 50 mm soak bypass along Z=8.9 straight to the NE Soak Pit — keeping soap out of the anaerobic septic chamber.',
+    0.15,
+    [
+      [[45.4, G + 1.5, 13.0], [45.4, G - 1.8, 12.2], [43.0, G - 1.8, 12.0]],                                                 // WC -> Septic chamber
+      [[PX(20.0), G - 1.5, PZ(-3.0)], [PX(27.0), G - 1.6, PZ(-3.0)]],                                                        // Septic effluent -> NE Soak Pit
+      [[20.8, 2.2, 9.0], [25.9, G - 0.8, 9.0], [42.15, G - 0.9, 9.0], [PX(27.0), G - 1.3, PZ(-3.0)]]                         // Guest Basin & Vanity soap bypass -> NE Soak Pit
+    ]
+  );
+
+  // Place All 8 Interactive Valve Handwheels (V1–V8)
+  addValveMarker('V1', 24.2, TOP + 0.55, 6.2, 'Rainwater Main (+20′ NE East Edge)', '25 mm Brass Gate/Ball Valve', 'OPEN Feb–Jun', 'Controls rainwater delivery from the 20,000 L Round Tank sump pump (#1) into the +20′ NE Corner Overhead Tank. Shut Jul–Jan while Borewell runs.');
+  addValveMarker('V2', 19.2, TOP + 0.5, 2.2, 'Borewell Main (+20′ NE Roof)', '25 mm Brass Gate Valve', 'OPEN Jul–Jan', 'Controls raw groundwater from 1.5 HP Borewell into the 1,000 L +20′ NE Corner Overhead Tank. Shut Feb–Jun when drinking stored rainwater.');
+  addValveMarker('V3', -14.8, G + 0.35, 1.5, 'Borewell → V6 Drip Branch (NW Curb)', '25 mm Brass Ball Valve', 'OPEN Oct–Mar', 'Branches from Borewell outside Porch West/South perimeter directly to V6 Drip Head Unit — eliminates any tank above the Bedroom roof.');
+  addValveMarker('V4', 26.15, G + 1.85, 14.4, 'Monsoon Crossover (E25 Plinth Tie)', '25 mm Isolation Valve', 'Normally SHUT', 'Open ONLY in Aug–Sep when Round Tank overflows if extra water is needed directly at V6 drip head.');
+  addValveMarker('V5', -13.6, G + 0.1, 3.0, 'Porch Borewell Recharge Entry', '63 mm PVC Isolation Valve', 'OPEN Jul–Sep', 'Admits filtered overflow water from the Recharge Chamber into the 450 ft borewell. Shut immediately if water ever looks muddy.');
+  addValveMarker('V6', PX(2.3), G + 1.85, PZ(14.6), 'Garden Drip Head Unit (Filter + PRV)', '25 mm LLDPE Control Valve + PRV', 'Daily (30–40 min)', 'Master morning valve with disc filter and pressure regulator feeding all 109 drippers directly from Borewell (V3) or Old Tank Pump #3 (V7).');
+  addValveMarker('V7', 25.95, G + 1.85, 13.8, '3-Way Valve (Old Tank E25 Pier)', '25 mm L-Port 3-Way Valve', 'LOCKED: Garden (Apr–Jun)', 'Eye-height 3-way selector on E25 pier south of DP door: Garden port feeds V6 Drip Head Unit directly (no Bedroom roof tank); House port reaches +20′ Main.');
+  addValveMarker('V8', 26.1, G + 1.5, 14.0, 'Old Tank Inlet off RDP-1', '75 mm PVC Valve Box', 'OPEN Post-Flush', 'Diverts roof rainwater from RDP-1 at exterior E25 pier (Z=14.0, south of DP door) down to -1.2′ below ground straight into Old Tank.');
+
+  // Also register inspectable Tanks & Pumps
+  function makeInspect(meshOrGrp, info){
+    meshOrGrp.userData.inspect = info;
+    if (meshOrGrp.isMesh) pickables.push(meshOrGrp);
+    else meshOrGrp.traverse(c => { if (c.isMesh){ c.userData.inspect = info; pickables.push(c); } });
+  }
+  makeInspect(ohtTank, { id:'T_OHT', sys:'supply', title:'Overhead Tank (1,000 L HDPE · +20′8″ NE Corner)', spec:'Triple-layer UV Food-Grade · +20′ NE Roof over Store Walls', season:'Year-Round Active', flowRate:'13–20 ft gravity head', note:'Positioned over the compact 8×8′ load-bearing Store walls (S0/E25/E17/S8) for clean structural support. Only overhead tank in the house (+11′ Bedroom roof stays open).' });
+  makeInspect(discFilt, { id:'V6_HEAD', sys:'drip', title:'Drip Head Unit V6 (Disc Filter + PRV · Zero Roof Tank)', spec:'25 mm LLDPE + 120-Mesh Disc Filter + Pressure Regulator', season:'Oct–Jun Active', flowRate:'109 drippers (246 L/h)', note:'Bedroom roof tank removed: V6 is fed directly by Borewell (V3, Oct–Mar) and 0.5 HP Old-Tank Pump #3 (V7, Apr–Jun).' });
+  makeInspect(rtShell, { id:'T_ROUND', sys:'rain', title:'Round Underground Tank (20,000 L · 14′ Ø × 6.6′)', spec:'RCC Rings + 5′ Internal Brick Filter Ring', season:'130-day House Summer Reserve', flowRate:'Stores 20 m³ clean water', note:'Located in SW Garden with Mushroom Shed on slab. Houses the 5-layer brick filter ring; overflow >20 m³ diverts via 90 mm pipe (Z=34.8 + Porch West edge) to recharge the Borewell.' });
+  makeInspect(ringWall, { id:'T_FILTER', sys:'rain', title:'5 ft Brick Filter Ring (5 Graded Layers)', spec:'Coarse Gravel → 30 cm Sand → Charcoal → Pea Gravel → 40 mm + 63 mm Outlet', season:'Jul–Sep Active Filtration', flowRate:'Unvalved equal-head flow', note:'Nylon mesh separates all 5 layers. 63 mm perforated outlet turns UP inside storage so settled silt stays undisturbed. Scrape top 2–3 cm sand yearly.' });
+  makeInspect(oldWaterMesh, { id:'T_OLD', sys:'pumps', title:'Old Tank Under Passage (10,000 L · 6×8×8′)', spec:'Existing Brick Tank beneath Passage (Crystalline Sealed)', season:'Apr–Jun Garden Backup (V7)', flowRate:'+8 weeks drip @ 175 L/day', note:'Sealed with 2-coat crystalline waterproofing + 3′ exterior apron. Filled off RDP-1 via V8 below-threshold drop; 0.5 HP Pump #3 feeds V6 drip head directly via 3-way Valve V7.' });
+  makeInspect(ffdMesh, { id:'T_FFD', sys:'rain', title:'First-Flush Drum (200 L Float-Ball)', spec:'110 mm Tee + 200 L Drum + 25 mm Slow-Drain Tap', season:'Every Monsoon Shower', flowRate:'Rejects first ~1.5 mm roof dirt', note:'Float ball rises and automatically seals once 200 L dirty roof wash fills the drum, sending clean rainwater straight to the brick filter ring.' });
+  makeInspect(bwCap, { id:'P_BW', sys:'pumps', title:'Pump #1 (Existing): 1.5 HP Borewell Submersible', spec:'450 ft Drop · Dry DOL Starter on E0 · C15 (20A Type-C)', season:'Jul–Jan House · Oct–Mar Drip', flowRate:'25 mm (1") W0 + V3 Drip Branch', note:'Serves house during monsoon/post-monsoon to NE Corner OHT, feeds V6 garden drip directly via V3 (no bedroom tank), and recharges aquifer Jul–Sep via V5.' });
+  makeInspect(pumpRT, { id:'P_RT', sys:'pumps', title:'Pump #2 (Additional #1): 0.5–1.0 HP Round-Tank Sump Pump', spec:'32 mm Foot-Valve Suction + Brass NRV + Float Cutoff · C19 IP55', season:'Feb–Jun House Reserve (V1)', flowRate:'25 mm riser up solid E25 pier → +20′ NE OHT', note:'REQUIRED ADDITIONAL PUMP #1: Lifts clean filtered rainwater from 20,000 L Round Tank up solid E25 corner directly to +20′ NE Corner Overhead Tank (130-day supply).' });
+  makeInspect(pumpOT, { id:'P_OT', sys:'pumps', title:'Pump #3 (Additional #2): 0.5 HP Old-Tank Monoblock Pump', spec:'32 mm Foot-Valve Suction · E25 Pier to V7 → V6 · C16 (16A RCBO)', season:'Apr–Jun Drip Backup (V7 Locked)', flowRate:'25 mm direct feed to V6 Drip Head', note:'REQUIRED ADDITIONAL PUMP #2: Self-priming monoblock at Passage SE corner lifts water from 10,000 L Old Tank past DP jamb through V7 directly into V6 Drip Head Unit (+8 weeks garden drip).' });
+
+  // Floating World Tags (10 key callouts)
+  const tagItems = [
+    ['1,000 L +20′ NE OHT', OHT.x, TOP + 5.8, OHT.z, '#38bdf8'],
+    ['V1 / V2 Manifold (+20′ NE)', 21.8, TOP + 2.0, 6.8, '#f87171'],
+    ['V6 Drip Head (Zero Bed Tank)', PX(2.3), G + 3.4, PZ(14.6), '#4ade80'],
+    ['V7 3-Way Valve (E25)', 26.8, G + 3.1, 13.8, '#f472b6'],
+    ['20,000 L Tank + 5′ Filter', TANKC.x, G + 8.6, TANKC.z, '#38bdf8'],
+    ['Pump #2 (0.5–1 HP)', PX(7.25), G + 2.4, PZ(16.9), '#2dd4bf'],
+    ['Old Tank 10k L + Pump #3', 22.8, 2.2, 12.2, '#f472b6'],
+    ['Borewell + V3 + V5 Recharge', BORE.x, 1.5, BORE.z + 1.0, '#60a5fa'],
+    ['Kitchen Sink + Grease Trap', 6.2, 4.6, 30.8, '#fbbf24'],
+    ['Bath Pavilion + Septic', PX(15.5), 5.6, PZ(-2.5), '#fb923c']
+  ];
+  tagItems.forEach(([txt, x, y, z, col]) => {
+    const cv = document.createElement('canvas'); cv.width = 420; cv.height = 84;
+    const g = cv.getContext('2d');
+    g.fillStyle = 'rgba(15,23,34,0.88)'; g.strokeStyle = col; g.lineWidth = 4;
+    g.beginPath();
+    if (g.roundRect) g.roundRect(6, 12, 408, 60, 14); else g.rect(6, 12, 408, 60);
+    g.fill(); g.stroke();
+    g.fillStyle = '#f8fafc'; g.font = '700 28px "Plus Jakarta Sans",sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 210, 42);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthTest: false }));
+    sp.position.set(x, y, z); sp.scale.set(6.8, 1.36, 1); sp.renderOrder = 20;
+    gTags.add(sp);
+  });
+
+  // Populate Highlight Loop Dropdown
+  const loopSelect = $('#loopSelect');
+  Object.values(loopDefs).forEach(d => {
+    const o = document.createElement('option');
+    o.value = d.id;
+    o.textContent = `${d.id.replace('_', ' ')} — ${d.title.slice(0, 38)}`;
+    loopSelect.appendChild(o);
+  });
+
+  // ---------- 4. 2D BLUEPRINT MINI-MAP ----------
+  const svg = $('#map'), NS = 'http://www.w3.org/2000/svg';
+  const el = (t, a, p=svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  [
+    [-16,0,16,30,'rgba(100,116,139,.26)','Porch'],
+    [0,0,17,15,'rgba(124,62,50,.32)','Hall'],
+    [17,0,8,8,'rgba(135,123,106,.30)','Store'],
+    [17,8,8,7,'rgba(16,185,129,.22)','Old Tank'],
+    [0,15,12,15,'rgba(135,123,106,.34)','Kitchen'],
+    [12,15,13,15,'rgba(98,116,98,.32)','Bed'],
+    [25.75,15,30,29,'rgba(34,197,94,.16)','East Garden']
+  ].forEach(([x,y,w,h,f,t]) => {
+    el('rect', { x, y, width:w, height:h, fill:f, stroke:'#64748b', 'stroke-width':0.32 });
+    const tx = el('text', { x:x+w/2, y:y+h/2+0.6, 'text-anchor':'middle' }); tx.textContent = t;
+  });
+  el('circle', { cx:TANKC.x, cy:TANKC.z, r:7.4, fill:'rgba(2,132,199,.25)', stroke:'#38bdf8', 'stroke-width':0.4 });
+  el('circle', { cx:RING.x, cy:RING.z, r:2.7, fill:'rgba(217,119,6,.35)', stroke:'#fbbf24', 'stroke-width':0.3 });
+  el('rect', { x:PX(11.5), y:PZ(-5.5), width:8.5, height:4.0, fill:'rgba(239,68,68,.24)', stroke:'#f87171', 'stroke-width':0.3 });
+  el('circle', { cx:PX(27), cy:PZ(-3), r:1.9, fill:'rgba(148,163,184,.3)', stroke:'#94a3b8', 'stroke-width':0.3 });
+  el('circle', { cx:BORE.x, cy:BORE.z, r:0.9, fill:'#2563eb', stroke:'#fff', 'stroke-width':0.25 });
+  // Major pipe traces on mini-map (dynamically synced with active pipe colors)
+  el('path', { 'data-sys-stroke':'rain',     d:`M27.1,14.8 V31.8 H-1.1 M25,31.8 L28,36.5 H${RING.x}`, fill:'none', stroke:SYS_META.rain.css, 'stroke-width':0.55 });
+  el('path', { 'data-sys-stroke':'recharge', d:`M${TANKC.x-7.1},34.8 H-17.3 V3.6 H-13.6 L${BORE.x},${BORE.z}`, fill:'none', stroke:SYS_META.recharge.css, 'stroke-width':0.55, 'stroke-dasharray':'0.9 0.5' });
+  el('path', { 'data-sys-stroke':'pumps',    d:`M${BORE.x},${BORE.z} H-0.95 V1.6 H22.6 M26.15,29.8 V14.4 L24.2,6.2`, fill:'none', stroke:SYS_META.pumps.css, 'stroke-width':0.48 });
+  el('path', { 'data-sys-stroke':'supply',   d:`M20.2,0.2 H-0.2 V29.55 H5.75 M17.4,8.6 H42.15 L46.7,21.7`, fill:'none', stroke:SYS_META.supply.css, 'stroke-width':0.46 });
+  el('path', { 'data-sys-stroke':'drip',     d:`M-16.6,1.5 V35.5 H28.05 V28.2 H52.7`, fill:'none', stroke:SYS_META.drip.css, 'stroke-width':0.46 });
+  el('path', { 'data-sys-stroke':'waste',    d:`M5.75,29.2 V33.4 H27.2 V28.1 H${PX(18.55)} V${PZ(18.3)} H${PX(28.5)} M45.4,13.0 H43.0`, fill:'none', stroke:SYS_META.waste.css, 'stroke-width':0.5 });
+
+  const gRoofPlan = el('g', { style:'display:none' });
+  el('rect', { x:-16, y:0, width:15.2, height:34.4, fill:'rgba(139,92,246,.22)', stroke:'#8b5cf6', 'stroke-width':0.3 }, gRoofPlan);
+  el('rect', { x:-0.75, y:-0.75, width:26.5, height:15.75, fill:'rgba(2,132,199,.10)', stroke:'#38bdf8', 'stroke-width':0.3, 'stroke-dasharray':'0.8 0.5' }, gRoofPlan);
+  el('circle', { cx:OHT.x, cy:OHT.z, r:2.2, fill:'#0284c7', stroke:'#fff', 'stroke-width':0.3 }, gRoofPlan);
+
+  const fovCone = el('path', { fill:'rgba(56,189,248,0.34)', stroke:'#38bdf8', 'stroke-width':0.38 });
+  const meDot   = el('circle', { r:1.25, fill:'#38bdf8', stroke:'#ffffff', 'stroke-width':0.38 });
+  let mapLvl = 'g';
+
+  // ---------- 5. INTERACTION STATE, CAMERA PRESETS, SEASON SIMULATOR & RENDER LOOP ----------
+  let camMode = 'orbit', activeSys = { rain:true, recharge:true, pumps:true, supply:true, drip:true, waste:true };
+  let activeLoop = 'all', activeSeason = 'all', isDay = false;
+  let curOrb = { tx: 16, ty: 4.5, tz: 18, yaw: 0.72, pitch: 0.52, dist: 56 };
+  let tgtOrb = { ...curOrb };
+  let walkPos = { x: 6, y: EYE, z: 8, yaw: 40, pitch: 5, lvl: 'g' };
+  const deg = Math.PI / 180;
+
+  const PRESETS = {
+    overview:  { mode:'orbit', tx:16, ty:4.5, tz:18, yaw:0.72, pitch:0.52, dist:56, lbl:'Whole-Plot Pipe & Rainwater Overview · All Active Loops' },
+    roof:      { mode:'orbit', tx:20, ty:18.5, tz:7, yaw:0.65, pitch:0.54, dist:28, lbl:'+20′ NE Corner 1,000 L Tank (over Store) & Valves V1 / V2' },
+    kitchen:   { mode:'orbit', tx:6.2, ty:2.5, tz:28.5, yaw:-0.65, pitch:0.38, dist:16, lbl:'Kitchen Down-Take (20 mm CPVC), Sink, UV Purifier & Grease Trap' },
+    roundtank: { mode:'orbit', tx:TANKC.x, ty:G+1.0, tz:TANKC.z, yaw:0.75, pitch:0.48, dist:22, lbl:'20,000 L Round Tank, 5-Layer Brick Filter Ring & Additional Pump #1' },
+    oldtank:   { mode:'orbit', tx:22.5, ty:2.5, tz:12.5, yaw:-0.82, pitch:0.42, dist:19, lbl:'10,000 L Old Tank Under Passage, Additional Pump #2 & 3-Way Valve V7' },
+    borewell:  { mode:'orbit', tx:-13.5, ty:1.2, tz:2.8, yaw:2.45, pitch:0.42, dist:16, lbl:'1.5 HP Borewell, V3 Drip Branch, Recharge Chamber (V5) & Rubble Trench' },
+    drip:      { mode:'orbit', tx:PX(11), ty:1.8, tz:PZ(13), yaw:0.65, pitch:0.52, dist:30, lbl:'V6 Drip Head Unit (Filter + PRV), 109 Drippers & Greywater Trench' },
+    bath:      { mode:'orbit', tx:PX(17), ty:1.5, tz:PZ(-3), yaw:0.85, pitch:0.46, dist:23, lbl:'Outdoor Bathroom Supply, 2-Chamber Septic Tank & NE Soak Pit' }
+  };
+
+  function gotoPreset(k){
+    const p = PRESETS[k]; if (!p) return;
+    $$('#povRow [data-pov]').forEach(b => b.classList.toggle('on', b.dataset.pov === k));
+    setCamMode(p.mode);
+    Object.assign(tgtOrb, { tx:p.tx, ty:p.ty, tz:p.tz, yaw:p.yaw, pitch:p.pitch, dist:p.dist });
+    $('#where').textContent = p.lbl;
+    markAnim();
+  }
+  function updateCameraFov(){
+    const baseFov = camMode === 'walk' ? 66 : 56;
+    const a = camera.aspect || 1;
+    camera.fov = a < 1.0 ? Math.min(82, baseFov + (1.0 - a) * 32) : baseFov;
+    camera.updateProjectionMatrix();
+  }
+  function setCamMode(m){
+    camMode = m;
+    $('#modeOrbit').classList.toggle('on', m === 'orbit');
+    $('#modeWalk').classList.toggle('on', m === 'walk');
+    $('#walkPad').classList.toggle('hide', m !== 'walk');
+    if (m === 'walk'){
+      camera.position.set(walkPos.x, walkPos.y, walkPos.z);
+      $('#where').textContent = 'Walking 5′4″ · Drag to look, WASD / Pad to move';
+    }
+    updateCameraFov();
+    requestRender();
+  }
+
+  function applyVisibility(){
+    Object.values(pipeMeshes).forEach(grp => {
+      const { sys, loopId } = grp.userData;
+      const sysOn = activeSys[sys];
+      const matchLoop = activeLoop === 'all' || activeLoop === loopId;
+      let seasonOn = true;
+      if (activeSeason === 'monsoon') seasonOn = ['rain','recharge','waste','supply','pumps'].includes(sys) && loopId !== 'L06_PUMP_RT';
+      if (activeSeason === 'winter')  seasonOn = ['pumps','supply','drip','waste'].includes(sys) && loopId !== 'L06_PUMP_RT' && loopId !== 'L07_PUMP_OT';
+      if (activeSeason === 'summer')  seasonOn = ['pumps','supply','drip','waste'].includes(sys) && loopId !== 'L05_PUMP_BW';
+      grp.visible = sysOn && seasonOn;
+      pipeMaterials[loopId].opacity = matchLoop ? 0.96 : 0.16;
+      pipeMaterials[loopId].emissiveIntensity = matchLoop ? 0.34 : 0.04;
+    });
+    pulseEntries.forEach(p => {
+      const grp = pipeMeshes[p.loopId];
+      p.mesh.visible = grp.visible && (activeLoop === 'all' || activeLoop === p.loopId);
+    });
+    // Smooth water tank fill heights per season
+    if (activeSeason === 'monsoon') { rtWaterMesh.scale.y = 5.4; oldWaterMesh.scale.y = 1.0; }
+    else if (activeSeason === 'winter') { rtWaterMesh.scale.y = 5.4; oldWaterMesh.scale.y = 1.0; }
+    else if (activeSeason === 'summer') { rtWaterMesh.scale.y = 2.6; oldWaterMesh.scale.y = 0.45; }
+    else { rtWaterMesh.scale.y = 5.1; oldWaterMesh.scale.y = 0.95; }
+    requestRender();
+  }
+
+  let activeInspectSys = '';
+  function openInspector(info){
+    if (!info) return;
+    activeInspectSys = info.sys || '';
+    $('#inspTitle').textContent = info.title;
+    const metaCol = SYS_META[info.sys] ? SYS_META[info.sys].css : '#0ea5e9';
+    $('#inspMeta').innerHTML = `<span class="cbadge"><span class="sw" style="background:${metaCol}"></span>${(SYS_META[info.sys]?.title || info.sys).toUpperCase()}</span><span>·</span><span>${info.season}</span>`;
+    $('#inspGrid').innerHTML = `<span class="k">Pipe / Spec</span><span class="v">${info.spec}</span><span class="k">Flow / Power</span><span class="v">${info.flowRate}</span>`;
+    $('#inspNote').textContent = info.note;
+    $('#insp').classList.add('show');
+    document.body.classList.add('inspopen');
+    if (loopDefs[info.id]){
+      activeLoop = info.id;
+      $('#loopSelect').value = info.id;
+      applyVisibility();
+    }
+  }
+  $('#inspClose').addEventListener('click', () => {
+    activeInspectSys = '';
+    $('#insp').classList.remove('show');
+    document.body.classList.remove('inspopen');
+    activeLoop = 'all'; $('#loopSelect').value = 'all';
+    applyVisibility();
+  });
+
+  // UI Listeners & Dynamic Pipe Color Customizer
+  const PRESET_SWATCHES = ['#0ea5e9', '#6366f1', '#ec4899', '#14b8a6', '#22c55e', '#f97316', '#ef4444', '#eab308'];
+  function setSysColor(sys, hexStr, skipSave){
+    if (!SYS_META[sys] || !/^#[0-9a-f]{6}$/i.test(hexStr)) return;
+    const clean = hexStr.toLowerCase();
+    SYS_META[sys].css = clean;
+    SYS_META[sys].hex = parseInt(clean.slice(1), 16);
+    Object.values(loopDefs).forEach(d => {
+      if (d.sys === sys && pipeMaterials[d.id]){
+        pipeMaterials[d.id].color.set(clean);
+        pipeMaterials[d.id].emissive.set(clean);
+      }
+    });
+    if (pulseMaterials[sys]){
+      pulseMaterials[sys].color.set(clean).lerp(new THREE.Color(0xffffff), 0.45);
+    }
+    const dockSw = $(`#dock [data-sys="${sys}"] .sw`);
+    if (dockSw) dockSw.style.background = clean;
+    $$(`#map [data-sys-stroke="${sys}"]`).forEach(p => p.setAttribute('stroke', clean));
+    if (activeInspectSys === sys){
+      const inspSw = $('#insp .cbadge .sw');
+      if (inspSw) inspSw.style.background = clean;
+    }
+    const row = $(`#colorRows [data-crow="${sys}"]`);
+    if (row){
+      const inp = row.querySelector('input[type="color"]');
+      if (inp) inp.value = clean;
+      row.querySelectorAll('.cchip').forEach(ch => ch.classList.toggle('on', ch.dataset.hex === clean));
+    }
+    if (!skipSave){
+      try {
+        const cur = {};
+        Object.keys(SYS_META).forEach(k => cur[k] = SYS_META[k].css);
+        localStorage.setItem('balpur_water_colors_v1', JSON.stringify(cur));
+      } catch {}
+      requestRender();
+    }
+  }
+
+  const colorRowsEl = $('#colorRows');
+  if (colorRowsEl){
+    Object.entries(SYS_META).forEach(([sys, meta]) => {
+      const row = document.createElement('div');
+      row.className = 'crow';
+      row.dataset.crow = sys;
+      const lbl = document.createElement('div');
+      lbl.className = 'clbl';
+      lbl.innerHTML = `<strong>${meta.title}</strong><span>${meta.sub}</span>`;
+      const picks = document.createElement('div');
+      picks.className = 'cpicks';
+      PRESET_SWATCHES.slice(0, 7).forEach(sw => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cchip' + (meta.css.toLowerCase() === sw ? ' on' : '');
+        b.dataset.hex = sw;
+        b.style.background = sw;
+        b.title = `Set ${meta.title} to ${sw}`;
+        b.addEventListener('click', () => setSysColor(sys, sw));
+        picks.appendChild(b);
+      });
+      const inp = document.createElement('input');
+      inp.type = 'color';
+      inp.className = 'cinput';
+      inp.value = meta.css;
+      inp.setAttribute('aria-label', `${meta.title} custom color`);
+      inp.addEventListener('input', e => setSysColor(sys, e.target.value));
+      picks.appendChild(inp);
+      row.appendChild(lbl);
+      row.appendChild(picks);
+      colorRowsEl.appendChild(row);
+    });
+  }
+  Object.keys(SYS_META).forEach(sys => setSysColor(sys, SYS_META[sys].css, true));
+
+  const colorPop = $('#colorPop');
+  $('#btnColors').addEventListener('click', () => {
+    const open = colorPop.classList.toggle('show');
+    $('#btnColors').classList.toggle('on', open);
+  });
+  $('#btnCloseColors').addEventListener('click', () => {
+    colorPop.classList.remove('show');
+    $('#btnColors').classList.remove('on');
+  });
+  $('#btnResetColors').addEventListener('click', () => {
+    Object.entries(SYS_DEFAULTS).forEach(([sys, hex]) => setSysColor(sys, hex));
+  });
+
+  $$('#povRow [data-pov]').forEach(b => b.addEventListener('click', () => gotoPreset(b.dataset.pov)));
+  $('#modeOrbit').addEventListener('click', () => setCamMode('orbit'));
+  $('#modeWalk').addEventListener('click', () => setCamMode('walk'));
+  $$('#dock [data-sys]').forEach(b => b.addEventListener('click', () => {
+    const s = b.dataset.sys; activeSys[s] = !activeSys[s]; b.classList.toggle('on', activeSys[s]);
+    applyVisibility();
+  }));
+  $('#seasonSelect').addEventListener('change', e => { activeSeason = e.target.value; applyVisibility(); });
+  $('#loopSelect').addEventListener('change', e => { activeLoop = e.target.value; applyVisibility(); });
+  $('#btnTags').addEventListener('click', () => { gTags.visible = !gTags.visible; $('#btnTags').classList.toggle('on', gTags.visible); requestRender(); });
+  $('#btnSub').addEventListener('click', () => { gUnder.visible = !gUnder.visible; $('#btnSub').classList.toggle('on', gUnder.visible); requestRender(); });
+
+  function setWallOpacity(pct){
+    const op = Math.max(0.05, Math.min(1, pct / 100));
+    wallMats.forEach(m => { m.opacity = op; m.depthWrite = pct >= 92; });
+    $('#wallAlpha').value = pct; $('#wallPct').textContent = pct + '%';
+    $('#btnXray').classList.toggle('on', pct <= 35);
+    $('#btnSolid').classList.toggle('on', pct >= 90);
+    requestRender();
+  }
+  $('#wallAlpha').addEventListener('input', e => setWallOpacity(Number(e.target.value)));
+  $('#btnXray').addEventListener('click', () => setWallOpacity(22));
+  $('#btnSolid').addEventListener('click', () => setWallOpacity(95));
+  $('#btnTheme').addEventListener('click', () => {
+    isDay = !isDay; document.body.classList.toggle('day', isDay);
+    $('#btnTheme').classList.toggle('on', isDay);
+    const col = isDay ? BG_DAY : BG_DARK;
+    scene.background.copy(col); scene.fog.color.copy(col);
+    matGround.color.setHex(isDay ? 0xc2d5a4 : 0x16202e);
+    requestRender();
+  });
+  $('#dockToggle').addEventListener('click', () => {
+    const col = $('#dockWrap').classList.toggle('collapsed');
+    $('#dockToggle').textContent = col ? '▴ Show Controls (H)' : '▾ Hide Controls (H)';
+  });
+  $('#mapToggle').addEventListener('click', () => {
+    const m = $('#mapWrap').classList.toggle('min');
+    $('#mapToggle').textContent = m ? 'Map' : 'Hide';
+  });
+  $$('#lvlRow button').forEach(b => b.addEventListener('click', () => {
+    mapLvl = b.dataset.lv;
+    $$('#lvlRow button').forEach(x => x.classList.toggle('on', x === b));
+    gRoofPlan.style.display = mapLvl === 'u' ? '' : 'none';
+    if (camMode === 'walk') { walkPos.y = (mapLvl === 'u' ? POR : 0) + EYE; requestRender(); }
+  }));
+
+  // Click Mini-Map to stand there in Walk Mode
+  svg.addEventListener('click', e => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    walkPos.x = q.x; walkPos.z = q.y;
+    walkPos.y = (mapLvl === 'u' ? POR : (q.x < -0.8 || q.x > 25.5 ? G : 0)) + EYE;
+    setCamMode('walk');
+  });
+
+  // Pointer Orbit, Pinch-Zoom, Look & Raycast Pick
+  const raycaster = new THREE.Raycaster(), ptrNdc = new THREE.Vector2();
+  const ptrs = new Map();
+  let moved = 0, panBtn = false, pinch0 = 0, dist0 = 56;
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    moved = 0; panBtn = (e.button === 2 || e.shiftKey);
+    if (ptrs.size === 2){
+      const [a, b] = [...ptrs.values()];
+      pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      dist0 = tgtOrb.dist;
+    }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) return;
+    const [px, py] = ptrs.get(e.pointerId);
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 1){
+      const dx = e.clientX - px, dy = e.clientY - py;
+      moved += Math.hypot(dx, dy);
+      if (camMode === 'orbit'){
+        if (panBtn){
+          const pan = tgtOrb.dist * 0.0022;
+          tgtOrb.tx -= (Math.cos(tgtOrb.yaw) * dx - Math.sin(tgtOrb.yaw) * dy) * pan;
+          tgtOrb.tz -= (Math.sin(tgtOrb.yaw) * dx + Math.cos(tgtOrb.yaw) * dy) * pan;
+        } else {
+          tgtOrb.yaw -= dx * 0.006;
+          tgtOrb.pitch = Math.max(0.06, Math.min(1.48, tgtOrb.pitch + dy * 0.006));
+        }
+        markAnim();
+      } else {
+        walkPos.yaw -= dx * 0.25;
+        walkPos.pitch = Math.max(-75, Math.min(80, walkPos.pitch - dy * 0.22));
+        requestRender();
+      }
+    } else if (ptrs.size === 2 && pinch0 && camMode === 'orbit'){
+      const [a, b] = [...ptrs.values()];
+      const ratio = pinch0 / Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1]));
+      tgtOrb.dist = Math.max(7, Math.min(95, dist0 * ratio));
+      markAnim();
+    }
+  });
+  function onPtrUp(e){
+    const wasTap = ptrs.size === 1 && moved < 6;
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch0 = 0;
+    if (wasTap){
+      const rect = canvas.getBoundingClientRect();
+      ptrNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      ptrNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(ptrNdc, camera);
+      const hits = raycaster.intersectObjects(pickables, false);
+      if (hits.length && hits[0].object.userData.inspect) openInspector(hits[0].object.userData.inspect);
+    }
+  }
+  canvas.addEventListener('pointerup', onPtrUp);
+  canvas.addEventListener('pointercancel', onPtrUp);
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (camMode === 'orbit'){
+      tgtOrb.dist = Math.max(7, Math.min(95, tgtOrb.dist * (1 + e.deltaY * 0.001)));
+      markAnim();
+    }
+  }, { passive: false });
+
+  // Keyboard Navigation
+  const keysDown = new Set();
+  window.addEventListener('keydown', e => {
+    if (e.key === 'h' || e.key === 'H'){ $('#dockToggle').click(); return; }
+    keysDown.add(e.key.toLowerCase());
+  });
+  window.addEventListener('keyup', e => keysDown.delete(e.key.toLowerCase()));
+  $$('#walkPad [data-mv]').forEach(b => {
+    let tid = 0;
+    const step = () => {
+      const m = b.dataset.mv, a = walkPos.yaw * deg;
+      if (m === 'f') { walkPos.x += Math.cos(a) * 0.6; walkPos.z += Math.sin(a) * 0.6; }
+      else if (m === 'b') { walkPos.x -= Math.cos(a) * 0.6; walkPos.z -= Math.sin(a) * 0.6; }
+      else if (m === 'l') { walkPos.x += Math.sin(a) * 0.5; walkPos.z -= Math.cos(a) * 0.5; }
+      else if (m === 'r') { walkPos.x -= Math.sin(a) * 0.5; walkPos.z += Math.cos(a) * 0.5; }
+      else if (m === 'tl') walkPos.yaw -= 4;
+      else if (m === 'tr') walkPos.yaw += 4;
+      requestRender();
+    };
+    b.addEventListener('pointerdown', e => { e.preventDefault(); step(); clearInterval(tid); tid = setInterval(step, 55); });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => clearInterval(tid)));
+  });
+
+  // Resize Handler
+  function onResize(){
+    const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
+    if (!w || !h) return;
+    camera.aspect = w / Math.max(1, h);
+    updateCameraFov();
+    renderer.setSize(w, h, false);
+    requestRender();
+  }
+  window.addEventListener('resize', onResize);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(onResize).observe(canvas);
+  if (window.innerWidth <= 768){
+    $('#mapWrap').classList.add('min');
+    $('#mapToggle').textContent = 'Plan';
+  }
+
+  // Zero-GC Reusable Vectors + Smooth Damped Animation & Directional Flow Cones
+  const _pt = new THREE.Vector3(), _look = new THREE.Vector3(), _dir = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _quat = new THREE.Quaternion();
+  const clock = new THREE.Clock();
+  let animUntil = performance.now() + 800, renderBusy = false, frameId = 0;
+  function markAnim(){ animUntil = performance.now() + 900; }
+
+  let _mapX = NaN, _mapZ = NaN, _mapYaw = NaN, _mapMode = '';
+  function updateMiniMap(){
+    const x = camMode === 'orbit' ? curOrb.tx : walkPos.x;
+    const z = camMode === 'orbit' ? curOrb.tz : walkPos.z;
+    const yw = camMode === 'walk' ? walkPos.yaw : 0;
+    if (Math.abs(x - _mapX) < 0.04 && Math.abs(z - _mapZ) < 0.04 && Math.abs(yw - _mapYaw) < 0.4 && _mapMode === camMode) return;
+    _mapX = x; _mapZ = z; _mapYaw = yw; _mapMode = camMode;
+    meDot.setAttribute('cx', x.toFixed(2)); meDot.setAttribute('cy', z.toFixed(2));
+    if (camMode === 'walk'){
+      const R = 14, a0 = (yw - 30) * deg, a1 = (yw + 30) * deg;
+      fovCone.setAttribute('d', `M${x.toFixed(2)},${z.toFixed(2)} L${(x+R*Math.cos(a0)).toFixed(2)},${(z+R*Math.sin(a0)).toFixed(2)} A${R},${R} 0 0 1 ${(x+R*Math.cos(a1)).toFixed(2)},${(z+R*Math.sin(a1)).toFixed(2)} Z`);
+    } else fovCone.setAttribute('d', '');
+  }
+
+  function afterDraw(cb){
+    const gl = renderer.getContext();
+    const sync = gl && gl.fenceSync ? gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) : null;
+    if (sync){
+      gl.flush();
+      const poll = () => {
+        const st = gl.getSyncParameter(sync, gl.SYNC_STATUS);
+        if (st === gl.UNSIGNALED) frameId = setTimeout(poll, 5);
+        else { gl.deleteSync(sync); frameId = setTimeout(cb, 80); }
+      };
+      frameId = setTimeout(poll, 5);
+    } else frameId = setTimeout(cb, 80);
+  }
+
+  function stepFrame(){
+    const dt = Math.min(clock.getDelta(), 0.05), elap = clock.elapsedTime;
+    // Animate directional flow cones along pre-sampled pipe LUTs in O(1)
+    for (let i = 0; i < pulseEntries.length; i++){
+      const p = pulseEntries[i];
+      if (!p.mesh.visible) continue;
+      const u = ((p.offset + elap * p.speed) % 1) * 24;
+      const i0 = Math.min(23, u | 0);
+      _pt.lerpVectors(p.ptsLut[i0], p.ptsLut[i0 + 1], u - i0);
+      p.mesh.position.copy(_pt);
+      _dir.subVectors(p.ptsLut[i0 + 1], p.ptsLut[i0]);
+      if (_dir.lengthSq() > 1e-6){
+        _dir.normalize();
+        _quat.setFromUnitVectors(_up, _dir);
+        p.mesh.quaternion.copy(_quat);
+      }
+    }
+    if (camMode === 'orbit'){
+      const k = 1 - Math.exp(-8 * dt);
+      curOrb.tx += (tgtOrb.tx - curOrb.tx) * k; curOrb.ty += (tgtOrb.ty - curOrb.ty) * k; curOrb.tz += (tgtOrb.tz - curOrb.tz) * k;
+      curOrb.yaw += (tgtOrb.yaw - curOrb.yaw) * k; curOrb.pitch += (tgtOrb.pitch - curOrb.pitch) * k; curOrb.dist += (tgtOrb.dist - curOrb.dist) * k;
+      const cp = Math.cos(curOrb.pitch);
+      camera.position.set(curOrb.tx + curOrb.dist * cp * Math.cos(curOrb.yaw), curOrb.ty + curOrb.dist * Math.sin(curOrb.pitch), curOrb.tz + curOrb.dist * cp * Math.sin(curOrb.yaw));
+      camera.lookAt(curOrb.tx, curOrb.ty, curOrb.tz);
+    } else {
+      const spd = (keysDown.has('shift') ? 10 : 5.5) * dt, a = walkPos.yaw * deg;
+      if (keysDown.has('w') || keysDown.has('arrowup'))    { walkPos.x += Math.cos(a) * spd; walkPos.z += Math.sin(a) * spd; }
+      if (keysDown.has('s') || keysDown.has('arrowdown'))  { walkPos.x -= Math.cos(a) * spd; walkPos.z -= Math.sin(a) * spd; }
+      if (keysDown.has('a') || keysDown.has('arrowleft'))  { walkPos.x += Math.sin(a) * spd; walkPos.z -= Math.cos(a) * spd; }
+      if (keysDown.has('d') || keysDown.has('arrowright')) { walkPos.x -= Math.sin(a) * spd; walkPos.z += Math.cos(a) * spd; }
+      camera.position.set(walkPos.x, walkPos.y, walkPos.z);
+      const cp = Math.cos(walkPos.pitch * deg);
+      _look.set(walkPos.x + Math.cos(a) * cp, walkPos.y + Math.sin(walkPos.pitch * deg), walkPos.z + Math.sin(a) * cp);
+      camera.lookAt(_look);
+    }
+    updateMiniMap();
+    renderer.render(scene, camera);
+  }
+
+  let paused = false;
+  function loop(){
+    if (paused || document.hidden) { renderBusy = false; return; }
+    renderBusy = true;
+    stepFrame();
+    const done = () => {
+      renderBusy = false;
+      if (!paused && !document.hidden) frameId = requestAnimationFrame(loop);
+    };
+    if (isSoftwareGl) afterDraw(done);
+    else done();
+  }
+  function requestRender(){ if (!renderBusy && !isSoftwareGl) { stepFrame(); } }
+  document.addEventListener('visibilitychange', () => {
+    paused = document.hidden;
+    if (!paused && !renderBusy) loop();
+  });
+
+  onResize();
+  gotoPreset('overview');
+  applyVisibility();
+  msg.style.display = 'none';
+  loop();
+  requestAnimationFrame(() => initEnvMap());
+  } catch (err) {
+    console.error('Water & RWH 3D init failed:', err);
+    msg.textContent = '3D view failed to start: ' + (err && err.message ? err.message : 'Unknown error');
+    msg.style.display = 'grid';
+  }
+})();
+</script>
+</body>
+</html>

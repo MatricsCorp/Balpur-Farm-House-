@@ -6,6 +6,7 @@ import {
   MODULES,
   XRAY_TOURS,
 } from '../data/projectData';
+import { prefetchModule, prefetchThreeVendor } from '../utils/prefetch';
 
 interface EmbeddedStageProps {
   moduleIds: EmbeddedModuleId[];
@@ -24,7 +25,7 @@ export function EmbeddedStage({
   lang,
   activeTourId = 'whole',
   onChangeTour,
-  heightClass = 'h-[72vh] min-h-[500px] max-h-[820px]',
+  heightClass = 'h-[62dvh] min-h-[380px] sm:h-[72vh] sm:min-h-[540px] max-h-[820px]',
 }: EmbeddedStageProps) {
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [loading, setLoading] = useState(true);
@@ -42,7 +43,18 @@ export function EmbeddedStage({
   useEffect(() => {
     setLoading(true);
     initialTourRef.current = activeTourId;
+    prefetchThreeVendor();
   }, [activeModuleId, reloadKey]);
+
+  useEffect(() => {
+    if (loading || moduleIds.length <= 1) return;
+    const t = window.setTimeout(() => {
+      moduleIds.forEach((id) => {
+        if (id !== activeModuleId) prefetchModule(id);
+      });
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [loading, activeModuleId, moduleIds]);
 
   useEffect(() => {
     if (!mod.supportsTours || !activeTourId || loading) return;
@@ -86,10 +98,10 @@ export function EmbeddedStage({
       }
     >
       {/* Top toolbar of the embedded viewer */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E6EC] bg-[#FAFBFD] px-3 sm:px-4 py-2.5 shrink-0">
+      <div className="flex items-center justify-between gap-2 border-b border-[#E2E6EC] bg-[#FAFBFD] px-2.5 sm:px-4 py-2 sm:py-2.5 shrink-0">
         {/* Module Switcher Tabs (or single title) */}
         {moduleIds.length > 1 ? (
-          <div className="flex items-center gap-1 overflow-x-auto py-0.5 min-w-0">
+          <div className="flex items-center gap-1 overflow-x-auto py-0.5 min-w-0 flex-1 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {moduleIds.map((id) => {
               const item = MODULES[id];
               const active = id === activeModuleId;
@@ -98,7 +110,9 @@ export function EmbeddedStage({
                   key={id}
                   type="button"
                   onClick={() => onSelectModule(id)}
-                  className={`h-8.5 rounded-lg px-3 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  onMouseEnter={() => prefetchModule(id)}
+                  onFocus={() => prefetchModule(id)}
+                  className={`h-9 sm:h-8.5 rounded-lg px-2.5 sm:px-3 text-[12.5px] sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#141619] text-white'
                       : 'text-[#4B5563] hover:bg-[#ECEFF4] hover:text-[#141619]'
@@ -110,11 +124,11 @@ export function EmbeddedStage({
             })}
           </div>
         ) : (
-          <div className="min-w-0">
-            <div className="text-[14px] font-semibold text-[#141619] truncate">
+          <div className="min-w-0 flex-1">
+            <div className="text-[13.5px] sm:text-[14px] font-semibold text-[#141619] truncate">
               {mod.title[lang]}
             </div>
-            <div className="text-[12px] text-[#6B7280] truncate">{mod.meta[lang]}</div>
+            <div className="text-[11.5px] sm:text-[12px] text-[#6B7280] truncate">{mod.meta[lang]}</div>
           </div>
         )}
 
@@ -124,10 +138,11 @@ export function EmbeddedStage({
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3 text-[12.5px] font-medium text-white hover:bg-[#1E40AF] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex h-9 sm:h-8.5 items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-2.5 sm:px-3 text-[12px] sm:text-[12.5px] font-medium text-white hover:bg-[#1E40AF] transition-colors whitespace-nowrap cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
-              {lang === 'en' ? 'Print / PDF' : 'प्रिंट / PDF'}
+              <span className="hidden sm:inline">{lang === 'en' ? 'Print / PDF' : 'प्रिंट / PDF'}</span>
+              <span className="sm:hidden">{lang === 'en' ? 'PDF' : 'प्रिंट'}</span>
             </button>
           )}
           <button
@@ -135,23 +150,24 @@ export function EmbeddedStage({
             onClick={() => setReloadKey((k) => k + 1)}
             title={lang === 'en' ? 'Reload model' : 'रीलोड करें'}
             aria-label={lang === 'en' ? 'Reload model' : 'रीलोड करें'}
-            className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-[#E2E6EC] bg-white text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#141619] transition-colors cursor-pointer"
+            className="inline-flex h-9 w-9 sm:h-8.5 sm:w-8.5 items-center justify-center rounded-lg border border-[#E2E6EC] bg-white text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#141619] transition-colors cursor-pointer"
           >
             <RotateCw className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={() => setFullscreen((f) => !f)}
-            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-[#E2E6EC] bg-white px-2.5 text-[12.5px] font-medium text-[#374151] hover:bg-[#F3F4F6] hover:text-[#141619] transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex h-9 sm:h-8.5 items-center gap-1.5 rounded-lg border border-[#E2E6EC] bg-white px-2.5 text-[12px] sm:text-[12.5px] font-medium text-[#374151] hover:bg-[#F3F4F6] hover:text-[#141619] transition-colors whitespace-nowrap cursor-pointer"
           >
             {fullscreen ? (
               <>
                 <Minimize2 className="h-3.5 w-3.5" />
-                {lang === 'en' ? 'Back to Page' : 'पेज पर लौटें'}
+                {lang === 'en' ? 'Back' : 'लौटें'}
               </>
             ) : (
               <>
                 <Maximize2 className="h-3.5 w-3.5" />
+                <span className="sm:hidden">{lang === 'en' ? 'Full' : 'फुल'}</span>
                 <span className="hidden sm:inline">
                   {lang === 'en' ? 'Fullscreen' : 'फुलस्क्रीन'}
                 </span>
@@ -161,9 +177,9 @@ export function EmbeddedStage({
         </div>
       </div>
 
-      {/* Subtitle bar when multiple modules exist */}
+      {/* Subtitle bar when multiple modules exist (hidden on small screens to maximize canvas space) */}
       {moduleIds.length > 1 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECEFF4] bg-white px-4 py-2 text-[12.5px] text-[#4B5563] shrink-0">
+        <div className="hidden sm:flex flex-wrap items-center justify-between gap-2 border-b border-[#ECEFF4] bg-white px-4 py-2 text-[12.5px] text-[#4B5563] shrink-0">
           <span className="truncate">{mod.subtitle[lang]}</span>
           <span className="font-mono text-[11.5px] text-[#6B7280] shrink-0">{mod.meta[lang]}</span>
         </div>
@@ -171,9 +187,9 @@ export function EmbeddedStage({
 
       {/* X-ray 15-tour quick jump bar */}
       {mod.supportsTours && (
-        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[#E2E6EC] bg-white px-3.5 py-2 shrink-0">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] pr-1.5 whitespace-nowrap shrink-0">
-            {lang === 'en' ? 'Joint Tours' : 'मुख्य जोड़'}
+        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[#E2E6EC] bg-white px-3 py-1.5 sm:px-3.5 sm:py-2 shrink-0 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] pr-1 whitespace-nowrap shrink-0">
+            {lang === 'en' ? 'Tours' : 'जोड़'}
           </span>
           {XRAY_TOURS.map((tour) => {
             const isActive = activeTourId === tour.id;
@@ -183,7 +199,7 @@ export function EmbeddedStage({
                 type="button"
                 onClick={() => onChangeTour?.(tour.id)}
                 title={tour.summary[lang]}
-                className={`h-7 rounded-md px-2.5 text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`h-8 sm:h-7 rounded-md px-2.5 text-[12px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-[#1D4ED8] text-white'
                     : 'bg-[#F3F4F6] text-[#374151] hover:bg-[#E5E7EB] hover:text-[#141619]'

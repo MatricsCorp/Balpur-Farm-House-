@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Check, Droplets, Search, Wrench } from 'lucide-react';
-import { Lang } from '../data/projectData';
+import { ArrowRight, Check, Droplets, Gauge, Search, Wrench } from 'lucide-react';
+import { EmbeddedModuleId, Lang } from '../data/projectData';
+import { EmbeddedStage } from './EmbeddedStage';
 import {
   FILTER_LAYERS,
   OLD_TANK_SEALING_STEPS,
@@ -12,8 +13,12 @@ import {
   WATER_VALVES,
 } from '../data/povData';
 
+const WATER_MODULES: EmbeddedModuleId[] = ['water-walk', 'garden-3d', 'house-3d'];
+
 interface WaterPageProps {
   lang: Lang;
+  activeModule: EmbeddedModuleId;
+  onSelectModule: (id: EmbeddedModuleId) => void;
   oldTankPlan: OldTankPlan;
   onChangeOldTankPlan: (plan: OldTankPlan) => void;
   sealingChecked: Record<string, boolean>;
@@ -32,6 +37,8 @@ const FLOW_LABELS: Record<string, { color: string; en: string; hi: string }> = {
 
 export function WaterPage({
   lang,
+  activeModule,
+  onSelectModule,
   oldTankPlan,
   onChangeOldTankPlan,
   sealingChecked,
@@ -40,6 +47,10 @@ export function WaterPage({
   const [selectedMonthIdx, setSelectedMonthIdx] = useState<number>(3); // April default (peak decision month)
   const [pipeCategory, setPipeCategory] = useState<'all' | PipeScheduleItem['category']>('all');
   const [pipeQuery, setPipeQuery] = useState('');
+
+  const safeModule: EmbeddedModuleId = WATER_MODULES.includes(activeModule)
+    ? activeModule
+    : 'water-walk';
 
   const activeMonth = WATER_MONTHS[selectedMonthIdx] ?? WATER_MONTHS[0];
   const roundPct =
@@ -72,10 +83,10 @@ export function WaterPage({
   const sealingDoneCount = OLD_TANK_SEALING_STEPS.filter((s) => sealingChecked[s.id]).length;
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="mx-auto max-w-[1320px] px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-7 sm:space-y-10">
       {/* POV Editorial Header */}
-      <header className="space-y-2 border-b border-[#E2E6EC] pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#6B7280]">
+      <header className="space-y-1.5 sm:space-y-2 border-b border-[#E2E6EC] pb-4 sm:pb-6">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] font-medium text-[#6B7280]">
           <span className="font-mono font-semibold text-[#0284C7]">05</span>
           <span>·</span>
           <span>
@@ -89,15 +100,26 @@ export function WaterPage({
             ? 'One Roof, One Tank, Three People Through Summer'
             : 'एक छत, एक टंकी — पूरे गर्मियों की जल सुरक्षा योजना'}
         </h1>
-        <p className="max-w-3xl text-[14.5px] text-[#4B5563] leading-relaxed">
+        <p className="max-w-3xl text-[13.5px] sm:text-[14.5px] text-[#4B5563] leading-relaxed">
           {lang === 'en'
             ? 'Complete rainwater harvesting, 5-layer brick filtration, borewell recharge, 109-dripper gravity irrigation, kitchen greywater recycling, old-tank strategy, 29-item pipe schedule, and valves V1–V8.'
             : '1,454 वर्ग फीट छत से वर्षा जल संचयन, 5-परत ईंट फ़िल्टर रिंग, बोरवेल रिचार्ज, 109 ड्रिपर सिंचाई, किचन ग्रेवॉटर ट्रेंच, 29 पाइप की सूची और V1–V8 वाल्व नियंत्रण।'}
         </p>
       </header>
 
+      {/* Primary Interactive 3D Water, Plumbing, Pumps & Rainwater Harvesting Stage */}
+      <section className="space-y-3">
+        <EmbeddedStage
+          moduleIds={WATER_MODULES}
+          activeModuleId={safeModule}
+          onSelectModule={onSelectModule}
+          lang={lang}
+          heightClass="h-[62dvh] min-h-[380px] sm:h-[72vh] sm:min-h-[540px] max-h-[820px]"
+        />
+      </section>
+
       {/* 6-Column Quantitative Water Strip */}
-      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 rounded-xl border border-[#E2E6EC] bg-white divide-y lg:divide-y-0 divide-x divide-[#E2E6EC] overflow-hidden">
+      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px rounded-xl border border-[#E2E6EC] bg-[#E2E6EC] overflow-hidden">
         {[
           { k: { en: 'Roof Catchment', hi: 'छत क्षेत्रफल' }, v: '1,454 sq ft', sub: { en: 'incl. 4′ overhang', hi: '4′ छज्जे सहित' } },
           { k: { en: 'Annual Rain', hi: 'वार्षिक बारिश' }, v: '115–138 m³', sub: { en: '1,000–1,200 mm', hi: '0.85 रनऑफ' } },
@@ -108,16 +130,81 @@ export function WaterPage({
             v: oldTankPlan === 'house' ? '200 days' : '130 days',
             sub: { en: '3 people @ 50 L/d', hi: '3 लोग @ 50 L/दिन' },
           },
-          { k: { en: 'Garden Drip', hi: 'बगीचा ड्रिप' }, v: '109', sub: { en: '246 L/h rated', hi: '500 L छत टंकी' } },
+          { k: { en: 'Motor Pumps', hi: 'मोटर पंप' }, v: '1 + 2 Addl.', sub: { en: 'Borewell + 2 RWH pumps', hi: 'बोरवेल + 2 रेनवॉटर' } },
         ].map((stat) => (
-          <div key={stat.k.en} className="p-4">
+          <div key={stat.k.en} className="bg-white p-3.5 sm:p-4">
             <div className="text-[11.5px] font-medium text-[#6B7280]">{stat.k[lang]}</div>
-            <div className="mt-1 font-mono text-lg sm:text-xl font-semibold tabular-nums text-[#141619]">
+            <div className="mt-1 font-mono text-base sm:text-xl font-semibold tabular-nums text-[#141619]">
               {stat.v}
             </div>
-            <div className="mt-0.5 text-[11.5px] text-[#6B7280]">{stat.sub[lang]}</div>
+            <div className="mt-0.5 text-[11px] sm:text-[11.5px] text-[#6B7280]">{stat.sub[lang]}</div>
           </div>
         ))}
+      </section>
+
+      {/* Motor Pump & Electrical Tie-In Requirements (1 Existing + 2 Additional) */}
+      <section className="rounded-xl border border-[#E2E6EC] bg-white p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ECEFF4] pb-4">
+          <div className="flex items-center gap-2.5">
+            <Gauge className="h-5 w-5 text-[#0D9488] shrink-0" />
+            <div>
+              <h2 className="font-display text-xl font-semibold text-[#141619]">
+                {lang === 'en'
+                  ? 'Motor Pump Requirements (1 Existing + 2 Additional Pumps)'
+                  : 'मोटर पंप आवश्यकता (1 मौजूदा + 2 अतिरिक्त पंप)'}
+              </h2>
+              <p className="text-[13px] text-[#4B5563]">
+                {lang === 'en'
+                  ? 'Two additional 0.5–1.0 HP surface/sump pumps are needed alongside the borewell to lift harvested rainwater from underground tanks to the +20′ and +11′ roof tanks.'
+                  : 'ज़मीन के नीचे की टंकियों से वर्षा जल को +20′ व +11′ छत टंकियों तक पहुँचाने के लिए बोरवेल के अलावा 2 अतिरिक्त पंप आवश्यक हैं।'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {[
+            {
+              badge: { en: 'EXISTING PUMP · #1', hi: 'मौजूदा पंप · #1' },
+              badgeCls: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
+              title: { en: '1.5 HP Borewell Submersible', hi: '1.5 HP बोरवेल सबमर्सिबल' },
+              spec: '450 ft NW Porch Borewell · C15 (20A Type-C + DOL on E0)',
+              lines: {
+                en: '25 mm (1″) rising main (96 ft) trenches along the Porch north curb, climbs exterior NW wall W0, and runs along the +20′ North parapet edge to +20′ NE OHT over Store walls (Valve V2, Jul–Jan). A separate 25 mm perimeter drip branch via Valve V3 feeds the V6 Drip Head Unit directly (Oct–Mar — zero tank above Bedroom). Receives 90 mm overflow recharge along the Porch west soil perimeter via Valve V5.',
+                hi: '25 mm राइज़र (96 ft) बरामदे के उत्तर किनारे से NW दीवार W0 पर चढ़कर +20′ NE कोने (स्टोर के ऊपर) टंकी (V2) भरता है। एक अलग V3 ब्रांच सीधे V6 ड्रिप हेड यूनिट को सप्लाई देती है (बेडरूम छत पर कोई टंकी नहीं)। मानसून ओवरफ्लो V5 द्वारा रिचार्ज होता है।',
+              },
+            },
+            {
+              badge: { en: 'ADDITIONAL PUMP #1 · REQUIRED', hi: 'अतिरिक्त पंप #1 · आवश्यक' },
+              badgeCls: 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]',
+              title: { en: '0.5–1.0 HP Round-Tank Sump Pump', hi: '0.5–1.0 HP गोल टंकी सम्प पंप' },
+              spec: '20,000 L Pad (SW Garden) · C19 (IP55 + Brass NRV + Float)',
+              lines: {
+                en: 'Required to lift filtered rainwater Feb–Jun. 32 mm suction drops clear of the 5′ filter ring; 25 mm discharge runs below Bedroom window WB sill and climbs straight up the solid E25 corner pier (58 ft, direct to +20′ NE OHT over Store via Valve V1 + V4 crossover).',
+                hi: 'फर–जून में गोल टंकी का पानी ऊपर चढ़ाने हेतु आवश्यक। 32 mm सक्शन 5′ फ़िल्टर रिंग से बाहर रहता है और 25 mm पाइप बेडरूम खिड़की WB के नीचे से होकर ठोस E25 कोने पर सीधा +20′ NE टंकी (58 ft, V1) तक चढ़ता है।',
+              },
+            },
+            {
+              badge: { en: 'ADDITIONAL PUMP #2 · REQUIRED', hi: 'अतिरिक्त पंप #2 · आवश्यक' },
+              badgeCls: 'bg-[#FDF2F8] text-[#BE185D] border-[#FBCFE8]',
+              title: { en: '0.5 HP Old-Tank Monoblock Pump', hi: '0.5 HP पुराना टैंक मोनोब्लॉक पंप' },
+              spec: '10,000 L Passage SE Corner · C16 (PS-P1 · 16A RCBO)',
+              lines: {
+                en: 'Required to extract sealed passage tank water. Self-priming monoblock pulls via 32 mm suction (12 ft), exits south of Passage door DP jamb to eye-height 3-Way Valve V7 on E25 (+2′), and feeds V6 Drip Head directly along the East plinth edge (+8 weeks garden drip Apr–Jun).',
+                hi: 'पैसेज के नीचे पुराने टैंक से पानी निकालने हेतु आवश्यक। 32 mm सक्शन द्वारा पैसेज दरवाज़े DP के दक्षिण से E25 पर (+2′ ऊँचाई) 3-वे वाल्व V7 तक जाता है और सीधे V6 ड्रिप हेड यूनिट को सप्लाई करता है (+8 सप्ताह बैकअप)।',
+              },
+            },
+          ].map((p) => (
+            <div key={p.title.en} className="rounded-lg border border-[#E2E6EC] bg-[#FAFBFD] p-4 space-y-2">
+              <span className={`inline-block rounded border px-2 py-0.5 font-mono text-[10.5px] font-semibold ${p.badgeCls}`}>
+                {p.badge[lang]}
+              </span>
+              <div className="text-[15px] font-semibold text-[#141619]">{p.title[lang]}</div>
+              <div className="font-mono text-[11.5px] text-[#4B5563]">{p.spec}</div>
+              <p className="text-[12.5px] text-[#374151] leading-relaxed">{p.lines[lang]}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Interactive 12-Month Dual-Tank Simulator */}
@@ -140,29 +227,29 @@ export function WaterPage({
           <div
             role="group"
             aria-label="Old tank usage plan"
-            className="inline-flex rounded-lg border border-[#E2E6EC] bg-[#F8FAFC] p-1 shrink-0 self-start lg:self-auto"
+            className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg border border-[#E2E6EC] bg-[#F8FAFC] p-1 shrink-0"
           >
             <button
               type="button"
               onClick={() => onChangeOldTankPlan('garden')}
-              className={`h-9 rounded-md px-3.5 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[36px] rounded-md px-2.5 sm:px-3.5 text-[11.5px] sm:text-[13px] font-medium transition-colors text-center cursor-pointer ${
                 oldTankPlan === 'garden'
                   ? 'bg-[#141619] text-white'
                   : 'text-[#4B5563] hover:text-[#141619]'
               }`}
             >
-              {lang === 'en' ? 'Garden Summer Store · V7 (Locked)' : 'बगीचा ग्रीष्म भंडार · V7 (तय)'}
+              {lang === 'en' ? 'Garden Store · V7' : 'बगीचा भंडार · V7'}
             </button>
             <button
               type="button"
               onClick={() => onChangeOldTankPlan('house')}
-              className={`h-9 rounded-md px-3.5 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[36px] rounded-md px-2.5 sm:px-3.5 text-[11.5px] sm:text-[13px] font-medium transition-colors text-center cursor-pointer ${
                 oldTankPlan === 'house'
                   ? 'bg-[#141619] text-white'
                   : 'text-[#4B5563] hover:text-[#141619]'
               }`}
             >
-              {lang === 'en' ? 'Compare: House Store' : 'तुलना: घर भंडार'}
+              {lang === 'en' ? 'Compare: House' : 'तुलना: घर भंडार'}
             </button>
           </div>
         </div>
@@ -218,15 +305,15 @@ export function WaterPage({
           {/* Month Slider + Live Readout */}
           <div className="rounded-lg border border-[#ECEFF4] bg-[#FAFBFD] p-4 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="font-display text-[17px] font-semibold text-[#141619]">
                   {lang === 'en' ? `Mid-${activeMonth.month}` : `${activeMonth.monthHi} मध्य`}
                 </span>
-                <span className="font-mono text-[13px] tabular-nums text-[#0284C7] font-semibold">
+                <span className="font-mono text-[12.5px] sm:text-[13px] tabular-nums text-[#0284C7] font-semibold">
                   {lang === 'en' ? 'Round Tank' : 'गोल टंकी'}: {Math.round(roundPct * 200).toLocaleString()} L ({roundPct}%)
                 </span>
                 <span
-                  className={`font-mono text-[13px] tabular-nums font-semibold ${
+                  className={`font-mono text-[12.5px] sm:text-[13px] tabular-nums font-semibold ${
                     oldTankPlan === 'garden' ? 'text-[#16A34A]' : 'text-[#6366F1]'
                   }`}
                 >
@@ -334,12 +421,12 @@ export function WaterPage({
           </div>
           <div className="rounded-xl border border-[#E2E6EC] bg-white p-4">
             <div className="text-[13.5px] font-semibold text-[#141619]">
-              {lang === 'en' ? 'Garden Gravity Drip (500 L Tank)' : 'बगीचा ड्रिप (500 L छत टंकी)'}
+              {lang === 'en' ? 'Garden Drip via V6 Head (Clear Roof)' : 'V6 हेड द्वारा बगीचा ड्रिप (छत मुक्त)'}
             </div>
             <p className="mt-1 text-[13px] text-[#4B5563] leading-relaxed">
               {lang === 'en'
-                ? 'Dedicated 500 L drip tank on the +11′ bedroom roof filled from borewell (or Old Tank via V7 in Apr–Jun). Summer round-tank water stays strictly reserved for the house.'
-                : '+11′ बेडरूम छत पर अलग 500 L टंकी (बोरवेल या अप्रै–जून में पुराने टैंक V7 से भराव)। गोल टंकी का पानी सिर्फ घर के लिए सुरक्षित।'}
+                ? 'Bedroom +11′ roof stays completely tank-free. Borewell (Oct–Mar via V3) and Old Tank Pump #3 (Apr–Jun via V7) feed the V6 disc-filter + PRV head unit directly. Round-tank rainwater stays strictly for the house.'
+                : 'बेडरूम +11′ छत पूरी तरह खुली रखी गई है। बोरवेल (V3) और पुराना टैंक पंप #3 (अप्रै–जून V7) सीधे V6 फ़िल्टर + PRV हेड यूनिट को सप्लाई देते हैं।'}
             </p>
           </div>
           <div className="rounded-xl border border-[#E2E6EC] bg-white p-4">
@@ -477,7 +564,7 @@ export function WaterPage({
                 {lang === 'en' ? 'Garden Summer Store' : 'बगीचे का ग्रीष्म भंडार'}
               </div>
               <ul className="mt-2 space-y-1.5 text-[12.5px] text-[#374151] list-disc pl-4">
-                <li>{lang === 'en' ? 'Apr–Jun feeds 500 L drip tank (~175 L/day · +8 weeks).' : 'अप्रैल–जून ड्रिप टंकी को 175 L/दिन (+8 सप्ताह)।'}</li>
+                <li>{lang === 'en' ? 'Apr–Jun feeds V6 drip head directly (~175 L/day · +8 weeks).' : 'अप्रैल–जून सीधे V6 ड्रिप हेड को 175 L/दिन (+8 सप्ताह)।'}</li>
                 <li>{lang === 'en' ? 'Round tank keeps all 20,000 L purely for house.' : 'गोल टंकी का पूरा 20,000 L घर के लिए सुरक्षित।'}</li>
                 <li>{lang === 'en' ? 'Standard basement crystalline seal is sufficient.' : 'सामान्य बेसमेंट क्रिस्टलाइन वॉटरप्रूफिंग पर्याप्त है।'}</li>
               </ul>
@@ -609,40 +696,42 @@ export function WaterPage({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div className="relative w-full sm:w-52">
               <Search className="h-3.5 w-3.5 text-[#9CA3AF] absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={pipeQuery}
                 onChange={(e) => setPipeQuery(e.target.value)}
                 placeholder={lang === 'en' ? 'Search pipe or size…' : 'पाइप खोजें…'}
-                className="h-8.5 w-44 sm:w-52 rounded-md border border-[#D1D5DB] bg-white pl-8 pr-2.5 text-[12.5px] text-[#141619] focus:border-[#1D4ED8] focus:outline-none"
+                className="h-9 sm:h-8.5 w-full rounded-md border border-[#D1D5DB] bg-white pl-8 pr-2.5 text-[12.5px] text-[#141619] focus:border-[#1D4ED8] focus:outline-none"
               />
             </div>
 
-            {(
-              [
-                ['all', lang === 'en' ? 'All' : 'सभी'],
-                ['rain', lang === 'en' ? 'Rain & Recharge' : 'वर्षा व रिचार्ज'],
-                ['supply', lang === 'en' ? 'Supply & Pumps' : 'सप्लाई व पंप'],
-                ['drip', lang === 'en' ? 'Drip' : 'ड्रिप'],
-                ['waste', lang === 'en' ? 'Greywater' : 'ग्रेवॉटर'],
-              ] as const
-            ).map(([cat, label]) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setPipeCategory(cat)}
-                className={`h-8.5 rounded-md border px-2.5 text-[12px] font-medium cursor-pointer ${
-                  pipeCategory === cat
-                    ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
-                    : 'border-[#E2E6EC] bg-white text-[#4B5563] hover:text-[#141619]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {(
+                [
+                  ['all', lang === 'en' ? 'All' : 'सभी'],
+                  ['rain', lang === 'en' ? 'Rain & Recharge' : 'वर्षा व रिचार्ज'],
+                  ['supply', lang === 'en' ? 'Supply & Pumps' : 'सप्लाई व पंप'],
+                  ['drip', lang === 'en' ? 'Drip' : 'ड्रिप'],
+                  ['waste', lang === 'en' ? 'Greywater' : 'ग्रेवॉटर'],
+                ] as const
+              ).map(([cat, label]) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setPipeCategory(cat)}
+                  className={`h-9 sm:h-8.5 rounded-md border px-2.5 text-[12px] font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                    pipeCategory === cat
+                      ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
+                      : 'border-[#E2E6EC] bg-white text-[#4B5563] hover:text-[#141619]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 

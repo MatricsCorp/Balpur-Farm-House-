@@ -121,7 +121,7 @@ All coordinates below match `House 3D Preview` and `Balpur House, Garden and Bat
 ---
 
 ### Zone B — Kitchen (`X = 0–12, Z = 15–30`) & Internal Stair (`X = 0–3.5, Z = 15.5–26.04`)
-*Geometry check:* Flat **`+7'0"` ceiling soffit** under `S2` (`X = 3.5–12`). Kitchen window `WK` on south wall `Z = 30`, `X = 3.0–8.5` (`Y = 3'0"–6'8"`). Door `D4` to bedroom on `E12` at `Z = 16.25–19.75`.
+*Geometry check:* Flat **`+7'0"` ceiling soffit** under `S2` (`X = 3.5–12`). Kitchen window `WK` on south wall `Z = 30`, `X = 2.75–8.75` (**`6'0"` wide × `52"` high**, unplastered sill `2'8"`, top touches `S2` slab soffit at **`7'0"`**). Door `D4` to bedroom on `E12` at `Z = 16.25–19.75`.
 
 | Point ID | Equipment | Qty | Circuit | Model Coords `(X, Z, Y)` in ft | Mounting / Structural Note |
 |---|---|---|---|---|---|
@@ -129,7 +129,7 @@ All coordinates below match `House 3D Preview` and `Balpur House, Garden and Bat
 | **KT-L1, L2, L3** | Low-profile surface LED lights | 3 | `C02` (ELDB) | `(6.5, 19.0, +7.0)`, `(9.5, 24.5, +7.0)`, `(5.5, 26.5, +7.0)` | `+7'0"` soffit of `S2` — flush/surface panel LEDs (`<= 1.5"` depth) to preserve headroom. |
 | **KT-CL1** | Under-cabinet / window counter LED strip | 1 | `C02` (ELDB) | `(6.0, 30.0, +5.5)` (or under wall cabinet along `Z=29.5`) | Dedicated switch on `KT-SW1` or `KT-S1` board. |
 | **KT-F1** | **Wall-mounted oscillating fan** *(changed from ceiling fan)* | 1 | `C02` (ELDB) | `X = 12.0, Z = 26.5, Y = +5.8` (or `X=9.5, Z=30.0, Y=+5.8`) | **Do NOT hang a ceiling fan from the `+7'0"` soffit** (unsafe head clearance). Wall fan at `+5'10"` clears counter and head height. |
-| **KT-S1, S2, S3** | Countertop 6A/16A twin/single sockets (mixer, purifier, kettle) | 3 | `C09` (ELDB-opt / MDB) | `(4.5, 30.0, +3.8)` *(above counter, left of/beside `WK`? Check `WK` sill `3.0` → place at `X=2.2`, `X=9.2`, and `X=12.0, Z=28.0`)* | **Audit catch:** `WK` occupies `X = 3.0–8.5, Z = 30` from `Y = 3'0"` to `6'8"`. Countertop sockets along `Z = 30` MUST be at `X = 2.0–2.5` or `X = 9.2–11.5`, OR along `E12` (`X = 12.0, Z = 25–29`)! Water purifier socket at `Y = +5.0`. |
+| **KT-S1, S2, S3** | Countertop 6A/16A twin/single sockets (mixer, purifier, kettle) | 3 | `C09` (ELDB-opt / MDB) | `(2.25, 30.0, +3.8)`, `(9.25, 30.0, +3.8)`, `(12.0, 28.0, +5.0)` | **Audit catch:** `WK` occupies `X = 2.75–8.75, Z = 30` from `Y = 2'8"` up to the `7'0"` `S2` soffit. Countertop sockets along `Z = 30` MUST stay in piers `X = 2.0–2.5` or `X = 9.0–9.5` (clear of SE fridge), OR along `E12` (`X = 12.0, Z = 25–29`). Water purifier socket at `Y = +5.0`. |
 | **KT-R1** | Refrigerator 16A socket | 1 | `C10` (MDB; opt ELDB) | `X = 12.0, Z = 22.0, Y = +1.5` (or `X = 4.5, Z = 15.375` under `B3`?) | Note `B3` is an upstand (`7'0"`–`8'0"`) with **NO wall below** along `Z = 15` (`X = 0–11.6`)! So fridge must stand against `E12` (`X=12, Z=21–24`) or `E0` (`X=0, Z=15–17`? Stair starts at `Z=15.5`). **`E12` wall around `Z=21.5–23.5`** is the best dry wall spot! |
 | **KT-MW1** | Microwave / OTG 16A socket + DP switch | 1 | `C11` (MDB) | `X = 12.0, Z = 24.5, Y = +3.8` | Dedicated 2.5 mm² circuit `C11`. |
 | **KT-IN1** | Induction 20A power point + DP isolator | 1 | `C12` (MDB) | `X = 10.5, Z = 30.0, Y = +3.8` (east counter corner) | Dedicated 4 mm² Cu circuit `C12` + 20A DP RCBO/MCB. |
@@ -139,18 +139,17 @@ All coordinates below match `House 3D Preview` and `Balpur House, Garden and Bat
 ---
 
 ### Zone C — Bedroom (`X = 12–25, Z = 15–30`)
-*Geometry check:* `12.25 × 14.25 ft` clear inside walls. Ceiling is `S5` soffit at **`+10'7"`** (`10.58 ft`). Bedroom window `WB` on east wall `X = 25`, `Z = 24.3–28.5` (`Y = 2'9"–6'8"`). Door `D4` on `E12` at `Z = 16.25–19.75`. **Pour 2** slab (`S5` + `B6` at `+10'0"`–`+11'0"`).
+*Geometry check:* `12.25 × 14.25 ft` clear inside walls. Ceiling is `S5` soffit at **`+10'7"`** (`10.58 ft`). Bedroom window `WB` on east wall `X = 25`, `Z = 22.42–28.42` (**`6'0"` wide × `55"` high**, `19"` from south wall, `45"` from top ceiling soffit → unplastered sill `2'3"`, head `6'10"`). Door `D4` on `E12` at `Z = 16.25–19.75`. **Pour 2** slab (`S5` + `B6` at `+10'0"`–`+11'0"`).
 
 | Point ID | Equipment | Qty | Circuit | Model Coords `(X, Z, Y)` in ft | Mounting / Structural Note |
 |---|---|---|---|---|---|
-| **BR-SW1** | Bedroom main switchboard (8M) | 1 | `C03, C08` | `X = 12.75, Z = 20.3, Y = +4.5` (`E12` wall, south of `D4`) | Latch side of `D4` (`Z=19.75`). Back-to-back with `KT-SW1` (stagger boxes by >= 6" horizontally so 9" brick wall is not hollowed both sides at same spot!). |
-| **BR-L1, L2** | Ceiling lights | 2 | `C03` (ELDB) | `(16.0, 22.5, +10.58)` & `(21.5, 22.5, +10.58)` | Cast in **Pour 2** (`S5` slab, `5"` thick). Avoid `3 × 3 ft` outer corner meshes `SUG-C2`. |
-| **BR-F1** | Ceiling fan | 1 | `C03` (ELDB) | `(18.75, 22.5, +10.58)` | Standard 12"–15" downrod gives ~9'3" blade height. |
-| **BR-BL1, BL2** | Bedside lights / reading sconces | 2 | `C03` (ELDB) | `(16.0, 29.9, +5.5)` & `(21.5, 29.9, +5.5)` (assuming headboard on south wall `Z=30`) | Confirm bed orientation; south wall `Z=30` has **no window** so it is ideal for bed headboard. |
-| **BR-S1, S2** | Bedside switchboards (2-way light/fan + 2×6A sockets each) | 2 | `C03, C08` (ELDB) | `(15.0, 29.9, +2.5)` & `(22.5, 29.9, +2.5)` | Convenient phone/laptop charging at `2'6"` AFFL. |
-| **BR-S3, S4** | General 6A/16A utility sockets | 2 | `C08` (MDB/ELDB) | `(25.0, 18.0, +1.5)` & `(12.75, 27.5, +1.5)` | Work desk / ironing / spare outlets. |
-| **BR-AC1** | **1.5 ton AC** isolator + indoor socket + outdoor whip | 1 | `C14` (MDB) | Indoor: `(25.0, 20.5, +8.8)` (`E25` wall, isolator at `Y=+4.5`); Outdoor unit on `+11'0"` `S5` roof or `E25` brackets | Sleeve through `E25` brick wall at **`Y = +8.8 ft`** — well below `B6` beam soffit (`+10'0"`) and above `6" band` (`+6'8"–+7'2"`). **Never drill `B6`!** |
-| **BR-TV1, BR-D1** | TV power (2×6A) + Cat6 Ethernet/Data | 1+1 | `C08` + Data | `(18.75, 15.75, +3.8)` (`S15` north wall, facing bed) | Conduit drops down `S15` wall; Cat6 routed in separate `20 mm` data conduit to router near MDB. |
+| **BR-SW1** | Bedroom main switchboard (8M) | 1 | `C03, C08` | `X = 12.88, Z = 20.9, Y = +4.5` (`E12` wall, south of `D4`) | Latch side of `D4` (`Z=19.75`), staggered ≥ 6" south of `KT-SW1` on open west wall. Controls 4-corner `#` crisscross ceiling profile lights (North & South pairs), central fan `BR-F1` & window seat nook light. |
+| **BR-PL1, PL2** | 4-Corner `#` Crisscross Recessed LED Profile Lights (NW+NE & SW+SE pairs) | 4 corners | `C03` (ELDB) | `X = 13.35–22.40, Z = 16.35–29.40, Y = +10.58` (clear of east wardrobe `X=23–25`) | Shallow 12 mm plaster/cover grooves (stepped 4-bar `#` crisscross per corner); 24V driver tucked cleanly in north wardrobe loft. Cast **Pour 2** slab conduits in S5 middle core clear of `3 × 3 ft` `SUG-C2` corner meshes. |
+| **BR-F1** | Central Matte-Black Ceiling Fan | 1 | `C03` (ELDB) | `(17.875, 22.875, +10.58)` | Centered symmetrically between all 4 corner `#` crisscross profile motifs on 14" downrod (~9'4" blade height, zero strobing). |
+| **BR-S1, S2** | Bedside switchboards (2-way light/fan + 2×6A sockets each) | 2 | `C03, C08` (ELDB) | `(13.7, 29.88, +2.5)` & `(21.05, 29.88, +2.5)` | Flanking shifted Queen bed (`X=14.5–20.5`), cleanly clear of SE corner open showcase/library (`X=21.65–25.0`). |
+| **BR-S3, S4** | Window Seat Nook & West Utility Sockets | 2 | `C08` (ELDB) | `(24.9, 24.6, +2.1)` & `(12.8, 26.5, +1.5)` | Reading/laptop socket recessed in `6'0"` east window sitting nook (`WB Z=22.42–28.42`) + utility outlet on open west wall `E12`. |
+| **BR-AC1** | **1.5 ton Split AC** isolator + indoor socket + outdoor whip | 1 | `C14` (MDB) | Indoor: `(17.8, 29.9, +8.8)` (`S30` south wall, isolator at `X=21.05, Y=+4.5`); Outdoor condenser on `S30` exterior | Sleeve through `S30` brick wall at **`Y = +8'9"`** — strictly below `B6` soffit (`+10'0"`) and east of `S5L` landing (`X=12–16`), leaving full east wall free for wardrobe & window seat. **Never drill `B6`!** |
+| **BR-TV1, BR-D1** | TV power (2×6A) + Cat6 Ethernet/Data | 1+1 | `C08` + Data | `(17.5, 15.88, +3.8)` (`S15` north wall, centered on shifted bed) | Conduit drops down `S15` wall; Cat6 routed in separate `20 mm` data conduit to router near MDB. |
 
 ---
 

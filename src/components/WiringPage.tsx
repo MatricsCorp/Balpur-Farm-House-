@@ -53,10 +53,10 @@ export function WiringPage({
   }, [boardFilter]);
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="mx-auto max-w-[1320px] px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-7 sm:space-y-10">
       {/* POV Editorial Header */}
-      <header className="space-y-2 border-b border-[#E2E6EC] pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#6B7280]">
+      <header className="space-y-1.5 sm:space-y-2 border-b border-[#E2E6EC] pb-4 sm:pb-6">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] font-medium text-[#6B7280]">
           <span className="font-mono font-semibold text-[#1D4ED8]">02</span>
           <span>·</span>
           <span>
@@ -74,7 +74,7 @@ export function WiringPage({
         <h1 className="font-display text-2xl sm:text-[34px] font-semibold tracking-tight text-[#141619]">
           {lang === 'en' ? 'Electrical & Concealed Wiring Plan' : 'बिजली व कंसील्ड वायरिंग योजना'}
         </h1>
-        <p className="max-w-3xl text-[14.5px] text-[#4B5563] leading-relaxed">
+        <p className="max-w-3xl text-[13.5px] sm:text-[14.5px] text-[#4B5563] leading-relaxed">
           {lang === 'en'
             ? 'Walk through every room at 5′4″ eye height with see-through X-Ray walls to inspect conduits, switchboards, and C01–C20 circuits — synced with Boundary Meter → Store S0 MDB/ELDB (3 kVA), 1.5 HP Borewell, 1.5T Bedroom AC @ +8′9″, cast-in S2 kitchen profile lighting (no kitchen fan), E17 jali switches, V7 pump, and Fired Brick bath pavilion.'
             : '5′4″ ऊँचाई से हर कमरे में घूमकर पारदर्शी X-Ray दीवारों के आर-पार पाइप, स्विचबोर्ड और C01–C20 सर्किट देखें — बाउंड्री मीटर → स्टोर S0 MDB/ELDB (3 kVA), 1.5 HP बोरवेल, +8′9″ पर 1.5T AC, S2 किचन प्रोफ़ाइल लाइट (बिना पंखा), E17 जाली स्विचबोर्ड, V7 पंप और पक्की ईंट बाथरूम से सिंक।'}
@@ -88,12 +88,12 @@ export function WiringPage({
           activeModuleId={safeModule}
           onSelectModule={onSelectModule}
           lang={lang}
-          heightClass="h-[72vh] min-h-[540px] max-h-[820px]"
+          heightClass="h-[62dvh] min-h-[380px] sm:h-[72vh] sm:min-h-[540px] max-h-[820px]"
         />
       </section>
 
       {/* Audited Supply & Protection Snapshot Strip */}
-      <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 rounded-xl border border-[#E2E6EC] bg-white divide-y md:divide-y-0 divide-x divide-[#E2E6EC] overflow-hidden">
+      <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px rounded-xl border border-[#E2E6EC] bg-[#E2E6EC] overflow-hidden">
         {[
           {
             label: { en: 'CSPDCL Supply', hi: 'बिजली सप्लाई' },
@@ -126,12 +126,12 @@ export function WiringPage({
             sub: { en: '32–40 mm down S0', hi: '+20′ छत से स्टोर तक' },
           },
         ].map((item) => (
-          <div key={item.label.en} className="p-4">
+          <div key={item.label.en} className="bg-white p-3.5 sm:p-4">
             <div className="text-[11.5px] font-medium text-[#6B7280]">{item.label[lang]}</div>
-            <div className="mt-1 font-mono text-[15px] font-semibold tabular-nums text-[#141619]">
+            <div className="mt-1 font-mono text-[14px] sm:text-[15px] font-semibold tabular-nums text-[#141619]">
               {item.value}
             </div>
-            <div className="mt-0.5 text-[11.5px] text-[#4B5563]">{item.sub[lang]}</div>
+            <div className="mt-0.5 text-[11px] sm:text-[11.5px] text-[#4B5563]">{item.sub[lang]}</div>
           </div>
         ))}
       </section>
@@ -231,7 +231,7 @@ export function WiringPage({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap shrink-0 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {(
               [
                 ['all', lang === 'en' ? 'All (20)' : 'सभी (20)'],
@@ -244,7 +244,7 @@ export function WiringPage({
                 key={key}
                 type="button"
                 onClick={() => setBoardFilter(key)}
-                className={`h-8.5 rounded-md border px-3 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                className={`h-9 sm:h-8.5 rounded-md border px-3 text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   boardFilter === key
                     ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
                     : 'border-[#E2E6EC] bg-white text-[#4B5563] hover:text-[#141619]'
@@ -335,7 +335,7 @@ export function WiringPage({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap shrink-0 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {(
               [
                 ['all', lang === 'en' ? 'All Zones (8)' : 'सभी ज़ोन (8)'],
@@ -348,7 +348,7 @@ export function WiringPage({
                 key={key}
                 type="button"
                 onClick={() => setTimingFilter(key)}
-                className={`h-8.5 rounded-md border px-3 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                className={`h-9 sm:h-8.5 rounded-md border px-3 text-[12.5px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   timingFilter === key
                     ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
                     : 'border-[#E2E6EC] bg-white text-[#4B5563] hover:text-[#141619]'

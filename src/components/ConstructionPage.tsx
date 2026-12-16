@@ -117,10 +117,10 @@ export function ConstructionPage({
   };
 
   return (
-    <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="mx-auto max-w-[1320px] px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-7 sm:space-y-10">
       {/* POV Editorial Header */}
-      <header className="space-y-2 border-b border-[#E2E6EC] pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-[#6B7280]">
+      <header className="space-y-1.5 sm:space-y-2 border-b border-[#E2E6EC] pb-4 sm:pb-6">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] font-medium text-[#6B7280]">
           <span className="font-mono font-semibold text-[#1D4ED8]">01</span>
           <span>·</span>
           <span>
@@ -134,7 +134,7 @@ export function ConstructionPage({
         <h1 className="font-display text-2xl sm:text-[34px] font-semibold tracking-tight text-[#141619]">
           {lang === 'en' ? 'Construction & Structural RCC' : 'निर्माण व आरसीसी संरचना'}
         </h1>
-        <p className="max-w-3xl text-[14.5px] text-[#4B5563] leading-relaxed">
+        <p className="max-w-3xl text-[13.5px] sm:text-[14.5px] text-[#4B5563] leading-relaxed">
           {lang === 'en'
             ? 'Inspect the full 3D house shell and color-coded Fe500 rebar X-ray, print the Hindi 6-sheet joint manual and 13-sheet concreting guide, verify the 12-point pre-pour checklist, and track December/PPC curing and prop removal.'
             : '3D घर और रंग-कोडित Fe500 सरिया X-ray देखें, 6-शीट जोड़ व 13-शीट ढलाई गाइड प्रिंट करें, 12-पॉइंट प्री-पोर जांच पूरी करें और दिसंबर/PPC तराई व शटरिंग कैलेंडर ट्रैक करें।'}
@@ -142,8 +142,8 @@ export function ConstructionPage({
       </header>
 
       {/* 4-column Structural Material Strip */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-[#E2E6EC] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#E2E6EC] overflow-hidden">
-        <div className="p-4 sm:p-5">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px rounded-xl border border-[#E2E6EC] bg-[#E2E6EC] overflow-hidden">
+        <div className="bg-white p-4 sm:p-5">
           <div className="text-[12px] font-medium text-[#6B7280]">
             {lang === 'en' ? 'Total Fe500 TMT Steel' : 'कुल Fe500 TMT सरिया'}
           </div>
@@ -170,7 +170,7 @@ export function ConstructionPage({
           </div>
         </div>
 
-        <div className="p-4 sm:p-5">
+        <div className="bg-white p-4 sm:p-5">
           <div className="text-[12px] font-medium text-[#6B7280]">
             {lang === 'en' ? 'Cement Estimate' : 'अनुमानित सीमेंट'}
           </div>
@@ -185,7 +185,7 @@ export function ConstructionPage({
           </p>
         </div>
 
-        <div className="p-4 sm:p-5">
+        <div className="bg-white p-4 sm:p-5">
           <div className="text-[12px] font-medium text-[#6B7280]">
             {lang === 'en' ? 'Sand, Aggregate & Rings' : 'रेत, गिट्टी व बीम रिंग'}
           </div>
@@ -202,7 +202,7 @@ export function ConstructionPage({
           </p>
         </div>
 
-        <div className="p-4 sm:p-5">
+        <div className="bg-white p-4 sm:p-5">
           <div className="text-[12px] font-medium text-[#6B7280]">
             {lang === 'en' ? 'Pre-Pour Checklist' : 'प्री-पोर जांच प्रगति'}
           </div>
@@ -385,7 +385,7 @@ export function ConstructionPage({
           </div>
           <div
             role="tablist"
-            className="inline-flex rounded-lg border border-[#E2E6EC] bg-white p-1 shrink-0 self-start sm:self-auto"
+            className="inline-flex max-w-full overflow-x-auto rounded-lg border border-[#E2E6EC] bg-white p-1 shrink-0 self-start sm:self-auto [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <button
               type="button"

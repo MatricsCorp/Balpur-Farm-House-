@@ -60,6 +60,7 @@
 
   .tables{display:grid;grid-template-columns:1.05fr 1.15fr;gap:12px}
   @media(max-width:1080px){.tables{grid-template-columns:1fr}}
+  .tblWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   table{width:100%;border-collapse:collapse;font-size:0.78rem}
   th,td{border-bottom:1px solid #e7e2d7;padding:5px 7px;text-align:left;vertical-align:top}
   th{background:#f2eee5;font-weight:800;color:#2c2a26}
@@ -67,11 +68,21 @@
   td.ctr,th.ctr{text-align:center;white-space:nowrap}
   tr.sec td{background:#eae4d8;font-weight:800}
   tr.hl{background:#fff3dc}
+  @media(max-width:640px){
+    .wrap{padding:10px 10px 22px;gap:10px}
+    header{padding:10px 12px}
+    header h1{font-size:1.05rem}
+    .kpis{grid-template-columns:1fr 1fr;gap:8px}
+    .btns{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%;padding-bottom:2px}
+    .btns::-webkit-scrollbar{display:none}
+    .btns button{flex:0 0 auto;min-height:36px}
+  }
   @media print{
     body{background:#fff}
     .toolbar{display:none}
     .wrap{padding:6px}
     .card{break-inside:avoid}
+    .tblWrap{overflow:visible}
   }
 </style>
 </head>
@@ -482,6 +493,7 @@
   <div class="tables">
     <div class="card">
       <h2>1. Heights, Thicknesses &amp; Wall/Beam Relationship</h2>
+      <div class="tblWrap">
       <table>
         <thead><tr><th>Element</th><th>Location</th><th class="num">Bottom Elev.</th><th class="num">Top Elev.</th><th class="num">Thickness / Size</th><th>Structural Relation</th></tr></thead>
         <tbody>
@@ -496,10 +508,12 @@
           <tr data-el="walls"><td><b>Upper Mezzanine Walls</b></td><td>S0, E25 &amp; S15 above S5</td><td class="num">+7'5" / +11'</td><td class="num">+20'0"</td><td class="num">9" brick</td><td>Supports +20'0" upper slab (5" thick: 19'7"–20'0"); clear height 12'2"</td></tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <div class="card">
       <h2>2. Complete Rebar Schedule — Only S3 Zone (X-Ray Color Code)</h2>
+      <div class="tblWrap">
       <table>
         <thead><tr><th>Member</th><th>Mark</th><th>Role &amp; Crank Details</th><th class="ctr">Dia</th><th class="ctr">Qty</th><th>Cut Length</th><th class="num">kg</th></tr></thead>
         <tbody>
@@ -523,6 +537,7 @@
           <tr data-el="S3c"><td><b>S3c</b></td><td>S3c-D / DC</td><td>E–W cross straight (8) + cranked (7: E17 2'0"/+2'5", E25 1'2")</td><td class="ctr"><span class="badge b8">8 mm</span></td><td class="ctr">8+7</td><td><b>9'0" / 11'6"</b> (2.74/3.51m)</td><td class="num">19.3</td></tr>
         </tbody>
       </table>
+      </div>
     </div>
   </div>
 </div>

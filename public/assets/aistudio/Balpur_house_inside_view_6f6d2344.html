@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balpur house inside view</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: calm site walk for the owner-builder — say where you stand, show the room, nothing else
    IDEA: standing inside the lime-washed shell, the terracotta jali lit by the sun
@@ -25,7 +25,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
 #app{position:fixed;inset:0}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #c:active{cursor:grabbing}
-.pnl{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pnl{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 #top{top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px 14px}
 #top h1{margin:0;font-size:20px;line-height:1.1;font-weight:700}
 #top p{margin:2px 0 0;font-size:14px;color:var(--mut)}
@@ -44,6 +44,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
       <button id="pK">3 · Kitchen</button>
       <button id="pB">4 · Bedroom</button>
       <button id="pOut">5 · Outside</button>
+      <button id="pTer">6 · Terrace</button>
     </div>
   </div>
   <div id="where"></div>
@@ -62,6 +63,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
 #pad button:active{background:var(--acc)}
 </style>
   <div id="mapbox" class="pnl">
+    <div id="mapHd"><span>Floor Plan</span><button type="button" id="mapToggle">Hide</button></div>
     <svg id="map" viewBox="-18 -3.5 46 39.5" aria-label="Plan showing where you stand"></svg>
     <div id="lvl" role="group" aria-label="Level for tapping the plan"><button data-lv="g" class="on">Ground</button><button data-lv="u">Upper +7'5"</button></div>
     <small id="hint">Tap the plan to stand anywhere</small>
@@ -82,19 +84,36 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
 .chk{display:flex;align-items:center;gap:10px;min-height:36px}
 .chk input{width:20px;height:20px;accent-color:var(--acc)}
 .next{margin-top:10px;padding:8px 10px;border-radius:10px;border:1px dashed rgba(217,119,74,.7);font-size:14px;color:#f3c7ae}
+#mapHd{display:none;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 4px}
+#mapHd span{font-size:12px;font-weight:700}
+#mapToggle{border:1px solid var(--line);background:rgba(255,255,255,.12);border-radius:8px;padding:4px 10px;min-height:32px;font-size:12px;font-weight:700}
+#mapbox.min{width:auto;padding:4px 6px}
+#mapbox.min #mapHd{padding:0}
+#mapbox.min #map,#mapbox.min #lvl,#mapbox.min #hint{display:none}
 #optBtn{display:none}
+#opts .ftgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-bottom:6px}
+#opts .ftgrid button{display:flex;align-items:center;gap:7px;padding:6px 8px;min-height:36px;font-size:13px;justify-content:flex-start;text-align:left}
+.ftsw{width:14px;height:14px;border-radius:50%;flex:0 0 14px;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+.ftrow{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13.5px}
+.ftrow input[type="color"]{width:36px;height:30px;padding:2px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.08);cursor:pointer}
+.ftrow code{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--mut)}
+#ftNote,#terNote{margin:0 0 10px;font-size:12.5px;color:var(--mut);line-height:1.35}
 #err{position:absolute;inset:auto 12px 50% 12px;padding:16px;border-radius:12px;background:#7a2a1d;color:#fff;text-align:center}
 @media (max-width:700px){
-  #top h1{font-size:17px}#top p{font-size:13px}
-  #top{padding:8px 10px}
-  .seg button{padding:6px 10px;font-size:14px}
-  #top .seg{width:100%}#top .seg button{flex:1;padding:6px 4px}.lg{display:none}
-  #mapbox{width:160px}#mapbox small{font-size:11px}#lvl button{font-size:11px;min-height:30px}
-  #pad{left:auto;right:12px;transform:none;bottom:64px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}
-  body.optsopen #pad{display:none}
-  #opts{display:none;bottom:56px;width:min(290px,calc(100vw - 24px));max-height:calc(100% - 150px)}
+  #top{top:8px;left:8px;right:8px;padding:8px 10px;gap:6px}
+  #top h1{font-size:15.5px}#top p{display:none}
+  #top .seg{width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:3px}
+  #top .seg::-webkit-scrollbar{display:none}
+  #top .seg button{flex:0 0 auto;min-height:38px;padding:6px 11px;font-size:13.5px}
+  .lg{display:none}
+  #mapHd{display:flex}
+  #mapbox{left:8px;bottom:8px;width:168px}
+  #mapbox small{font-size:11px}#lvl button{font-size:11px;min-height:30px}
+  #pad{left:auto;right:8px;transform:none;bottom:62px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px)}
+  body.optsopen #pad,body.optsopen #mapbox{display:none}
+  #opts{display:none;left:8px;right:8px;width:auto;bottom:58px;max-height:calc(100% - 148px)}
   #opts.show{display:block}
-  #optBtn{display:block;position:absolute;right:12px;bottom:12px;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+  #optBtn{display:block;position:absolute;right:8px;bottom:8px;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700}
   #where{display:none}
 }
 </style>
@@ -103,6 +122,30 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
     <div class="seg" role="group" aria-label="Sun">
       <button data-sun="morning" class="on">Morning</button><button data-sun="noon">Noon</button><button data-sun="evening">Evening</button>
     </div>
+    <h2>Floor tiles · colour</h2>
+    <div class="seg ftgrid" role="group" aria-label="Floor tile colour">
+      <button data-ft="oxide" class="on"><span class="ftsw" style="background:#93402f"></span>Red Oxide</button>
+      <button data-ft="terracotta"><span class="ftsw" style="background:#b66242"></span>Terracotta</button>
+      <button data-ft="ivory"><span class="ftsw" style="background:#e6dfd1"></span>Warm Ivory</button>
+      <button data-ft="sandstone"><span class="ftsw" style="background:#cbb696"></span>Sandstone</button>
+      <button data-ft="kota"><span class="ftsw" style="background:#5c6b57"></span>Kota Green</button>
+      <button data-ft="slate"><span class="ftsw" style="background:#6e747a"></span>Slate Grey</button>
+      <button data-ft="teak"><span class="ftsw" style="background:#8b5e39"></span>Teak Wood</button>
+      <button data-ft="terrazzo"><span class="ftsw" style="background:#d8d1c5"></span>Terrazzo</button>
+    </div>
+    <label class="ftrow">
+      <input type="color" id="ftCustom" value="#93402f" aria-label="Pick custom floor tile colour">
+      <span>Custom shade</span>
+      <code id="ftHex">#93402F</code>
+    </label>
+    <div class="seg" role="group" aria-label="Floor tile layout">
+      <button data-fg="2x2" class="on">2×2 ft</button><button data-fg="plank">Plank</button><button data-fg="none">Seamless</button>
+    </div>
+    <div class="seg" role="group" aria-label="Floor tile finish">
+      <button data-ff="matte">Matte</button><button data-ff="satin" class="on">Satin</button><button data-ff="gloss">Glossy</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="ftPorch"> Also apply to porch floor</label>
+    <p id="ftNote"></p>
     <h2>Jali</h2>
     <label class="chk"><input type="checkbox" id="jE" checked> East wall of S3 room</label>
     <div class="seg" role="group" aria-label="East wall jali style">
@@ -111,7 +154,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
     <label class="chk"><input type="checkbox" id="jS" checked> Continuous jali screen under S3 (no pillar)</label>
     <label class="chk"><input type="checkbox" id="jSt" checked> Lower stair side in jali (S2 glass)</label>
     <label class="chk"><input type="checkbox" id="jN"> North-west band (earlier option)</label>
-    <label class="chk"><input type="checkbox" id="jP" checked> Porch front, lower half (full · south entry)</label>
+    <label class="chk"><input type="checkbox" id="jP" checked> Porch front, full height (with 4" tie band)</label>
     <h2 style="margin-top:8px">Kitchen divider beside the stair</h2>
     <div class="seg" role="group" aria-label="Kitchen divider">
       <button data-kd="0">None</button><button data-kd="2">2'0"</button><button data-kd="3" class="on">2'8"</button>
@@ -131,6 +174,11 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
       <button data-wp="herr">Herringbone</button><button data-wp="diaper">Diamond</button>
     </div>
     <p id="wtNote"></p>
+    <h2 style="margin-top:8px">Porch roof sitting (over S1)</h2>
+    <div class="seg tiles" role="group" aria-label="Porch roof sitting option">
+      <button data-ter="ne" class="on">NE Lounge (9′)</button><button data-ter="east">East 7' Jali</button><button data-ter="off">Off</button>
+    </div>
+    <p id="terNote"></p>
     <h2 style="margin-top:8px">Show</h2>
     <label class="chk"><input type="checkbox" id="lab" checked> Room names</label>
     <div class="next">Next to add: the S3 room. Tell me what you want in it.</div>
@@ -139,7 +187,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
   <div id="err" hidden></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/assets/vendor/three.min.js"></script>
 <script>
 // Brick-look cladding tiles. Face 9 x 2¾ in, ⅜ in joints: module 9⅜ x 3⅛ in, exactly 3 : 1, so every pattern closes.
 // All sizes in feet, y up. Each pattern repeats over [W, H]; tile colours are keyed to the repeat so textures wrap cleanly.
@@ -288,13 +336,13 @@ else start();
 function start(){
 const app = document.getElementById('app'), canvas = document.getElementById('c');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas, antialias:true}); }
+var __isSwGl=(function(){try{var c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl");if(!g)return true;var e=g.getExtension("WEBGL_debug_renderer_info"),r=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||"");if(g.getExtension("WEBGL_lose_context"))g.getExtension("WEBGL_lose_context").loseContext();return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(r);}catch(x){return false;}})();try { renderer = new THREE.WebGLRenderer({canvas, antialias:!__isSwGl}); }
 catch(e){ fail('This browser could not start 3D graphics (WebGL).'); return; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.5 : 2));
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled=!__isSwGl;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
@@ -308,11 +356,11 @@ const EYE = 5 + 4/12, BLK = 8/12;
 
 // ================= MATERIALS (interior finishes) =================
 const M = (h, o) => new THREE.MeshStandardMaterial(Object.assign({color:C(h), roughness:.92, metalness:0}, o||{}));
-const mWall = M(0xefe5d3), mCeil = M(0xf4f0e8), mFloor = M(0x93402f, {roughness:.5}), mStep = M(0xb8b2a3, {roughness:.7});
+const mWall = M(0xefe5d3), mCeil = M(0xf4f0e8), mFloor = M(0x93402f, {roughness:.48}), mStep = M(0xb8b2a3, {roughness:.7});
 const mWood = M(0x7b4f2e, {roughness:.65}), mSteel = M(0x2d3033, {roughness:.45, metalness:.5});
 const mGlass = M(0xa9cde3, {roughness:.08, transparent:true, opacity:.3, depthWrite:false});
 const mRed = M(0xa8402c, {roughness:.8});
-const mGround = M(0x8aa866), mGarden = M(0xb89b6c), mPorch = M(0xcdc4b3), mConc = M(0xc8c3b9), mTerr = M(0xc9c1b1);
+const mGround = M(0x8aa866), mGarden = M(0xb89b6c), mPorch = M(0xcdc4b3), mPorchFloor = M(0xcdc4b3), mConc = M(0xc8c3b9), mTerr = M(0xc9c1b1);
 const slabMat = top => [mCeil, mCeil, top, mCeil, mCeil, mCeil];   // box faces +x -x +y -y +z -z
 
 // jali block: terracotta with a quatrefoil hole, used for colour and for shadows
@@ -344,6 +392,21 @@ function box(g, x1,z1,x2,z2, y1,y2, mat, cast=true){
   if (w < 1e-3 || h < 1e-3 || d < 1e-3) return null;
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
   m.position.set((x1+x2)/2, (y1+y2)/2, (z1+z2)/2);
+  m.castShadow = cast; m.receiveShadow = true; g.add(m); return m;
+}
+// floor slab box whose top (+y) face UVs are world-scaled to a 4×4 ft tile patch (exact 2×2 ft tiles with zero stretching)
+function floorBox(g, x1,z1,x2,z2, y1,y2, topMat, cast=true, sideMat=mCeil){
+  const w = Math.abs(x2-x1), h = Math.abs(y2-y1), d = Math.abs(z2-z1);
+  if (w < 1e-3 || h < 1e-3 || d < 1e-3) return null;
+  const geo = new THREE.BoxGeometry(w, h, d);
+  const pos = geo.attributes.position, nrm = geo.attributes.normal, uv = geo.attributes.uv;
+  const cx = (x1+x2)/2, cz = (z1+z2)/2;
+  for (let i = 0; i < uv.count; i++){
+    if (nrm.getY(i) > 0.5) uv.setXY(i, (cx + pos.getX(i)) / 4, (cz + pos.getZ(i)) / 4);
+  }
+  const mats = sideMat === mCeil ? slabMat(topMat) : [sideMat, sideMat, topMat, sideMat, sideMat, sideMat];
+  const m = new THREE.Mesh(geo, mats);
+  m.position.set(cx, (y1+y2)/2, cz);
   m.castShadow = cast; m.receiveShadow = true; g.add(m); return m;
 }
 // wall with openings: ops = [[from, to, sill, head]] along the wall's long side
@@ -410,7 +473,7 @@ function railing(g, pts, h){       // pts: [x, base y, z]; posts, top rail and t
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), mGround);
 ground.rotation.x = -Math.PI/2; ground.position.y = -2.45; ground.receiveShadow = true; scene.add(ground);
 box(gShell, 25.75, 0, 60, 30, -2.45, -2.42, mGarden, false);                    // garden to the east
-box(gShell, -16.5, -.6, -T, 30.6, -2.45, -2, mPorch);                           // porch floor
+floorBox(gShell, -16.5, -.6, -T, 30.6, -2.45, -2, mPorchFloor, false, mPorch);   // porch floor
 box(gShell, -T, -T, XE+T, ZS+T, -2.45, -.07, mConc);                            // plinth (top just under the floor)
 box(gShell, -4.6, 8, -T, 15.5, -2.45, -1.5, mStep);                              // entrance steps to D1
 box(gShell, -2.6, 9.25, -T, 14.25, -1.5, -.6, mStep);
@@ -420,12 +483,12 @@ box(gShell, -16.375, -.5, -15.625, 30.5, BAND, POR-.42, mConc);                 
 box(gShell, -16.6, -.6, -T, 30.6, POR-.42, POR, slabMat(mPorch));               // porch roof / terrace S1
 
 // ================= FLOOR =================
-box(gShell, 0, 0, XE, ZS, -.06, 0, slabMat(mFloor), false);
+floorBox(gShell, 0, 0, XE, ZS, -.06, 0, mFloor, false);
 
 // ================= WALLS (positions as on site, Dec 2026) =================
 const D1 = [10, 13.5, 0, BAND];             // main door 3'6"
-const WK = [3, 8.5, 3, BAND];               // kitchen window, back wall
-const WB = [24.3, 28.5, 2.75, BAND];        // bedroom window, east wall
+const WK = [2.75, 8.75, 2.667, MZS];        // kitchen window 6'0" x 52" (sill 2'8", top touches S2 slab 7'0" unplastered)
+const WB = [22.417, 28.417, 2.25, 6.833];   // bedroom window 6'0" x 55" (19" from south, 45" from ceiling, sill 2'3", head 6'10")
 const WS = [3, 6, 3.5, BAND];               // store window, east wall
 const DP = [9.5, 12.5, 0, BAND];            // passage door to the garden
 const DS = [21.75, 24.75, 0, BAND];         // store room north-east exterior door (3'0")
@@ -465,7 +528,11 @@ leaf(gShell, 'x', XE+T/2, DP[0], DP[1], DP[2], DP[3]);
 wallO(gShell, XE, 15, XE+T, ZS+T, 0, B6B, [WB]);
 box(gShell, XE+T/2-.02, WB[0], XE+T/2+.02, WB[1], WB[2], WB[3], mGlass, false);
 wallO(gShell, 12, ZS, XE, ZS+T, 0, B6B);
-box(gShell, 12, 15, XE+T, ZS+T, B6B, BED-.42, mWall);                         // B6 ring (plastered)
+// True 4-sided B6 perimeter ring beam (Y=10'0"..10'7") leaving S5 ceiling soffit open at full 10'7" height inside bedroom
+box(gShell, 12, 15, XE+T, 15+T, B6B, BED-.42, mWall);
+box(gShell, XE, 15, XE+T, ZS+T, B6B, BED-.42, mWall);
+box(gShell, 12, ZS, XE+T, ZS+T, B6B, BED-.42, mWall);
+box(gShell, 12, 15, 12+T, ZS+T, B6B, BED-.42, mWall);
 // kitchen back wall with its window
 wallO(gShell, 0, ZS, 12, ZS+T, 0, TOP, [WK]);
 box(gShell, WK[0], ZS+T/2-.02, WK[1], ZS+T/2+.02, WK[2], WK[3], mGlass, false);
@@ -489,10 +556,10 @@ box(gShell, 12, ZS, 12+T, ZS+T, B6B, TOP-.42, mWall);                         //
 box(gShell, 11.625, 14.625, 12.375, 15.375, 0, TOP, mWall);                   // C1
 
 // ================= SLABS AND BEAMS =================
-box(gShell, 3.5, 15, 12, ZS, MZS, MZ, slabMat(mFloor));                       // S2 (M1) over the kitchen, +7'5"
-box(gShell, 0, 26.04, 3.125, ZS, POR-.42, POR, slabMat(mFloor));             // stair top landing, raised to 8'0" (12 Dec): level with T1's top and the porch-roof door sill
-box(gShell, 12, 0, XE, 15, MZS, MZ, slabMat(mFloor));                         // S3 over store and passage, +7'5"
-box(gShell, 0, 12, 12, 14.625, POR-.42, POR, slabMat(mFloor));                // S4 gallery, +8'0"
+floorBox(gShell, 3.5, 15, 12, ZS, MZS, MZ, mFloor);                             // S2 (M1) over the kitchen, +7'5"
+floorBox(gShell, 0, 26.04, 3.125, ZS, POR-.42, POR, mFloor);                    // stair top landing, raised to 8'0" (12 Dec): level with T1's top and the porch-roof door sill
+floorBox(gShell, 12, 0, XE, 15, MZS, MZ, mFloor);                               // S3 over store and passage, +7'5"
+floorBox(gShell, 0, 12, 12, 14.625, POR-.42, POR, mFloor);                      // S4 gallery, +8'0"
 box(gShell, 12, 15, XE, ZS, BED-.42, BED, slabMat(mConc));                    // S5 bedroom roof, +11
 box(gShell, -T, -T, XE+T, 15, TOP-.42, TOP, slabMat(mConc));                  // +20 roof
 box(gShell, -T, 15, 12+T, ZS+T, TOP-.42, TOP, slabMat(mConc));
@@ -586,7 +653,7 @@ const mTop = M(0xb6b0a6, {roughness:.5}), mCab = M(0x9c6a3b, {roughness:.6}), mC
 const mKick = M(0x3b342e), mSS = M(0xc9cdd1, {roughness:.25, metalness:.85}), mSink = M(0x7e8388, {roughness:.3, metalness:.7});
 const mHob = M(0x161618, {roughness:.12, metalness:.3}), mFridge = M(0xc3c7ca, {roughness:.35, metalness:.4});
 const mStool = M(0x8b5a31, {roughness:.6}), mWick = M(0xc7a066, {roughness:.95, side:THREE.DoubleSide});
-const KB = 2.75, KT = 2.917;                                   // carcass top; worktop 2'11" (window sill is 3'0")
+const KB = 2.75, KT = 2.917;                                   // carcass top; worktop 2'11" (tucks cleanly against 2'8" unplastered WK sill)
 // wooden door fronts: axis 'z' = face at z = c across x; axis 'x' = face at x = c across z; dir = which way the face looks
 function fronts(axis, c, dir, a0, a1, y0, y1, w=1.5, gg=gKit){
   const n = Math.max(1, Math.round((a1-a0)/w)), dw = (a1-a0)/n, t = .06, o = dir > 0 ? c : c - t;
@@ -645,7 +712,7 @@ box(gStoveA, BW, 27.1, BW + .5, 27.6, 5.4, MZS, mSS);
     box(g, BW + .05, 28.9, WK[0] - .1, 29.95, y - .03, y, mGlow, false);       // LED strip under each shelf
   });
   const mJar = M(0xd8dde0, {roughness:.25, metalness:.6}), mJar2 = M(0xb9772f, {roughness:.4});
-  [[1.95,29.6,4.48],[2.4,29.62,4.48],[2.85,29.6,4.48],[1.95,29.1,4.48],[1.95,29.62,5.33],[2.45,29.62,5.33],[1.95,29.08,5.33]].forEach(([x,z,y], i) => {
+  [[1.95,29.6,4.48],[2.4,29.62,4.48],[2.56,29.38,4.48],[1.95,29.1,4.48],[1.95,29.62,5.33],[2.45,29.62,5.33],[1.95,29.08,5.33]].forEach(([x,z,y], i) => {
     const j = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, .4, 16), i % 3 ? mJar : mJar2); j.position.set(x, y + .2, z); j.castShadow = true; g.add(j); });
   // deep pan drawers under the hob instead of a door; the blind corner gets a carousel behind the first window-counter door
   [[.36, .98], [1.02, 1.82], [1.86, 2.72]].forEach(([a, b]) => { box(g, 3.44, 26.13, 3.5, 27.97, a, b, mCab); box(g, 3.5, 26.75, 3.53, 27.35, b - .18, b - .12, mPull); });
@@ -803,67 +870,69 @@ fronts('z', PZ1-.06, 1, PX+.3, 12, .36, PT-.03, 1.4);
   // Continuous recessed toe-kick plinth along the full east wall
   box(gBed, 23.16, 15.75, 25.0, 30.0, 0, .35, mDarkW);
 
-  // 1A. North Almirah / Wardrobe section (Z = 15.75..24.30, 8'6" wide, 4 hinged shutters + continuous upper loft)
-  box(gBed, 23.06, 15.75, 25.0, 24.30, .35, 9.80, mOak);
-  const wZ0 = 15.78, wZ1 = 24.27, nDoors = 4, dW = (wZ1 - wZ0) / nDoors;
+  // 1A. North Almirah / Wardrobe section (Z = 15.75..22.417, 6'8" wide, 3 hinged shutters + continuous upper loft)
+  box(gBed, 23.06, 15.75, 25.0, 22.417, .35, 9.80, mOak);
+  const wZ0 = 15.78, wZ1 = 22.39, nDoors = 3, dW = (wZ1 - wZ0) / nDoors;
   for (let i = 0; i < nDoors; i++) {
     const za = wZ0 + i * dW + .03, zb = wZ0 + (i + 1) * dW - .03;
-    // Lower full-height wardrobe shutter (Y = 0.38..6.76)
-    box(gBed, 22.97, za, 23.06, zb, .38, 6.76, mDoor);
-    // Matching upper loft shutter (Y = 6.84..9.76)
-    box(gBed, 22.97, za, 23.06, zb, 6.84, 9.76, mDoor);
-    // Vertical brass handles paired in pairs of doors
+    // Lower full-height wardrobe shutter (Y = 0.38..6.81)
+    box(gBed, 22.97, za, 23.06, zb, .38, 6.81, mDoor);
+    // Matching upper loft shutter (Y = 6.89..9.76, aligned cleanly above WB head 6'10")
+    box(gBed, 22.97, za, 23.06, zb, 6.89, 9.76, mDoor);
     const hz = (i % 2 === 0) ? zb - .16 : za + .16;
     box(gBed, 22.91, hz - .03, 22.97, hz + .03, 3.15, 4.35, mHandle, false);
-    box(gBed, 22.91, hz - .03, 22.97, hz + .03, 7.20, 7.65, mHandle, false);
+    box(gBed, 22.91, hz - .03, 22.97, hz + .03, 7.25, 7.70, mHandle, false);
   }
 
-  // 1B. Window Sitting Space / Nook (Z = 24.30..28.50, 4'2" wide, leaving WB opening open & framed in one continuous set)
-  // Lower sitting bench cabinet + 2 under-seat storage drawers (Y = 0.35..1.52)
-  box(gBed, 23.06, 24.30, 25.0, 28.50, .35, 1.50, mOak);
-  box(gBed, 22.97, 24.34, 23.06, 26.36, .40, 1.46, mDoor);
-  box(gBed, 22.97, 26.44, 23.06, 28.46, .40, 1.46, mDoor);
-  box(gBed, 22.91, 25.10, 22.97, 25.60, 1.24, 1.30, mHandle, false);
-  box(gBed, 22.91, 27.20, 22.97, 27.70, 1.24, 1.30, mHandle, false);
-  // Thick teak sitting bench top slab + plush upholstered seat cushion + backrest pillows
-  box(gBed, 22.94, 24.30, 25.0, 28.50, 1.50, 1.63, mDarkW);
-  box(gBed, 23.02, 24.36, 24.92, 28.44, 1.63, 1.94, mCush);
-  box(gBed, 23.22, 24.36, 24.84, 24.78, 1.94, 3.10, mPil1);
-  box(gBed, 23.22, 28.02, 24.84, 28.44, 1.94, 3.10, mPil2);
-  box(gBed, 23.48, 24.78, 24.68, 25.12, 1.94, 2.75, mPil2);
-  // Wood-lined window reveal cheek panels + sill trim + warm recessed nook light
-  box(gBed, 23.0, 24.28, 25.0, 24.38, 1.63, 6.80, mOak);
-  box(gBed, 23.0, 28.42, 25.0, 28.52, 1.63, 6.80, mOak);
-  box(gBed, 24.82, 24.36, 25.0, 28.44, 2.66, 2.76, mDarkW, false);
-  box(gBed, 23.60, 24.55, 23.75, 28.25, 6.75, 6.80, mCove, false);
-  const nookL = new THREE.PointLight(C(0xffe7c2), .35, 8, 2); nookL.position.set(23.8, 6.2, 26.4); gBed.add(nookL);
-  // Continuous overhead loft bridge over window nook (Y = 6.80..9.80, seamless with north wardrobe & SE corner!)
-  box(gBed, 23.06, 24.30, 25.0, 28.50, 6.80, 9.80, mOak);
-  box(gBed, 22.97, 24.34, 23.06, 26.36, 6.84, 9.76, mDoor);
-  box(gBed, 22.97, 26.44, 23.06, 28.46, 6.84, 9.76, mDoor);
-  box(gBed, 22.91, 26.18, 22.97, 26.24, 7.20, 7.65, mHandle, false);
-  box(gBed, 22.91, 26.56, 22.97, 26.62, 7.20, 7.65, mHandle, false);
+  // 1B. Window Sitting Space / Nook (Z = 22.417..28.417, 6'0" wide, matching WB opening & leaving glass unobstructed)
+  // Lower sitting bench cabinet + 3 under-seat storage drawers (Y = 0.35..1.50)
+  box(gBed, 23.06, 22.417, 25.0, 28.417, .35, 1.50, mOak);
+  for (let i = 0; i < 3; i++) {
+    const da = 22.45 + i * 1.98, db = da + 1.92, dm = (da + db) / 2;
+    box(gBed, 22.97, da, 23.06, db, .40, 1.46, mDoor);
+    box(gBed, 22.91, dm - .25, 22.97, dm + .25, 1.24, 1.30, mHandle, false);
+  }
+  // Thick teak sitting bench top slab + plush upholstered seat cushion + backrest pillows (below 27" sill)
+  box(gBed, 22.94, 22.417, 25.0, 28.417, 1.50, 1.63, mDarkW);
+  box(gBed, 23.02, 22.48, 24.92, 28.36, 1.63, 1.94, mCush);
+  box(gBed, 23.22, 22.48, 24.84, 22.90, 1.94, 3.10, mPil1);
+  box(gBed, 23.22, 27.94, 24.84, 28.36, 1.94, 3.10, mPil2);
+  box(gBed, 23.48, 22.90, 24.68, 23.24, 1.94, 2.75, mPil2);
+  // Wood-lined window reveal cheek panels + sill trim + warm recessed nook light (head above WB 6'10")
+  box(gBed, 23.0, 22.39, 25.0, 22.48, 1.63, 6.86, mOak);
+  box(gBed, 23.0, 28.36, 25.0, 28.45, 1.63, 6.86, mOak);
+  box(gBed, 24.82, 22.48, 25.0, 28.36, 2.16, 2.26, mDarkW, false);
+  box(gBed, 23.60, 22.70, 23.75, 28.14, 6.81, 6.86, mCove, false);
+  const nookL = new THREE.PointLight(C(0xffe7c2), .35, 8, 2); nookL.position.set(23.8, 6.2, 25.4); gBed.add(nookL);
+  // Continuous overhead loft bridge over window nook (Y = 6.86..9.80, cleanly above WB 6'10" head)
+  box(gBed, 23.06, 22.417, 25.0, 28.417, 6.86, 9.80, mOak);
+  for (let i = 0; i < 3; i++) {
+    const la = 22.45 + i * 1.98, lb = la + 1.92;
+    box(gBed, 22.97, la, 23.06, lb, 6.89, 9.76, mDoor);
+    const lhz = (i % 2 === 0) ? lb - .16 : la + .16;
+    box(gBed, 22.91, lhz - .03, 22.97, lhz + .03, 7.25, 7.70, mHandle, false);
+  }
 
-  // 1C. South-East Corner Open Showcase / Library (East bay Z = 28.50..30.0 + slim L-wrap on South wall X = 21.65..23.0, Z = 28.95..30.0)
-  // East bay lower cabinet flush with window bench + open shelves Y = 1.63..6.80 + continuous upper loft Y = 6.80..9.80
-  box(gBed, 23.06, 28.50, 25.0, 30.0, .35, 1.50, mOak);
-  box(gBed, 22.97, 28.54, 23.06, 29.96, .40, 1.46, mDoor);
-  box(gBed, 22.94, 28.50, 25.0, 30.0, 1.50, 1.63, mDarkW);
+  // 1C. South-East Corner Open Showcase / Library (East bay 19" = Z = 28.417..30.0 + slim South L-wrap X = 21.65..23.0, Z = 28.95..30.0)
+  // East bay lower cabinet flush with window bench + open shelves Y = 1.63..6.86 + continuous upper loft Y = 6.86..9.80
+  box(gBed, 23.06, 28.417, 25.0, 30.0, .35, 1.50, mOak);
+  box(gBed, 22.97, 28.45, 23.06, 29.96, .40, 1.46, mDoor);
+  box(gBed, 22.94, 28.417, 25.0, 30.0, 1.50, 1.63, mDarkW);
   // Open showcase back panel (east E25 + south S30) & horizontal open library shelves
-  box(gBed, 24.88, 28.50, 25.0, 30.0, 1.63, 6.80, mDarkW);
-  box(gBed, 23.0, 29.88, 25.0, 30.0, 1.63, 6.80, mOak);
+  box(gBed, 24.88, 28.417, 25.0, 30.0, 1.63, 6.86, mDarkW);
+  box(gBed, 23.0, 29.88, 25.0, 30.0, 1.63, 6.86, mOak);
   [2.65, 3.70, 4.75, 5.80].forEach((sy, idx) => {
-    box(gBed, 23.02, 28.52, 24.90, 29.90, sy, sy + .09, mDoor);
+    box(gBed, 23.02, 28.44, 24.90, 29.90, sy, sy + .09, mDoor);
     // Decorative books & showcase objects inside east open cubbies
     for (let k = 0; k < 4; k++) {
-      const bz = 28.70 + k * .26, bh = .58 + ((idx + k) % 3) * .12;
+      const bz = 28.62 + k * .26, bh = .58 + ((idx + k) % 3) * .12;
       box(gBed, 23.22, bz, 24.02, bz + .17, sy + .09, sy + .09 + bh, mBooks[(idx + k) % mBooks.length], false);
     }
   });
-  // Continuous overhead loft at SE corner (Y = 6.80..9.80)
-  box(gBed, 23.06, 28.50, 25.0, 30.0, 6.80, 9.80, mOak);
-  box(gBed, 22.97, 28.54, 23.06, 29.96, 6.84, 9.76, mDoor);
-  box(gBed, 22.91, 28.68, 22.97, 28.74, 7.20, 7.65, mHandle, false);
+  // Continuous overhead loft at SE corner (Y = 6.86..9.80)
+  box(gBed, 23.06, 28.417, 25.0, 30.0, 6.86, 9.80, mOak);
+  box(gBed, 22.97, 28.45, 23.06, 29.96, 6.89, 9.76, mDoor);
+  box(gBed, 22.91, 28.60, 22.97, 28.66, 7.25, 7.70, mHandle, false);
 
   // Slim L-wrap SE corner open library/showcase return on South wall (X = 21.65..23.0, Z = 28.95..30.0, Y = 0..6.80)
   box(gBed, 21.65, 29.05, 23.0, 30.0, 0, .35, mDarkW);
@@ -913,14 +982,212 @@ fronts('z', PZ1-.06, 1, PX+.3, 12, .36, PT-.03, 1.4);
   box(gBed, 16.70, 30.85, 18.90, 31.95, 6.95, 8.55, mAC);
   const fanRing = new THREE.Mesh(new THREE.CylinderGeometry(.56, .56, .06, 20), mACVent);
   fanRing.rotation.x = Math.PI / 2; fanRing.position.set(17.55, 7.75, 31.96); gBed.add(fanRing);
+
+  // 5. BEDROOM CEILING RECESSED PROFILE LIGHTS (4 symmetrical stepped # crisscross corner motifs) + CENTRAL MATTE-BLACK FAN
+  // Aligned to clear visible bedroom ceiling (X = 12.75..23.00 clear of full east-wall wardrobe, Z = 15.75..30.00, S5 soffit Y = 10.58)
+  {
+    const Yc = BED - .42; // 10.58 ft true S5 slab soffit
+    const mBTrim = M(0x22201e, {roughness:.36, metalness:.55});
+    const mBGlow = new THREE.MeshBasicMaterial({color:C(0xfff4de)});
+    const mFan   = M(0x1f2124, {roughness:.38, metalness:.45});
+    const addBProf = (x1, z1, x2, z2) => {
+      const xa = Math.min(x1, x2), xb = Math.max(x1, x2), za = Math.min(z1, z2), zb = Math.max(z1, z2);
+      const wt = .052, wg = .034;
+      box(gBed, xa - wt, za - wt, xb + wt, zb + wt, Yc - .016, Yc, mBTrim, false);
+      box(gBed, xa - wg, za - wg, xb + wg, zb + wg, Yc - .025, Yc - .006, mBGlow, false);
+    };
+    const x0 = 13.35, x1 = 22.40, z0 = 16.35, z1 = 29.40;
+    const tail = .50, gap = .85; // 6 in corner overhang tails + ~10 in parallel bar spacing
+    const lenXO = 3.25, lenXI = 2.25; // stepped X-bars (outer long, inner shorter)
+    const lenZO = 4.45, lenZI = 3.05; // stepped Z-bars (outer long, inner shorter)
+    [[x0, z0, 1, 1], [x1, z0, -1, 1], [x0, z1, 1, -1], [x1, z1, -1, -1]].forEach(([cx, cz, sx, sz]) => {
+      // Two parallel X-axis recessed profile bars (outer longer, inner shorter)
+      addBProf(cx, cz + sz * tail, cx + sx * lenXO, cz + sz * tail);
+      addBProf(cx, cz + sz * (tail + gap), cx + sx * lenXI, cz + sz * (tail + gap));
+      // Two intersecting Z-axis recessed profile bars (outer longer, inner shorter)
+      addBProf(cx + sx * tail, cz, cx + sx * tail, cz + sz * lenZO);
+      addBProf(cx + sx * (tail + gap), cz, cx + sx * (tail + gap), cz + sz * lenZI);
+      // Warm ambient light pool from each corner motif
+      const pl = new THREE.PointLight(C(0xffe9c7), .22, 13, 2);
+      pl.position.set(cx + sx * 1.35, Yc - .38, cz + sz * 1.55);
+      gBed.add(pl);
+    });
+    // Central Matte-Black 3-Blade Ceiling Fan (BR-F1 @ X = 17.875, Z = 22.875, 14 in downrod -> blades at ~9'4")
+    const fx = (x0 + x1) / 2, fz = (z0 + z1) / 2, fy = Yc - 1.18;
+    const gFan = new THREE.Group();
+    gFan.position.set(fx, 0, fz);
+    const canopy = new THREE.Mesh(new THREE.CylinderGeometry(.22, .16, .16, 20), mFan);
+    canopy.position.y = Yc - .08; gFan.add(canopy);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, 1.12, 12), mFan);
+    rod.position.y = Yc - .62; gFan.add(rod);
+    const motor = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .22, 24), mFan);
+    motor.position.y = fy; gFan.add(motor);
+    for (let i = 0; i < 3; i++){
+      const ang = (i * 2 * Math.PI) / 3 + .35;
+      const bladeWrap = new THREE.Group();
+      bladeWrap.position.y = fy;
+      bladeWrap.rotation.y = ang;
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(.36, .04, .10), mFan);
+      arm.position.x = .46; bladeWrap.add(arm);
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(1.52, .025, .40), mFan);
+      blade.position.x = 1.24; blade.rotation.x = .12; bladeWrap.add(blade);
+      gFan.add(bladeWrap);
+    }
+    gBed.add(gFan);
+  }
 }
 
-// ================= PORCH FRONT: 1 ft base, 4 ft of jali — full continuous front (entrance is from south) =================
+// ================= PORCH FRONT: full 8'8" height up to B1 soffit (12" base + 5 courses + 4" RCC tie band + 6 courses) =================
 const gPorchJ = G();
 [[.5, 14.5], [15.5, 29.5]].forEach(([a, b]) => {
-  box(gPorchJ, -16.375, a, -15.625, b, -2, -1, mWall);
-  jaliW(gPorchJ, 'x', -16, a, b, -1, 3);
+  box(gPorchJ, -16.375, a, -15.625, b, -2, -1, mWall);                         // 12" solid base (-2'0" to -1'0")
+  jaliW(gPorchJ, 'x', -16, a, b, -1, 2.333);                                    // 5 courses (40") lower jali
+  box(gPorchJ, -16.25, a, -15.75, b, 2.333, 2.667, mConc);                      // 4" RCC horizontal tie band (+2'4" to +2'8")
+  jaliW(gPorchJ, 'x', -16, a, b, 2.667, BAND);                                  // 6 courses (48") upper jali flush under B1 soffit (+6'8")
 });
+
+// ================= PORCH ROOF TERRACE SITTING LOUNGE & FULL EAST JALI FRAME (on +8'0" S1 slab) =================
+const gTerrNE = G(), gTerrEast = G();
+{
+  const mCem = M(0xcfd1ce, {roughness:.88}), mCope = M(0x3a3d42, {roughness:.65});
+  const mBlk = M(0x1f2226, {roughness:.42, metalness:.62}), mDeck = M(0x9a6d43, {roughness:.62});
+  const mDeckGroove = M(0x4a321e, {roughness:.92}), mSoil = M(0x3b2c22, {roughness:.96});
+  const mLeafA = M(0x3e7d34, {roughness:.78}), mLeafB = M(0x5a9e43, {roughness:.74}), mLeafD = M(0x285622, {roughness:.82});
+  const mPot = M(0xb85f3c, {roughness:.84}), mWater = M(0x1c4a6b, {roughness:.12, metalness:.25});
+  const mLed = new THREE.MeshBasicMaterial({color:C(0xffcb74)}), mBulb = new THREE.MeshBasicMaterial({color:C(0xfff0c4)});
+
+  function addPlant(g, x, y, z, s=1){
+    for (let k = 0; k < 5; k++){
+      const ang = k * 1.26 + x * .7 + z * .3;
+      const dx = Math.cos(ang) * .28 * s, dz = Math.sin(ang) * .28 * s, h = (.65 + (k % 3) * .35) * s;
+      const b = new THREE.Mesh(new THREE.DodecahedronGeometry(.34 * s, 0), k % 3 === 0 ? mLeafD : (k % 2 ? mLeafA : mLeafB));
+      b.position.set(x + dx, y + h, z + dz); b.scale.set(1.1, 1.4, .85); b.castShadow = true; g.add(b);
+    }
+  }
+  function addVineWall(g, x, z, yTop, hDrop){
+    for (let i = 0; i < 6; i++){
+      const vy = yTop - (i / 5) * hDrop;
+      const v = new THREE.Mesh(new THREE.DodecahedronGeometry(.32 - i * .02, 0), i % 2 ? mLeafA : mLeafB);
+      v.position.set(x + (i % 2 ? .08 : -.06), vy, z + (i % 3 - 1) * .12);
+      v.castShadow = true; g.add(v);
+    }
+  }
+  function addSconce(g, axis, pos, along, y){
+    if (axis === 'z'){
+      box(g, along - .14, pos, along + .14, pos + .18, y - .26, y + .26, mBlk);
+      box(g, along - .10, pos + .02, along + .10, pos + .16, y + .26, y + .30, mLed, false);
+      box(g, along - .10, pos + .02, along + .10, pos + .16, y - .30, y - .26, mLed, false);
+    } else {
+      box(g, pos - .18, along - .14, pos, along + .14, y - .26, y + .26, mBlk);
+      box(g, pos - .16, along - .10, pos - .02, along + .10, y + .26, y + .30, mLed, false);
+      box(g, pos - .16, along - .10, pos - .02, along + .10, y - .30, y - .26, mLed, false);
+    }
+  }
+  function addPendants(g, cx, cz, yTop){
+    box(g, cx - .55, cz - .10, cx + .55, cz + .10, yTop - .06, yTop, mBlk);
+    [[-0.36, 1.45, -0.05], [0, 1.85, 0.06], [0.36, 1.25, -0.04]].forEach(([dx, drop, dz]) => {
+      box(g, cx + dx - .015, cz + dz - .015, cx + dx + .015, cz + dz + .015, yTop - drop, yTop - .05, mBlk, false);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, .12, 10), mBlk);
+      cap.position.set(cx + dx, yTop - drop, cz + dz); g.add(cap);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 10), mBulb);
+      bulb.position.set(cx + dx, yTop - drop - .16, cz + dz); g.add(bulb);
+    });
+    const pl = new THREE.PointLight(C(0xffd28a), .55, 16, 2);
+    pl.position.set(cx, yTop - 2.3, cz); g.add(pl);
+  }
+  function buildLoungeCore(g, xMin, planW, benchW){
+    const xE = -T, zN = -.45, zS = 10.0;
+    const xBenchIn = xE - planW - benchW;
+    const zPlanIn = zN + .6 + planW, zBenchIn = zPlanIn + benchW;
+    // Backdrop north wall (5'6" above terrace) + coping + trailing creeper at west corner
+    box(g, xMin, zN, xE, zN + .6, POR, POR + 5.5, mCem);
+    box(g, xMin - .04, zN - .04, xE + .04, zN + .64, POR + 5.5, POR + 5.75, mCope);
+    addVineWall(g, xMin + .25, zN + .65, POR + 5.3, 4.4);
+    addVineWall(g, xMin - .08, zN + .25, POR + 5.2, 4.2);
+    // Recessed L planter trough behind bench (raised rim + dark soil + palms/plants)
+    box(g, xE - planW, zN + .6, xE, zS - .15, POR, POR + 2.35, mCem);
+    box(g, xE - planW + .08, zN + .68, xE - .06, zS - .23, POR + 2.1, POR + 2.26, mSoil);
+    box(g, xMin + .15, zN + .6, xE - planW, zPlanIn, POR, POR + 2.35, mCem);
+    box(g, xMin + .23, zN + .68, xE - planW, zPlanIn - .08, POR + 2.1, POR + 2.26, mSoil);
+    for (let pz = zN + 1.5; pz <= zS - .9; pz += 1.65) addPlant(g, xE - planW / 2, POR + 2.25, pz, .92);
+    for (let px = xMin + .95; px < xE - planW - .4; px += 1.55) addPlant(g, px, POR + 2.25, zN + .6 + planW / 2, .9);
+    // Floating smooth cement L-bench (toe-kick recessed LED glow + thick slab seat + backrest)
+    box(g, xBenchIn + .35, zBenchIn, xE - planW, zS - .15, POR, POR + 1.32, mCem);
+    box(g, xMin + .15, zPlanIn, xE - planW, zBenchIn - .35, POR, POR + 1.32, mCem);
+    box(g, xBenchIn + .15, zBenchIn, xE - planW, zS - .15, POR + 1.24, POR + 1.30, mLed, false);
+    box(g, xMin + .15, zPlanIn, xBenchIn + .15, zBenchIn - .15, POR + 1.24, POR + 1.30, mLed, false);
+    box(g, xBenchIn, zPlanIn, xE - planW, zS - .15, POR + 1.32, POR + 1.65, mCem);
+    box(g, xMin + .15, zPlanIn, xBenchIn, zBenchIn, POR + 1.32, POR + 1.65, mCem);
+    box(g, xE - planW - .38, zPlanIn, xE - planW, zS - .15, POR + 1.65, POR + 2.68, mCem);
+    box(g, xMin + .15, zPlanIn, xE - planW - .38, zPlanIn + .38, POR + 1.65, POR + 2.68, mCem);
+    // Wooden slat deck inside the L + crisp slat grooves + warm LED perimeter under-glow
+    const dX0 = xMin + .15, dX1 = xBenchIn, dZ0 = zBenchIn, dZ1 = zS - .15;
+    box(g, dX0 + .12, dZ0 + .06, dX1 - .06, dZ1 - .12, POR, POR + .22, mCope);
+    box(g, dX0 + .04, dZ0 + .02, dX1 - .02, dZ1 - .04, POR + .18, POR + .24, mLed, false);
+    box(g, dX0, dZ0, dX1, dZ1, POR + .24, POR + .34, mDeck);
+    for (let sx = dX0 + .42; sx < dX1 - .15; sx += .42) box(g, sx, dZ0, sx + .03, dZ1, POR + .335, POR + .345, mDeckGroove, false);
+    // Up-down architectural sconces on North & East walls
+    const nSpan = xE - xMin;
+    [xMin + nSpan * .22, xMin + nSpan * .52, xMin + nSpan * .82].forEach(sx => addSconce(g, 'z', zN + .6, sx, POR + 4.1));
+    [zN + 3.2, zN + 7.2].forEach(sz => addSconce(g, 'x', xE, sz, POR + 4.1));
+    // Black rectangular water-feature / planter trough outside deck (strictly north of B2 @ Z=15)
+    const tx0 = xMin + .15, tx1 = Math.min(xBenchIn + .6, xE - 2.4), tz0 = zS + .75, tz1 = zS + 2.10;
+    box(g, tx0, tz0, tx1, tz1, POR, POR + 1.25, mCope);
+    box(g, tx0 + .16, tz0 + .16, tx1 - .16, tz1 - .16, POR + 1.15, POR + 1.27, mWater, false);
+    // Corner terracotta pot + lush potted palm
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(.42, .30, .75, 16), mPot);
+    pot.position.set(xMin + .35, POR + .375, zS - .45); pot.castShadow = true; g.add(pot);
+    addPlant(g, xMin + .35, POR + .70, zS - .45, 1.05);
+    addPendants(g, (dX0 + dX1) / 2, (dZ0 + dZ1) / 2, POR + 8.15);
+  }
+
+  // ---- OPTION 1 (Recommended): NE Corner Lounge 9'0" x 10'6" + Black Steel Louvered Pergola ----
+  buildLoungeCore(gTerrNE, -9.75, 1.12, 1.95);
+  {
+    const x0 = -9.75, x1 = -T, z0 = -.45, z1 = 10.0, yTop = POR + 8.25;
+    box(gTerrNE, x0, z1 - .28, x0 + .28, z1, POR, yTop, mBlk);                     // SW corner column
+    box(gTerrNE, x0, z0, x0 + .28, z0 + .28, POR + 5.5, yTop, mBlk);                // NW post on backdrop wall
+    box(gTerrNE, x0, z0, x0 + .25, z1, yTop - .38, yTop, mBlk);                     // West fascia beam
+    box(gTerrNE, x1 - .20, z0, x1, z1, yTop - .38, yTop, mBlk);                     // East wall ledger
+    box(gTerrNE, x0, z0, x1, z0 + .25, yTop - .38, yTop, mBlk);                     // North header
+    box(gTerrNE, x0, z1 - .25, x1, z1, yTop - .38, yTop, mBlk);                     // South header
+    for (let ly = POR + 5.85; ly < yTop - .45; ly += .42) box(gTerrNE, x0 + .05, z0 + .28, x0 + .20, z1 - .28, ly, ly + .14, mBlk); // Side privacy bars
+    for (let lz = z0 + .55; lz < z1 - .35; lz += .62){
+      const luv = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 - .48, .07, .32), mBlk);
+      luv.position.set((x0 + x1) / 2, yTop - .18, lz);
+      luv.rotation.x = .38; luv.castShadow = true; luv.receiveShadow = true;
+      gTerrNE.add(luv);
+    }
+  }
+
+  // ---- OPTION 2: Full East Wall 7'0" Frame (S->N covering PRD entrance) + Terracotta Jali Top + NE Sitting ----
+  buildLoungeCore(gTerrEast, -7.75, .92, 1.82);
+  {
+    const x0 = -7.75, x1 = -T, z0 = -.45, z1 = 33.8, yTop = POR + 8.25;
+    // 5 black steel columns along X=-7.75 aligned safely to B2 beams & clear of PRD entrance (Z=26.65..29.9)
+    [-0.25, 10.0, 15.0, 25.8, 30.0].forEach(pz => box(gTerrEast, x0, pz - .14, x0 + .28, pz + .14, POR, yTop, mBlk));
+    box(gTerrEast, x0, z0, x0 + .26, z1, yTop - .38, yTop, mBlk);                   // Continuous S->N west fascia beam
+    box(gTerrEast, x1 - .18, z0, x1, z1, yTop - .38, yTop, mBlk);                   // East E0 wall ledger
+    // Transverse black steel rafters along entire 34 ft run (every ~4 ft + beam lines)
+    [-0.35, 3.2, 6.6, 10.0, 13.6, 17.2, 20.8, 24.4, 26.6, 30.0, 33.68].forEach(rz =>
+      box(gTerrEast, x0 + .24, rz - .09, x1 - .16, rz + .09, yTop - .34, yTop - .02, mBlk)
+    );
+    // Horizontal pierced Terracotta Jali roof canopy covering the entire 7' S->N steel frame (incl. PRD porch entrance)
+    const jW = (x1 - .20) - (x0 + .28), jL = (z1 - .18) - (z0 + .18);
+    const jGeo = new THREE.PlaneGeometry(jW, jL), uv = jGeo.attributes.uv;
+    const nu = Math.round(jW / BLK), nv = Math.round(jL / BLK);
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * nu, uv.getY(i) * nv);
+    const jRoof = new THREE.Mesh(jGeo, mJali);
+    jRoof.customDepthMaterial = mJaliDepth;
+    jRoof.rotation.x = -Math.PI / 2;
+    jRoof.position.set((x0 + .28 + x1 - .20) / 2, yTop - .12, (z0 + .18 + z1 - .18) / 2);
+    jRoof.castShadow = true; jRoof.receiveShadow = true;
+    gTerrEast.add(jRoof);
+    // Subtle light over the PRD entrance door beneath the extended terracotta jali canopy
+    const prdGlow = new THREE.PointLight(C(0xffd28a), .35, 14, 2);
+    prdGlow.position.set(-4.3, yTop - 1.2, 28.3); gTerrEast.add(prdGlow);
+  }
+}
 
 // ================= OUTER WALL TILES (west and south faces only; north and east stay plaster) =================
 const gClad = G(), texCache = {};
@@ -995,7 +1262,9 @@ function buildClad(){
   W(0, LB[0], wlOps, low); band(FW, UW[0], UW[1], LB[0]);
   W(POR, TB[0], wuOps.concat([[PRD[0]-.25, PRD[1]+.25, PRD[2], PRD[3] + MLt]]));
   band(FW, PRD[0]-.25, PRD[1]+.25, PRD[3]); band(FW, UW[0], UW[1], TB[0]);
-  Sk(0, LB[0], [WK], low); band(FS, US[0], US[1], LB[0]); Sk(LB[1], TB[0], []); band(FS, US[0], US[1], TB[0]);
+  Sk(0, LB[0], [WK], low);
+  band(FS, US[0], WK[0], LB[0]); band(FS, WK[1], US[1], LB[0]);
+  Sk(LB[1], TB[0], [WK]); band(FS, US[0], US[1], TB[0]);
   Sb(0, LB[0], low); band(FS, UB[0], UB[1], LB[0]); Sb(LB[1], BB[0], low); band(FS, UB[0], UB[1], BB[0]);
   S3(BED, TB[0]); band(F3, UB[0], UB[1], TB[0]);
   sills();
@@ -1047,7 +1316,7 @@ label('Porch', -8, 1.2, 12, 2.8);
 scene.add(new THREE.HemisphereLight(C(0xeef3f8), C(0xd9ccb9), .95));
 const fill = new THREE.PointLight(C(0xfff0dc), .35, 60, 1.6); fill.position.set(8, 12, 9); scene.add(fill);
 const sun = new THREE.DirectionalLight(C(0xfff1d6), 2.3);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera, {left:-34, right:34, top:34, bottom:-34, near:1, far:220});
 sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
 sun.target.position.set(10, 6, 15); scene.add(sun, sun.target);
@@ -1064,10 +1333,11 @@ const POV = {
   nw: {name:'North-west corner of the hall', x:1.6, z:1.6, lvl:'g', yaw:46, pitch:12, btn:'pNW'},
   d1: {name:'Just inside the main door', x:1.3, z:11.75, lvl:'g', yaw:0, pitch:10, btn:'pD1'},
   k:  {name:'Kitchen, from its entrance', x:8.6, z:16.4, lvl:'g', yaw:97, pitch:-8, btn:'pK'},
-  b:  {name:'Bedroom — east wardrobe, window seat & SE library', x:14.0, z:18.8, lvl:'g', yaw:34, pitch:2, btn:'pB'},
-  out:{name:'Outside, south-west of the house', x:-27, z:51, lvl:'g', yaw:-50, pitch:8, btn:'pOut', fov:60, fovP:68}
+  b:  {name:'Bedroom — crisscross ceiling profile, east wardrobe & window seat', x:13.8, z:17.9, lvl:'g', yaw:42, pitch:12, btn:'pB'},
+  out:{name:'Outside, south-west of the house', x:-27, z:51, lvl:'g', yaw:-50, pitch:8, btn:'pOut', fov:60, fovP:68},
+  ter:{name:'Porch roof terrace (+8′0″) — NE sitting lounge & overhead shade', x:-13.2, z:17.5, lvl:'u', yaw:-54, pitch:5, btn:'pTer', fov:64}
 };
-let cur = 'nw', yaw = 0, pitch = 0, fov = 66, mapLvl = 'g';
+let cur = 'nw', yaw = 0, pitch = 0, fov = 66, mapLvl = 'g', terMode = 'ne';
 const here = {x:1.6, z:1.6, lvl:'g'};
 const deg = Math.PI/180;
 // where a person can stand: ground rooms (incl. bedroom via D4), the store and passage through the screen, and the upper floors
@@ -1080,10 +1350,21 @@ const UPPER = [[12.5,24.6,.4,14.6,MZ],[.35,11.6,12.1,14.6,POR],[3.95,11.6,15.5,2
   [-16.2,-.95,-.3,34.1,POR],[-.95,-.05,30.85,34.1,POR],[.05,7.3,30.9,34.1,MZ],[12.1,15.8,30.9,34.1,BED],[12.9,24.9,15.9,29.9,BED]];   // + porch roof, walkway, landing, bedroom roof
 const SOLID = [[0,3.6,15.4,26.05],[0,3.8,25.9,28.1],[0,9.75,27.6,30],[9.6,12,27.5,30],[6.3,12,20.8,23.7],[7.1,11.4,19.95,21.2],[3.4,6.4,14.55,15.45],[11.5,12.5,14.5,15.5],[18.85,22.75,8.65,10.6],
   [22.8,25.0,15.6,30.0],[21.5,23.1,28.8,30.0],[14.35,20.65,23.2,30.0],[12.85,14.4,28.2,30.0],[14.85,20.15,15.65,17.1]];
+const TER_SOLID = {
+  ne:   [[-3.95,-.75,-.45,9.9],[-9.65,-3.95,-.45,3.4],[-9.65,-3.3,10.65,12.2]],
+  east: [[-3.60,-.75,-.45,9.9],[-7.65,-3.60,-.45,3.0],[-7.65,-2.7,10.65,12.2]],
+  off:  []
+};
+const TER_DECK = { ne:[-9.55,-3.85,3.3,9.8], east:[-7.6,-3.5,2.9,9.8], off:null };
 const inR = (r, x, z) => x >= r[0] && x <= r[1] && z >= r[2] && z <= r[3];
 const isOut = () => here.lvl === 'g' && !FOOT.some(r => inR(r, here.x, here.z));
 function floorAt(x, z, lvl){
-  if (lvl === 'u'){ const r = UPPER.find(q => inR(q, x, z)); return r ? r[4] : null; }
+  if (lvl === 'u'){
+    if ((TER_SOLID[terMode] || []).some(r => inR(r, x, z))) return null;
+    const dk = TER_DECK[terMode];
+    if (dk && inR(dk, x, z)) return POR + .34;
+    const r = UPPER.find(q => inR(q, x, z)); return r ? r[4] : null;
+  }
   if (SOLID.some(r => inR(r, x, z)) || PILL.some(r => inR(r, x, z)) || (document.getElementById('jP').checked && PJ.some(r => inR(r, x, z)))) return null;
   if (inR(PORCH, x, z)) return -2;
   if (GROUND.some(r => inR(r, x, z)) || (document.getElementById('jS').checked && SCREEN.some(r => inR(r, x, z)))) return x < -1.2 ? -2 : 0;
@@ -1091,10 +1372,11 @@ function floorAt(x, z, lvl){
   return null;
 }
 function place(){ const y = floorAt(here.x, here.z, here.lvl); camera.position.set(here.x, (y === null ? 0 : y) + EYE, here.z); }
-const BTN = ['pNW','pD1','pK','pB','pOut'];
+const BTN = ['pNW','pD1','pK','pB','pOut','pTer'];
 function goto(k){
   cur = k; const p = POV[k];
   Object.assign(here, {x:p.x, z:p.z, lvl:p.lvl}); yaw = p.yaw; pitch = p.pitch; fov = (camera.aspect < 1 && p.fovP) || p.fov || 66;
+  if (p.lvl === 'u' && mapLvl !== 'u') setLvl('u');
   if (k === 'out') setSun('evening');
   BTN.forEach(id => document.getElementById(id).classList.toggle('on', id === p.btn));
   place(); look();
@@ -1142,21 +1424,36 @@ const gKm = el('g', {});                                                      //
   el('rect', {x, y, width:w, height:h, fill:f, stroke:'#5a4a3c', 'stroke-width':.15}, gKm));
 el('rect', {x:4.6, y:28.3, width:2.3, height:1.4, fill:'#eef3f6', stroke:'#5a4a3c', 'stroke-width':.1}, gKm);
 el('rect', {x:1.85, y:26.15, width:1.65, height:2.5, fill:'#222'}, gKm);
-el('rect', {x:3, y:30, width:5.5, height:.75, fill:'#7fb2d4'}, gKm);
+el('rect', {x:2.75, y:30, width:6.0, height:.75, fill:'#7fb2d4'}, gKm);
 [7.75, 9.3, 10.85].forEach(x => el('circle', {cx:x, cy:20.6, r:.55, fill:'#8b5a31'}, gKm));
 // Bedroom furniture on plan: full east-wall wardrobe, window sitting bench, SE open library, shifted bed & TV console
-el('rect', {x:23.0, y:15.75, width:2.0, height:8.55, fill:'#9c6a3b', stroke:'#5a4a3c', 'stroke-width':.15}); // North almirah
-el('rect', {x:23.0, y:24.3, width:2.0, height:4.2, fill:'#dfd4c0', stroke:'#5a4a3c', 'stroke-width':.15});   // Window sitting space
-el('rect', {x:23.0, y:28.5, width:2.0, height:1.5, fill:'#b88652', stroke:'#5a4a3c', 'stroke-width':.15});   // SE showcase (east)
+el('rect', {x:23.0, y:15.75, width:2.0, height:6.67, fill:'#9c6a3b', stroke:'#5a4a3c', 'stroke-width':.15}); // North almirah
+el('rect', {x:23.0, y:22.42, width:2.0, height:6.0, fill:'#dfd4c0', stroke:'#5a4a3c', 'stroke-width':.15});   // Window sitting space
+el('rect', {x:23.0, y:28.42, width:2.0, height:1.58, fill:'#b88652', stroke:'#5a4a3c', 'stroke-width':.15});  // SE showcase (19" east)
 el('rect', {x:21.65, y:28.95, width:1.35, height:1.05, fill:'#b88652', stroke:'#5a4a3c', 'stroke-width':.15}); // SE showcase L-wrap
-el('rect', {x:25.0, y:24.3, width:.75, height:4.2, fill:'#7fb2d4'});                                          // WB east window
+el('rect', {x:25.0, y:22.42, width:.75, height:6.0, fill:'#7fb2d4'});                                          // WB east window (6'0")
 el('rect', {x:14.5, y:23.35, width:6.0, height:6.5, fill:'#d4d9ce', stroke:'#5a4a3c', 'stroke-width':.15});  // Shifted bed
 el('rect', {x:12.95, y:28.35, width:1.35, height:1.5, fill:'#9c6a3b', stroke:'#5a4a3c', 'stroke-width':.12}); // West bedside
 el('rect', {x:15.0, y:15.75, width:5.0, height:1.2, fill:'#9c6a3b', stroke:'#5a4a3c', 'stroke-width':.12});  // TV console
 el('rect', {x:16.3, y:29.35, width:3.0, height:.65, fill:'#f8fafc', stroke:'#0284c7', 'stroke-width':.15});  // S30 Split AC
+// Bedroom S5 4-corner # crisscross ceiling profile pattern + central fan on plan
+[[13.35,16.35,1,1],[22.40,16.35,-1,1],[13.35,29.40,1,-1],[22.40,29.40,-1,-1]].forEach(([cx,cz,sx,sz]) => {
+  const d = `M${cx},${cz+sz*.5} H${cx+sx*3.25} M${cx},${cz+sz*1.35} H${cx+sx*2.25} M${cx+sx*.5},${cz} V${cz+sz*4.45} M${cx+sx*1.35},${cz} V${cz+sz*3.05}`;
+  el('path', {d, fill:'none', stroke:'#f59e0b', 'stroke-width':.16, opacity:.8});
+});
+el('circle', {cx:17.875, cy:22.875, r:.6, fill:'none', stroke:'#3f3a34', 'stroke-width':.16});
 const gUp = el('g', {style:'display:none'});                                  // upper floors, shown when "Upper" is chosen
 [[12,0,13,15],[0,12,12,2.6],[3.5,15,8.5,15],[0,26,3.5,4],[-16,0,15.2,34.4],[-.75,30.75,.75,3.65],[0,30.75,7.4,3.65],[12,30.75,4,3.65],[12.75,15.75,12.25,14.2]].forEach(([x,y,w,h]) =>
   el('rect', {x, y, width:w, height:h, fill:'rgba(110,80,200,.28)', stroke:'#6b4fc0', 'stroke-width':.3}, gUp));
+// Porch roof lounge mini-map indicator (switches between NE Lounge 9' and Full East 7' Terracotta Jali Frame)
+const gTerMapNE = el('g', {}, gUp), gTerMapE = el('g', {style:'display:none'}, gUp);
+el('rect', {x:-9.6, y:3.3, width:5.7, height:6.5, fill:'#9a6d43', opacity:.75}, gTerMapNE);
+el('path', {d:'M-9.75,-.45 H-.75 V10 H-3.8 V3.3 H-9.75 Z', fill:'#cfd1ce', stroke:'#222', 'stroke-width':.22}, gTerMapNE);
+el('rect', {x:-9.6, y:10.75, width:6.0, height:1.35, fill:'#3a3d42'}, gTerMapNE);
+el('rect', {x:-7.75, y:-.45, width:7.0, height:34.25, fill:'rgba(187,104,61,.32)', stroke:'#bb683d', 'stroke-width':.28, 'stroke-dasharray':'.6 .35'}, gTerMapE);
+el('rect', {x:-7.6, y:2.9, width:4.1, height:6.9, fill:'#9a6d43', opacity:.8}, gTerMapE);
+el('path', {d:'M-7.75,-.45 H-.75 V10 H-3.5 V2.9 H-7.75 Z', fill:'#cfd1ce', stroke:'#222', 'stroke-width':.22}, gTerMapE);
+el('rect', {x:-7.6, y:10.75, width:4.8, height:1.35, fill:'#3a3d42'}, gTerMapE);
 const cladMap = el('path', {fill:'none', stroke:'#b0533a', 'stroke-width':.7});
 const CLAD_PATH = {base:'M-.75,-.75 V30.75 H25.75', cover:'M-.75,-.75 V30.75 H12.75', wall:'M-.75,-.75 V30.75', upper:'M-.75,-.75 V30.75 H12.75 M12.75,15.75 H25.75', full:'M-.75,-.75 V30.75 H25.75 M12.75,15.75 H25.75'};
 function drawCladMap(){ cladMap.style.display = wt === 'plaster' ? 'none' : ''; if (CLAD_PATH[wt]) cladMap.setAttribute('d', CLAD_PATH[wt]); }
@@ -1233,6 +1530,23 @@ function layers(){
   buildClad();
   draw();
 }
+const TER_NOTES = {
+  ne:   'Recommended NE corner (9′0″ × 10′6″): floating cement L-bench, recessed planters, warm wood slat deck, LED under-glow, black trough, sconces & black louvered pergola.',
+  east: 'Full 7′0″ S→N East Wall cover: continuous 34′ black steel frame with mostly Terracotta Jali overhead roof shading PRD entrance + NE corner sitting kept compact in 7′0″ depth.',
+  off:  'Open +8′0″ S1 porch roof terrace (zero furniture or overhead pergola).'
+};
+function setTerrace(k){
+  terMode = k;
+  gTerrNE.visible = k === 'ne';
+  gTerrEast.visible = k === 'east';
+  gTerMapNE.style.display = k === 'ne' ? '' : 'none';
+  gTerMapE.style.display = k === 'east' ? '' : 'none';
+  document.querySelectorAll('[data-ter]').forEach(b => b.classList.toggle('on', b.dataset.ter === k));
+  document.getElementById('terNote').textContent = TER_NOTES[k] || '';
+  if (here.lvl === 'u' && floorAt(here.x, here.z, 'u') === null) { here.x = -13.2; here.z = 17.5; place(); }
+  draw();
+}
+document.querySelectorAll('[data-ter]').forEach(b => b.addEventListener('click', () => setTerrace(b.dataset.ter)));
 ['jE','jS','jSt','jN','jP','lab'].forEach(id => document.getElementById(id).addEventListener('change', layers));
 document.querySelectorAll('[data-wt]').forEach(b => b.addEventListener('click', () => setWT(b.dataset.wt)));
 document.querySelectorAll('[data-wp]').forEach(b => b.addEventListener('click', () => setWP(b.dataset.wp)));
@@ -1242,8 +1556,17 @@ document.getElementById('pD1').addEventListener('click', () => goto('d1'));
 document.getElementById('pK').addEventListener('click', () => goto('k'));
 document.getElementById('pB').addEventListener('click', () => goto('b'));
 document.getElementById('pOut').addEventListener('click', () => goto('out'));
+document.getElementById('pTer').addEventListener('click', () => goto('ter'));
 const optBtn = document.getElementById('optBtn'), opts = document.getElementById('opts');
 optBtn.addEventListener('click', () => { const s = opts.classList.toggle('show'); optBtn.setAttribute('aria-expanded', s); document.body.classList.toggle('optsopen', s); });
+const mapBox = document.getElementById('mapbox'), mapToggle = document.getElementById('mapToggle');
+if (mapToggle && mapBox){
+  if (window.innerWidth <= 700){ mapBox.classList.add('min'); mapToggle.textContent = 'Plan'; }
+  mapToggle.addEventListener('click', () => {
+    const min = mapBox.classList.toggle('min');
+    mapToggle.textContent = min ? 'Plan' : 'Hide';
+  });
+}
 
 // ================= LOOK CONTROLS =================
 const ptr = new Map(); let pinch0 = 0, fov0 = fov;
@@ -1260,12 +1583,169 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 canvas.addEventListener('wheel', e => { e.preventDefault(); fov *= Math.exp(e.deltaY*.0012); look(); }, {passive:false});
 addEventListener('keydown', e => {
   const k = e.key;
-  if (k === '1') goto('nw'); else if (k === '2') goto('d1'); else if (k === '3') goto('k'); else if (k === '4') goto('b'); else if (k === '5') goto('out');
+  if (k === '1') goto('nw'); else if (k === '2') goto('d1'); else if (k === '3') goto('k'); else if (k === '4') goto('b'); else if (k === '5') goto('out'); else if (k === '6') goto('ter');
   else if (k === 'ArrowUp' || k === 'w' || k === 'W') walk(.6, 0); else if (k === 'ArrowDown' || k === 's' || k === 'S') walk(-.6, 0);
   else if (k === 'a' || k === 'A') walk(0, -.5); else if (k === 'd' || k === 'D') walk(0, .5);
   else if (k === 'ArrowLeft') { yaw -= 6; look(); } else if (k === 'ArrowRight') { yaw += 6; look(); }
   else if (k === 'PageUp') { pitch += 5; look(); } else if (k === 'PageDown') { pitch -= 5; look(); }
   else if (k === '+' || k === '=') { fov *= .9; look(); } else if (k === '-') { fov /= .9; look(); }
+});
+
+// ================= FLOOR TILES (colour, layout, finish, porch sync) =================
+const FLOOR_PRESETS = {
+  oxide:      { name:'Red Oxide',  hex:'#93402f', finish:'satin', grid:'2x2',   note:'Traditional Indian red oxide warmth — pairs richly with lime plaster & terracotta jali.' },
+  terracotta: { name:'Terracotta', hex:'#b66242', finish:'matte', grid:'2x2',   note:'Natural clay-tile finish — soft earthy matte feel that matches the outer brick band.' },
+  ivory:      { name:'Warm Ivory', hex:'#e6dfd1', finish:'gloss', grid:'2x2',   note:'Polished warm cream vitrified tiles — bounces morning light deep into the hall & kitchen.' },
+  sandstone:  { name:'Sandstone',  hex:'#cbb696', finish:'matte', grid:'2x2',   note:'Honed warm beige sandstone — calm, dust-forgiving and timeless across all rooms.' },
+  kota:       { name:'Kota Green', hex:'#5c6b57', finish:'satin', grid:'2x2',   note:'Classic natural Kota stone — cool underfoot in summer and crisp against cream walls.' },
+  slate:      { name:'Slate Grey', hex:'#6e747a', finish:'matte', grid:'2x2',   note:'Contemporary matte grey porcelain — grounds wood wardrobes and warm LED profile lights.' },
+  teak:       { name:'Teak Wood',  hex:'#8b5e39', finish:'satin', grid:'plank', note:'Wood-look ceramic planks — cozy bedroom & hall warmth with easy wet-mop maintenance.' },
+  terrazzo:   { name:'Terrazzo',   hex:'#d8d1c5', finish:'gloss', grid:'2x2',   style:'terrazzo', note:'Classic Indian terrazzo mosaic with warm clay, stone and charcoal stone chips.' }
+};
+const FINISH_ROUGH = { matte:.84, satin:.46, gloss:.18 };
+let ftKey = 'oxide', ftHex = '#93402f', ftGrid = '2x2', ftFinish = 'satin', ftStyle = 'tile', ftTex = null;
+
+function hexToRgb(hex){
+  const h = hex.replace('#','');
+  const n = parseInt(h.length === 3 ? h.split('').map(c=>c+c).join('') : h, 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+function shadeRgb([r,g,b], d){
+  const cl = v => Math.max(0, Math.min(255, Math.round(v)));
+  return `rgb(${cl(r+d)},${cl(g+d)},${cl(b+d)})`;
+}
+function makeFloorTex(hex, grid, style){
+  const S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const g = cv.getContext('2d'), rgb = hexToRgb(hex);
+  const lum = (rgb[0]*299 + rgb[1]*587 + rgb[2]*114) / 1000;
+  const grout = shadeRgb(rgb, lum > 135 ? -44 : -26);
+  let seed = 1337;
+  const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+
+  g.fillStyle = grout;
+  g.fillRect(0, 0, S, S);
+
+  if (grid === 'none'){
+    g.fillStyle = hex;
+    g.fillRect(0, 0, S, S);
+    for (let i = 0; i < 650; i++){
+      const x = rnd()*S, y = rnd()*S, rad = 10 + rnd()*38;
+      g.fillStyle = shadeRgb(rgb, (rnd()-.5)*14);
+      g.globalAlpha = 0.08;
+      g.beginPath(); g.arc(x, y, rad, 0, Math.PI*2); g.fill();
+    }
+    g.globalAlpha = 1;
+  } else if (grid === 'plank'){
+    const rows = 4, rh = S / rows, gap = 3;
+    for (let r = 0; r < rows; r++){
+      const off = (r & 1) ? S * 0.5 : 0;
+      for (let c = -1; c <= 1; c++){
+        const x = c * S + off, y = r * rh;
+        const d = (rnd() - 0.5) * 16;
+        g.fillStyle = shadeRgb(rgb, d);
+        g.fillRect(x + gap/2, y + gap/2, S - gap, rh - gap);
+        // subtle lengthwise grain streaks
+        for (let k = 0; k < 28; k++){
+          const gy = y + gap/2 + rnd() * (rh - gap);
+          g.fillStyle = shadeRgb(rgb, d + (rnd() - 0.5) * 20);
+          g.globalAlpha = 0.14;
+          g.fillRect(x + gap/2, gy, S - gap, 1.5 + rnd()*2.2);
+        }
+        g.globalAlpha = 1;
+      }
+    }
+  } else {
+    // 2×2 grid of 2×2 ft architectural tiles
+    const N = 2, cell = S / N, gap = 4;
+    for (let ry = 0; ry < N; ry++) for (let rx = 0; rx < N; rx++){
+      const x = rx * cell, y = ry * cell;
+      const d = (rnd() - 0.5) * 10;
+      g.fillStyle = shadeRgb(rgb, d);
+      g.fillRect(x + gap/2, y + gap/2, cell - gap, cell - gap);
+      // subtle mineral veining / clouding
+      for (let i = 0; i < 90; i++){
+        const mx = x + gap + rnd()*(cell - gap*2), my = y + gap + rnd()*(cell - gap*2);
+        g.fillStyle = shadeRgb(rgb, d + (rnd()-.5)*18);
+        g.globalAlpha = 0.08;
+        g.beginPath(); g.arc(mx, my, 4 + rnd()*18, 0, Math.PI*2); g.fill();
+      }
+      // crisp subtle chamfer highlight along top-left edge of each tile
+      g.globalAlpha = 0.16;
+      g.fillStyle = '#ffffff';
+      g.fillRect(x + gap/2, y + gap/2, cell - gap, 1.5);
+      g.fillRect(x + gap/2, y + gap/2, 1.5, cell - gap);
+      g.globalAlpha = 1;
+    }
+  }
+
+  if (style === 'terrazzo'){
+    const chips = ['#9b5239','#5a5853','#ebe4d6','#c49a6c','#3d4044','#d8b589'];
+    for (let i = 0; i < 520; i++){
+      const cx = rnd()*S, cy = rnd()*S, r = 1.6 + rnd()*4.4;
+      g.fillStyle = chips[Math.floor(rnd()*chips.length)];
+      g.globalAlpha = 0.72;
+      g.beginPath();
+      g.moveTo(cx + r, cy);
+      const sides = 4 + Math.floor(rnd()*3);
+      for (let s = 1; s <= sides; s++){
+        const a = (s / sides) * Math.PI * 2, rr = r * (0.55 + rnd()*0.6);
+        g.lineTo(cx + Math.cos(a)*rr, cy + Math.sin(a)*rr);
+      }
+      g.closePath(); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.encoding = THREE.sRGBEncoding;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+function applyFloorTiles(){
+  if (ftTex) ftTex.dispose();
+  ftTex = makeFloorTex(ftHex, ftGrid, ftStyle);
+  const rough = FINISH_ROUGH[ftFinish] ?? 0.46;
+  mFloor.map = ftTex;
+  mFloor.color.setHex(0xffffff);
+  mFloor.roughness = rough;
+  mFloor.needsUpdate = true;
+
+  const syncPorch = document.getElementById('ftPorch').checked;
+  if (syncPorch){
+    mPorchFloor.map = ftTex;
+    mPorchFloor.color.setHex(0xffffff);
+    mPorchFloor.roughness = rough;
+  } else {
+    mPorchFloor.map = null;
+    mPorchFloor.color.copy(C(0xcdc4b3));
+    mPorchFloor.roughness = 0.92;
+  }
+  mPorchFloor.needsUpdate = true;
+
+  document.getElementById('ftCustom').value = ftHex;
+  document.getElementById('ftHex').textContent = ftHex.toUpperCase();
+  document.querySelectorAll('[data-ft]').forEach(b => b.classList.toggle('on', b.dataset.ft === ftKey));
+  document.querySelectorAll('[data-fg]').forEach(b => b.classList.toggle('on', b.dataset.fg === ftGrid));
+  document.querySelectorAll('[data-ff]').forEach(b => b.classList.toggle('on', b.dataset.ff === ftFinish));
+  const p = FLOOR_PRESETS[ftKey];
+  document.getElementById('ftNote').textContent = p ? p.note : `Custom floor tile colour (${ftHex.toUpperCase()}) applied across ground floor and upper lofts.`;
+  draw();
+}
+function setFT(key){
+  const p = FLOOR_PRESETS[key];
+  if (!p) return;
+  ftKey = key; ftHex = p.hex; ftFinish = p.finish; ftGrid = p.grid; ftStyle = p.style || 'tile';
+  applyFloorTiles();
+}
+document.querySelectorAll('[data-ft]').forEach(b => b.addEventListener('click', () => setFT(b.dataset.ft)));
+document.querySelectorAll('[data-fg]').forEach(b => b.addEventListener('click', () => { ftGrid = b.dataset.fg; applyFloorTiles(); }));
+document.querySelectorAll('[data-ff]').forEach(b => b.addEventListener('click', () => { ftFinish = b.dataset.ff; applyFloorTiles(); }));
+document.getElementById('ftPorch').addEventListener('change', applyFloorTiles);
+document.getElementById('ftCustom').addEventListener('input', e => {
+  ftKey = 'custom'; ftHex = e.target.value; ftStyle = 'tile';
+  applyFloorTiles();
 });
 
 // ================= RENDER ON DEMAND =================
@@ -1278,8 +1758,8 @@ function resize(){
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('The 3D view stopped (graphics memory). Reload the page to continue.'); });
 addEventListener('resize', resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe(app);
-layers(); drawCladMap(); goto('nw'); setSun('morning'); resize();
-window.__view = { goto, setSun, walk, stand:(x,z,l) => { Object.assign(here, {x, z, lvl:l||'g'}); walking(); place(); look(); }, set:(y,p,f) => { yaw = y; pitch = p; if (f) fov = f; look(); }, wt: setWT, wp: setWP, sc: k => document.querySelector('[data-sc="' + k + '"]').click(), sunAt:(x,y,z) => { sun.position.set(10+x, 6+y, 15+z); draw(); }, render:() => renderer.render(scene, camera) };
+applyFloorTiles(); layers(); setTerrace('ne'); drawCladMap(); goto('nw'); setSun('morning'); resize();
+window.__view = { goto, setSun, walk, stand:(x,z,l) => { Object.assign(here, {x, z, lvl:l||'g'}); walking(); place(); look(); }, set:(y,p,f) => { yaw = y; pitch = p; if (f) fov = f; look(); }, wt: setWT, wp: setWP, ft: setFT, ter: setTerrace, sc: k => document.querySelector('[data-sc="' + k + '"]').click(), sunAt:(x,y,z) => { sun.position.set(10+x, 6+y, 15+z); draw(); }, render:() => renderer.render(scene, camera) };
 }
 }
 </script>
