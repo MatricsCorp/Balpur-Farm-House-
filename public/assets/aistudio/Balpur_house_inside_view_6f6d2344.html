@@ -29,9 +29,13 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
 #top{top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px 14px}
 #top h1{margin:0;font-size:20px;line-height:1.1;font-weight:700}
 #top p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+#top .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+#top .seg::-webkit-scrollbar{display:none}
+#top .seg button{flex:0 0 auto}
 .seg{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:11px;padding:4px}
 .seg button{border:0;background:transparent;border-radius:8px;padding:8px 14px;min-height:44px;font-size:15px;font-weight:600;white-space:nowrap}
 .seg button.on{background:var(--acc);color:#fff}
+@media (max-width:1180px){#top .seg button{padding:7px 11px;font-size:14px}}
 #where{position:absolute;left:50%;transform:translateX(-50%);top:96px;padding:5px 12px;border-radius:999px;font-size:14px;white-space:nowrap;background:rgba(30,25,22,.6)}
 </style>
 <div id="app">
@@ -45,6 +49,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
       <button id="pB">4 · Bedroom</button>
       <button id="pOut">5 · Outside</button>
       <button id="pTer">6 · Terrace</button>
+      <button id="pS3">7 · S3 Room</button>
     </div>
   </div>
   <div id="where"></div>
@@ -97,7 +102,7 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
 .ftrow{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13.5px}
 .ftrow input[type="color"]{width:36px;height:30px;padding:2px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.08);cursor:pointer}
 .ftrow code{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--mut)}
-#ftNote,#terNote{margin:0 0 10px;font-size:12.5px;color:var(--mut);line-height:1.35}
+#ftNote,#terNote,#s3Note{margin:0 0 10px;font-size:12.5px;color:var(--mut);line-height:1.35}
 #err{position:absolute;inset:auto 12px 50% 12px;padding:16px;border-radius:12px;background:#7a2a1d;color:#fff;text-align:center}
 @media (max-width:700px){
   #top{top:8px;left:8px;right:8px;padding:8px 10px;gap:6px}
@@ -179,9 +184,14 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
       <button data-ter="ne" class="on">NE Lounge (9′)</button><button data-ter="east">East 7' Jali</button><button data-ter="off">Off</button>
     </div>
     <p id="terNote"></p>
+    <h2 style="margin-top:8px">S3 bedroom above store (+7′5″)</h2>
+    <div class="seg tiles" role="group" aria-label="S3 room fit-out">
+      <button data-s3="arch" class="on">Moon Arch</button><button data-s3="open">Open Plan</button><button data-s3="off">Empty</button>
+    </div>
+    <p id="s3Note"></p>
     <h2 style="margin-top:8px">Show</h2>
     <label class="chk"><input type="checkbox" id="lab" checked> Room names</label>
-    <div class="next">Next to add: the S3 room. Tell me what you want in it.</div>
+    <div class="next">S3 (above store) now adapts the curved Moon-Arch study &amp; flush bed without any raised step.</div>
   </div>
   <button id="optBtn" aria-expanded="false">Options</button>
   <div id="err" hidden></div>
@@ -620,7 +630,7 @@ const soffit = z => { const lo = Math.floor((z-15.5)/TREAD)*RISE - .45; return l
 const nose = z => Math.min(POR, (Math.floor((z-15.5)/TREAD)+1)*RISE);
 
 // ================= RAILINGS (see-through steel, 3'3") =================
-railing(gRail, [0.3, 3.9, 7.5, 11.0, 14.5].map(z => [12, POR, z]), MZ + 3.25 - POR);   // on B4, S3 room edge
+railing(gRail, [0.3, 4.1, 7.9, 11.8].map(z => [12, POR, z]), MZ + 3.25 - POR);   // on B4, leaving Z=11.8..14.6 open to walk in from S4 gallery
 railing(gRail, [0.25, 5.9, 11.55].map(x => [x, POR, 12.06]), 3.25);              // S4 gallery edge
 // S2 (above kitchen) loft guard over the stair: framed tempered glass panels on T1's 7 in kerb
 box(gRail, 3.44, 15.4, 3.58, 26.04, POR, POR + .12, mSteel);
@@ -1037,6 +1047,159 @@ fronts('z', PZ1-.06, 1, PX+.3, 12, .36, PT-.03, 1.4);
   }
 }
 
+// ================= S3 MEZZANINE BEDROOM ABOVE STORE (+7'5", 12'7½" × 15'0", Ceiling +19'7") =================
+// Adapted from reference video: curved Moon-Arch divider on North wall S0, L-study desk + upper cabinets on NW,
+// FLUSH floor bed (no raised platform/step) beside East terracotta jali, round jute rug lounge + South S15 wardrobe.
+const gS3Arch = G(), gS3Base = G();
+{
+  const mOak = M(0xc79565, {roughness:.58}), mOakD = M(0x9a6a3f, {roughness:.64});
+  const mWht = M(0xf3eee6, {roughness:.52}), mLin = M(0xf6f2ea, {roughness:.88});
+  const mTer = M(0xc2633a, {roughness:.84}), mJute = M(0xb89668, {roughness:.94});
+  const mDark = M(0x232528, {roughness:.42, metalness:.45}), mFrame = M(0xa9794c, {roughness:.65});
+  const mLeaf = M(0x437c39, {roughness:.76}), mPotS3 = M(0xd8cbb8, {roughness:.82});
+  const mWarmGlow = new THREE.MeshBasicMaterial({color:C(0xffe5b8)});
+  const Y0 = MZ, YTOP = TOP - .42, HCEIL = YTOP - Y0; // +7'5" floor to +19'7" ceiling (12'2" headroom)
+
+  // Shared helpers (in gS3Base for Open Plan + Moon Arch, and in gS3Arch for the divider itself)
+  // 1. Slim plaster ceiling soffit valance along North wall S0 + twin dark ceiling track rails
+  box(gS3Base, 12.4, 0, XE, 1.35, YTOP - .75, YTOP, mCeil);
+  box(gS3Base, 12.4, 1.25, XE, 1.35, YTOP - .78, YTOP - .72, mWarmGlow, false);
+  [15.4, 21.6].forEach(tx => {
+    box(gS3Base, tx - .06, 1.6, tx + .06, 13.6, YTOP - .10, YTOP, mDark, false);
+    [2.6, 6.2, 10.4].forEach(tz => box(gS3Base, tx - .11, tz - .16, tx + .11, tz + .16, YTOP - .28, YTOP - .08, mDark));
+  });
+  const s3Light1 = new THREE.PointLight(C(0xffe9c7), .48, 22, 1.6); s3Light1.position.set(16.0, Y0 + 8.8, 7.5); gS3Base.add(s3Light1);
+  const s3Light2 = new THREE.PointLight(C(0xffe9c7), .44, 20, 1.6); s3Light2.position.set(21.8, Y0 + 8.5, 4.5); gS3Base.add(s3Light2);
+
+  // 2. FLUSH FLOOR BED (X = 18.95..24.45, Z = 0.22..6.75 — ZERO raised platform / zero step!)
+  {
+    const bx0 = 18.95, bx1 = 24.45, bz0 = .22, bz1 = 6.75, bcx = (bx0 + bx1) / 2;
+    // Low oak slatted frame directly on +7'5" floor + white-oak mattress & warm terracotta runner
+    box(gS3Base, bx0 + .08, bz0 + .06, bx1 - .08, bz1 - .08, Y0, Y0 + .42, mOakD);
+    box(gS3Base, bx0, bz0, bx1, bz1, Y0 + .42, Y0 + .72, mOak);
+    box(gS3Base, bx0 + .12, bz0 + .14, bx1 - .12, bz1 - .12, Y0 + .72, Y0 + 1.48, mLin);      // plush mattress
+    box(gS3Base, bx0 + .10, bz0 + 1.9, bx1 - .10, bz1 - .06, Y0 + .74, Y0 + 1.56, mLin);       // folded duvet
+    box(gS3Base, bx0 + .08, bz1 - 2.35, bx1 - .08, bz1 - .65, Y0 + 1.49, Y0 + 1.62, mTer);     // terracotta blanket throw
+    // Spindle oak headboard against solid North wall S0
+    box(gS3Base, bx0, bz0, bx1, bz0 + .14, Y0 + .72, Y0 + 1.35, mOak);
+    box(gS3Base, bx0, bz0, bx1, bz0 + .14, Y0 + 3.10, Y0 + 3.28, mOak);
+    [bx0 + .08, bx1 - .08].forEach(px => box(gS3Base, px - .08, bz0, px + .08, bz0 + .16, Y0, Y0 + 3.35, mOakD));
+    for (let sx = bx0 + .42; sx <= bx1 - .42; sx += .42) bar(gS3Base, V(sx, Y0 + 1.32, bz0 + .07), V(sx, Y0 + 3.12, bz0 + .07), .07, mOak);
+    // Pillows (cream + terracotta accent cushions)
+    [bx0 + 1.45, bx1 - 1.45].forEach(px => {
+      box(gS3Base, px - 1.1, bz0 + .22, px + 1.1, bz0 + 1.35, Y0 + 1.48, Y0 + 2.02, mLin);
+      box(gS3Base, px - .72, bz0 + .82, px + .72, bz0 + 1.42, Y0 + 1.56, Y0 + 2.15, mTer);
+    });
+    // Compact bedside table + warm sconce near East wall E25 (note: E25 is solid up to +11'0"!)
+    box(gS3Base, 24.48, .12, 24.94, 1.35, Y0 + .55, Y0 + 1.55, mOak);
+    box(gS3Base, 24.55, .12, 24.90, 1.28, Y0, Y0 + .55, mOakD);
+    // Brass wall sconce & two botanical prints on solid North wall S0
+    box(gS3Base, 24.45, .04, 24.65, .28, Y0 + 4.05, Y0 + 4.45, mTer);
+    box(gS3Base, 24.48, .08, 24.62, .26, Y0 + 3.92, Y0 + 4.06, mWarmGlow, false);
+    [bcx - 1.05, bcx + 1.05].forEach(fx => {
+      box(gS3Base, fx - .82, .02, fx + .82, .09, Y0 + 4.1, Y0 + 5.8, mFrame);
+      box(gS3Base, fx - .70, .08, fx + .70, .10, Y0 + 4.22, Y0 + 5.68, mLin, false);
+      box(gS3Base, fx - .22, .10, fx + .22, .11, Y0 + 4.65, Y0 + 5.35, mLeaf, false);
+    });
+    // Potted indoor plant catching morning sun below the East Terracotta Jali
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(.55, .44, 1.05, 16), mPotS3);
+    pot.position.set(24.15, Y0 + .525, 7.55); pot.castShadow = true; gS3Base.add(pot);
+    for (let k = 0; k < 5; k++){
+      const b = new THREE.Mesh(new THREE.DodecahedronGeometry(.48, 0), mLeaf);
+      b.position.set(24.15 + Math.cos(k * 1.3) * .32, Y0 + 1.45 + (k % 3) * .45, 7.55 + Math.sin(k * 1.3) * .32);
+      b.castShadow = true; gS3Base.add(b);
+    }
+  }
+
+  // 3. NORTH-WEST STUDY DESK + UPPER WHITE/OAK CABINET + OPEN BACKLIT SHELF (on solid North wall S0, X = 12.9..17.9)
+  {
+    const sx0 = 12.9, sx1 = 17.95;
+    // Floating desk top (30" above floor) + 2 white drawers underneath
+    box(gS3Base, sx0, .02, sx1, 1.78, Y0 + 2.36, Y0 + 2.55, mOak);
+    box(gS3Base, sx0 + .06, .04, sx0 + 2.45, 1.66, Y0 + 1.88, Y0 + 2.36, mWht);
+    box(gS3Base, sx0 + 2.52, .04, sx0 + 4.92, 1.66, Y0 + 1.88, Y0 + 2.36, mWht);
+    // Warm desk lamp + open laptop
+    box(gS3Base, sx0 + 1.3, .55, sx0 + 2.45, 1.35, Y0 + 2.55, Y0 + 2.61, mDark);
+    const scr = new THREE.Mesh(new THREE.BoxGeometry(1.15, .72, .05), mDark);
+    scr.position.set(sx0 + 1.88, Y0 + 2.94, .54); scr.rotation.x = -.2; gS3Base.add(scr);
+    box(gS3Base, sx0 + 4.15, .52, sx0 + 4.55, .92, Y0 + 2.55, Y0 + 2.64, mOakD);
+    const lmp = new THREE.Mesh(new THREE.CylinderGeometry(.24, .32, .45, 16), mWarmGlow);
+    lmp.position.set(sx0 + 4.35, Y0 + 2.96, .72); gS3Base.add(lmp);
+    // Wooden peg rail above desk
+    box(gS3Base, sx0 + .45, .02, sx0 + 3.6, .11, Y0 + 3.72, Y0 + 3.96, mOak);
+    for (let px = sx0 + .78; px <= sx0 + 3.35; px += .62) bar(gS3Base, V(px, Y0 + 3.84, .10), V(px, Y0 + 3.84, .32), .10, mOakD);
+    // Upper wall cabinet (left white double doors + right open oak backlit shelves)
+    box(gS3Base, sx0, .02, sx1, 1.15, Y0 + 4.75, Y0 + 7.55, mOak);
+    box(gS3Base, sx0 + .08, 1.08, sx0 + 1.62, 1.17, Y0 + 4.82, Y0 + 7.48, mWht);
+    box(gS3Base, sx0 + 1.68, 1.08, sx0 + 3.22, 1.17, Y0 + 4.82, Y0 + 7.48, mWht);
+    // Open backlit shelves on right (sx0 + 3.30 .. sx1 - .08)
+    box(gS3Base, sx0 + 3.32, .08, sx1 - .08, 1.14, Y0 + 4.84, Y0 + 7.46, mOakD);
+    [Y0 + 5.72, Y0 + 6.58].forEach(sy => {
+      box(gS3Base, sx0 + 3.32, .08, sx1 - .08, 1.16, sy, sy + .09, mOak);
+      box(gS3Base, sx0 + 3.36, .10, sx1 - .12, .20, sy - .06, sy, mWarmGlow, false);
+    });
+    // Study chair tucked cleanly at desk
+    box(gS3Base, 14.3, 2.15, 15.8, 3.55, Y0 + 1.48, Y0 + 1.62, mOak);
+    box(gS3Base, 14.35, 3.38, 15.75, 3.54, Y0 + 1.62, Y0 + 2.95, mOak);
+    [[14.42, 2.28], [15.68, 2.28], [14.42, 3.42], [15.68, 3.42]].forEach(([cx, cz]) => box(gS3Base, cx - .07, cz - .07, cx + .07, cz + .07, Y0, Y0 + 1.50, mOakD));
+  }
+
+  // 4. SIGNATURE CURVED MOON-ARCH PARTITION & L-RETURN STORAGE DESK (only in gS3Arch, X = 17.0..18.65, Z = 0..8.5)
+  {
+    const cz = 5.4, R = 4.1, cy = 2.55 + R; // Arch center: circle tangentially meets 2.55' desk top at Z=5.4, climbs to ~10.75'
+    const sh = new THREE.Shape();
+    sh.moveTo(0, 0);
+    sh.lineTo(8.5, 0);
+    sh.lineTo(8.5, 1.85);
+    sh.absarc(7.8, 1.85, .7, 0, Math.PI / 2, false);
+    sh.lineTo(cz, 2.55);
+    sh.absarc(cz, cy, R, -Math.PI / 2, Math.PI * .36, true);
+    sh.lineTo(7.4, HCEIL);
+    sh.lineTo(0, HCEIL);
+    sh.closePath();
+    const archGeo = new THREE.ExtrudeGeometry(sh, {depth: .42, bevelEnabled:true, bevelThickness:.04, bevelSize:.04, bevelSegments:3, curveSegments:36});
+    archGeo.rotateY(-Math.PI / 2); // local X(z) maps to +Z, local Z(depth) maps to -X
+    const archMesh = new THREE.Mesh(archGeo, mOak);
+    archMesh.position.set(18.58, Y0, 0);
+    archMesh.castShadow = archMesh.receiveShadow = true;
+    gS3Arch.add(archMesh);
+
+    // Rounded L-return storage cabinet & desk wing facing Study side (X = 17.05..18.22, Z = 1.78..8.35)
+    box(gS3Arch, 17.08, 1.78, 18.22, 7.75, Y0 + 2.38, Y0 + 2.55, mOak);
+    box(gS3Arch, 17.08, 1.78, 18.22, 8.20, Y0 + .06, Y0 + 2.38, mWht);
+    // Crisp white cabinet doors + horizontal top drawer facing West (study chair)
+    box(gS3Arch, 17.02, 1.95, 17.08, 3.85, Y0 + 1.85, Y0 + 2.34, mWht);
+    box(gS3Arch, 17.02, 3.92, 17.08, 5.80, Y0 + 1.85, Y0 + 2.34, mWht);
+    box(gS3Arch, 17.02, 5.88, 17.08, 7.90, Y0 + .12, Y0 + 2.34, mWht);
+    // Small ceramic vase / books on L-desk corner
+    const vase = new THREE.Mesh(new THREE.CylinderGeometry(.18, .25, .62, 14), mPotS3);
+    vase.position.set(17.65, Y0 + 2.86, 5.9); gS3Arch.add(vase);
+  }
+
+  // 5. ROUND JUTE RUG + LOUNGE CHAIR + SIDE TABLE + SOUTH S15 WARDROBE (Z = 8.8..14.9)
+  {
+    const rug = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 2.75, .04, 36), mJute);
+    rug.position.set(15.9, Y0 + .02, 10.75); rug.receiveShadow = true; gS3Base.add(rug);
+    const rugRing = new THREE.Mesh(new THREE.RingGeometry(2.45, 2.72, 36), mOakD);
+    rugRing.rotation.x = -Math.PI / 2; rugRing.position.set(15.9, Y0 + .042, 10.75); gS3Base.add(rugRing);
+    // Cane/oak lounge chair (foreground SW lounge, angled NE toward Moon Arch)
+    const lc = new THREE.Group(); lc.position.set(14.3, Y0, 12.6); lc.rotation.y = .58;
+    box(lc, -.95, -.95, .95, .95, 1.18, 1.32, mOak);
+    box(lc, -.88, -.82, .88, .82, 1.32, 1.62, mLin);
+    box(lc, -.88, -.92, .88, -.68, 1.62, 2.72, mLin);
+    [[-.85,-.85],[.85,-.85],[-.85,.85],[.85,.85]].forEach(([x,z]) => box(lc, x-.07, z-.07, x+.07, z+.07, 0, 1.25, mOakD));
+    gS3Base.add(lc);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(.62, .52, 1.35, 18), mOakD);
+    st.position.set(17.1, Y0 + .675, 13.3); st.castShadow = true; gS3Base.add(st);
+    // Compact 2'0" wardrobe on solid South wall S15 (SE corner X = 19.6..24.8, Z = 13.1..14.95, keeping S4 entry X=12.4..19.5 wide open!)
+    box(gS3Base, 19.6, 13.15, 24.85, 14.95, Y0, Y0 + 7.6, mOak);
+    [19.72, 21.42, 23.12].forEach(wx => {
+      box(gS3Base, wx, 13.09, wx + 1.56, 13.15, Y0 + .35, Y0 + 7.45, mWht);
+      box(gS3Base, wx + 1.36, 13.04, wx + 1.44, 13.09, Y0 + 3.45, Y0 + 4.25, mOakD);
+    });
+  }
+}
+
 // ================= PORCH FRONT: full 8'8" height up to B1 soffit (12" base + 5 courses + 4" RCC tie band + 6 courses) =================
 const gPorchJ = G();
 [[.5, 14.5], [15.5, 29.5]].forEach(([a, b]) => {
@@ -1335,9 +1498,10 @@ const POV = {
   k:  {name:'Kitchen, from its entrance', x:8.6, z:16.4, lvl:'g', yaw:97, pitch:-8, btn:'pK'},
   b:  {name:'Bedroom — crisscross ceiling profile, east wardrobe & window seat', x:13.8, z:17.9, lvl:'g', yaw:42, pitch:12, btn:'pB'},
   out:{name:'Outside, south-west of the house', x:-27, z:51, lvl:'g', yaw:-50, pitch:8, btn:'pOut', fov:60, fovP:68},
-  ter:{name:'Porch roof terrace (+8′0″) — NE sitting lounge & overhead shade', x:-13.2, z:17.5, lvl:'u', yaw:-54, pitch:5, btn:'pTer', fov:64}
+  ter:{name:'Porch roof terrace (+8′0″) — NE sitting lounge & overhead shade', x:-13.2, z:17.5, lvl:'u', yaw:-54, pitch:5, btn:'pTer', fov:64},
+  s3: {name:'S3 Bedroom above Store (+7′5″) — Moon-Arch study & flush bed', x:14.2, z:13.3, lvl:'u', yaw:-48, pitch:3, btn:'pS3', fov:66}
 };
-let cur = 'nw', yaw = 0, pitch = 0, fov = 66, mapLvl = 'g', terMode = 'ne';
+let cur = 'nw', yaw = 0, pitch = 0, fov = 66, mapLvl = 'g', terMode = 'ne', s3Mode = 'arch';
 const here = {x:1.6, z:1.6, lvl:'g'};
 const deg = Math.PI/180;
 // where a person can stand: ground rooms (incl. bedroom via D4), the store and passage through the screen, and the upper floors
@@ -1346,10 +1510,12 @@ const PORCH = [-16.6,-1.1,-.6,30.6], SITE = [-80,80,-50,100], GRD = -2.45;
 const FOOT = [[-1.1,26.1,-1.1,31.1], PORCH];                        // house and porch: not "outside"
 const PILL = [0,15,30].map(z => [-16.6,-15.4,z-.7,z+.7]).concat([[-2.3,16.8,-38.8,-8],[-35,-33,-13,-11],[-31,-29,41,43],[43,45,-15,-13],[63,65,49,51]]), PJ = [[-16.45,-15.55,.4,14.6],[-16.45,-15.55,15.5,29.6]];
 const SCREEN = [[17.8,24.6,.4,7.6],[16.4,18.2,.4,3.1],[17.8,24.6,9.2,14.6],[16.4,18.2,11.6,14.6],[21.9,24.5,-2.6,.5]];
-const UPPER = [[12.5,24.6,.4,14.6,MZ],[.35,11.6,12.1,14.6,POR],[3.95,11.6,15.5,29.6,MZ],[.35,3.9,26.1,29.6,POR],
-  [-16.2,-.95,-.3,34.1,POR],[-.95,-.05,30.85,34.1,POR],[.05,7.3,30.9,34.1,MZ],[12.1,15.8,30.9,34.1,BED],[12.9,24.9,15.9,29.9,BED]];   // + porch roof, walkway, landing, bedroom roof
+const UPPER = [[12.5,24.6,.4,14.6,MZ],[11.55,12.55,12.0,14.6,POR],[.35,11.6,12.1,14.6,POR],[3.95,11.6,15.5,29.6,MZ],[.35,3.9,26.1,29.6,POR],
+  [-16.2,-.95,-.3,34.1,POR],[-.95,-.05,30.85,34.1,POR],[.05,7.3,30.9,34.1,MZ],[12.1,15.8,30.9,34.1,BED],[12.9,24.9,15.9,29.9,BED]];   // + S4->S3 bridge, porch roof, walkway, landing, bedroom roof
 const SOLID = [[0,3.6,15.4,26.05],[0,3.8,25.9,28.1],[0,9.75,27.6,30],[9.6,12,27.5,30],[6.3,12,20.8,23.7],[7.1,11.4,19.95,21.2],[3.4,6.4,14.55,15.45],[11.5,12.5,14.5,15.5],[18.85,22.75,8.65,10.6],
   [22.8,25.0,15.6,30.0],[21.5,23.1,28.8,30.0],[14.35,20.65,23.2,30.0],[12.85,14.4,28.2,30.0],[14.85,20.15,15.65,17.1]];
+const S3_BASE_SOLID = [[18.8,24.9,0,6.9],[12.8,18.2,0,2.1],[14.2,15.9,2.1,3.6],[19.5,24.9,13.0,15.0],[16.4,17.8,12.6,14.0]];
+const S3_ARCH_SOLID = [[16.95,18.7,1.8,8.65]];
 const TER_SOLID = {
   ne:   [[-3.95,-.75,-.45,9.9],[-9.65,-3.95,-.45,3.4],[-9.65,-3.3,10.65,12.2]],
   east: [[-3.60,-.75,-.45,9.9],[-7.65,-3.60,-.45,3.0],[-7.65,-2.7,10.65,12.2]],
@@ -1361,6 +1527,8 @@ const isOut = () => here.lvl === 'g' && !FOOT.some(r => inR(r, here.x, here.z));
 function floorAt(x, z, lvl){
   if (lvl === 'u'){
     if ((TER_SOLID[terMode] || []).some(r => inR(r, x, z))) return null;
+    if (s3Mode !== 'off' && S3_BASE_SOLID.some(r => inR(r, x, z))) return null;
+    if (s3Mode === 'arch' && S3_ARCH_SOLID.some(r => inR(r, x, z))) return null;
     const dk = TER_DECK[terMode];
     if (dk && inR(dk, x, z)) return POR + .34;
     const r = UPPER.find(q => inR(q, x, z)); return r ? r[4] : null;
@@ -1372,7 +1540,7 @@ function floorAt(x, z, lvl){
   return null;
 }
 function place(){ const y = floorAt(here.x, here.z, here.lvl); camera.position.set(here.x, (y === null ? 0 : y) + EYE, here.z); }
-const BTN = ['pNW','pD1','pK','pB','pOut','pTer'];
+const BTN = ['pNW','pD1','pK','pB','pOut','pTer','pS3'];
 function goto(k){
   cur = k; const p = POV[k];
   Object.assign(here, {x:p.x, z:p.z, lvl:p.lvl}); yaw = p.yaw; pitch = p.pitch; fov = (camera.aspect < 1 && p.fovP) || p.fov || 66;
@@ -1454,6 +1622,14 @@ el('rect', {x:-7.75, y:-.45, width:7.0, height:34.25, fill:'rgba(187,104,61,.32)
 el('rect', {x:-7.6, y:2.9, width:4.1, height:6.9, fill:'#9a6d43', opacity:.8}, gTerMapE);
 el('path', {d:'M-7.75,-.45 H-.75 V10 H-3.5 V2.9 H-7.75 Z', fill:'#cfd1ce', stroke:'#222', 'stroke-width':.22}, gTerMapE);
 el('rect', {x:-7.6, y:10.75, width:4.8, height:1.35, fill:'#3a3d42'}, gTerMapE);
+// S3 Moon-Arch Bedroom mini-map overlay (shown when Upper +7'5" is selected)
+const gS3MapBase = el('g', {}, gUp), gS3MapArch = el('g', {}, gUp);
+el('rect', {x:18.95, y:.22, width:5.5, height:6.53, fill:'#f0ebe1', stroke:'#9a6a3f', 'stroke-width':.18}, gS3MapBase);
+el('rect', {x:18.95, y:4.4, width:5.5, height:1.7, fill:'#c2633a', opacity:.85}, gS3MapBase);
+el('rect', {x:12.9, y:0, width:5.05, height:1.78, fill:'#c79565', stroke:'#6d5d4e', 'stroke-width':.14}, gS3MapBase);
+el('circle', {cx:15.9, cy:10.75, r:2.75, fill:'rgba(184,150,104,.5)', stroke:'#9a6a3f', 'stroke-width':.15}, gS3MapBase);
+el('rect', {x:19.6, y:13.15, width:5.25, height:1.8, fill:'#c79565', stroke:'#6d5d4e', 'stroke-width':.14}, gS3MapBase);
+el('rect', {x:17.08, y:1.78, width:1.5, height:6.6, fill:'#c79565', stroke:'#5a4a3c', 'stroke-width':.18}, gS3MapArch);
 const cladMap = el('path', {fill:'none', stroke:'#b0533a', 'stroke-width':.7});
 const CLAD_PATH = {base:'M-.75,-.75 V30.75 H25.75', cover:'M-.75,-.75 V30.75 H12.75', wall:'M-.75,-.75 V30.75', upper:'M-.75,-.75 V30.75 H12.75 M12.75,15.75 H25.75', full:'M-.75,-.75 V30.75 H25.75 M12.75,15.75 H25.75'};
 function drawCladMap(){ cladMap.style.display = wt === 'plaster' ? 'none' : ''; if (CLAD_PATH[wt]) cladMap.setAttribute('d', CLAD_PATH[wt]); }
@@ -1546,7 +1722,24 @@ function setTerrace(k){
   if (here.lvl === 'u' && floorAt(here.x, here.z, 'u') === null) { here.x = -13.2; here.z = 17.5; place(); }
   draw();
 }
+const S3_NOTES = {
+  arch: 'Adapted Moon Arch (no raised bed step): North wall S0 carries the curved oak arch & L-desk study; 5′6″×6′6″ flush bed sits by East jali; round jute rug & S15 wardrobe.',
+  open: 'Same flush bed beside East jali, NW desk + cabinets, jute rug & S15 wardrobe without the curved Moon-Arch divider.',
+  off:  'Empty S3 mezzanine shell (+7′5″ slab, 12′2″ tall ceiling).'
+};
+function setS3Fit(k){
+  s3Mode = k;
+  gS3Base.visible = k !== 'off';
+  gS3Arch.visible = k === 'arch';
+  gS3MapBase.style.display = k !== 'off' ? '' : 'none';
+  gS3MapArch.style.display = k === 'arch' ? '' : 'none';
+  document.querySelectorAll('[data-s3]').forEach(b => b.classList.toggle('on', b.dataset.s3 === k));
+  document.getElementById('s3Note').textContent = S3_NOTES[k] || '';
+  if (here.lvl === 'u' && floorAt(here.x, here.z, 'u') === null) { here.x = 14.2; here.z = 13.3; place(); }
+  draw();
+}
 document.querySelectorAll('[data-ter]').forEach(b => b.addEventListener('click', () => setTerrace(b.dataset.ter)));
+document.querySelectorAll('[data-s3]').forEach(b => b.addEventListener('click', () => setS3Fit(b.dataset.s3)));
 ['jE','jS','jSt','jN','jP','lab'].forEach(id => document.getElementById(id).addEventListener('change', layers));
 document.querySelectorAll('[data-wt]').forEach(b => b.addEventListener('click', () => setWT(b.dataset.wt)));
 document.querySelectorAll('[data-wp]').forEach(b => b.addEventListener('click', () => setWP(b.dataset.wp)));
@@ -1557,6 +1750,7 @@ document.getElementById('pK').addEventListener('click', () => goto('k'));
 document.getElementById('pB').addEventListener('click', () => goto('b'));
 document.getElementById('pOut').addEventListener('click', () => goto('out'));
 document.getElementById('pTer').addEventListener('click', () => goto('ter'));
+document.getElementById('pS3').addEventListener('click', () => goto('s3'));
 const optBtn = document.getElementById('optBtn'), opts = document.getElementById('opts');
 optBtn.addEventListener('click', () => { const s = opts.classList.toggle('show'); optBtn.setAttribute('aria-expanded', s); document.body.classList.toggle('optsopen', s); });
 const mapBox = document.getElementById('mapbox'), mapToggle = document.getElementById('mapToggle');
@@ -1583,7 +1777,7 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 canvas.addEventListener('wheel', e => { e.preventDefault(); fov *= Math.exp(e.deltaY*.0012); look(); }, {passive:false});
 addEventListener('keydown', e => {
   const k = e.key;
-  if (k === '1') goto('nw'); else if (k === '2') goto('d1'); else if (k === '3') goto('k'); else if (k === '4') goto('b'); else if (k === '5') goto('out'); else if (k === '6') goto('ter');
+  if (k === '1') goto('nw'); else if (k === '2') goto('d1'); else if (k === '3') goto('k'); else if (k === '4') goto('b'); else if (k === '5') goto('out'); else if (k === '6') goto('ter'); else if (k === '7') goto('s3');
   else if (k === 'ArrowUp' || k === 'w' || k === 'W') walk(.6, 0); else if (k === 'ArrowDown' || k === 's' || k === 'S') walk(-.6, 0);
   else if (k === 'a' || k === 'A') walk(0, -.5); else if (k === 'd' || k === 'D') walk(0, .5);
   else if (k === 'ArrowLeft') { yaw -= 6; look(); } else if (k === 'ArrowRight') { yaw += 6; look(); }
@@ -1758,8 +1952,8 @@ function resize(){
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('The 3D view stopped (graphics memory). Reload the page to continue.'); });
 addEventListener('resize', resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe(app);
-applyFloorTiles(); layers(); setTerrace('ne'); drawCladMap(); goto('nw'); setSun('morning'); resize();
-window.__view = { goto, setSun, walk, stand:(x,z,l) => { Object.assign(here, {x, z, lvl:l||'g'}); walking(); place(); look(); }, set:(y,p,f) => { yaw = y; pitch = p; if (f) fov = f; look(); }, wt: setWT, wp: setWP, ft: setFT, ter: setTerrace, sc: k => document.querySelector('[data-sc="' + k + '"]').click(), sunAt:(x,y,z) => { sun.position.set(10+x, 6+y, 15+z); draw(); }, render:() => renderer.render(scene, camera) };
+applyFloorTiles(); layers(); setTerrace('ne'); setS3Fit('arch'); drawCladMap(); goto('nw'); setSun('morning'); resize();
+window.__view = { goto, setSun, walk, stand:(x,z,l) => { Object.assign(here, {x, z, lvl:l||'g'}); walking(); place(); look(); }, set:(y,p,f) => { yaw = y; pitch = p; if (f) fov = f; look(); }, wt: setWT, wp: setWP, ft: setFT, ter: setTerrace, s3: setS3Fit, sc: k => document.querySelector('[data-sc="' + k + '"]').click(), sunAt:(x,y,z) => { sun.position.set(10+x, 6+y, 15+z); draw(); }, render:() => renderer.render(scene, camera) };
 }
 }
 </script>

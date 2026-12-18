@@ -209,23 +209,67 @@ export function InteriorPage({
         </div>
       </section>
 
-      {/* Next-Up Interior Decisions Scratchpad (Bedroom & S3 Room) */}
-      <section className="rounded-xl border border-[#E2E6EC] bg-white p-5 space-y-2.5">
-        <div className="flex items-baseline justify-between gap-2">
-          <label htmlFor="interior-notes" className="font-display text-[16px] font-semibold text-[#141619]">
+      {/* S3 Mezzanine Bedroom (Above Store) — Adapted Moon-Arch Plan */}
+      <section className="rounded-xl border border-[#E2E6EC] bg-white p-5 space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <div className="text-[11.5px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+              {lang === 'en' ? 'S3 Mezzanine (+7′5″ · Above Store & Passage)' : 'S3 मेज़ानाइन कमरा (+7′5″ · स्टोर के ऊपर)'}
+            </div>
+            <h2 className="mt-0.5 font-display text-[17px] font-semibold text-[#141619]">
+              {lang === 'en'
+                ? 'Moon-Arch Study & Flush-Floor Bedroom (12′7½″ × 15′0″ · 12′2″ Ceiling)'
+                : 'मून-आर्च स्टडी और समतल फर्श बेडरूम (12′7½″ × 15′0″ · 12′2″ ऊँचाई)'}
+            </h2>
+          </div>
+          <span className="font-mono text-[12px] text-[#1D4ED8] font-medium">
+            {lang === 'en' ? 'Viewpoint 7 · S3 Room in 3D Walk' : '3D वॉक में व्यू 7 · S3 Room खोलें'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[13px] leading-relaxed">
+          <div className="rounded-lg border border-[#ECEFF4] bg-[#FAFBFD] p-3.5 space-y-1">
+            <div className="font-semibold text-[#141619]">
+              {lang === 'en' ? '1 · Flush Bed by East Jali (NE)' : '1 · पूर्वी जाली के पास समतल बेड'}
+            </div>
+            <p className="text-[#4B5563]">
+              {lang === 'en'
+                ? 'Eliminates the raised step from the reference video: a 5′6″×6′6″ timber frame sits flush on +7′5″ tiles against solid North wall S0, beside the sunlit E25 terracotta jali (3′7″ solid sill below +11′0″).'
+                : 'रेफरेंस वीडियो वाली ऊँची सीढ़ी हटा दी गई है: 5′6″×6′6″ बेड सीधे +7′5″ फर्श पर उत्तरी दीवार S0 से सटा है और पूर्वी E25 जाली (+11′0″ के ऊपर) से सुबह की धूप मिलती है।'}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#ECEFF4] bg-[#FAFBFD] p-3.5 space-y-1">
+            <div className="font-semibold text-[#141619]">
+              {lang === 'en' ? '2 · Curved Moon Arch & L-Desk (NW)' : '2 · कर्व्ड मून-आर्च व L-स्टडी डेस्क'}
+            </div>
+            <p className="text-[#4B5563]">
+              {lang === 'en'
+                ? 'A sweeping oak moon-arch divider (Z=0..8′6″) separates the bed from the 5′0″ NW desk, peg rail & backlit upper cabinet on S0, with a rounded white-door L-return cabinet underneath.'
+                : 'S0 दीवार से 8′6″ आगे आता लकड़ी का मून-आर्च बेड और स्टडी को अलग करता है — पश्चिम ओर 5′0″ डेस्क, पेग रेल, बैकलिट कैबिनेट और L-आकार स्टोरेज जुड़ा है।'}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#ECEFF4] bg-[#FAFBFD] p-3.5 space-y-1">
+            <div className="font-semibold text-[#141619]">
+              {lang === 'en' ? '3 · Jute Lounge & S15 Wardrobe (South)' : '3 · जूट रग लाउंज व S15 अलमारी'}
+            </div>
+            <p className="text-[#4B5563]">
+              {lang === 'en'
+                ? 'Entering from S4 Gallery (SW corner), you step onto an open lounge with a 5′6″ round jute rug and rattan chair looking through the arch, with a 2′0″ wardrobe tucked against South wall S15.'
+                : 'S4 बालकनी से प्रवेश करते ही 5′6″ गोल जूट रग और लाउंज चेयर वाला खुला हिस्सा मिलता है, और दक्षिणी दीवार S15 पर 2′0″ गहरी अलमारी रखी गई है।'}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-baseline justify-between gap-2 pt-1">
+          <label htmlFor="interior-notes" className="font-display text-[14.5px] font-semibold text-[#141619]">
             {lang === 'en'
-              ? 'Next-Up Interior Decisions: Bedroom & S3 Mezzanine Room'
-              : 'अगले इंटीरियर निर्णय: बेडरूम और S3 मेज़ानाइन कमरा'}
+              ? 'Custom Fit-Out Notes (Bedroom & S3 Mezzanine)'
+              : 'इंटीरियर नोट्स (बेडरूम व S3 कमरा)'}
           </label>
           <span className="text-[12px] text-[#6B7280]">
             {lang === 'en' ? 'Auto-saved on this device' : 'स्वतः सुरक्षित'}
           </span>
         </div>
-        <p className="text-[12.5px] text-[#4B5563]">
-          {lang === 'en'
-            ? 'Remember the two 4′6″ bedroom–loft wall openings (7′5″–10′0″) ready for a future two-sided BWP ply / steel shelf standing on S2.'
-            : 'बेडरूम–लॉफ्ट दीवार की दो 4′6″ खुली जगहें (7′5″–10′0″) भविष्य की दो-तरफ़ा अलमारी के लिए तैयार हैं।'}
-        </p>
         <textarea
           id="interior-notes"
           rows={4}
