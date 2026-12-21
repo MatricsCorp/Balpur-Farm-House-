@@ -3,10 +3,12 @@ import {
   AlertTriangle,
   ArrowRight,
   ArrowUpRight,
+  Ban,
   Calendar,
   Check,
   CheckSquare,
   Droplets,
+  Layers,
   RotateCcw,
   Ruler,
 } from 'lucide-react';
@@ -22,8 +24,10 @@ import {
   XRAY_TOURS,
 } from '../data/projectData';
 import { EmbeddedStage } from './EmbeddedStage';
+import { TmtTyingGuidePanel } from './TmtTyingGuidePanel';
+import { SlabPipeCastingPlan } from './SlabPipeCastingPlan';
 
-type ToolTab = 'checklist' | 'curing' | 'reference';
+type ToolTab = 'pipes' | 'guide' | 'checklist' | 'curing' | 'reference';
 type ChecklistFilter = 'all' | 'remaining' | 'done';
 
 const CONSTRUCTION_MODULES: EmbeddedModuleId[] = [
@@ -81,7 +85,7 @@ export function ConstructionPage({
 }: ConstructionPageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [selectedElevationId, setSelectedElevationId] = useState('porch-level');
-  const [activeTab, setActiveTab] = useState<ToolTab>('checklist');
+  const [activeTab, setActiveTab] = useState<ToolTab>('pipes');
   const [filter, setFilter] = useState<ChecklistFilter>('all');
   const [confirmResetChecks, setConfirmResetChecks] = useState(false);
   const [confirmResetCuring, setConfirmResetCuring] = useState(false);
@@ -400,14 +404,38 @@ export function ConstructionPage({
             </h2>
             <p className="text-[13.5px] text-[#4B5563]">
               {lang === 'en'
-                ? `Interactive ${totalCount}-point pre-pour check, winter curing tracker, and batching-box recipes.`
-                : `${totalCount}-पॉइंट प्री-पोर चेकलिस्ट, 21-दिवसीय तराई कैलेंडर और बक्सा माप मसाला तालिका।`}
+                ? `Slab-casting pipe & no-go beam drawing, bar-bender tying guide, ${totalCount}-point check, curing tracker, and mix recipes.`
+                : `स्लैब पाइप व नो-गो बीम नक्शा, सरिया बंधाई गाइड, ${totalCount}-पॉइंट जांच, तराई कैलेंडर और बक्सा माप मसाला तालिका।`}
             </p>
           </div>
           <div
             role="tablist"
             className="inline-flex max-w-full overflow-x-auto rounded-lg border border-[#E2E6EC] bg-white p-1 shrink-0 self-start sm:self-auto [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'pipes'}
+              onClick={() => setActiveTab('pipes')}
+              className={`inline-flex h-8.5 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                activeTab === 'pipes' ? 'bg-[#1D4ED8] text-white' : 'text-[#4B5563] hover:text-[#141619]'
+              }`}
+            >
+              <Ban className="h-3.5 w-3.5" />
+              {lang === 'en' ? 'Pipes & No-Go Beams' : 'पाइप व No-Go बीम'}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'guide'}
+              onClick={() => setActiveTab('guide')}
+              className={`inline-flex h-8.5 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                activeTab === 'guide' ? 'bg-[#1D4ED8] text-white' : 'text-[#4B5563] hover:text-[#141619]'
+              }`}
+            >
+              <Layers className="h-3.5 w-3.5" />
+              {lang === 'en' ? 'Tying Guide' : 'सरिया बंधाई गाइड'}
+            </button>
             <button
               type="button"
               role="tab"
@@ -446,6 +474,16 @@ export function ConstructionPage({
             </button>
           </div>
         </div>
+
+        {/* Slab-Casting Pipe & No-Go Beams Plan Tab */}
+        {activeTab === 'pipes' && (
+          <SlabPipeCastingPlan lang={lang} onJumpToStage={jumpToStage} />
+        )}
+
+        {/* TMT Tying Guide Tab */}
+        {activeTab === 'guide' && (
+          <TmtTyingGuidePanel lang={lang} onJumpToStage={jumpToStage} />
+        )}
 
         {/* Checklist Tab */}
         {activeTab === 'checklist' && (

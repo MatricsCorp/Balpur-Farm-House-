@@ -33,7 +33,7 @@ button.off .sw{opacity:.25}
 #slice input{width:150px}
 #title{position:absolute;left:12px;top:92px;pointer-events:none;color:var(--muted);font-size:11.5px}
 #title b{display:block;color:var(--ink);font-size:15px}
-#card{position:absolute;right:12px;top:92px;width:330px;max-height:calc(100% - 160px);overflow:auto;background:var(--panel);
+#card{position:absolute;right:12px;top:92px;width:min(390px,calc(100vw - 24px));max-height:calc(100% - 160px);overflow:auto;background:var(--panel);
   border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.14)}
 #card h3{margin:0 0 4px;font-size:15px}
 #card p{margin:6px 0}
@@ -95,8 +95,8 @@ button.off .sw{opacity:.25}
 <div id="legend"><b>Bar colour = size</b> (order)<br>
   <span class="sw" style="background:#2E86AB"></span>8 mm · rings, cross bars · 710 kg<br>
   <span class="sw" style="background:#2E7D5B"></span>10 mm · slab main, B5 band · 810 kg<br>
-  <span class="sw" style="background:#D68910"></span>12 mm · beam top bars · 240 kg<br>
-  <span class="sw" style="background:#C0392B"></span>16 mm · beam bottom bars · 210 kg<br>
+  <span class="sw" style="background:#D68910"></span>12 mm · B1 main, beam top, B6 · 240 kg<br>
+  <span class="sw" style="background:#C0392B"></span>16 mm · B2/B3/B4/T1 bot, P2 extra · 210 kg<br>
   <span class="sw" style="background:#8A9096"></span>pillar and column bars (in place)
 </div>
 <div class="row" id="tour"></div>
@@ -1210,26 +1210,35 @@ const TOURS=[
   h:'B6 and S5 at +11 ft — later pour',
   b:'B6 runs on all four bedroom walls: 3 × 12 mm bottom, 2 × 12 mm top, rings 150 mm, one lap in each line. The two outer walls already carry their own 6-inch band at 6\'8", shown in dark grey. S5’s 10 mm bars span 13 ft east–west; all four edges are outer, so the top bars are every other bar with a leg turned down.'}
 ];
-const RULES=`<h3>Detailing rules used here</h3>
-<p class="k">From IS 456, SP 34 and IS 13920, with this house’s numbers.</p>
+const RULES=`<h3>TMT Tying Cheat Sheet (Slabs &amp; Beams)</h3>
+<p class="k">Same colour = same bar · 50d laps: 8mm <b>400</b> · 10mm <b>500</b> · 12mm <b>600</b> · 16mm <b>800 mm</b></p>
+<p><b>Cover blocks</b> (never brick/stone): Slab/Stair <b>20 mm</b> · Interior beam <b>25 mm</b> · Porch B1/B2 &amp; Col <b>40 mm</b></p>
+<table>
+<tr><td><b>Beam</b></td><td><b>Size / Cover</b></td><td><b>Bot / Top</b></td><td><b>Ring (cut)</b></td></tr>
+<tr><td><b>B1</b></td><td>9×16 / 40mm</td><td>3-12 / 2-12 (+3-16 P2)</td><td>6×11 (1.11m)</td></tr>
+<tr><td><b>B2 ×3</b></td><td>9×16 / 40mm</td><td>4-16 / 2-12 (+2-12 end)</td><td>6×11 (1.11m)</td></tr>
+<tr><td><b>B3</b></td><td>9×12 / 25mm</td><td>3-16 / 2-12 (+4 hanger)</td><td>7×10 (1.03m)</td></tr>
+<tr><td><b>B4</b></td><td>9×12 / 25mm</td><td>2-16 / 2-12</td><td>7×10 (1.03m)</td></tr>
+<tr><td><b>T1*</b></td><td>9×12 / 25mm</td><td>3-16 / 2-12 (+2-12 S30)</td><td>7×10 (1.03m)</td></tr>
+<tr><td><b>B5 E0/S30</b></td><td>9×16 / 25mm</td><td>2-12 / 2-10</td><td>7×14 (1.23m)</td></tr>
+<tr><td><b>B5 Mezz</b></td><td>9×9 / 25mm</td><td>2-10 / 2-10</td><td>7×7 (0.87m)</td></tr>
+<tr><td><b>B6 (L2)</b></td><td>9×12 / 25mm</td><td>3-12 / 2-12</td><td>7×10 (1.03m)</td></tr>
+<tr><td><b>E17</b></td><td>HOLD</td><td>Engineer TBD</td><td>S8 pier TBD</td></tr>
+</table>
+<p class="k">All rings: <b>8 mm, 135° hook 80 mm</b> · 1st ring 50 mm from face · @100 mm ends (2.5 ft; 4 ft on B2), alternate hook corner.</p>
 <ol>
-<li><b>Rings</b> are closed, with 135° hooks 10 × bar (80 mm for 8 mm). First ring 50 mm from the support face. Within 2 × depth of a support (about 2.5 ft here) at most d/4 ≈ 90 mm; elsewhere at most d/2.</li>
-<li><b>At least 2 bars</b> top and bottom for the full length of every beam.</li>
-<li><b>Laps</b> = 50 × bar. Not inside a joint, not within 2 × depth of a column face, never over an opening; rings 150 mm or closer along the lap; stagger them.</li>
-<li><b>Bar ends</b> go to the far face of the support, then bend 90°. Top bars at an end support need about 48 × bar of anchorage, so they turn down the full beam depth.</li>
-<li><b>Slabs</b>: every other bar is cranked (bent up at 45°): on top over the supports, at the bottom in the middle; the bars between stay straight at the bottom. Crank point: span ÷ 7 from an outer support (at least 1 ft), span ÷ 4 from a shared one; over a shared support the top carries on 0.3 × span into the next panel. At an outer support the top end turns down into the beam. Main bars are the outer layer top and bottom, distribution bars inside them. Slab top bars rest on the beams’ top bars.</li>
-<li><b>Corners of two-way slabs</b> where both edges are outer need a top and bottom mesh 1/5 of the short span each way, ¾ of the mid-span steel.</li>
-<li><b>A beam carried by a beam</b> gets extra closed rings in the carrying beam around the joint, and its bottom bars ride over the carrying beam’s bottom bars.</li>
+<li><b>Slab layer order:</b> Bottom = <b>10 mm lowest</b>, 8 mm above. Top = <b>10 mm highest</b>, 8 mm below (on 8 mm chairs).</li>
+<li><b>45° cranks:</b> Crank <b>every other bar</b> (~3″ rise); leave alternate bar straight at bottom. Watch <b>S3c — rotated: 10 mm main runs N–S!</b></li>
+<li><b>Cantilevers (NO crank):</b> S4, PX-T, SX-T, S5L-T stay <b>strictly ON TOP</b> on chairs (28-day props). First 7 SX-T bars crank up inside raised S30 band.</li>
+<li><b>Joint order:</b> At <b>C1</b>: B3 bot → B4 bot → B4 top → B3 top (ties @100 inside). At <b>P2</b>: B2 bot (4-16) lowest → B1 bot (3-12) above.</li>
+<li><b>Pipes / Conduits:</b> Only 20 mm FRLS inside 5″ slab middle core. <b>NO-GO beams:</b> B1–B6, T1, C1, P1–P3, E17 HOLD, SUG-C/C2 corners, S4/PX/SX/S5L. AC sleeve goes in S30 brick at +8′9″ below B6.</li>
 </ol>
-<h3>What this changes</h3>
-<div class="warn"><ul>
-<li><b>Corner mesh is missing</b> from the order: 4 porch corners and 4 bedroom-roof corners, about 37 kg of 10 mm each (₹2,150 each at ₹58). Turn on “Suggested” — add the Pour 1 porch corner mesh (SUG-C) before casting.</li>
-<li><b>Top bars at end supports</b> should turn down the full beam depth, not 12d — about 2 kg more.</li>
-<li><b>Laps</b>: keep them on the wall, clear of columns (≥ 2d / 2.5 ft); the Hindi guide’s “lap near supports” should read this way.</li>
-<li><b>Rings at the ends</b>: 100 mm is fine in Zone II; use 90 mm for strict IS 13920.</li>
-<li><b>Winter casting &amp; S1 thickness</b>: S1 (5 in over 15 × 16 ft) is slender — hold strict 20 mm cover and keep props 21 days in Dec/PPC (28 days under S4 and the rear 4 ft cantilevers).</li>
-</ul></div>
-<p class="k">Engineer to confirm sizes and spacing. Drawn ring counts are about 10% below the order — the order keeps that as spare.</p>`;
+<div class="warn"><b>Mandatory holds before pour / stripping:</b>
+<ul>
+<li><b>E17 &amp; S8 pier:</b> Do NOT tie concealed beam or remove props until engineer clears jali hidden-beam steel &amp; S8 (8′ vs 15′).</li>
+<li><b>C1, T1*, S4 &amp; S1:</b> Engineer to confirm C1, T1 9×12″ rev, S4 steel, S1 5″ vs 6″/7″ thickness &amp; SUG-C 3×3′ corner mesh (37 kg).</li>
+<li><b>Winter Dec/PPC props:</b> 21 days slab · 28 days cantilevers.</li>
+</ul></div>`;
 
 // ---------- three ----------
 let renderer;
