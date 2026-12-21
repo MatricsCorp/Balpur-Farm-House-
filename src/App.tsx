@@ -75,6 +75,7 @@ function getInitialPov(): PovId {
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => readStorage<Lang>(STORAGE_KEYS.lang, 'en'));
   const [activePov, setActivePov] = useState<PovId>(getInitialPov);
+  const [visitedPovs, setVisitedPovs] = useState<Set<PovId>>(() => new Set([getInitialPov()]));
   const [constructionModule, setConstructionModule] = useState<EmbeddedModuleId>('rebar-xray');
   const [wiringModule, setWiringModule] = useState<EmbeddedModuleId>('wiring-walk');
   const [waterModule, setWaterModule] = useState<EmbeddedModuleId>('water-walk');
@@ -151,6 +152,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [quickRefOpen]);
 
+  // Ensure current POV stays marked visited
+  useEffect(() => {
+    setVisitedPovs((prev) => {
+      if (prev.has(activePov)) return prev;
+      const next = new Set(prev);
+      next.add(activePov);
+      return next;
+    });
+  }, [activePov]);
+
   const handleSelectPov = useCallback(
     (pov: PovId, moduleId?: EmbeddedModuleId, tourId?: string) => {
       setActivePov(pov);
@@ -204,78 +215,108 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <Suspense fallback={pageFallback}>
-          {activePov === 'home' && (
-            <HomeLandingPage
-              lang={lang}
-              onSelectPov={handleSelectPov}
-              checklistDoneCount={checklistDoneCount}
-              checklistTotal={CHECKLIST_TOTAL}
-              wiringDoneCount={wiringDoneCount}
-              wiringTotal={WIRING_ZONE_TOTAL}
-            />
-          )}
+        {visitedPovs.has('home') && (
+          <div className={activePov === 'home' ? 'block' : 'hidden'}>
+            <Suspense fallback={activePov === 'home' ? pageFallback : null}>
+              <HomeLandingPage
+                lang={lang}
+                onSelectPov={handleSelectPov}
+                checklistDoneCount={checklistDoneCount}
+                checklistTotal={CHECKLIST_TOTAL}
+                wiringDoneCount={wiringDoneCount}
+                wiringTotal={WIRING_ZONE_TOTAL}
+              />
+            </Suspense>
+          </div>
+        )}
 
-          {activePov === 'construction' && (
-            <ConstructionPage
-              lang={lang}
-              activeModule={constructionModule}
-              onSelectModule={setConstructionModule}
-              activeTourId={activeTourId}
-              onChangeTour={setActiveTourId}
-              checkedIds={checkedIds}
-              onToggleCheck={(id) => setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
-              onResetChecks={() => setCheckedIds({})}
-              pourDate={pourDate}
-              onChangePourDate={setPourDate}
-              curingDays={curingDays}
-              onToggleCuringDay={(day) =>
-                setCuringDays((prev) => ({ ...prev, [day]: !prev[day] }))
-              }
-              onResetCuring={() => setCuringDays({})}
-            />
-          )}
+        {visitedPovs.has('construction') && (
+          <div className={activePov === 'construction' ? 'block' : 'hidden'}>
+            <Suspense fallback={activePov === 'construction' ? pageFallback : null}>
+              <ConstructionPage
+                lang={lang}
+                activeModule={constructionModule}
+                onSelectModule={setConstructionModule}
+                activeTourId={activeTourId}
+                onChangeTour={setActiveTourId}
+                checkedIds={checkedIds}
+                onToggleCheck={(id) => setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }))}
+                onResetChecks={() => setCheckedIds({})}
+                pourDate={pourDate}
+                onChangePourDate={setPourDate}
+                curingDays={curingDays}
+                onToggleCuringDay={(day) =>
+                  setCuringDays((prev) => ({ ...prev, [day]: !prev[day] }))
+                }
+                onResetCuring={() => setCuringDays({})}
+                isPageActive={activePov === 'construction'}
+              />
+            </Suspense>
+          </div>
+        )}
 
-          {activePov === 'wiring' && (
-            <WiringPage
-              lang={lang}
-              activeModule={wiringModule}
-              onSelectModule={setWiringModule}
-              wiringChecked={wiringChecked}
-              onToggleWiringZone={(id) =>
-                setWiringChecked((prev) => ({ ...prev, [id]: !prev[id] }))
-              }
-              wiringNotes={wiringNotes}
-              onChangeWiringNotes={setWiringNotes}
-            />
-          )}
+        {visitedPovs.has('wiring') && (
+          <div className={activePov === 'wiring' ? 'block' : 'hidden'}>
+            <Suspense fallback={activePov === 'wiring' ? pageFallback : null}>
+              <WiringPage
+                lang={lang}
+                activeModule={wiringModule}
+                onSelectModule={setWiringModule}
+                wiringChecked={wiringChecked}
+                onToggleWiringZone={(id) =>
+                  setWiringChecked((prev) => ({ ...prev, [id]: !prev[id] }))
+                }
+                wiringNotes={wiringNotes}
+                onChangeWiringNotes={setWiringNotes}
+                isPageActive={activePov === 'wiring'}
+              />
+            </Suspense>
+          </div>
+        )}
 
-          {activePov === 'interior' && (
-            <InteriorPage
-              lang={lang}
-              interiorNotes={interiorNotes}
-              onChangeInteriorNotes={setInteriorNotes}
-            />
-          )}
+        {visitedPovs.has('interior') && (
+          <div className={activePov === 'interior' ? 'block' : 'hidden'}>
+            <Suspense fallback={activePov === 'interior' ? pageFallback : null}>
+              <InteriorPage
+                lang={lang}
+                interiorNotes={interiorNotes}
+                onChangeInteriorNotes={setInteriorNotes}
+                isPageActive={activePov === 'interior'}
+              />
+            </Suspense>
+          </div>
+        )}
 
-          {activePov === 'garden' && (
-            <GardenPage lang={lang} onSelectPov={(pov) => handleSelectPov(pov)} />
-          )}
+        {visitedPovs.has('garden') && (
+          <div className={activePov === 'garden' ? 'block' : 'hidden'}>
+            <Suspense fallback={activePov === 'garden' ? pageFallback : null}>
+              <GardenPage
+                lang={lang}
+                onSelectPov={(pov) => handleSelectPov(pov)}
+                isPageActive={activePov === 'garden'}
+              />
+            </Suspense>
+          </div>
+        )}
 
-          {activePov === 'water' && (
-            <WaterPage
-              lang={lang}
-              activeModule={waterModule}
-              onSelectModule={setWaterModule}
-              oldTankPlan={oldTankPlan}
-              onChangeOldTankPlan={setOldTankPlan}
-              sealingChecked={sealingChecked}
-              onToggleSealingStep={(id) =>
-                setSealingChecked((prev) => ({ ...prev, [id]: !prev[id] }))
-              }
-            />
-          )}
-        </Suspense>
+        {visitedPovs.has('water') && (
+          <div className={activePov === 'water' ? 'block' : 'hidden'}>
+            <Suspense fallback={activePov === 'water' ? pageFallback : null}>
+              <WaterPage
+                lang={lang}
+                activeModule={waterModule}
+                onSelectModule={setWaterModule}
+                oldTankPlan={oldTankPlan}
+                onChangeOldTankPlan={setOldTankPlan}
+                sealingChecked={sealingChecked}
+                onToggleSealingStep={(id) =>
+                  setSealingChecked((prev) => ({ ...prev, [id]: !prev[id] }))
+                }
+                isPageActive={activePov === 'water'}
+              />
+            </Suspense>
+          </div>
+        )}
       </main>
 
       {/* Clean Architectural Web Page Footer with POV Quick Navigation */}

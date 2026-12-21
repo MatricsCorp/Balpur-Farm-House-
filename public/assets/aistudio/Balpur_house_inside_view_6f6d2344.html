@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balpur house inside view</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: calm site walk for the owner-builder — say where you stand, show the room, nothing else
    IDEA: standing inside the lime-washed shell, the terracotta jali lit by the sun
@@ -129,25 +127,25 @@ button:focus-visible{outline:2px solid #ffd2b8;outline-offset:2px}
     </div>
     <h2>Floor tiles · colour</h2>
     <div class="seg ftgrid" role="group" aria-label="Floor tile colour">
-      <button data-ft="oxide" class="on"><span class="ftsw" style="background:#93402f"></span>Red Oxide</button>
+      <button data-ft="oxide"><span class="ftsw" style="background:#93402f"></span>Red Oxide</button>
       <button data-ft="terracotta"><span class="ftsw" style="background:#b66242"></span>Terracotta</button>
       <button data-ft="ivory"><span class="ftsw" style="background:#e6dfd1"></span>Warm Ivory</button>
       <button data-ft="sandstone"><span class="ftsw" style="background:#cbb696"></span>Sandstone</button>
       <button data-ft="kota"><span class="ftsw" style="background:#5c6b57"></span>Kota Green</button>
       <button data-ft="slate"><span class="ftsw" style="background:#6e747a"></span>Slate Grey</button>
       <button data-ft="teak"><span class="ftsw" style="background:#8b5e39"></span>Teak Wood</button>
-      <button data-ft="terrazzo"><span class="ftsw" style="background:#d8d1c5"></span>Terrazzo</button>
+      <button data-ft="terrazzo" class="on"><span class="ftsw" style="background:#d8d1c5"></span>Terrazzo</button>
     </div>
     <label class="ftrow">
-      <input type="color" id="ftCustom" value="#93402f" aria-label="Pick custom floor tile colour">
+      <input type="color" id="ftCustom" value="#d8d1c5" aria-label="Pick custom floor tile colour">
       <span>Custom shade</span>
-      <code id="ftHex">#93402F</code>
+      <code id="ftHex">#D8D1C5</code>
     </label>
     <div class="seg" role="group" aria-label="Floor tile layout">
       <button data-fg="2x2" class="on">2×2 ft</button><button data-fg="plank">Plank</button><button data-fg="none">Seamless</button>
     </div>
     <div class="seg" role="group" aria-label="Floor tile finish">
-      <button data-ff="matte">Matte</button><button data-ff="satin" class="on">Satin</button><button data-ff="gloss">Glossy</button>
+      <button data-ff="matte">Matte</button><button data-ff="satin">Satin</button><button data-ff="gloss" class="on">Glossy</button>
     </div>
     <label class="chk"><input type="checkbox" id="ftPorch"> Also apply to porch floor</label>
     <p id="ftNote"></p>
@@ -348,7 +346,7 @@ const app = document.getElementById('app'), canvas = document.getElementById('c'
 let renderer;
 var __isSwGl=(function(){try{var c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl");if(!g)return true;var e=g.getExtension("WEBGL_debug_renderer_info"),r=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||"");if(g.getExtension("WEBGL_lose_context"))g.getExtension("WEBGL_lose_context").loseContext();return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(r);}catch(x){return false;}})();try { renderer = new THREE.WebGLRenderer({canvas, antialias:!__isSwGl}); }
 catch(e){ fail('This browser could not start 3D graphics (WebGL).'); return; }
-renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.5 : 2));
+renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.35 : 1.75));
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.1;
@@ -366,7 +364,7 @@ const EYE = 5 + 4/12, BLK = 8/12;
 
 // ================= MATERIALS (interior finishes) =================
 const M = (h, o) => new THREE.MeshStandardMaterial(Object.assign({color:C(h), roughness:.92, metalness:0}, o||{}));
-const mWall = M(0xefe5d3), mCeil = M(0xf4f0e8), mFloor = M(0x93402f, {roughness:.48}), mStep = M(0xb8b2a3, {roughness:.7});
+const mWall = M(0xefe5d3), mCeil = M(0xf4f0e8), mFloor = M(0xd8d1c5, {roughness:.18}), mStep = M(0xb8b2a3, {roughness:.7});
 const mWood = M(0x7b4f2e, {roughness:.65}), mSteel = M(0x2d3033, {roughness:.45, metalness:.5});
 const mGlass = M(0xa9cde3, {roughness:.08, transparent:true, opacity:.3, depthWrite:false});
 const mRed = M(0xa8402c, {roughness:.8});
@@ -1357,7 +1355,7 @@ const gClad = G(), texCache = {};
 function tileMat(kind, opt = {}){
   const k = kind + JSON.stringify(opt);
   if (texCache[k]) return texCache[k];
-  const p = BT.paint(kind, 64, Object.assign({bump:true}, opt));
+  const p = BT.paint(kind, 44, Object.assign({bump:true}, opt));
   const mk = cv => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
   const map = mk(p.cv); map.encoding = THREE.sRGBEncoding;
   return texCache[k] = {mat: new THREE.MeshStandardMaterial({map, bumpMap: mk(p.bump), bumpScale: .02, roughness: .86}), w: p.W, h: p.H};
@@ -1797,7 +1795,7 @@ const FLOOR_PRESETS = {
   terrazzo:   { name:'Terrazzo',   hex:'#d8d1c5', finish:'gloss', grid:'2x2',   style:'terrazzo', note:'Classic Indian terrazzo mosaic with warm clay, stone and charcoal stone chips.' }
 };
 const FINISH_ROUGH = { matte:.84, satin:.46, gloss:.18 };
-let ftKey = 'oxide', ftHex = '#93402f', ftGrid = '2x2', ftFinish = 'satin', ftStyle = 'tile', ftTex = null;
+let ftKey = 'terrazzo', ftHex = '#d8d1c5', ftGrid = '2x2', ftFinish = 'gloss', ftStyle = 'terrazzo', ftTex = null;
 
 function hexToRgb(hex){
   const h = hex.replace('#','');
@@ -1809,7 +1807,7 @@ function shadeRgb([r,g,b], d){
   return `rgb(${cl(r+d)},${cl(g+d)},${cl(b+d)})`;
 }
 function makeFloorTex(hex, grid, style){
-  const S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const S = 256, cv = document.createElement('canvas'); cv.width = cv.height = S;
   const g = cv.getContext('2d'), rgb = hexToRgb(hex);
   const lum = (rgb[0]*299 + rgb[1]*587 + rgb[2]*114) / 1000;
   const grout = shadeRgb(rgb, lum > 135 ? -44 : -26);
@@ -1822,15 +1820,15 @@ function makeFloorTex(hex, grid, style){
   if (grid === 'none'){
     g.fillStyle = hex;
     g.fillRect(0, 0, S, S);
-    for (let i = 0; i < 650; i++){
-      const x = rnd()*S, y = rnd()*S, rad = 10 + rnd()*38;
+    for (let i = 0; i < 240; i++){
+      const x = rnd()*S, y = rnd()*S, rad = 6 + rnd()*20;
       g.fillStyle = shadeRgb(rgb, (rnd()-.5)*14);
       g.globalAlpha = 0.08;
       g.beginPath(); g.arc(x, y, rad, 0, Math.PI*2); g.fill();
     }
     g.globalAlpha = 1;
   } else if (grid === 'plank'){
-    const rows = 4, rh = S / rows, gap = 3;
+    const rows = 4, rh = S / rows, gap = 2;
     for (let r = 0; r < rows; r++){
       const off = (r & 1) ? S * 0.5 : 0;
       for (let c = -1; c <= 1; c++){
@@ -1839,43 +1837,43 @@ function makeFloorTex(hex, grid, style){
         g.fillStyle = shadeRgb(rgb, d);
         g.fillRect(x + gap/2, y + gap/2, S - gap, rh - gap);
         // subtle lengthwise grain streaks
-        for (let k = 0; k < 28; k++){
+        for (let k = 0; k < 16; k++){
           const gy = y + gap/2 + rnd() * (rh - gap);
           g.fillStyle = shadeRgb(rgb, d + (rnd() - 0.5) * 20);
           g.globalAlpha = 0.14;
-          g.fillRect(x + gap/2, gy, S - gap, 1.5 + rnd()*2.2);
+          g.fillRect(x + gap/2, gy, S - gap, 1 + rnd()*1.4);
         }
         g.globalAlpha = 1;
       }
     }
   } else {
     // 2×2 grid of 2×2 ft architectural tiles
-    const N = 2, cell = S / N, gap = 4;
+    const N = 2, cell = S / N, gap = 2.5;
     for (let ry = 0; ry < N; ry++) for (let rx = 0; rx < N; rx++){
       const x = rx * cell, y = ry * cell;
       const d = (rnd() - 0.5) * 10;
       g.fillStyle = shadeRgb(rgb, d);
       g.fillRect(x + gap/2, y + gap/2, cell - gap, cell - gap);
       // subtle mineral veining / clouding
-      for (let i = 0; i < 90; i++){
+      for (let i = 0; i < 36; i++){
         const mx = x + gap + rnd()*(cell - gap*2), my = y + gap + rnd()*(cell - gap*2);
         g.fillStyle = shadeRgb(rgb, d + (rnd()-.5)*18);
         g.globalAlpha = 0.08;
-        g.beginPath(); g.arc(mx, my, 4 + rnd()*18, 0, Math.PI*2); g.fill();
+        g.beginPath(); g.arc(mx, my, 2.5 + rnd()*10, 0, Math.PI*2); g.fill();
       }
       // crisp subtle chamfer highlight along top-left edge of each tile
       g.globalAlpha = 0.16;
       g.fillStyle = '#ffffff';
-      g.fillRect(x + gap/2, y + gap/2, cell - gap, 1.5);
-      g.fillRect(x + gap/2, y + gap/2, 1.5, cell - gap);
+      g.fillRect(x + gap/2, y + gap/2, cell - gap, 1);
+      g.fillRect(x + gap/2, y + gap/2, 1, cell - gap);
       g.globalAlpha = 1;
     }
   }
 
   if (style === 'terrazzo'){
     const chips = ['#9b5239','#5a5853','#ebe4d6','#c49a6c','#3d4044','#d8b589'];
-    for (let i = 0; i < 520; i++){
-      const cx = rnd()*S, cy = rnd()*S, r = 1.6 + rnd()*4.4;
+    for (let i = 0; i < 200; i++){
+      const cx = rnd()*S, cy = rnd()*S, r = 1.0 + rnd()*2.6;
       g.fillStyle = chips[Math.floor(rnd()*chips.length)];
       g.globalAlpha = 0.72;
       g.beginPath();
@@ -1943,8 +1941,8 @@ document.getElementById('ftCustom').addEventListener('input', e => {
 });
 
 // ================= RENDER ON DEMAND =================
-let queued = false;
-function draw(){ if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; renderer.render(scene, camera); }); }
+let queued = false, extActive = true;
+function draw(){ if (queued || !extActive) return; queued = true; requestAnimationFrame(() => { queued = false; if (extActive) renderer.render(scene, camera); }); }
 function resize(){
   const w = app.clientWidth || innerWidth, h = app.clientHeight || innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); look();
@@ -1952,7 +1950,19 @@ function resize(){
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('The 3D view stopped (graphics memory). Reload the page to continue.'); });
 addEventListener('resize', resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe(app);
+window.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'balpur-active') return;
+  extActive = Boolean(e.data.active);
+  if (extActive) draw();
+});
 applyFloorTiles(); layers(); setTerrace('ne'); setS3Fit('arch'); drawCladMap(); goto('nw'); setSun('morning'); resize();
+try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'balpur-ready' }, '*'); } catch {}
+setTimeout(() => {
+  const fl = document.createElement('link');
+  fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap';
+  document.head.appendChild(fl);
+}, 150);
 window.__view = { goto, setSun, walk, stand:(x,z,l) => { Object.assign(here, {x, z, lvl:l||'g'}); walking(); place(); look(); }, set:(y,p,f) => { yaw = y; pitch = p; if (f) fov = f; look(); }, wt: setWT, wp: setWP, ft: setFT, ter: setTerrace, s3: setS3Fit, sc: k => document.querySelector('[data-sc="' + k + '"]').click(), sunAt:(x,y,z) => { sun.position.set(10+x, 6+y, 15+z); draw(); }, render:() => renderer.render(scene, camera) };
 }
 }

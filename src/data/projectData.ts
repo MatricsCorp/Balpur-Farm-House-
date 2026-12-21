@@ -424,8 +424,8 @@ export const ELEVATION_ZONES: ElevationZone[] = [
     level: '+0′0″ / −2′0″',
     label: { en: 'House Plinth (+0′0″) & Open Porch / Garden (−2′0″)', hi: 'घर प्लिंथ (+0′0″) और बरामदा / बगीचा (−2′0″)' },
     detail: {
-      en: 'Red oxide house floor, old tank under passage, borewell under porch, garden at −2′5″.',
-      hi: 'रेड ऑक्साइड फ़र्श, पैसेज के नीचे पुराना टैंक, बरामदे के नीचे बोरवेल, बगीचा −2′5″ पर।',
+      en: 'Terrazzo house floor, old tank under passage, borewell under porch, garden at −2′5″.',
+      hi: 'टेराज़ो फ़र्श, पैसेज के नीचे पुराना टैंक, बरामदे के नीचे बोरवेल, बगीचा −2′5″ पर।',
     },
     targetModule: 'house-3d',
   },

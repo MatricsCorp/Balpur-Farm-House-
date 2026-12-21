@@ -105,7 +105,7 @@ var __isSwGl=(function(){try{var c=document.createElement("canvas"),g=c.getConte
 catch (e) { renderer = null; fail('This browser could not start 3D graphics (WebGL).'); }
 if (renderer) {
 const scene = new THREE.Scene();
-renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.5 : 2));
+renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.35 : 1.75));
 renderer.shadowMap.enabled=!__isSwGl;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 let dirty = true;
@@ -128,7 +128,8 @@ sun.position.set(-20, 85, 55);
 sun.target.position.set(22, 0, 22);
 scene.add(sun.target);
 sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
+const __sm = window.innerWidth <= 768 ? 512 : 1024;
+sun.shadow.mapSize.set(__sm, __sm);
 Object.assign(sun.shadow.camera, {left:-62, right:62, top:62, bottom:-62, far:260});
 sun.shadow.bias = -0.0004;
 scene.add(sun);
@@ -1271,12 +1272,24 @@ addEventListener('resize', resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe(app);
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fail('3D graphics were interrupted. Reload the page to see the model again.'); });
 resize();
-(function loop(now){
-  requestAnimationFrame(loop);
-  if (document.hidden) return;
+let extActive = true, rafId = 0;
+function startLoop(){ if (!rafId && extActive && !document.hidden) rafId = requestAnimationFrame(loop); }
+function loop(now){
+  rafId = 0;
+  if (document.hidden || !extActive) return;
   stepAnim(now || performance.now());
   if (dirty) { renderer.render(scene, camera); dirty = false; }
-})();
+  startLoop();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) startLoop(); });
+window.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'balpur-active') return;
+  extActive = Boolean(e.data.active);
+  if (extActive) { req(); startLoop(); }
+});
+renderer.render(scene, camera); dirty = false;
+try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'balpur-ready' }, '*'); } catch {}
+startLoop();
 }
 }
 }

@@ -35,3 +35,50 @@ export function prefetchPov(pov: PovId) {
   const modId = POV_PRIMARY_MODULE[pov];
   if (modId) prefetchModule(modId);
 }
+
+export const NON_WEBGL_MODULES = new Set<EmbeddedModuleId>([
+  's3-drawing',
+  'guide-6',
+  'guide-13',
+  'elec-plans',
+]);
+
+export function isWebGlModule(id: EmbeddedModuleId): boolean {
+  return !NON_WEBGL_MODULES.has(id);
+}
+
+// Global LRU cap so kept-alive tabs never exhaust browser WebGL contexts (especially on mobile).
+const MAX_WEBGL_FRAMES = 4;
+const activeWebGlLru: string[] = [];
+const poolListeners = new Set<() => void>();
+
+export function touchWebGlFrame(frameKey: string): boolean {
+  const idx = activeWebGlLru.indexOf(frameKey);
+  if (idx !== -1) {
+    if (idx === activeWebGlLru.length - 1) return false;
+    activeWebGlLru.splice(idx, 1);
+    activeWebGlLru.push(frameKey);
+    return false;
+  }
+  activeWebGlLru.push(frameKey);
+  let evicted = false;
+  while (activeWebGlLru.length > MAX_WEBGL_FRAMES) {
+    activeWebGlLru.shift();
+    evicted = true;
+  }
+  if (evicted) {
+    poolListeners.forEach((cb) => cb());
+  }
+  return evicted;
+}
+
+export function isWebGlFrameAllowed(frameKey: string): boolean {
+  return activeWebGlLru.includes(frameKey);
+}
+
+export function subscribeWebGlPool(cb: () => void): () => void {
+  poolListeners.add(cb);
+  return () => {
+    poolListeners.delete(cb);
+  };
+}

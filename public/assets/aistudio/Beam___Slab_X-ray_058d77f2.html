@@ -1234,34 +1234,48 @@ const RULES=`<h3>Detailing rules used here</h3>
 // ---------- three ----------
 let renderer;
 if(typeof THREE==='undefined'){ $('#msg').textContent='The 3D library did not load. Check the internet connection and reload.'; throw new Error('three.js missing'); }
-try{ renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:!__isSwGl}); }
+try{ renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:!__isSwGl,powerPreference:'high-performance'}); }
 catch(e){ $('#msg').textContent='This view needs WebGL (3D graphics), which this browser or app has turned off.'; throw e; }
-renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.5 : 2));
+renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.35 : 1.75));
 renderer.localClippingEnabled=true;
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(40,1,0.1,800);
 const ctl=new THREE.OrbitControls(camera,renderer.domElement);
-ctl.enableDamping=!reduce; ctl.dampingFactor=0.09; ctl.screenSpacePanning=true; ctl.minDistance=2; ctl.maxDistance=220;
+ctl.enableDamping=!reduce&&!__isSwGl; ctl.dampingFactor=0.09; ctl.screenSpacePanning=true; ctl.minDistance=2; ctl.maxDistance=220;
 scene.add(new THREE.HemisphereLight(0xffffff,0x8c8478,0.85));
 const sun=new THREE.DirectionalLight(0xffffff,0.65); sun.position.set(-40,60,30); scene.add(sun);
 const clip=new THREE.Plane(new THREE.Vector3(0,0,1),1), clip2=new THREE.Plane(new THREE.Vector3(0,0,-1),1); const clips=[];
+let lastClipCount=0, alive=true, extActive=true, __dirty=4, __raf=0;
+const __prevP=new THREE.Vector3(), __prevT=new THREE.Vector3();
+function __kick(n){__dirty=Math.max(__dirty,n||4);if(alive&&extActive&&!__raf)__raf=requestAnimationFrame(loop);}
 function inCut(p){return clips.every(c=>c.distanceToPoint(p)>=0)}
 function labVis(){labels.children.forEach(s=>s.visible=!!state.grp[s.userData.g]&&inCut(s.position)&&(!s.userData.cut||clips.length>1))}
 function dark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
-function themeBg(){scene.background=new THREE.Color(dark()?0x17181c:0xe6ecf1)}
+function themeBg(){scene.background=new THREE.Color(dark()?0x17181c:0xe6ecf1); __kick(2)}
 themeBg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeBg);
 new MutationObserver(themeBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 const state={mode:'xray',dia:{8:1,10:1,12:1,16:1},grp:{porch:1,up:1,T1:1,B5:1,slab:1,S4:1,stair:1,lot2:1,col:1,sug:0,rsA:1,rsB:0},rs:'A',thick:1.6,sel:-1,same:false,slice:null};
 let D, inst={}, barSeg=[], conc=[], edges=[], labels=new THREE.Group(); labels.visible=false; scene.add(labels);
+let tourRaf=0;
+function cancelTour(){ if(tourRaf){ cancelAnimationFrame(tourRaf); tourRaf=0; } }
+ctl.addEventListener('start', cancelTour);
 
 function tour(t,instant){
+  cancelTour();
   const tg=new THREE.Vector3(...t.tg), p=new THREE.Vector3(...t.p);
   const fk=Math.min(2.7,Math.max(1,1.25/camera.aspect)); p.sub(tg).multiplyScalar(fk).add(tg);
-  if(instant||reduce){ctl.target.copy(tg);camera.position.copy(p);ctl.update();return}
+  if(instant||reduce){ctl.target.copy(tg);camera.position.copy(p);ctl.update();if(typeof __kick==='function')__kick(2);return}
   const t0=performance.now(), a=ctl.target.clone(), b=camera.position.clone();
-  (function step(){const k=Math.min(1,(performance.now()-t0)/900), e=k<.5?2*k*k:1-(-2*k+2)**2/2;
-    ctl.target.lerpVectors(a,tg,e); camera.position.lerpVectors(b,p,e); ctl.update(); if(k<1) requestAnimationFrame(step)})();
+  function step(){
+    tourRaf=0;
+    if(!alive||!extActive) return;
+    const k=Math.min(1,(performance.now()-t0)/900), e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+    ctl.target.lerpVectors(a,tg,e); camera.position.lerpVectors(b,p,e); ctl.update();
+    if(typeof __kick==='function') __kick(1);
+    if(k<1) tourRaf=requestAnimationFrame(step);
+  }
+  tourRaf=requestAnimationFrame(step);
 }
 function syncGroups(){
   $$('[data-g]').forEach(b=>b.classList.toggle('on',!!state.grp[b.dataset.g]));
@@ -1283,12 +1297,14 @@ function card(html){const c=$('#card');c.innerHTML=html;c.hidden=false;c.querySe
 
 // ---------- concrete ----------
 const CM={beam:0xb8b4ab,slab:0xcfcbc2,pillar:0x9da3a6,colc:0x9da3a6,wall:0xc49a7c,door:0x2b2a2e,oldband:0x6f7276,patch:0xD85A30,patchfree:0x1D9E75,patchal:0xBA7517};
-function mat(c){return new THREE.MeshStandardMaterial({color:c,roughness:.9,metalness:0,transparent:true,clippingPlanes:clips,side:THREE.DoubleSide})}
+const concMatCache={};
+function mat(c,kind='slab'){const k=kind+':'+c;return concMatCache[k]||(concMatCache[k]=new THREE.MeshLambertMaterial({color:c,transparent:true,clippingPlanes:clips,side:clips.length?THREE.DoubleSide:THREE.FrontSide}))}
+const edgeMat=new THREE.LineBasicMaterial({color:0x5c5a55,transparent:true,opacity:.45,clippingPlanes:clips});
 function addBox(kind,g,x1,y1,z1,x2,y2,z2){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),mat(g==='lot2'&&kind!=='wall'?0x9fc9be:CM[kind]));
+  const m=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),mat(g==='lot2'&&kind!=='wall'?0x9fc9be:CM[kind],kind));
   m.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2); m.userData={kind,g}; scene.add(m); conc.push(m);
   if(kind==='beam'||kind==='slab'||kind==='pillar'||kind==='oldband'){
-    const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x5c5a55,transparent:true,opacity:.45,clippingPlanes:clips}));
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),edgeMat);
     e.position.copy(m.position); e.userData={g}; scene.add(e); edges.push(e);
   }
 }
@@ -1302,58 +1318,87 @@ function addStair(g,x0,x1,z0,z1,rise,t,n){
   for(const [x,flip] of [[x0,1],[x1,0]]) for(const tr of f){const s=flip?[tr[0],tr[2],tr[1]]:tr; s.forEach(k=>v.push(...P(x,k)))}
   for(let k=0;k<4;k++){const k2=(k+1)%4; v.push(...P(x0,k),...P(x1,k),...P(x1,k2),...P(x0,k),...P(x1,k2),...P(x0,k2))}
   geo.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); geo.computeVertexNormals();
-  const m=new THREE.Mesh(geo,mat(CM.slab)); m.userData={kind:'slab',g}; scene.add(m); conc.push(m);
+  const m=new THREE.Mesh(geo,mat(CM.slab,'slab')); m.userData={kind:'slab',g}; scene.add(m); conc.push(m);
 }
 
 function addPrism(g,axis,c0,c1,pts){
   const sh=new THREE.Shape(); sh.moveTo(pts[0],pts[1]); for(let i=2;i<pts.length;i+=2) sh.lineTo(pts[i],pts[i+1]);
   const geo=new THREE.ExtrudeGeometry(sh,{depth:c1-c0,bevelEnabled:false});
-  const m=new THREE.Mesh(geo,mat(0xe0b4a2));
+  const m=new THREE.Mesh(geo,mat(0xe0b4a2,'slab'));
   if(axis==='x'){m.position.z=c0}else{m.rotation.y=-Math.PI/2;m.position.x=c1}
   m.userData={kind:'slab',g}; scene.add(m); conc.push(m);
-  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x5c5a55,transparent:true,opacity:.45,clippingPlanes:clips}));
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeMat);
   e.position.copy(m.position); e.rotation.copy(m.rotation); e.userData={g}; scene.add(e); edges.push(e);
 }
 // ---------- steel ----------
-const cyl=new THREE.CylinderGeometry(1,1,1,8,1,true);
+const cyl=new THREE.CylinderGeometry(1,1,1,5,1,true);
 const up=new THREE.Vector3(0,1,0), tmpQ=new THREE.Quaternion(), tmpM=new THREE.Matrix4(), tmpS=new THREE.Vector3(), tmpP=new THREE.Vector3(), dir=new THREE.Vector3();
 function cat(b){const g=D.groups[b[0]];return g==='col'?'col':g==='sug'?'sug':b[2]}
 function buildSteel(){
   const segs={};
-  D.bars.forEach((b,i)=>{const k=cat(b),p=b[3];(segs[k]=segs[k]||[]);for(let j=0;j+5<p.length;j+=3)segs[k].push([i,j])});
-  for(const k in segs){
-    const m=new THREE.InstancedMesh(cyl,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.45,metalness:.35,clippingPlanes:clips}),segs[k].length);
-    m.userData={k,segs:segs[k]}; m.frustumCulled=false; inst[k]=m; scene.add(m);
-    segs[k].forEach(([i],n)=>{(barSeg[i]=barSeg[i]||[]).push([k,n])});
+  const bars=D.bars;
+  for(let i=0;i<bars.length;i++){
+    const b=bars[i], k=cat(b), p=b[3];
+    const arr=segs[k]||(segs[k]=[]);
+    for(let j=0;j+5<p.length;j+=3) arr.push([i,j]);
   }
-  placeSteel(); paint();
+  const steelMatBase=new THREE.MeshLambertMaterial({color:0xffffff,clippingPlanes:clips});
+  for(const k in segs){
+    const s=segs[k];
+    const m=new THREE.InstancedMesh(cyl,steelMatBase,s.length);
+    m.userData={k,segs:s}; m.frustumCulled=false; inst[k]=m; scene.add(m);
+    for(let n=0;n<s.length;n++){const idx=s[n][0];(barSeg[idx]=barSeg[idx]||[]).push([k,n])}
+  }
+  paint();
 }
 function visible(b){const g=D.groups[b[0]];return state.grp[g]&&(g==='col'||g==='sug'||state.dia[b[2]])&&state.mode!=='solid'}
 function placeSteel(){
-  for(const k in inst){const m=inst[k];
-    m.userData.segs.forEach(([i,j],n)=>{const b=D.bars[i],p=b[3];
-      if(!visible(b)){tmpM.makeScale(0,0,0);m.setMatrixAt(n,tmpM);return}
-      const r=b[2]/2*MM*state.thick; tmpP.set(p[j],p[j+1],p[j+2]); dir.set(p[j+3]-p[j],p[j+4]-p[j+1],p[j+5]-p[j+2]);
-      const L=dir.length(); tmpQ.setFromUnitVectors(up,dir.normalize()); tmpP.addScaledVector(dir,L/2);
-      tmpM.compose(tmpP,tmpQ,tmpS.set(r,L+2*r,r)); m.setMatrixAt(n,tmpM)});
-    m.instanceMatrix.needsUpdate=true; m.computeBoundingSphere&&m.computeBoundingSphere();
+  if(!D) return;
+  const bars=D.bars, groups=D.groups, grp=state.grp, dia=state.dia, notSolid=state.mode!=='solid', thickMM=MM*state.thick;
+  for(const k in inst){
+    const m=inst[k], segs=m.userData.segs, len=segs.length;
+    const catOn=notSolid&&(k==='col'?!!grp.col:k==='sug'?!!grp.sug:!!dia[k]);
+    m.visible=catOn;
+    if(!catOn) continue;
+    for(let n=0;n<len;n++){
+      const pair=segs[n], b=bars[pair[0]], g=groups[b[0]];
+      if(!grp[g]){tmpM.makeScale(0,0,0);m.setMatrixAt(n,tmpM);continue}
+      const p=b[3], j=pair[1], r=b[2]*0.5*thickMM;
+      tmpP.set(p[j],p[j+1],p[j+2]);
+      dir.set(p[j+3]-p[j],p[j+4]-p[j+1],p[j+5]-p[j+2]);
+      const L=dir.length();
+      if(L>1e-6){dir.multiplyScalar(1/L);tmpQ.setFromUnitVectors(up,dir);tmpP.addScaledVector(dir,L*0.5);}else{tmpQ.identity();}
+      tmpM.compose(tmpP,tmpQ,tmpS.set(r,L+2*r,r));
+      m.setMatrixAt(n,tmpM);
+    }
+    m.instanceMatrix.needsUpdate=true;
   }
+  if(typeof __kick==='function') __kick(2);
 }
 const cTmp=new THREE.Color();
 function paint(){
   const selMark=state.sel>=0?D.bars[state.sel][1]:-1;
-  for(const k in inst){const m=inst[k],base=new THREE.Color(COL[k]);
-    m.userData.segs.forEach(([i],n)=>{
-      const c=i===state.sel?HI:(state.same&&D.bars[i][1]===selMark)?HI2:base; m.setColorAt(n,c)});
-    m.instanceColor.needsUpdate=true}
+  const bars=D.bars;
+  for(const k in inst){
+    const m=inst[k], segs=m.userData.segs, len=segs.length, base=new THREE.Color(COL[k]);
+    for(let n=0;n<len;n++){
+      const i=segs[n][0];
+      const c=i===state.sel?HI:(state.same&&bars[i][1]===selMark)?HI2:base;
+      m.setColorAt(n,c);
+    }
+    m.instanceColor.needsUpdate=true;
+  }
+  if(typeof __kick==='function') __kick(2);
 }
 function applyMode(){
   const op={solid:1,xray:.13,steel:0}[state.mode];
-  conc.forEach(m=>{const g=m.userData.g, gv=state.grp[g]!==0||m.userData.kind==='wall';
-    m.visible=op>0&&gv&&(m.userData.kind!=='wall'||state.grp.col);
-    const k=m.userData.kind, o=k==='wall'?Math.min(op,.35)*(state.mode==='solid'?1:.6):k==='door'?.2:(k==='patch'||k==='patchfree'||k==='patchal')?.5:op;
-    m.material.opacity=o; m.material.transparent=o<1; m.material.depthWrite=o>.6});
-  edges.forEach(e=>{e.visible=state.mode!=='solid'&&state.grp[e.userData.g]!==0;});
+  for(let i=0;i<conc.length;i++){
+    const m=conc[i], g=m.userData.g, k=m.userData.kind, gv=state.grp[g]!==0||k==='wall';
+    m.visible=op>0&&gv&&(k!=='wall'||state.grp.col);
+    const o=k==='wall'?Math.min(op,.35)*(state.mode==='solid'?1:.6):k==='door'?.2:(k==='patch'||k==='patchfree'||k==='patchal')?.5:op;
+    m.material.opacity=o; m.material.transparent=o<1; m.material.depthWrite=o>.6;
+  }
+  for(let i=0;i<edges.length;i++){const e=edges[i];e.visible=state.mode!=='solid'&&state.grp[e.userData.g]!==0;}
   placeSteel();
   $$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===state.mode));
 }
@@ -1372,10 +1417,12 @@ function label(t,x,y,z){
 const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let downAt=null;
 renderer.domElement.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY]});
 renderer.domElement.addEventListener('pointerup',e=>{
-  if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6) return;
+  if(state.mode==='solid'||!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6) return;
+  const targets=Object.values(inst).filter(m=>m.visible);
+  if(!targets.length) return;
   const r=renderer.domElement.getBoundingClientRect();
   ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(ptr,camera);
-  const hits=ray.intersectObjects(Object.values(inst)).filter(h=>inCut(h.point));
+  const hits=ray.intersectObjects(targets).filter(h=>inCut(h.point));
   if(!hits.length){return}
   const h=hits[0]; pick(h.object.userData.segs[h.instanceId][0]);
 });
@@ -1400,7 +1447,7 @@ $$('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;applyMode(
 $$('[data-d]').forEach(b=>{b.classList.add('on');b.onclick=()=>{const d=b.dataset.d;state.dia[d]=!state.dia[d];b.classList.toggle('on',!!state.dia[d]);b.classList.toggle('off',!state.dia[d]);placeSteel()}});
 $$('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;state.grp[g]=state.grp[g]?0:1;syncGroups()});
 $$('[data-rs]').forEach(b=>b.onclick=()=>{const o=b.dataset.rs,was=state.grp['rs'+o];state.rs=o;state.grp.rsA=0;state.grp.rsB=0;if(!was)state.grp['rs'+o]=1;syncGroups()});
-$('#bLab').onclick=()=>{labels.visible=!labels.visible;$('#bLab').classList.toggle('on',labels.visible)};
+$('#bLab').onclick=()=>{ensureLabels();labels.visible=!labels.visible;$('#bLab').classList.toggle('on',labels.visible);if(typeof __kick==='function')__kick(2)};
 $('#bThick').onclick=()=>{state.thick=state.thick>1?1:1.6;$('#bThick').classList.toggle('on',state.thick>1);placeSteel()};
 $('#bRules').onclick=()=>{card(`<button class="x" aria-label="Close">×</button>`+RULES)};
 const sl=$('#sl');
@@ -1411,8 +1458,17 @@ function setSlice(){
     if(!clips.length) clips.push(clip);
     if(state.sliceW){clip2.normal.copy(clip.normal).negate();clip2.constant=v+state.sliceW;if(clips.length<2)clips.push(clip2);
       $('#slv').textContent+=' + '+state.sliceW+' ft'} else clips.length=1;}
-  scene.traverse(o=>{if(o.material&&o.material.clippingPlanes!==undefined){o.material.clippingPlanes=clips;o.material.needsUpdate=true}});
+  const clipCountChanged=clips.length!==lastClipCount;
+  if(clipCountChanged){
+    lastClipCount=clips.length;
+    const concSide=clips.length>0?THREE.DoubleSide:THREE.FrontSide;
+    for(const ck in concMatCache){const cm=concMatCache[ck];cm.side=concSide;cm.clippingPlanes=clips;cm.needsUpdate=true;}
+    edgeMat.clippingPlanes=clips; edgeMat.needsUpdate=true;
+    const seen=new Set();
+    for(const k in inst){const sm=inst[k].material;if(!seen.has(sm)){seen.add(sm);sm.clippingPlanes=clips;sm.needsUpdate=true;}}
+  }
   labVis();
+  if(typeof __kick==='function') __kick(2);
 }
 $('#bSlice').onclick=()=>{state.sliceW=0;state.tcut=0;state.slice=state.slice?null:'z';sl.min=-1;sl.max=31;sl.value=15;
   $('#bSlice').classList.toggle('on',!!state.slice);$('#slice').style.display=state.slice?'flex':'none';$('#bAxis').textContent='N–S';setSlice()};
@@ -1427,10 +1483,23 @@ addEventListener('hashchange',()=>{const t=TOURS.find(t=>'#'+t.id===location.has
 const APP=document.getElementById('app');
 function sizeLabels(){const k=((APP.clientWidth<700?15:19)*2/Math.max(1,APP.clientHeight))*Math.tan(camera.fov*Math.PI/360);
   labels.children.forEach(s=>s.scale.set(s.userData.ar*k,k,1))}
-function resize(){const w=Math.max(1,APP.clientWidth),h=Math.max(1,APP.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=camera.aspect<0.85?Math.min(62,40+(0.85-camera.aspect)*32):40;camera.updateProjectionMatrix();sizeLabels()}
+function resize(){const w=Math.max(1,APP.clientWidth),h=Math.max(1,APP.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=camera.aspect<0.85?Math.min(62,40+(0.85-camera.aspect)*32):40;camera.updateProjectionMatrix();sizeLabels();if(typeof __kick==='function')__kick(2)}
 addEventListener('resize',resize); try{new ResizeObserver(resize).observe(APP)}catch(e){} resize();
 tour(TOURS[0],true);
-let alive=true,__dirty=24,__raf=0;function __kick(n){__dirty=Math.max(__dirty,n||20);if(alive&&!__raf)__raf=requestAnimationFrame(loop);}if(ctl&&ctl.addEventListener)ctl.addEventListener("change",()=>__kick(12));["pointerdown","pointermove","pointerup","wheel","touchstart","touchmove","click","change","input","keydown","resize","hashchange"].forEach(ev=>window.addEventListener(ev,()=>__kick(20),{passive:true}));document.addEventListener("visibilitychange",()=>{alive=!document.hidden;if(alive)__kick(6)});function loop(){__raf=0;if(!alive||__dirty<=0)return;__dirty--;ctl.update();renderer.render(scene,camera);if(__dirty>0)__raf=requestAnimationFrame(loop);}
+ctl.addEventListener("change",()=>__kick(2));
+["wheel","resize","hashchange"].forEach(ev=>window.addEventListener(ev,()=>__kick(2),{passive:true}));
+document.addEventListener("visibilitychange",()=>{alive=!document.hidden;if(alive&&extActive)__kick(2);else cancelTour();});
+window.addEventListener("message",e=>{if(!e.data||e.data.type!=="balpur-active")return;extActive=Boolean(e.data.active);if(extActive&&alive)__kick(2);else cancelTour();});
+function loop(){
+  __raf=0;
+  if(!alive||!extActive) return;
+  __prevP.copy(camera.position); __prevT.copy(ctl.target);
+  ctl.update();
+  renderer.render(scene,camera);
+  const moved=__prevP.distanceToSquared(camera.position)+__prevT.distanceToSquared(ctl.target)>1e-6;
+  if(moved) __dirty=Math.max(__dirty,ctl.enableDamping?2:1);
+  if(__dirty>0){__dirty--;__raf=requestAnimationFrame(loop);}
+}
 
 // 12 Dec 2026: T1 becomes a 9 x 12 upstand like B3 (underside 7'0" flush with S2, top 8'0"), so the kitchen ceiling is flat
 function fixT1(d){
@@ -1519,16 +1588,22 @@ function fixStair(d){
     d.marks[sxti][2]+='; first 7 bars (E0–E3⅛) crank up inside S30 into the raised 8′0″ landing top layer (12 Dec)';
   }
 }
+let labelsBuilt=false;
+function ensureLabels(){
+  if(labelsBuilt||!D) return;
+  labelsBuilt=true;
+  D.labels.forEach(([t,x,y,z,g,c])=>{const s=label(t,x,y,z);s.userData.g=g;s.userData.cut=!!c;s.visible=!!state.grp[g]&&!c;labels.add(s)});
+  sizeLabels();
+}
 Promise.resolve().then(()=>JSON.parse(document.getElementById('bars').textContent)).then(d=>{
   try{ fixT1(d); }catch(e){ console.warn('T1 update', e); }
   try{ fixStair(d); }catch(e){ console.warn('stair update', e); }
   D=d;
   d.solids.forEach(s=>{if(s[0]==='stairw')addStair(s[1],...s.slice(2));else if(s[0]==='prism')addPrism(s[1],s[2],s[3],s[4],s[5]);else addBox(...s)});
-  d.labels.forEach(([t,x,y,z,g,c])=>{const s=label(t,x,y,z);s.userData.g=g;s.userData.cut=!!c;s.visible=!!state.grp[g]&&!c;labels.add(s)});
-  sizeLabels();
   buildSteel(); applyMode(); $('#msg').remove();
   const t=TOURS.find(t=>'#'+t.id===location.hash); if(t) showTour(t);
   loop();
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'balpur-ready'},'*');}catch(e){}
 }).catch(e=>{$('#msg').textContent='Could not draw the model: '+(e&&e.message||e)+'. Tell Claude this message.'});
 }
 </script>

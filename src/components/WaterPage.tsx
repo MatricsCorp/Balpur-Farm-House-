@@ -23,6 +23,7 @@ interface WaterPageProps {
   onChangeOldTankPlan: (plan: OldTankPlan) => void;
   sealingChecked: Record<string, boolean>;
   onToggleSealingStep: (id: string) => void;
+  isPageActive?: boolean;
 }
 
 const FLOW_LABELS: Record<string, { color: string; en: string; hi: string }> = {
@@ -43,6 +44,7 @@ export function WaterPage({
   onChangeOldTankPlan,
   sealingChecked,
   onToggleSealingStep,
+  isPageActive = true,
 }: WaterPageProps) {
   const [selectedMonthIdx, setSelectedMonthIdx] = useState<number>(3); // April default (peak decision month)
   const [pipeCategory, setPipeCategory] = useState<'all' | PipeScheduleItem['category']>('all');
@@ -115,6 +117,7 @@ export function WaterPage({
           onSelectModule={onSelectModule}
           lang={lang}
           heightClass="h-[62dvh] min-h-[380px] sm:h-[72vh] sm:min-h-[540px] max-h-[820px]"
+          isPageActive={isPageActive}
         />
       </section>
 

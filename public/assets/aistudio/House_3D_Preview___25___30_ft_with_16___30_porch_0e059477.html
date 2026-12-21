@@ -71,7 +71,7 @@ button.on{background:var(--chipOn);color:var(--chipOnInk);border-color:var(--chi
   <button id="bUnder">Below ground</button>
   <label class="pillCtrl" title="Change house floor tile colour">
     <select id="selFloor" aria-label="Floor tile colour">
-      <option value="zones" selected>Floor: Room zones</option>
+      <option value="zones">Floor: Room zones</option>
       <option value="oxide">Floor: Red Oxide</option>
       <option value="terracotta">Floor: Terracotta</option>
       <option value="ivory">Floor: Warm Ivory</option>
@@ -79,10 +79,10 @@ button.on{background:var(--chipOn);color:var(--chipOnInk);border-color:var(--chi
       <option value="kota">Floor: Kota Green</option>
       <option value="slate">Floor: Slate Grey</option>
       <option value="teak">Floor: Teak Wood</option>
-      <option value="terrazzo">Floor: Terrazzo</option>
+      <option value="terrazzo" selected>Floor: Terrazzo</option>
       <option value="custom">Floor: Custom</option>
     </select>
-    <input type="color" id="colFloor" value="#93402f" aria-label="Custom floor tile colour" title="Pick custom floor tile colour">
+    <input type="color" id="colFloor" value="#d8d1c5" aria-label="Custom floor tile colour" title="Pick custom floor tile colour">
   </label>
   <label class="pillCtrl" title="Switch porch roof sitting &amp; overhead shade">
     <select id="selTerrace" aria-label="Porch roof sitting option">
@@ -123,14 +123,31 @@ function fail(msg){ const e=document.getElementById('err'); e.textContent=msg; e
 if (typeof THREE === 'undefined'){ fail('The 3D library could not load. Check the connection and reload.'); return; }
 let renderer;
 const canvas = document.getElementById('c');
-try { renderer = new THREE.WebGLRenderer({canvas, antialias:!__isSwGl}); }
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:!__isSwGl, powerPreference:'high-performance'}); }
 catch(e){ fail('This browser could not start 3D graphics (WebGL).'); return; }
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xdfe7ef);
-renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.5 : 2));
+renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.35 : 1.75));
 renderer.shadowMap.enabled=!__isSwGl;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
+
+let __extActive = true, __raf = 0;
+function __kick(){
+  if(!__extActive || document.hidden || __raf) return;
+  __raf = requestAnimationFrame(__loop);
+}
+function dirtyShadow(){
+  if(renderer.shadowMap.enabled) renderer.shadowMap.needsUpdate = true;
+  __kick();
+}
+function __loop(){
+  __raf = 0;
+  if(!__extActive || document.hidden) return;
+  renderer.render(scene, camera);
+}
 
 const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 1400);
 const target = new THREE.Vector3(3, 6, 15);
@@ -141,6 +158,7 @@ function place(){
     target.y + rad*Math.cos(phi),
     target.z + rad*Math.sin(phi)*Math.sin(theta));
   camera.lookAt(target);
+  __kick();
 }
 
 // ---------- lights ----------
@@ -148,7 +166,8 @@ scene.add(new THREE.HemisphereLight(0xffffff, 0x9a8f7a, 0.72));
 const sun = new THREE.DirectionalLight(0xfff3dd, 0.95);
 sun.position.set(-50, 70, 40);
 sun.castShadow = true;
-sun.shadow.mapSize.set(1024,1024);
+const __sm = window.innerWidth <= 768 ? 512 : 1024;
+sun.shadow.mapSize.set(__sm, __sm);
 const d = 60;
 sun.shadow.camera.left=-d; sun.shadow.camera.right=d;
 sun.shadow.camera.top=d; sun.shadow.camera.bottom=-d;
@@ -240,7 +259,7 @@ tree(-34,-12,1.5); tree(-30,42,1.2); tree(44,-14,1.3); tree(64,50,1.1);
   const pts = [[0,0],[30,0],[30,29],[0,29],[0,0]].map(([X,Y]) => new THREE.Vector3(PX(X), G+.06, PZ(Y)));
   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({color:0x6b5a3a, dashSize:1.5, gapSize:1}));
   line.computeLineDistances(); gSite.add(line);
-  const slab = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, .5, 64), M(0xc5ced6));
+  const slab = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, .5, 32), M(0xc5ced6));
   slab.position.set(PX(11), G+.25, PZ(21.5)); slab.castShadow = true; slab.receiveShadow = true; gSite.add(slab);
   box(gSite, PX(10), PZ(17.5), PX(17), PZ(25.5), G+.5, G+7.5, M(0xd4a866));      // mushroom shed on the slab
   box(gSite, PX(9.6), PZ(17.1), PX(17.4), PZ(25.9), G+7.5, G+7.8, M(0x2e7d32));
@@ -287,8 +306,8 @@ box(gFloors, 23.4,12, 24.6,13, 0.06,0.95, M(0xc2185b));                         
 // round water tank body under its slab (the slab and shed are drawn above)
 (function(){
   const G = -2.45, x = 25.75+11, z = 15+21.5;
-  const wallR = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 6.6, 48, 1, true), ghost(0x9aa7b2, .5)); wallR.position.set(x, G-3.3, z); gUnder.add(wallR);
-  const wat = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 5.5, 48), ghost(0x2f8fe6, .45)); wat.position.set(x, G-3.85, z); gUnder.add(wat);
+  const wallR = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, 6.6, 24, 1, true), ghost(0x9aa7b2, .5)); wallR.position.set(x, G-3.3, z); gUnder.add(wallR);
+  const wat = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 5.5, 24), ghost(0x2f8fe6, .45)); wat.position.set(x, G-3.85, z); gUnder.add(wat);
 })();
 
 // ---------- north-east corner: boundary wall, covered path, septic tank, soak pit (from the garden and water plan models) ----------
@@ -417,12 +436,12 @@ box(gFloors, 23.4,12, 24.6,13, 0.06,0.95, M(0xc2185b));                         
     mesh(prism(d.door, FFL + .5, 78), timber, gPav);
     const lp = [[4.0, 0], [5.8, 1.5], [7.0, 3.5], [7.44, 5.4], [6.6, 5.4], [6.0, 3.0], [3.2, 1.6], [0, 1.6]].map(q => new THREE.Vector2(q[0] * S * .85, q[1] * S));
     const bm = new THREE.MeshStandardMaterial({ color: '#ece4d4', roughness: .5, side: THREE.DoubleSide });
-    const bas = mesh(new THREE.LatheGeometry(lp, 32), bm, gPav); bas.position.copy(V(d.basin[0], d.basin[1], FFL + 33));
+    const bas = mesh(new THREE.LatheGeometry(lp, 20), bm, gPav); bas.position.copy(V(d.basin[0], d.basin[1], FFL + 33));
   }
 
 // ---------- site today: sand and gravel heaps ----------
 (function(){
-  const heap = (x,z,r,h,c) => { const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,28), M(c));
+  const heap = (x,z,r,h,c) => { const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,18), M(c));
       m.scale.set(1,1,0.75); m.position.set(x,-2.45+h/2,z); m.receiveShadow = true; gNow.add(m); };
   heap(6, 36.5, 7.5, 4.2, 0xd2b07a);      // sand heap against the back wall
   heap(-14, 38.5, 6.5, 3.2, 0x6f7378);    // gravel heap past the porch's south end
@@ -494,7 +513,7 @@ wall(XW-T,ZN-T, XW,DZ0, POR, TOP); wall(XW-T,DZ1, XW,ZS+T, POR, TOP); wall(XW-T,
     const geo = new THREE.PlaneGeometry(w, h), pos = geo.attributes.position, uv = geo.attributes.uv;
     const uc = (u0 + u1) / 2, yc = (y0 + y1) / 2;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, (uc + pos.getX(i) + T) / REP, (yc + pos.getY(i) - BAND) / REP);
-    const m = new THREE.Mesh(geo, matBrickTile.clone());
+    const m = new THREE.Mesh(geo, matBrickTile);
     if (axis === 'W') { m.rotation.y = -Math.PI / 2; m.position.set(c, yc, uc); }
     else { m.position.set(uc, yc, c); }
     m.receiveShadow = true; gWalls.add(m);
@@ -521,7 +540,7 @@ wall(XW-T,ZN-T, XW,DZ0, POR, TOP); wall(XW-T,DZ1, XW,ZS+T, POR, TOP); wall(XW-T,
     const w = b - a, h = y1 - y0, geo = new THREE.PlaneGeometry(w, h), uv = geo.attributes.uv;
     const nu = Math.round(w/(8/12)), nv = Math.round(h/(8/12));
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i)*nu, uv.getY(i)*nv);
-    const m = new THREE.Mesh(geo, matJali.clone());
+    const m = new THREE.Mesh(geo, matJali);
     m.rotation.y = Math.PI/2; m.position.set(x, y0 + h/2, (a+b)/2);
     m.castShadow = true; m.receiveShadow = true; gWalls.add(m);
   }
@@ -624,7 +643,7 @@ function bar3(a, b, t){
   const m = new THREE.Mesh(new THREE.BoxGeometry(L, t, t), matRail);
   m.position.copy(a).add(b).multiplyScalar(0.5);
   m.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0), d.normalize());
-  m.castShadow = true; gFloors.add(m); return m;
+  m.castShadow = false; gFloors.add(m); return m;
 }
 function rail(pts){            // pts: [x, floor y, z] along the walkway edge
   for (let i=0;i<pts.length;i++){
@@ -665,7 +684,7 @@ scene.add(gTerrNE, gTerrEast);
       const a = k*1.57 + x*.5;
       const b = new THREE.Mesh(new THREE.DodecahedronGeometry(.32*s, 0), k%2 ? mLeafA : mLeafB);
       b.position.set(x + Math.cos(a)*.25*s, y + (.6 + (k%2)*.35)*s, z + Math.sin(a)*.25*s);
-      b.scale.set(1.1, 1.35, .9); b.castShadow = true; g.add(b);
+      b.scale.set(1.1, 1.35, .9); b.castShadow = false; g.add(b);
     }
   }
   function buildCore(g, xMin, planW, benchW){
@@ -724,7 +743,7 @@ scene.add(gTerrNE, gTerrEast);
     for (let ly = POR + 5.85; ly < yTop - .45; ly += .42) box(gTerrNE, x0 + .05, z0 + .28, x0 + .20, z1 - .28, ly, ly + .14, mBlk);
     for (let lz = z0 + .55; lz < z1 - .35; lz += .62){
       const luv = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0 - .48, .07, .32), mBlk);
-      luv.position.set((x0 + x1)/2, yTop - .18, lz); luv.rotation.x = .38; luv.castShadow = true; gTerrNE.add(luv);
+      luv.position.set((x0 + x1)/2, yTop - .18, lz); luv.rotation.x = .38; luv.castShadow = false; gTerrNE.add(luv);
     }
   }
 
@@ -863,23 +882,39 @@ label('BOUNDARY WALL', 47, 5.4, 8.85, 9);
 
 // ---------- view modes ----------
 const wallMats = [];
-gWalls.traverse(n=>{ if(n.isMesh) wallMats.push(n); });
+const wallUniqueMats = [];
+{
+  const seen = new Set();
+  gWalls.traverse(n=>{
+    if(n.isMesh){
+      wallMats.push(n);
+      if(n.material && !seen.has(n.material)){ seen.add(n.material); wallUniqueMats.push(n.material); }
+    }
+  });
+}
 function view(mode){
   const opq = mode==='full' ? 1 : (mode==='cut' ? 0.16 : 0.05);
-  wallMats.forEach(n=>{
-    n.material.transparent = opq < 1;
-    n.material.opacity = opq;
-    n.material.depthWrite = opq > 0.6;
-    n.castShadow = opq > 0.5;
-    n.material.needsUpdate = true;
-  });
-  matRoof.transparent = opq < 1; matRoof.opacity = mode==='full' ? 1 : (mode==='cut' ? 0.3 : 0.12);
-  matRoof.depthWrite = mode==='full'; matRoof.needsUpdate = true;
+  const tr = opq < 1, dw = opq > 0.6, cs = opq > 0.5;
+  for(let i=0;i<wallUniqueMats.length;i++){
+    const mt = wallUniqueMats[i];
+    const changed = mt.transparent !== tr;
+    mt.transparent = tr;
+    mt.opacity = opq;
+    mt.depthWrite = dw;
+    if(changed) mt.needsUpdate = true;
+  }
+  for(let i=0;i<wallMats.length;i++) wallMats[i].castShadow = cs;
+  const rTr = opq < 1;
+  const rChanged = matRoof.transparent !== rTr;
+  matRoof.transparent = rTr; matRoof.opacity = mode==='full' ? 1 : (mode==='cut' ? 0.3 : 0.12);
+  matRoof.depthWrite = mode==='full';
+  if(rChanged) matRoof.needsUpdate = true;
   gStruct.visible = true;
   gLabels.visible = mode !== 'full';
   gSite.visible = true;
   ['bFull','bCut','bStr'].forEach(id=>document.getElementById(id).classList.remove('on'));
   document.getElementById(mode==='full'?'bFull':mode==='cut'?'bCut':'bStr').classList.add('on');
+  dirtyShadow();
 }
 view('full');
 document.getElementById('bFull').onclick = ()=>view('full');
@@ -891,12 +926,13 @@ document.getElementById('bKey').onclick = ()=>{ const k = document.getElementByI
 let under = false;
 document.getElementById('bUnder').onclick = ()=>{
   under = !under;
-  [matGround, matPlinth, matPlot].forEach(m=>{ m.transparent = under; m.opacity = under ? 0.25 : 1; m.depthWrite = !under; m.needsUpdate = true; });
+  [matGround, matPlinth, matPlot].forEach(m=>{ const ch = m.transparent !== under; m.transparent = under; m.opacity = under ? 0.25 : 1; m.depthWrite = !under; if(ch) m.needsUpdate = true; });
   gUnder.visible = under;
   document.getElementById('bUnder').classList.toggle('on', under);
+  dirtyShadow();
 };
 document.getElementById('bNow').onclick = ()=>{ gNow.visible = !gNow.visible;
-  document.getElementById('bNow').classList.toggle('on', gNow.visible); };
+  document.getElementById('bNow').classList.toggle('on', gNow.visible); dirtyShadow(); };
 
 // exploded level view
 let exploded = false;
@@ -907,6 +943,7 @@ document.getElementById('bLev').onclick = ()=>{
     const base = m.userData.y0 !== undefined ? m.userData.y0 : (m.userData.y0 = m.position.y);
     m.position.y = exploded ? base + (base > 15 ? 14 : base > 9 ? 7 : 3) : base;
   });
+  dirtyShadow();
 };
 
 // floor tile colour switcher
@@ -962,13 +999,15 @@ document.getElementById('bLev').onclick = ()=>{
   function applyTile(hex, rough, mode){
     if (curTex) curTex.dispose();
     curTex = makeTileTex(hex, mode || '2x2');
-    FLOOR_MATS.forEach(m => { m.map = curTex; m.color.setHex(0xffffff); m.roughness = rough; m.needsUpdate = true; });
+    FLOOR_MATS.forEach(m => { const ch = !m.map; m.map = curTex; m.color.setHex(0xffffff); m.roughness = rough; if(ch) m.needsUpdate = true; });
+    __kick();
   }
   sel.onchange = () => {
     const v = sel.value;
     if (v === 'zones'){
       if (curTex){ curTex.dispose(); curTex = null; }
-      ZONE_COLS.forEach(([m, c]) => { m.map = null; m.color.setHex(c); m.roughness = 0.92; m.needsUpdate = true; });
+      ZONE_COLS.forEach(([m, c]) => { const ch = !!m.map; m.map = null; m.color.setHex(c); m.roughness = 0.92; if(ch) m.needsUpdate = true; });
+      __kick();
       return;
     }
     const p = PRESETS[v];
@@ -980,12 +1019,14 @@ document.getElementById('bLev').onclick = ()=>{
     sel.value = 'custom';
     applyTile(col.value, 0.55, '2x2');
   };
+  sel.onchange();
 })();
 (function initTerraceSwitch(){
   const selT = document.getElementById('selTerrace');
   function applyTer(v){
     gTerrNE.visible = v === 'ne';
     gTerrEast.visible = v === 'east';
+    dirtyShadow();
   }
   selT.onchange = () => applyTer(selT.value);
   applyTer(selT.value);
@@ -1042,7 +1083,10 @@ function resize(){
 addEventListener('resize', resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe(app);
 resize();
-let __dirty=6,__raf=0;function __kick(){__dirty=24;if(!__raf&&!document.hidden)__loop();}function __loop(){__raf=0;if(document.hidden||__dirty<=0)return;__dirty--;renderer.render(scene,camera);if(__dirty>0)__raf=requestAnimationFrame(__loop);}["pointerdown","pointermove","pointerup","wheel","touchstart","touchmove","click","change","input","keydown","resize"].forEach(ev=>window.addEventListener(ev,__kick,{passive:true}));document.addEventListener("visibilitychange",()=>{if(!document.hidden)__kick();});__kick();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)__kick();});
+window.addEventListener("message",e=>{if(!e.data||e.data.type!=="balpur-active")return;__extActive=Boolean(e.data.active);if(__extActive)__kick();});
+dirtyShadow();
+try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"balpur-ready"},"*");}catch(e){}
 })();
 </script>
 </body>

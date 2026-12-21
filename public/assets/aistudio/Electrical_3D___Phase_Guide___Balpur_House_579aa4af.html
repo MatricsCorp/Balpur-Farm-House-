@@ -192,7 +192,7 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
   function syncBg(){ scene.background = new THREE.Color(darkMQ.matches ? 0x14161a : 0xdfe7ef); }
   syncBg(); darkMQ.addEventListener('change', syncBg);
 
-  renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.5 : 2));
+  renderer.setPixelRatio(__isSwGl?1:Math.min(devicePixelRatio, window.innerWidth <= 768 ? 1.35 : 1.75));
   const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 1400);
   const target = new THREE.Vector3(6, 6, 15);
   let rad = 74, theta = 2.7, phi = 1.04;
@@ -904,7 +904,8 @@ button:focus-visible,select:focus-visible,a.pill:focus-visible{outline:2px solid
   if(window.ResizeObserver) new ResizeObserver(resize).observe($('#app'));
   resize();
   renderCard();
-  let __dirty=6,__raf=0;function __kick(){__dirty=24;if(!__raf&&!document.hidden)__loop();}function __loop(){__raf=0;if(document.hidden||__dirty<=0)return;__dirty--;renderer.render(scene,camera);if(__dirty>0)__raf=requestAnimationFrame(__loop);}["pointerdown","pointermove","pointerup","wheel","touchstart","touchmove","click","change","input","keydown","resize"].forEach(ev=>window.addEventListener(ev,__kick,{passive:true}));document.addEventListener("visibilitychange",()=>{if(!document.hidden)__kick();});__kick();
+  let __dirty=6,__raf=0,__extActive=true;function __kick(){if(!__extActive)return;__dirty=24;if(!__raf&&!document.hidden)__loop();}function __loop(){__raf=0;if(!__extActive||document.hidden||__dirty<=0)return;__dirty--;renderer.render(scene,camera);if(__dirty>0)__raf=requestAnimationFrame(__loop);}["pointerdown","pointermove","pointerup","wheel","touchstart","touchmove","click","change","input","keydown","resize"].forEach(ev=>window.addEventListener(ev,__kick,{passive:true}));document.addEventListener("visibilitychange",()=>{if(!document.hidden)__kick();});window.addEventListener("message",e=>{if(!e.data||e.data.type!=="balpur-active")return;__extActive=Boolean(e.data.active);if(__extActive)__kick();});__kick();
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:"balpur-ready"},"*");}catch(e){}
 })();
 </script>
 </body>

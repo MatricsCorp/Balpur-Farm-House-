@@ -7,7 +7,7 @@ const INTERIOR_MODULES: EmbeddedModuleId[] = ['inside-3d', 'house-3d'];
 
 const FINISH_SWATCHES = [
   { hex: '#EFE5D3', name: { en: 'Lime-Washed Walls', hi: 'चूना प्लास्टर दीवार' }, detail: 'Matte warm ivory' },
-  { hex: '#93402F', name: { en: 'Red Oxide Floor', hi: 'रेड ऑक्साइड फ़र्श' }, detail: 'Low-sheen continuous' },
+  { hex: '#D8D1C5', name: { en: 'Terrazzo Floor (Default)', hi: 'टेराज़ो फ़र्श (डिफ़ॉल्ट)' }, detail: 'Glossy stone-chip mosaic' },
   { hex: '#BB683D', name: { en: 'Terracotta Jali', hi: 'टेराकोटा जाली' }, detail: '8″ × 8″ quatrefoil' },
   { hex: '#A9553A', name: { en: 'Exposed Brick / Tile', hi: 'ईंट व क्लैडिंग टाइल' }, detail: '9″ × 2¾″ face' },
   { hex: '#7B4F2E', name: { en: 'Teak / Hardwood', hi: 'लकड़ी के दरवाज़े व कैबिनेट' }, detail: 'Doors & lower fronts' },
@@ -18,12 +18,14 @@ interface InteriorPageProps {
   lang: Lang;
   interiorNotes: string;
   onChangeInteriorNotes: (notes: string) => void;
+  isPageActive?: boolean;
 }
 
 export function InteriorPage({
   lang,
   interiorNotes,
   onChangeInteriorNotes,
+  isPageActive = true,
 }: InteriorPageProps) {
   const [activeMod, setActiveMod] = useState<EmbeddedModuleId>('inside-3d');
 
@@ -60,6 +62,7 @@ export function InteriorPage({
           onSelectModule={setActiveMod}
           lang={lang}
           heightClass="h-[64dvh] min-h-[400px] sm:h-[78vh] sm:min-h-[540px] max-h-[860px]"
+          isPageActive={isPageActive}
         />
       </section>
 

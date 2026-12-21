@@ -9,9 +9,10 @@ const GARDEN_MODULES: EmbeddedModuleId[] = ['garden-3d', 'house-3d'];
 interface GardenPageProps {
   lang: Lang;
   onSelectPov: (pov: PovId) => void;
+  isPageActive?: boolean;
 }
 
-export function GardenPage({ lang, onSelectPov }: GardenPageProps) {
+export function GardenPage({ lang, onSelectPov, isPageActive = true }: GardenPageProps) {
   const [activeMod, setActiveMod] = useState<EmbeddedModuleId>('garden-3d');
   const totalDrippers = GARDEN_BEDS.reduce((acc, b) => acc + b.drippers, 0);
   const totalLph = GARDEN_BEDS.reduce((acc, b) => acc + b.ratedLph, 0);
@@ -49,6 +50,7 @@ export function GardenPage({ lang, onSelectPov }: GardenPageProps) {
           onSelectModule={setActiveMod}
           lang={lang}
           heightClass="h-[62dvh] min-h-[380px] sm:h-[74vh] sm:min-h-[520px] max-h-[820px]"
+          isPageActive={isPageActive}
         />
       </section>
 

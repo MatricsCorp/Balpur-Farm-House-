@@ -48,6 +48,7 @@ interface ConstructionPageProps {
   curingDays: Record<number, boolean>;
   onToggleCuringDay: (day: number) => void;
   onResetCuring: () => void;
+  isPageActive?: boolean;
 }
 
 function addDays(isoDate: string, days: number): string {
@@ -76,6 +77,7 @@ export function ConstructionPage({
   curingDays,
   onToggleCuringDay,
   onResetCuring,
+  isPageActive = true,
 }: ConstructionPageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [selectedElevationId, setSelectedElevationId] = useState('porch-level');
@@ -251,6 +253,7 @@ export function ConstructionPage({
           lang={lang}
           activeTourId={activeTourId}
           onChangeTour={onChangeTour}
+          isPageActive={isPageActive}
         />
       </section>
 

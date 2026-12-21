@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balpur House — Whole-House Wiring Walkthrough 3D</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#12161f;
@@ -260,7 +258,7 @@ select.dockSel{
           <option value="all">Trace Circuit: All (C01–C19)</option>
         </select>
         <select class="dockSel" id="floorSelect" aria-label="Floor tile colour">
-          <option value="zones" selected>Floor: Room Zones</option>
+          <option value="zones">Floor: Room Zones</option>
           <option value="oxide">Floor: Red Oxide</option>
           <option value="terracotta">Floor: Terracotta</option>
           <option value="ivory">Floor: Warm Ivory</option>
@@ -268,10 +266,10 @@ select.dockSel{
           <option value="kota">Floor: Kota Green</option>
           <option value="slate">Floor: Slate Grey</option>
           <option value="teak">Floor: Teak Wood</option>
-          <option value="terrazzo">Floor: Terrazzo</option>
+          <option value="terrazzo" selected>Floor: Terrazzo</option>
           <option value="custom">Floor: Custom</option>
         </select>
-        <input type="color" id="floorColor" value="#8e3f2e" title="Pick custom floor tile colour" aria-label="Custom floor tile colour" style="width:26px;height:26px;padding:1px;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer;flex:0 0 auto">
+        <input type="color" id="floorColor" value="#d8d1c5" title="Pick custom floor tile colour" aria-label="Custom floor tile colour" style="width:26px;height:26px;padding:1px;border-radius:6px;border:1px solid var(--border);background:transparent;cursor:pointer;flex:0 0 auto">
         <select class="dockSel" id="terraceSelect" aria-label="Porch roof terrace sitting option">
           <option value="ne" selected>Lounge: NE Corner (9')</option>
           <option value="east">Lounge: East 7' Jali (S–N)</option>
@@ -324,7 +322,7 @@ select.dockSel{
     return;
   }
   msg.style.display = 'none';
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.35 : 1.75));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -336,6 +334,7 @@ select.dockSel{
     msg.style.display = 'grid';
     msg.textContent = '3D graphics context paused. Reload to restore.';
   });
+  let extActive = true;
   canvas.addEventListener('webglcontextrestored', () => {
     msg.style.display = 'none';
     requestRender();
@@ -376,7 +375,8 @@ select.dockSel{
   key.position.set(42, 64, 30);
   if (!isSoftwareGl) {
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
+    const __sm = window.innerWidth <= 768 ? 512 : 1024;
+    key.shadow.mapSize.set(__sm, __sm);
     Object.assign(key.shadow.camera, { left: -45, right: 55, top: 45, bottom: -45, near: 2, far: 210 });
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.02;
@@ -2441,11 +2441,19 @@ select.dockSel{
     for (let i = idx; i < pulsePool.length; i++) pulsePool[i].visible = false;
   }
 
+  window.addEventListener('message', e => {
+    if (!e.data || e.data.type !== 'balpur-active') return;
+    extActive = Boolean(e.data.active);
+    if (extActive) requestRender();
+  });
+
   function requestRender(){
+    if (!extActive || document.hidden) return;
     if (renderBusy) { renderDirty = true; return; }
     renderBusy = true;
     requestAnimationFrame(ts => {
       renderDirty = false;
+      if (!extActive || document.hidden) { renderBusy = false; return; }
       const dt = Math.min(0.05, Math.max(0.004, (ts - lastTs) / 1000));
       lastTs = ts;
       const alpha = isSoftwareGl ? 1 : (1 - Math.exp(-10 * dt));
@@ -2513,13 +2521,21 @@ select.dockSel{
     document.body.classList.toggle('inspopen', $('#insp').classList.contains('show'));
   }).observe($('#insp'), { attributes: true, attributeFilter: ['class'] });
 
-  // Initialize: X-Ray 24% Walls + Sub-Floor X-Ray ON inside Entrance Hall
+  // Initialize: Terrazzo Floor + X-Ray 24% Walls + Sub-Floor X-Ray ON inside Entrance Hall
+  $('#floorSelect').onchange();
   applyFloorOpacity();
   setWallOpacity(24);
   applyFilters();
   resize();
   gotoPov('hall');
-  requestAnimationFrame(() => initEnvMap());
+  try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'balpur-ready' }, '*'); } catch {}
+  setTimeout(initEnvMap, 180);
+  setTimeout(() => {
+    const fl = document.createElement('link');
+    fl.rel = 'stylesheet';
+    fl.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+    document.head.appendChild(fl);
+  }, 150);
 })();
 </script>
 </body>

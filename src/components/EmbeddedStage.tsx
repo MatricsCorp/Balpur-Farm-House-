@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, Maximize2, Minimize2, Printer, RotateCw } from 'lucide-react';
 import {
   EmbeddedModuleId,
@@ -6,7 +6,14 @@ import {
   MODULES,
   XRAY_TOURS,
 } from '../data/projectData';
-import { prefetchModule, prefetchThreeVendor } from '../utils/prefetch';
+import {
+  isWebGlFrameAllowed,
+  isWebGlModule,
+  prefetchModule,
+  prefetchThreeVendor,
+  subscribeWebGlPool,
+  touchWebGlFrame,
+} from '../utils/prefetch';
 
 interface EmbeddedStageProps {
   moduleIds: EmbeddedModuleId[];
@@ -16,6 +23,7 @@ interface EmbeddedStageProps {
   activeTourId?: string;
   onChangeTour?: (tourId: string) => void;
   heightClass?: string;
+  isPageActive?: boolean;
 }
 
 export function EmbeddedStage({
@@ -26,47 +34,117 @@ export function EmbeddedStage({
   activeTourId = 'whole',
   onChangeTour,
   heightClass = 'h-[62dvh] min-h-[380px] sm:h-[72vh] sm:min-h-[540px] max-h-[820px]',
+  isPageActive = true,
 }: EmbeddedStageProps) {
-  const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [reloadKey, setReloadKey] = useState(0);
+  const stageKey = useMemo(() => moduleIds.join(','), [moduleIds]);
+  const getPoolKey = useCallback(
+    (id: EmbeddedModuleId) => `${stageKey}::${id}`,
+    [stageKey]
+  );
+
+  const iframeRefs = useRef<Partial<Record<EmbeddedModuleId, HTMLIFrameElement | null>>>({});
+  const initialToursRef = useRef<Partial<Record<EmbeddedModuleId, string>>>({
+    [activeModuleId]: activeTourId,
+  });
+
+  const [mountedIds, setMountedIds] = useState<EmbeddedModuleId[]>(() => {
+    if (isPageActive && isWebGlModule(activeModuleId)) {
+      touchWebGlFrame(`${moduleIds.join(',')}::${activeModuleId}`);
+    }
+    return isPageActive ? [activeModuleId] : [];
+  });
+  const [reloadCounts, setReloadCounts] = useState<Partial<Record<EmbeddedModuleId, number>>>({});
+  const [readyKeys, setReadyKeys] = useState<Record<string, boolean>>({});
   const [fullscreen, setFullscreen] = useState(false);
 
   const mod = MODULES[activeModuleId];
-  const initialTourRef = useRef(activeTourId);
+  const activeReload = reloadCounts[activeModuleId] ?? 0;
+  const activeFrameInstanceKey = `${activeModuleId}-${activeReload}`;
+  const isCurrentLoading = !readyKeys[activeFrameInstanceKey];
 
-  const srcUrl =
-    mod.supportsTours && initialTourRef.current
-      ? `${mod.filePath}#${initialTourRef.current}`
-      : mod.filePath;
-
+  // Keep active module mounted when visible, and respect the global WebGL LRU cap
   useEffect(() => {
-    setLoading(true);
-    initialTourRef.current = activeTourId;
+    if (!isPageActive) return;
+    if (!initialToursRef.current[activeModuleId]) {
+      initialToursRef.current[activeModuleId] = activeTourId;
+    }
+    if (isWebGlModule(activeModuleId)) {
+      touchWebGlFrame(getPoolKey(activeModuleId));
+    }
     prefetchThreeVendor();
-  }, [activeModuleId, reloadKey]);
+    setMountedIds((prev) => {
+      const next = prev.includes(activeModuleId) ? prev : [...prev, activeModuleId];
+      return next.filter((id) => !isWebGlModule(id) || isWebGlFrameAllowed(getPoolKey(id)));
+    });
+  }, [activeModuleId, activeTourId, getPoolKey, isPageActive]);
 
+  // Evict older WebGL frames from hidden stages when another stage hits the global cap
   useEffect(() => {
-    if (loading || moduleIds.length <= 1) return;
+    return subscribeWebGlPool(() => {
+      setMountedIds((prev) => {
+        const filtered = prev.filter(
+          (id) => !isWebGlModule(id) || isWebGlFrameAllowed(getPoolKey(id))
+        );
+        return filtered.length === prev.length ? prev : filtered;
+      });
+    });
+  }, [getPoolKey]);
+
+  // Listen for early "balpur-ready" signals from embedded 3D modules so we hide spinner on first draw
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (!e.data || e.data.type !== 'balpur-ready') return;
+      for (const id of mountedIds) {
+        const win = iframeRefs.current[id]?.contentWindow;
+        if (win && e.source === win) {
+          const instanceKey = `${id}-${reloadCounts[id] ?? 0}`;
+          setReadyKeys((prev) => (prev[instanceKey] ? prev : { ...prev, [instanceKey]: true }));
+          break;
+        }
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [mountedIds, reloadCounts]);
+
+  // Pause background animation loops in hidden iframes and wake active ones cleanly
+  useEffect(() => {
+    mountedIds.forEach((id) => {
+      const shouldBeActive = isPageActive && id === activeModuleId;
+      try {
+        iframeRefs.current[id]?.contentWindow?.postMessage(
+          { type: 'balpur-active', active: shouldBeActive },
+          '*'
+        );
+      } catch {
+        // ignore if frame not ready
+      }
+    });
+  }, [mountedIds, activeModuleId, isPageActive, readyKeys]);
+
+  // Idle prefetch of sibling modules inside this stage
+  useEffect(() => {
+    if (!isPageActive || isCurrentLoading || moduleIds.length <= 1) return;
     const t = window.setTimeout(() => {
       moduleIds.forEach((id) => {
         if (id !== activeModuleId) prefetchModule(id);
       });
     }, 500);
     return () => window.clearTimeout(t);
-  }, [loading, activeModuleId, moduleIds]);
+  }, [isPageActive, isCurrentLoading, activeModuleId, moduleIds]);
 
+  // Sync X-ray tour hash without reloading the iframe
   useEffect(() => {
-    if (!mod.supportsTours || !activeTourId || loading) return;
+    if (!isPageActive || !mod.supportsTours || !activeTourId || isCurrentLoading) return;
     try {
-      const win = iframeRef.current?.contentWindow;
+      const win = iframeRefs.current[activeModuleId]?.contentWindow;
       if (win && win.location.hash !== `#${activeTourId}`) {
         win.location.hash = `#${activeTourId}`;
       }
     } catch {
       // ignore cross-origin hash errors if any
     }
-  }, [activeTourId, mod.supportsTours, loading]);
+  }, [isPageActive, activeModuleId, activeTourId, mod.supportsTours, isCurrentLoading]);
 
   useEffect(() => {
     if (!fullscreen) return;
@@ -79,13 +157,34 @@ export function EmbeddedStage({
 
   const handlePrint = () => {
     try {
-      const win = iframeRef.current?.contentWindow;
+      const win = iframeRefs.current[activeModuleId]?.contentWindow;
       if (win) {
         win.focus();
         win.print();
       }
     } catch {
       // ignore if print is unavailable
+    }
+  };
+
+  const handleReload = () => {
+    initialToursRef.current[activeModuleId] = activeTourId;
+    setReloadCounts((prev) => ({
+      ...prev,
+      [activeModuleId]: (prev[activeModuleId] ?? 0) + 1,
+    }));
+  };
+
+  const markFrameReady = (id: EmbeddedModuleId, rCount: number) => {
+    const instanceKey = `${id}-${rCount}`;
+    setReadyKeys((prev) => (prev[instanceKey] ? prev : { ...prev, [instanceKey]: true }));
+    try {
+      iframeRefs.current[id]?.contentWindow?.postMessage(
+        { type: 'balpur-active', active: isPageActive && id === activeModuleId },
+        '*'
+      );
+    } catch {
+      // ignore
     }
   };
 
@@ -99,7 +198,6 @@ export function EmbeddedStage({
     >
       {/* Top toolbar of the embedded viewer */}
       <div className="flex items-center justify-between gap-2 border-b border-[#E2E6EC] bg-[#FAFBFD] px-2.5 sm:px-4 py-2 sm:py-2.5 shrink-0">
-        {/* Module Switcher Tabs (or single title) */}
         {moduleIds.length > 1 ? (
           <div className="flex items-center gap-1 overflow-x-auto py-0.5 min-w-0 flex-1 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {moduleIds.map((id) => {
@@ -147,7 +245,7 @@ export function EmbeddedStage({
           )}
           <button
             type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
+            onClick={handleReload}
             title={lang === 'en' ? 'Reload model' : 'रीलोड करें'}
             aria-label={lang === 'en' ? 'Reload model' : 'रीलोड करें'}
             className="inline-flex h-9 w-9 sm:h-8.5 sm:w-8.5 items-center justify-center rounded-lg border border-[#E2E6EC] bg-white text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#141619] transition-colors cursor-pointer"
@@ -218,7 +316,7 @@ export function EmbeddedStage({
           fullscreen ? 'flex-1 min-h-0' : heightClass
         }`}
       >
-        {loading && (
+        {isCurrentLoading && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#F6F7F9]/95">
             <Loader2 className="h-6 w-6 animate-spin text-[#1D4ED8]" />
             <div className="text-[13.5px] font-medium text-[#141619]">
@@ -227,15 +325,31 @@ export function EmbeddedStage({
           </div>
         )}
 
-        <iframe
-          key={`${activeModuleId}-${reloadKey}`}
-          ref={iframeRef}
-          src={srcUrl}
-          title={mod.title[lang]}
-          onLoad={() => setLoading(false)}
-          className="h-full w-full border-0 block"
-          allow="fullscreen"
-        />
+        {mountedIds.map((id) => {
+          const item = MODULES[id];
+          const rCount = reloadCounts[id] ?? 0;
+          const instanceKey = `${id}-${rCount}`;
+          const initialTour = initialToursRef.current[id];
+          const srcUrl =
+            item.supportsTours && initialTour
+              ? `${item.filePath}#${initialTour}`
+              : item.filePath;
+          const isCurrent = id === activeModuleId;
+
+          return (
+            <iframe
+              key={instanceKey}
+              ref={(el) => {
+                iframeRefs.current[id] = el;
+              }}
+              src={srcUrl}
+              title={item.title[lang]}
+              onLoad={() => markFrameReady(id, rCount)}
+              className={isCurrent ? 'h-full w-full border-0 block' : 'hidden'}
+              allow="fullscreen"
+            />
+          );
+        })}
       </div>
     </div>
   );

@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balpur House — Water Supply, Pumps & Rainwater Harvesting 3D</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#0f1722;
@@ -351,7 +349,7 @@ body.day .cchip.on{outline-color:#0f172a}
     if (typeof requestRender === 'function') requestRender();
   });
   try {
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2));
+  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.35 : 1.75));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -392,7 +390,8 @@ body.day .cchip.on{outline-color:#0f172a}
   key.position.set(44, 68, 32);
   if (!isSoftwareGl) {
     key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
+    const __sm = window.innerWidth <= 768 ? 512 : 1024;
+    key.shadow.mapSize.set(__sm, __sm);
     Object.assign(key.shadow.camera, { left: -48, right: 62, top: 48, bottom: -48, near: 2, far: 220 });
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.02;
@@ -447,9 +446,30 @@ body.day .cchip.on{outline-color:#0f172a}
   const matGround      = new THREE.MeshStandardMaterial({ color: 0x16202e, roughness: 0.96, metalness: 0.02 });
   const matPlotSoil    = new THREE.MeshStandardMaterial({ color: 0x3b2f23, roughness: 0.95 });
   const matPorch       = new THREE.MeshStandardMaterial({ color: 0x7c7163, roughness: 0.86 });
-  const matFloorHall   = new THREE.MeshStandardMaterial({ color: 0x7c3e32, roughness: 0.56 });
-  const matFloorKit    = new THREE.MeshStandardMaterial({ color: 0x877b6a, roughness: 0.64 });
-  const matFloorBed    = new THREE.MeshStandardMaterial({ color: 0x627462, roughness: 0.64 });
+  const makeTerrazzoTex = (hex) => {
+    const S = 128, cv = document.createElement('canvas'); cv.width = cv.height = S;
+    const g = cv.getContext('2d');
+    const n = parseInt(hex.replace('#',''), 16), rgb = [(n>>16)&255, (n>>8)&255, n&255];
+    const sh = d => `rgb(${Math.max(0,Math.min(255,rgb[0]+d))},${Math.max(0,Math.min(255,rgb[1]+d))},${Math.max(0,Math.min(255,rgb[2]+d))})`;
+    g.fillStyle = sh(-28); g.fillRect(0, 0, S, S);
+    const cell = S / 2;
+    for (let ry = 0; ry < 2; ry++) for (let rx = 0; rx < 2; rx++){
+      g.fillStyle = sh((rx + ry*2) % 2 ? 4 : -4);
+      g.fillRect(rx*cell + 1.5, ry*cell + 1.5, cell - 3, cell - 3);
+    }
+    const chips = ['#9b5239','#5a5853','#ebe4d6','#c49a6c','#3d4044'];
+    for (let i = 0; i < 90; i++){
+      g.fillStyle = chips[i % chips.length];
+      g.fillRect((i*47) % (S-3), (i*83) % (S-3), 1.5 + (i % 2), 1.5 + ((i+1) % 2));
+    }
+    const t = new THREE.CanvasTexture(cv);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.encoding = THREE.sRGBEncoding;
+    return t;
+  };
+  const matFloorHall   = new THREE.MeshStandardMaterial({ color: 0xffffff, map: makeTerrazzoTex('#d8d1c5'), roughness: 0.28 });
+  const matFloorKit    = new THREE.MeshStandardMaterial({ color: 0xffffff, map: makeTerrazzoTex('#ded7cb'), roughness: 0.32 });
+  const matFloorBed    = new THREE.MeshStandardMaterial({ color: 0xffffff, map: makeTerrazzoTex('#d2cbc0'), roughness: 0.32 });
   const matStep        = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.72 });
   const matWood        = new THREE.MeshStandardMaterial({ color: 0x8a5b32, roughness: 0.65 });
   const matGranite     = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.35, metalness: 0.08 });
@@ -530,11 +550,20 @@ body.day .cchip.on{outline-color:#0f172a}
   addBox(gFloors, -2.6, 9.25, XW - T, 14.25, -1.5, -0.6, matStep, true);
   addBox(gFloors, XE + T, 9.3, XE + T + 0.9, 12.7, G, -0.82, matStep, true);
   addBox(gFloors, XE + T + 0.9, 9.3, XE + T + 1.8, 12.7, G, -1.64, matStep, true);
-  addBox(gFloors, XW, ZN, 17, 15, -0.02, 0.02, matFloorHall, true);
-  addBox(gFloors, 17, ZN, XE, 8, -0.02, 0.02, matFloorKit, true);
-  addBox(gFloors, 17, 8, XE, 15, -0.02, 0.02, matFloorHall, true);
-  addBox(gFloors, XW, 15, 12, ZS, -0.02, 0.02, matFloorKit, true);
-  addBox(gFloors, 12, 15, XE, ZS, -0.02, 0.02, matFloorBed, true);
+  const addFloorBox = (x1, z1, x2, z2, mat) => {
+    const m = addBox(gFloors, x1, z1, x2, z2, -0.02, 0.02, mat, true);
+    if (!m) return;
+    const uv = m.geometry.attributes.uv, pos = m.geometry.attributes.position, nrm = m.geometry.attributes.normal;
+    const cx = (x1 + x2) / 2, cz = (z1 + z2) / 2;
+    for (let i = 0; i < uv.count; i++){
+      if (Math.abs(nrm.getY(i)) > 0.5) uv.setXY(i, (cx + pos.getX(i)) / 4, (cz + pos.getZ(i)) / 4);
+    }
+  };
+  addFloorBox(XW, ZN, 17, 15, matFloorHall);
+  addFloorBox(17, ZN, XE, 8, matFloorKit);
+  addFloorBox(17, 8, XE, 15, matFloorHall);
+  addFloorBox(XW, 15, 12, ZS, matFloorKit);
+  addFloorBox(12, 15, XE, ZS, matFloorBed);
 
   // East Garden Plot, Boundary Wall & Covered Path
   addBox(gSite, PX(0), PZ(0), PX(30), PZ(29), G, G + 0.04, matPlotSoil, true);
@@ -1591,22 +1620,27 @@ body.day .cchip.on{outline-color:#0f172a}
     renderer.render(scene, camera);
   }
 
-  let paused = false;
+  let paused = false, extActive = true;
   function loop(){
-    if (paused || document.hidden) { renderBusy = false; return; }
+    if (paused || !extActive || document.hidden) { renderBusy = false; return; }
     renderBusy = true;
     stepFrame();
     const done = () => {
       renderBusy = false;
-      if (!paused && !document.hidden) frameId = requestAnimationFrame(loop);
+      if (!paused && extActive && !document.hidden) frameId = requestAnimationFrame(loop);
     };
     if (isSoftwareGl) afterDraw(done);
     else done();
   }
-  function requestRender(){ if (!renderBusy && !isSoftwareGl) { stepFrame(); } }
+  function requestRender(){ if (!renderBusy && !isSoftwareGl && extActive) { stepFrame(); } }
   document.addEventListener('visibilitychange', () => {
     paused = document.hidden;
-    if (!paused && !renderBusy) loop();
+    if (!paused && extActive && !renderBusy) loop();
+  });
+  window.addEventListener('message', e => {
+    if (!e.data || e.data.type !== 'balpur-active') return;
+    extActive = Boolean(e.data.active);
+    if (extActive && !paused && !renderBusy) loop();
   });
 
   onResize();
@@ -1614,7 +1648,14 @@ body.day .cchip.on{outline-color:#0f172a}
   applyVisibility();
   msg.style.display = 'none';
   loop();
-  requestAnimationFrame(() => initEnvMap());
+  try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'balpur-ready' }, '*'); } catch {}
+  setTimeout(initEnvMap, 180);
+  setTimeout(() => {
+    const fl = document.createElement('link');
+    fl.rel = 'stylesheet';
+    fl.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+    document.head.appendChild(fl);
+  }, 150);
   } catch (err) {
     console.error('Water & RWH 3D init failed:', err);
     msg.textContent = '3D view failed to start: ' + (err && err.message ? err.message : 'Unknown error');

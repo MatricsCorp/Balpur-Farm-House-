@@ -19,6 +19,7 @@ interface WiringPageProps {
   onToggleWiringZone: (id: string) => void;
   wiringNotes: string;
   onChangeWiringNotes: (notes: string) => void;
+  isPageActive?: boolean;
 }
 
 export function WiringPage({
@@ -29,6 +30,7 @@ export function WiringPage({
   onToggleWiringZone,
   wiringNotes,
   onChangeWiringNotes,
+  isPageActive = true,
 }: WiringPageProps) {
   const [timingFilter, setTimingFilter] = useState<'all' | WiringZone['timing']>('all');
   const [boardFilter, setBoardFilter] = useState<'all' | 'ELDB' | 'MDB' | 'Boundary'>('all');
@@ -89,6 +91,7 @@ export function WiringPage({
           onSelectModule={onSelectModule}
           lang={lang}
           heightClass="h-[62dvh] min-h-[380px] sm:h-[72vh] sm:min-h-[540px] max-h-[820px]"
+          isPageActive={isPageActive}
         />
       </section>
 
