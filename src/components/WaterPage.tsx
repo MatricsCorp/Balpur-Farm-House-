@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Droplets, Gauge, Search, Wrench } from 'lucide-react';
 import { EmbeddedModuleId, Lang } from '../data/projectData';
 import { EmbeddedStage } from './EmbeddedStage';
+import { WaterPipeRoutingMap } from './WaterPipeRoutingMap';
 import {
   FILTER_LAYERS,
   OLD_TANK_SEALING_STEPS,
@@ -49,10 +50,16 @@ export function WaterPage({
   const [selectedMonthIdx, setSelectedMonthIdx] = useState<number>(3); // April default (peak decision month)
   const [pipeCategory, setPipeCategory] = useState<'all' | PipeScheduleItem['category']>('all');
   const [pipeQuery, setPipeQuery] = useState('');
+  const stageRef = useRef<HTMLElement | null>(null);
 
   const safeModule: EmbeddedModuleId = WATER_MODULES.includes(activeModule)
     ? activeModule
     : 'water-walk';
+
+  const jumpTo3D = () => {
+    onSelectModule('water-walk');
+    stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const activeMonth = WATER_MONTHS[selectedMonthIdx] ?? WATER_MONTHS[0];
   const roundPct =
@@ -110,7 +117,7 @@ export function WaterPage({
       </header>
 
       {/* Primary Interactive 3D Water, Plumbing, Pumps & Rainwater Harvesting Stage */}
-      <section className="space-y-3">
+      <section ref={stageRef} className="space-y-3 scroll-mt-20">
         <EmbeddedStage
           moduleIds={WATER_MODULES}
           activeModuleId={safeModule}
@@ -145,6 +152,9 @@ export function WaterPage({
         ))}
       </section>
 
+      {/* Interactive True-to-Scale 2D Plumbing & Trench Depth Blueprint */}
+      <WaterPipeRoutingMap lang={lang} onJumpTo3D={jumpTo3D} />
+
       {/* Motor Pump & Electrical Tie-In Requirements (1 Existing + 2 Additional) */}
       <section className="rounded-xl border border-[#E2E6EC] bg-white p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ECEFF4] pb-4">
@@ -158,8 +168,8 @@ export function WaterPage({
               </h2>
               <p className="text-[13px] text-[#4B5563]">
                 {lang === 'en'
-                  ? 'Two additional 0.5–1.0 HP surface/sump pumps are needed alongside the borewell to lift harvested rainwater from underground tanks to the +20′ and +11′ roof tanks.'
-                  : 'ज़मीन के नीचे की टंकियों से वर्षा जल को +20′ व +11′ छत टंकियों तक पहुँचाने के लिए बोरवेल के अलावा 2 अतिरिक्त पंप आवश्यक हैं।'}
+                  ? 'Two additional 0.5–1.0 HP surface/sump pumps are needed alongside the borewell to lift harvested rainwater from underground tanks to the +20′ NE corner roof tank (with the +11′ bedroom roof kept open).'
+                  : 'ज़मीन के नीचे की टंकियों से वर्षा जल को +20′ NE कोने की छत टंकी तक पहुँचाने के लिए बोरवेल के अलावा 2 अतिरिक्त पंप आवश्यक हैं (+11′ बेडरूम छत खुली रखी गई है)।'}
               </p>
             </div>
           </div>

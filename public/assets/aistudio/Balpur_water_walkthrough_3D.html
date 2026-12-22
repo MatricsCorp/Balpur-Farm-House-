@@ -985,13 +985,13 @@ body.day .cchip.on{outline-color:#0f172a}
 
   // ---- LOOP 1: ROOF RAINWATER HARVESTING, FIRST-FLUSH & BRICK FILTER RING ----
   registerLoop('L01_RDP', 'rain', 'Corner Down-Pipes (RDP-1/2/3) → Collector', '110 mm PVC · Corner-hugging + S30 Trench', 'Jul–Sep (Monsoon)', 'Gravity 1,454 sq ft catchment',
-    'Practical corner-hugging 110 mm stacks keep every door, window, and stair clear: RDP-1 drops straight down the solid E25 masonry corner (Z=14.8, south of Passage door DP), skirting outside the concrete apron at X=27.0 to join the South strip; RDP-2 drops at Kitchen SW corner (X=1.2, west of window WK & rear stair) picking up Porch +8′ scupper; RDP-3 drops at Bedroom SE corner (Z=30.4) to the First-Flush Tee.',
+    'Practical zero-clash 110 mm stacks keep every door, window, and walkway clear: RDP-1 drops down solid E25 masonry corner (Z=14.8, south of DP door), skirting outside apron at X=27.3; RDP-2 drops at outer SW railing corner (X=-1.1, Z=34.6 — completely clear of SX 4′ cantilever walkway & WK window!), catching the Porch +8′ scupper underneath; RDP-3 drops at Bedroom SE corner (Z=30.4) to the First-Flush Tee.',
     0.16,
     [
-      [[25.7, 20.0, 14.8], [26.1, 19.6, 14.8], [26.1, G + 0.3, 14.8], [27.1, G - 0.6, 14.8], [27.1, G - 0.8, 31.8], [25.0, G - 0.8, 31.8]], // RDP-1 solid E25 corner -> outside apron
-      [[1.2, 20.0, 31.1], [1.2, 19.6, 31.8], [1.2, G - 0.6, 31.8], [25.0, G - 0.8, 31.8]],                                                // RDP-2 Kitchen SW corner (clear of WK/SX) -> Z=31.8
-      [[24.8, 11.0, 30.2], [26.1, 10.6, 30.4], [26.1, G - 0.8, 30.4], [25.0, G - 0.8, 31.8]],                                             // RDP-3 Bedroom SE corner
-      [[-1.1, 8.0, 30.9], [-1.1, 7.6, 31.8], [-1.1, G - 0.6, 31.8], [1.2, G - 0.6, 31.8]]                                                 // Porch +8' scupper -> joins RDP-2
+      [[25.7, 20.0, 14.8], [26.1, 19.6, 14.8], [26.1, G + 0.3, 14.8], [27.3, G - 0.65, 14.8], [27.3, G - 0.8, 31.8], [25.0, G - 0.8, 31.8]], // RDP-1 solid E25 corner -> outside apron
+      [[1.2, 20.0, 34.4], [-1.1, 19.6, 34.6], [-1.1, G - 0.65, 34.6], [25.0, G - 0.8, 31.8]],                                                // RDP-2 outer SW corner (clear of SX walkway & WK!) -> Z=31.8
+      [[24.8, 11.0, 30.2], [26.1, 10.6, 30.4], [26.1, G - 0.75, 30.4], [25.0, G - 0.8, 31.8]],                                               // RDP-3 Bedroom SE corner
+      [[-1.1, 8.0, 30.9], [-1.1, 7.6, 34.6], [-1.1, G - 0.65, 34.6]]                                                                         // Porch +8' scupper -> joins RDP-2
     ]
   );
 
@@ -1053,21 +1053,21 @@ body.day .cchip.on{outline-color:#0f172a}
   );
 
   // ---- LOOP 4: GRAVITY DOMESTIC SUPPLY (NE OVERHEAD TANK -> KITCHEN, GUEST BASIN, OUTDOOR BATH) ----
-  registerLoop('L08_KITCHEN', 'supply', 'NE Overhead Tank (+20′) → North/West Parapet → W0 Chase → Kitchen', '20 mm CPVC (90 ft) + 15 mm UV (5 ft)', 'Year-Round (Gravity)', '~13–17 ft static head',
-    'Leaves the NE Corner OHT along +20′ North & West parapet sleepers (Z=0.2 → X=-0.2 → Z=25.6, keeping the center roof clear!), drops vertically concealed inside the solid W0 brick wall chase down to +1.8′ cabinet void behind the Kitchen counter, then runs inside the L-counter to Sink mixer (5.75, 29.85) and 15 mm UV purifier (8.2, 4.4, 29.7).',
+  registerLoop('L08_KITCHEN', 'supply', 'NE Overhead Tank (+20′) → N/W Parapet → Exterior SW Drop → Kitchen', '20 mm CPVC (96 ft) + 15 mm UV (5 ft)', 'Year-Round (Gravity)', '~13–17 ft static head',
+    'Leaves NE Corner OHT along +20′ North & West parapet sleepers (Z=0.2 → X=-0.95 → Z=30.35, clear of center roof), drops cleanly down the SOLID exterior SW brick corner (-0.95, 30.35 — completely clear of the internal kitchen stair landing & PRD door!), enters low into the L-counter void to the Sink mixer (5.75, 29.85) and 15 mm UV purifier (8.2, 4.4, 29.7).',
     0.095,
     [
-      [[OHT.x - 1.4, TOP + 0.85, OHT.z - 0.5], [20.2, TOP + 0.4, 0.2], [-0.2, TOP + 0.4, 0.2], [-0.2, TOP + 0.4, 25.6], [-0.2, 1.8, 25.6], [1.75, 1.8, 26.2], [1.75, 1.8, 29.55], [5.75, 1.8, 29.55], [5.75, KT + 0.9, 29.85]], // NE OHT -> N/W parapet -> W0 solid chase -> Sink
-      [[5.75, 1.8, 29.55], [8.2, 1.8, 29.7], [8.2, 4.4, 29.7]]                                                                                                                                                                     // 15mm branch to UV + Candle Purifier
+      [[OHT.x - 1.4, TOP + 0.85, OHT.z - 0.5], [20.2, TOP + 0.4, 0.2], [-0.95, TOP + 0.4, 0.2], [-0.95, TOP + 0.4, 30.35], [-0.95, 1.8, 30.35], [1.75, 1.8, 29.55], [5.75, 1.8, 29.55], [5.75, KT + 0.9, 29.85]], // NE OHT -> N/W parapet -> ext SW corner -> Sink
+      [[5.75, 1.8, 29.55], [8.2, 1.8, 29.7], [8.2, 4.4, 29.7]]                                                                                                                                                     // 15mm branch to UV + Candle Purifier
     ]
   );
 
-  registerLoop('L09_BATH_SUP', 'supply', 'NE Overhead Tank (+20′) → Direct S8 Chase → Guest Basin & Outdoor Bath', '20 mm CPVC (60 ft) + 15 mm Pavilion (15 ft)', 'Year-Round (Gravity)', '~18–20 ft static head to Bath',
-    'Direct short drop directly beneath the NE Corner OHT into the solid Store S8/E17 wall junction (17.4, 8.6) to serve the Guest Wash Basin (20.8, 9.0), then exits E25 at Z=8.4 north of the Septic Tank straight into the Bathroom Pavilion Vanity (42.15, 11.82), WC cistern (45.4, 13.0), and Shower mixer (46.7, 21.7).',
+  registerLoop('L09_BATH_SUP', 'supply', 'NE Overhead Tank (+20′) → Solid E25/S8 Drop → Guest Basin & Outdoor Bath', '20 mm CPVC (46 ft) + 15 mm Pavilion (15 ft)', 'Year-Round (Gravity)', '~18–20 ft static head to Bath',
+    'Shortest practical drop straight beneath the NE Corner OHT down the SOLID E25/S8 masonry corner (25.0, 8.4 — completely clear of the open E17 terracotta jali, WS window, and DP door!). Branches west along solid S8 wall to Guest Wash Basin (20.8, 9.0) and exits east SHALLOW (G-0.55, above soap waste!) north of the Septic Tank (Z=8.2) into Bathroom Pavilion Vanity, WC, and Shower.',
     0.095,
     [
-      [[OHT.x - 0.6, TOP + 0.85, OHT.z + 1.4], [17.4, TOP + 0.4, 8.6], [17.4, 2.0, 8.6], [20.8, 2.0, 8.9], [20.8, 3.2, 9.0]],                                                            // Direct drop beneath NE OHT -> S8/E17 -> Guest Wash Basin
-      [[17.4, 2.0, 8.6], [25.9, 2.0, 8.4], [25.9, G - 1.1, 8.4], [42.15, G - 1.1, 8.4], [42.15, G + 1.6, 11.82], [45.4, G + 2.2, 13.0], [46.7, G + 4.2, 21.7]]                           // North of septic -> Pavilion Vanity -> WC -> Shower
+      [[OHT.x + 0.6, TOP + 0.85, OHT.z + 1.4], [25.0, TOP + 0.4, 8.4], [25.0, 2.0, 8.4], [20.8, 2.0, 8.9], [20.8, 3.2, 9.0]],                                                            // Direct E25/S8 corner drop -> Guest Wash Basin (clear of E17 jali!)
+      [[25.0, 2.0, 8.4], [25.9, 2.0, 8.2], [25.9, G - 0.55, 8.2], [42.15, G - 0.55, 8.2], [42.15, G + 1.6, 11.82], [45.4, G + 2.2, 13.0], [46.7, G + 4.2, 21.7]]                         // Shallow G-0.55 north of septic -> Pavilion
     ]
   );
 
@@ -1085,22 +1085,22 @@ body.day .cchip.on{outline-color:#0f172a}
   );
 
   // ---- LOOP 6: KITCHEN GREYWATER TRENCH & BATHROOM SEPTIC / SOAK ----
-  registerLoop('L11_GREYWATER', 'waste', 'Kitchen Sink → Grease Trap → Tank-Clear Detour → Mulch Trench', '50 mm PVC (58 ft) + 12×14″ Mulch Trench', 'Year-Round (30–45 L/day)', '100% greywater reuse (zero tank clash)',
-    'Sanitary separation: drops under sink cabinet (below WK window sill) straight to buried Grease Trap (6.2, 33.4 — cleanly south of the 110 mm Rain Collector), runs East at Z=33.4 only to X=27.2, detours NORTH (Z=33.4 → 28.1) west of the 20,000 L Round Tank, crosses safely NORTH of the drinking-water tank (Z=28.1) to X=44.3, then drops into the 12′ Wood-Chip Mulch Trench.',
+  registerLoop('L11_GREYWATER', 'waste', 'Kitchen Sink → Grease Trap → Deep Tank-Clear Detour → Mulch Trench', '50 mm PVC (60 ft) + 12×14″ Mulch Trench', 'Year-Round (30–45 L/day)', '100% greywater reuse (zero tank clash)',
+    'Sanitary depth separation: drops under sink cabinet (below WK window sill) and passes UNDER the 110 mm Rain Collector (at G-1.20 inside a protective sleeve!) into the buried Grease Trap (6.2, 33.4), runs East to X=27.2, detours NORTH (Z=33.4 → 27.2, nearly 2 ft clear of the 20,000 L Round Tank wall!) to X=44.3, then feeds the 12′ Wood-Chip Mulch Trench.',
     0.125,
     [
-      [[5.75, KT - 0.5, 29.2], [5.75, G - 0.6, 30.8], [GREASE.x, G - 0.8, GREASE.z]],                                                                                                     // Sink -> Grease Trap (below WK)
-      [[GREASE.x + 0.9, G - 0.9, GREASE.z], [27.2, G - 0.95, 33.4], [27.2, G - 1.0, 28.1], [PX(18.55), G - 1.05, 28.1], [PX(18.55), G - 0.9, PZ(18.3)], [PX(28.5), G - 0.8, PZ(18.3)]] // Tank-clear northern bypass -> Mulch Trench
+      [[5.75, KT - 0.5, 29.2], [5.75, G - 1.2, 30.8], [GREASE.x, G - 1.2, GREASE.z]],                                                                                                     // Sink -> BELOW rain collector -> Grease Trap
+      [[GREASE.x + 0.9, G - 1.2, GREASE.z], [27.2, G - 1.2, 33.4], [27.2, G - 1.2, 27.2], [PX(18.55), G - 1.15, 27.2], [PX(18.55), G - 0.95, PZ(18.3)], [PX(28.5), G - 0.85, PZ(18.3)]]   // 2 ft tank-clear detour -> Mulch Trench
     ]
   );
 
-  registerLoop('L12_SEPTIC', 'waste', 'Pavilion WC → 2-Chamber Septic → NE Soak Pit + Basin Soap Bypass', '110 mm SWV (WC) + 50 mm Soak Bypass', 'Year-Round', 'Blackwater isolated >18 m from Bore',
-    'Pavilion WC (X=45.4, Z=13.0) drops directly into the 2-Chamber Septic Tank beneath its West apron and overflows east into the NE Soak Pit (PX(27), PZ(-3)). Soap greywater from Guest Wash Basin & Pavilion Vanity/Shower travels in a parallel 50 mm soak bypass along Z=8.9 straight to the NE Soak Pit — keeping soap out of the anaerobic septic chamber.',
+  registerLoop('L12_SEPTIC', 'waste', 'Pavilion WC → 2-Chamber Septic → NE Soak Pit + Deep Soap Bypass', '110 mm SWV (WC) + 50 mm Soak Bypass', 'Year-Round', 'Blackwater isolated >18 m from Bore',
+    'Pavilion WC (X=45.4, Z=13.0) drops directly into the 2-Chamber Septic Tank and overflows east into the NE Soak Pit (PX(27), PZ(-3)). Soap greywater from Guest Wash Basin & Vanity travels in a deeper parallel 50 mm soak bypass (G-1.25 along Z=9.2 — strictly BELOW clean Bath CPVC at G-0.55!) straight to the NE Soak Pit.',
     0.15,
     [
       [[45.4, G + 1.5, 13.0], [45.4, G - 1.8, 12.2], [43.0, G - 1.8, 12.0]],                                                 // WC -> Septic chamber
       [[PX(20.0), G - 1.5, PZ(-3.0)], [PX(27.0), G - 1.6, PZ(-3.0)]],                                                        // Septic effluent -> NE Soak Pit
-      [[20.8, 2.2, 9.0], [25.9, G - 0.8, 9.0], [42.15, G - 0.9, 9.0], [PX(27.0), G - 1.3, PZ(-3.0)]]                         // Guest Basin & Vanity soap bypass -> NE Soak Pit
+      [[20.8, 2.2, 9.2], [25.9, G - 1.25, 9.2], [42.15, G - 1.25, 9.2], [PX(27.0), G - 1.4, PZ(-3.0)]]                       // Deep G-1.25 soap bypass -> NE Soak Pit
     ]
   );
 
