@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { EmbeddedModuleId, Lang } from '../data/projectData';
 import { CLADDING_OPTIONS, JALI_ZONES } from '../data/povData';
 import { EmbeddedStage } from './EmbeddedStage';
+import { TopCeilingOptions } from './TopCeilingOptions';
 
 const INTERIOR_MODULES: EmbeddedModuleId[] = ['inside-3d', 'house-3d'];
 
@@ -85,6 +86,9 @@ export function InteriorPage({
           ))}
         </div>
       </section>
+
+      {/* Top Ceiling (+20′) — 3 Terracotta Clay-Pot Filler Slab Options */}
+      <TopCeilingOptions lang={lang} />
 
       {/* Kitchen Fit-Out Summary (Dec 2026) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
