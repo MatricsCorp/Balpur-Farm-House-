@@ -401,6 +401,11 @@ export function TopCeilingOptions({ lang }: TopCeilingOptionsProps) {
               ? 'Adapted from your clay-pot filler slab reference photo—mapped true-to-scale onto Balpur House’s L-shaped +20′ ceiling while keeping the NE 1,000 L water-tank pad, 4′ overhangs, and fan hooks solid RCC.'
               : 'आपकी भेजी गई क्ले-पॉट फिलर स्लैब फ़ोटो से प्रेरित — बलपुर हाउस की L-आकार +20′ छत के सही माप पर, NE पानी टंकी, 4′ छज्जों और पंखों के हुक को ठोस कंक्रीट रखते हुए।'}
           </p>
+          <p className="text-[11.5px] text-[#6B7280] max-w-2xl">
+            {lang === 'en'
+              ? 'Site note (26 Dec): Uses the orthogonal baseline — trim shuttering to match the slanted north line (B5-N) and measured 12′6″ hall / 13′ S3 width before +20′ pour.'
+              : 'साइट नोट (26 दिसम्बर): यह चौकोर बेसलाइन पर है — +20′ शटरिंग से पहले तिरछी उत्तर रेखा (B5-N) और मापे गए 12′6″ हॉल / 13′ S3 चौड़ाई के अनुसार मिलान करें।'}
+          </p>
         </div>
 
         {/* Cleanly Cropped Reference Photo Thumbnail */}

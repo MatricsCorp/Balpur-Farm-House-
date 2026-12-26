@@ -24,6 +24,7 @@ interface EmbeddedStageProps {
   onChangeTour?: (tourId: string) => void;
   heightClass?: string;
   isPageActive?: boolean;
+  plus8Message?: { type: 'balpur-plus8-depths'; depths: Record<string, number>; summary: string };
 }
 
 export function EmbeddedStage({
@@ -35,6 +36,7 @@ export function EmbeddedStage({
   onChangeTour,
   heightClass = 'h-[62dvh] min-h-[380px] sm:h-[72vh] sm:min-h-[540px] max-h-[820px]',
   isPageActive = true,
+  plus8Message,
 }: EmbeddedStageProps) {
   const stageKey = useMemo(() => moduleIds.join(','), [moduleIds]);
   const getPoolKey = useCallback(
@@ -145,6 +147,16 @@ export function EmbeddedStage({
       // ignore cross-origin hash errors if any
     }
   }, [isPageActive, activeModuleId, activeTourId, mod.supportsTours, isCurrentLoading]);
+
+  // Forward live +8 ft as-cast beam depths into the embedded plus8-3d check model
+  useEffect(() => {
+    if (!plus8Message || !mountedIds.includes('plus8-3d')) return;
+    try {
+      iframeRefs.current['plus8-3d']?.contentWindow?.postMessage(plus8Message, '*');
+    } catch {
+      // ignore if frame not ready
+    }
+  }, [plus8Message, mountedIds, readyKeys]);
 
   useEffect(() => {
     if (!fullscreen) return;

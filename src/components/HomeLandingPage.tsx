@@ -120,16 +120,20 @@ export function HomeLandingPage({
               <span className="font-mono font-semibold tabular-nums text-[#141619]">25 × 30 ft</span>
             </div>
             <div className="flex justify-between py-2">
-              <span className="text-[#4B5563]">{lang === 'en' ? 'West Open Porch' : 'पश्चिमी खुला बरामदा'}</span>
-              <span className="font-mono font-semibold tabular-nums text-[#141619]">16 × 30 ft</span>
+              <span className="text-[#4B5563]">{lang === 'en' ? 'West Porch (Slanted N)' : 'पश्चिमी बरामदा (तिरछी उत्तर)'}</span>
+              <span className="font-mono font-semibold tabular-nums text-[#141619]">33′/32′/30′6″ · ≈562 sf</span>
+            </div>
+            <div className="flex justify-between py-2">
+              <span className="text-[#4B5563]">{lang === 'en' ? '+8 ft Carpet Area' : '+8 ft कारपेट एरिया'}</span>
+              <span className="font-mono font-semibold tabular-nums text-[#141619]">≈973 sq ft</span>
+            </div>
+            <div className="flex justify-between py-2">
+              <span className="text-[#4B5563]">{lang === 'en' ? 'Shuttering @ ₹43/sf' : 'शटरिंग बिल @ ₹43/sf'}</span>
+              <span className="font-mono font-semibold tabular-nums text-[#0F766E]">≈1,593 sf · ₹68,500</span>
             </div>
             <div className="flex justify-between py-2">
               <span className="text-[#4B5563]">{lang === 'en' ? 'East Garden & Pavilion' : 'पूर्वी बगीचा व बाथरूम'}</span>
               <span className="font-mono font-semibold tabular-nums text-[#141619]">30 × 29 ft</span>
-            </div>
-            <div className="flex justify-between py-2">
-              <span className="text-[#4B5563]">{lang === 'en' ? 'Total Roof Catchment' : 'कुल छत जल संचयन'}</span>
-              <span className="font-mono font-semibold tabular-nums text-[#141619]">1,454 sq ft</span>
             </div>
             <div className="flex justify-between pt-2">
               <span className="text-[#4B5563]">{lang === 'en' ? 'Slab Levels' : 'स्लैब ऊँचाई तल'}</span>
@@ -263,8 +267,8 @@ export function HomeLandingPage({
           <div>
             <h2 className="font-display text-[17px] font-semibold text-[#141619]">
               {lang === 'en'
-                ? 'Direct Access to All 11 Interactive Models & Printable Sheets'
-                : 'सभी 11 इंटरैक्टिव 3D मॉडल व प्रिंट शीट तक सीधा लिंक'}
+                ? 'Direct Access to All 12 Interactive Models & Printable Sheets'
+                : 'सभी 12 इंटरैक्टिव 3D मॉडल व प्रिंट शीट तक सीधा लिंक'}
             </h2>
             <p className="text-[13px] text-[#6B7280]">
               {lang === 'en'
@@ -276,6 +280,7 @@ export function HomeLandingPage({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
           {[
+            { icon: Box, pov: 'construction' as PovId, mod: 'plus8-3d' as EmbeddedModuleId, label: { en: '+8 ft As-Built 3D (26 Dec)', hi: '+8 ft असली 3D (26 दिसं.)' }, sub: '01 Construction' },
             { icon: Home, pov: 'construction' as PovId, mod: 'house-3d' as EmbeddedModuleId, label: { en: 'House 3D Preview', hi: 'घर 3D मॉडल' }, sub: '01 Construction' },
             { icon: Box, pov: 'construction' as PovId, mod: 'rebar-xray' as EmbeddedModuleId, label: { en: 'Beam & Slab X-ray', hi: 'सरिया X-ray 3D' }, sub: '01 Construction' },
             { icon: Compass, pov: 'construction' as PovId, mod: 's3-drawing' as EmbeddedModuleId, label: { en: 'S3 Mezzanine Plan', hi: 'S3 मेज़ानाइन प्लान' }, sub: '01 Construction' },
@@ -340,11 +345,22 @@ export function HomeLandingPage({
             <tbody className="divide-y divide-[#ECEFF4]">
               {[
                 {
+                  title: { en: '+8 ft As-Built Site Measurements (25–26 Dec)', hi: '+8 ft असली साइट माप (25–26 दिसं.)' },
+                  locked: false,
+                  detail: {
+                    en: 'Confirmed: straight slanted north line, P3–P2–P1 straight, B2-N/M/S = 18′6″/18′/17′, porch 562.1 sf (33′/32′/30′6″), B5-KB = 9½″, B5-S = 16″ (porch depth), B5-SB cast earlier (excl.), S3 single slab (13′), walkway & landing +8′0″, rate ₹43/sf (≈₹68,500 prov.). Pending 27 Dec beam depths.',
+                    hi: 'पुष्ट: सीधी तिरछी उत्तरी लाइन, सीधी P3–P2–P1, B2-N/M/S = 18′6″/18′/17′, बरामदा 562.1 sf, B5-KB = 9½″, B5-S = 16″, B5-SB पहले ढला, S3 एकल स्लैब, वॉकवे व लैंडिंग +8′0″, दर ₹43/sf (≈₹68,500 अनुमानित)। 27 दिसं. बीम ऊँचाइयाँ बाकी।',
+                  },
+                  pov: 'construction' as PovId,
+                  mod: 'plus8-3d' as EmbeddedModuleId,
+                  cta: { en: '+8 As-Built 3D', hi: '+8 असली 3D' },
+                },
+                {
                   title: { en: 'Outside Roof Access & Rear 4′ Walkway', hi: 'बाहरी छत सीढ़ी व 4′ पिछला रास्ता' },
                   locked: true,
                   detail: {
-                    en: '3′3″ porch-roof door, 4′ rear walkway, 6-step outside roof stair, 4′ upper overhang & photo-verified openings synced across all 3D models.',
-                    hi: '3′3″ बरामदा छत दरवाज़ा, 4′ पिछला रास्ता, 6-स्टेप बाहरी सीढ़ी, 4′ छज्जा व सही दरवाज़े/खिड़कियां सभी 3D में सिंक।',
+                    en: '3′3″ porch-roof door, walkway & landing flush at +8′0″ (26 Dec confirmed), 6-step outside roof stair, 4′ upper overhang & photo-verified openings synced.',
+                    hi: '3′3″ बरामदा छत दरवाज़ा, वॉकवे व लैंडिंग +8′0″ समतल (26 दिसं. पुष्ट), 6-स्टेप बाहरी सीढ़ी, 4′ छज्जा व सही दरवाज़े/खिड़कियां सिंक।',
                   },
                   pov: 'garden' as PovId,
                   mod: 'garden-3d' as EmbeddedModuleId,

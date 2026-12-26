@@ -249,6 +249,11 @@ export function SlabPipeCastingPlan({
               ? 'Never cast plumbing, supply, waste, or rain-down pipes inside any 5″ RCC slab or beam. Only 20 mm FRLS electrical conduits (max 25 mm single run), kitchen S2 shallow profile grooves, vertical wall sleeves in S3b (for MDB & Solar), and the porch corner scupper cutout go in before pouring. Tap any red beam below to check why it is No-Go.'
               : '5″ स्लैब या बीम के अंदर कभी भी पानी, नाली या बारिश का पाइप न डालें। ढलाई से पहले केवल 20 mm FRLS बिजली पाइप, किचन S2 के हल्के प्रोफ़ाइल खांचे, S3b में वर्टिकल स्लीव (MDB व सोलर) और बरामदे के SW कोने पर पानी निकास (scupper) रखा जाता है। किसी भी लाल बीम पर क्लिक कर कारण देखें।'}
           </p>
+          <p className="text-[12px] text-[#1E40AF]/90 border-t border-[#BFDBFE] pt-1.5 mt-1.5">
+            {lang === 'en'
+              ? '26 Dec As-Built Note: S3 is poured as ONE single slab (13′ wide, 229.1 sq ft), B5-S is 9″×16″ (top +8′0″), B5-KB is 9½″ deep, B5-SB was cast earlier, and both the kitchen-south walkway piece and stair landing sit at +8′0″.'
+              : '26 दिसम्बर साइट अपडेट: S3 एक ही स्लैब (13′ चौड़ा, 229.1 sq ft) है, B5-S 9″×16″ (+8′0″ टॉप), B5-KB 9½″ गहरा, B5-SB पहले ही ढल चुका है, तथा किचन-दक्षिण वॉकवे व सीढ़ी लैंडिंग दोनों +8′0″ पर हैं।'}
+          </p>
         </div>
       </div>
 

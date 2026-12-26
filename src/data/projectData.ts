@@ -3,6 +3,7 @@ export type Lang = 'en' | 'hi';
 export type PovId = 'home' | 'construction' | 'wiring' | 'interior' | 'garden' | 'water';
 
 export type EmbeddedModuleId =
+  | 'plus8-3d'
   | 'house-3d'
   | 'rebar-xray'
   | 's3-drawing'
@@ -94,8 +95,8 @@ export const PROJECT_INFO = {
     hi: 'उपेन्द्र दास जी · 25 × 30 फीट घर + 16 × 30 फीट बरामदा + 30 × 29 फीट पूर्वी बगीचा',
   },
   revision: {
-    en: 'Master Plan · Rev. Dec 2026',
-    hi: 'मास्टर प्लान · दिसंबर 2026',
+    en: 'Master Plan · Rev. 26 Dec 2026 (+8 ft Measured)',
+    hi: 'मास्टर प्लान · 26 दिसं. 2026 (+8 ft माप)',
   },
 };
 
@@ -107,11 +108,11 @@ export const POV_LIST: PovMeta[] = [
     title: { en: 'Construction & Structural RCC', hi: 'निर्माण व आरसीसी संरचना' },
     audience: { en: 'Contractor, Mistri & Structural Engineer', hi: 'ठेकेदार, मिस्त्री और स्ट्रक्चरल इंजीनियर' },
     summary: {
-      en: '3D massing, full Fe500 rebar X-ray with 15 joint tours, S3 mezzanine engineering sheet, printable 6-sheet & 13-sheet Hindi site guides, 13-point pre-pour checklist & 21-day curing schedule.',
-      hi: 'घर का 3D मॉडल, 15 जॉइंट टूर वाला सरिया X-ray, S3 ड्राइंग, 6 व 13 शीट की प्रिंट योग्य हिंदी गाइड, 13-पॉइंट प्री-पोर चेकलिस्ट और 21 दिन की तराई सारणी।',
+      en: '+8 ft as-built 3D check model (slanted north wall, 25–26 Dec site measurements), live carpet area (~973 sq ft) & shuttering bill (₹43/sq ft ≈ ₹68,500), Fe500 rebar X-ray, S3 sheet & Hindi guides.',
+      hi: '+8 ft असली 3D मॉडल (तिरछी उत्तरी रेखा, 25–26 दिसं. माप), लाइव कारपेट एरिया (~973 sq ft) व शटरिंग बिल (₹43/sq ft ≈ ₹68,500), सरिया X-ray, S3 शीट व हिंदी गाइड।',
     },
-    status: { en: 'Phase 1 · Active Now', hi: 'चरण 1 · वर्तमान कार्य' },
-    keyMetric: { en: '1,970 kg TMT · 192 bags cement', hi: '1,970 kg सरिया · 192 बोरी सीमेंट' },
+    status: { en: 'Phase 1 · +8 ft As-Built (26 Dec)', hi: 'चरण 1 · +8 ft माप (26 दिसं.)' },
+    keyMetric: { en: '≈973 sq ft carpet · ≈₹68,500 shuttering', hi: '≈973 sq ft कारपेट · ≈₹68,500 शटरिंग' },
   },
   {
     id: 'wiring',
@@ -168,6 +169,17 @@ export const POV_LIST: PovMeta[] = [
 ];
 
 export const MODULES: Record<EmbeddedModuleId, DocumentModule> = {
+  'plus8-3d': {
+    id: 'plus8-3d',
+    filePath: '/assets/aistudio/Balpur_plus8_asbuilt_3D.html',
+    shortTitle: { en: '+8 As-Built 3D', hi: '+8 असली 3D' },
+    title: { en: 'As-Built +8 ft Site Check Model (25–26 Dec 2026)', hi: 'असली +8 ft साइट माप 3D मॉडल (25–26 दिसं. 2026)' },
+    subtitle: {
+      en: 'Slanted north wall, straight P3–P2–P1 line, 9″ beams, live arrowed dimensions & editable 27 Dec beam depths',
+      hi: 'तिरछी उत्तरी रेखा, सीधी P3–P2–P1 लाइन, 9″ बीम, तीर वाले माप व 27 दिसं. की लाइव बीम ऊँचाइयाँ',
+    },
+    meta: { en: '3D Check · Live Sync', hi: '3D जांच · लाइव सिंक' },
+  },
   'house-3d': {
     id: 'house-3d',
     filePath: '/assets/aistudio/House_3D_Preview___25___30_ft_with_16___30_porch_0e059477.html',
@@ -390,34 +402,32 @@ export const ELEVATION_ZONES: ElevationZone[] = [
   {
     id: 'porch-level',
     level: '+8′0″',
-    label: { en: 'S1 Porch Roof, S4 Gallery, T1 Top & Stair Landing', hi: 'S1 बरामदा छत, S4 बालकनी, T1 टॉप व लैंडिंग' },
+    label: { en: 'S1a/b Porch, S4 Strip, T1 Top, Landing & Walkway', hi: 'S1a/b बरामदा, S4, T1 टॉप, लैंडिंग व वॉकवे' },
     detail: {
-      en: 'Flush level from stair landing through E0 door onto porch roof; B3/B4/T1 rise 7″ above loft.',
-      hi: 'सीढ़ी लैंडिंग से E0 दरवाज़े द्वारा बरामदे की छत एक समतल पर; B3/B4/T1 मेज़ानाइन से 7″ ऊपर।',
+      en: 'Confirmed 26 Dec: Porch 562.1 sq ft (33′ E / 32′ M / 30′6″ W, incl. 3′ strip), walkway south of kitchen, stair landing & B5-S (9″×16″) all flush at +8′0″.',
+      hi: '26 दिसं. पुष्ट: बरामदा 562.1 sq ft (33′ पूर्व / 32′ मध्य / 30′6″ पश्चिम, 3′ पट्टी सहित), वॉकवे, लैंडिंग व B5-S (9″×16″) सभी +8′0″ पर समतल।',
     },
-    targetModule: 'rebar-xray',
-    targetTour: 't1-b3',
+    targetModule: 'plus8-3d',
   },
   {
     id: 'mezz-level',
     level: '+7′5″',
-    label: { en: 'S2 & S3 Mezzanine Slabs + Rear 4′ Walkway', hi: 'S2 व S3 मेज़ानाइन स्लैब + पीछे 4′ रास्ता' },
+    label: { en: 'S2 Kitchen Loft & Single S3 Slab', hi: 'S2 किचन मचान व एकल S3 स्लैब' },
     detail: {
-      en: '7″ step down from +8′0″ gallery/porch; 5″ thick slab keeping a flat 7′0″ ceiling below (hidden beam in S3 over E17 jali screen).',
-      hi: '+8′0″ से 7″ नीचे; 5″ मोटा स्लैब ताकि नीचे छत 7′0″ पर सीधी रहे (E17 जाली के ऊपर S3 में हिडन बीम)।',
+      en: 'S2 is 9′×15′ (135 sq ft, B5-S stands 7″ above south edge). S3 is ONE single slab (not S3b/S3c): 13′ wide, store 10′11″, 229.1 sq ft (east 18′6″ slant vs 19′3″ meas.).',
+      hi: 'S2 = 9′×15′ (135 sq ft, दक्षिण में B5-S 7″ ऊपर)। S3 एकल स्लैब है (S3b/S3c नहीं): 13′ चौड़ा, स्टोर 10′11″, 229.1 sq ft (पूर्व 18′6″ बनाम 19′3″ माप)।',
     },
-    targetModule: 's3-drawing',
+    targetModule: 'plus8-3d',
   },
   {
     id: 'band-soffit',
     level: '+6′8″',
-    label: { en: 'B5 Wall Band Soffit & Door Lintel', hi: 'B5 वॉल बैंड व दरवाज़ा लिंटेल' },
+    label: { en: 'B5 Wall Bands (B5-KB 9½″ · B5-S 16″ · B5-SB earlier)', hi: 'B5 वॉल बैंड (B5-KB 9½″ · B5-S 16″ · B5-SB पुराना)' },
     detail: {
-      en: '9×9″ band sits directly on 6′8″ masonry walls; 9×16″ band along porch wall.',
-      hi: '6′8″ दीवार पर सीधा 9×9″ बैंड; बरामदा दीवार पर 9×16″ गहरा बैंड।',
+      en: '26 Dec site check: all beams 9″ wide. B5-KB cast at 9½″; B5-S matches porch depth (16″); B5-SB was cast earlier (excluded from shuttering bill). Remaining depths due 27 Dec.',
+      hi: '26 दिसं. जांच: सभी बीम 9″ चौड़े। B5-KB = 9½″; B5-S = 16″ (बरामदे बराबर); B5-SB पहले ढला था। बाकी बीम की ऊँचाइयाँ 27 दिसं. को मिलेंगी।',
     },
-    targetModule: 'rebar-xray',
-    targetTour: 'mezz-band',
+    targetModule: 'plus8-3d',
   },
   {
     id: 'plinth-level',

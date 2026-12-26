@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Balpur House — +8 ft As-Built Check Model (25–26 Dec 2026)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #edf1f5; font-family: Inter, system-ui, -apple-system, sans-serif; color: #141619; }
+  #c { width: 100%; height: 100%; display: block; cursor: grab; }
+  #c:active { cursor: grabbing; }
+  .hud { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; pointer-events: none; z-index: 10; }
+  .titleCard { background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border: 1px solid #d5dbe4; border-radius: 10px; padding: 9px 13px; pointer-events: auto; max-width: 380px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); }
+  .titleCard h1 { font-size: 13.5px; font-weight: 700; color: #111827; letter-spacing: -0.01em; }
+  .titleCard .sub { font-size: 11px; color: #4b5563; margin-top: 2px; line-height: 1.35; }
+  .badge { display: inline-block; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 10px; font-weight: 700; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 4px; padding: 1px 5px; margin-right: 5px; }
+  .infoBox { background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border: 1px solid #d5dbe4; border-radius: 10px; padding: 9px 13px; pointer-events: auto; max-width: 320px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); font-size: 11.5px; line-height: 1.4; }
+  .infoBox strong { display: block; font-size: 12.5px; color: #111827; margin-bottom: 2px; }
+  .infoBox .dim { font-family: ui-monospace, SFMono-Regular, monospace; color: #1d4ed8; font-weight: 600; font-size: 11px; }
+  .dock { position: fixed; bottom: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; pointer-events: none; z-index: 10; }
+  .dockGroup { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; background: rgba(255,255,255,0.93); backdrop-filter: blur(8px); border: 1px solid #d5dbe4; border-radius: 10px; padding: 5px; pointer-events: auto; box-shadow: 0 4px 16px rgba(15,23,42,0.08); }
+  .btn { appearance: none; border: 1px solid transparent; background: transparent; color: #374151; font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap; transition: all 0.14s; }
+  .btn:hover { background: #f3f4f6; color: #111827; }
+  .btn.active { background: #1d4ed8; color: #fff; }
+  .btn.toggle.on { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+  #labelsLayer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+  .lbl { position: absolute; transform: translate(-50%, -50%); background: rgba(255,255,255,0.92); border: 1px solid #cbd5e1; color: #0f172a; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 4px; white-space: nowrap; box-shadow: 0 2px 6px rgba(15,23,42,0.09); }
+  .lbl.dimL { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+  .lbl.warnL { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+  .lbl.beamL { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+  .compass { position: fixed; bottom: 68px; right: 14px; width: 42px; height: 42px; border-radius: 999px; background: rgba(255,255,255,0.9); border: 1px solid #cbd5e1; display: grid; place-items: center; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 800; color: #1d4ed8; pointer-events: none; z-index: 8; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Balpur House +8 ft as-built 3D check model with slanted north wall and dimension lines"></canvas>
+<div id="labelsLayer"></div>
+
+<div class="hud">
+  <div class="titleCard">
+    <h1><span class="badge">26 DEC</span>Balpur House — +8 ft As-Built Check 3D</h1>
+    <div class="sub">Slanted north line · P3–P2–P1 straight line · All beams 9″ wide · Live editable depths synced from panel · Drag to orbit, scroll to zoom</div>
+  </div>
+  <div class="infoBox" id="infoBox">
+    <strong id="infoTitle">All +8 ft Elements</strong>
+    <div class="dim" id="infoDim">Carpet ≈ 973 sq ft · Shuttering ≈ 1,593 sq ft @ ₹43 = ₹68,500</div>
+    <div id="infoDesc">Pick any button below to isolate a slab or beam group and inspect exact site dimension arrows.</div>
+  </div>
+</div>
+
+<div class="compass" title="North is -Z">N↑</div>
+
+<div class="dock">
+  <div class="dockGroup" id="focusBtns">
+    <button class="btn active" data-focus="all">All</button>
+    <button class="btn" data-focus="s1">S1 Porch</button>
+    <button class="btn" data-focus="hall">Hall</button>
+    <button class="btn" data-focus="s4">S4 (XXXX)</button>
+    <button class="btn" data-focus="s2">S2 Loft</button>
+    <button class="btn" data-focus="s3">S3 Single</button>
+    <button class="btn" data-focus="porch-beams">Porch Beams</button>
+    <button class="btn" data-focus="house-beams">House Beams</button>
+  </div>
+  <div class="dockGroup">
+    <button class="btn toggle on" id="btnDims">Dims &amp; Arrows</button>
+    <button class="btn toggle on" id="btnWalls">Ghost Walls</button>
+    <button class="btn" id="btnReset">Reset</button>
+  </div>
+</div>
+
+<script src="/assets/vendor/three.min.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('c');
+  const labelsLayer = document.getElementById('labelsLayer');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xedf1f5);
+  scene.fog = new THREE.Fog(0xedf1f5, 95, 190);
+
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.2, 400);
+
+  // Lights
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xcad3df, 0.92);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfff8eb, 0.85);
+  sun.position.set(-28, 52, 34);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = -36; sun.shadow.camera.right = 36;
+  sun.shadow.camera.top = 36; sun.shadow.camera.bottom = -36;
+  scene.add(sun);
+
+  // Ground grid
+  const groundGeo = new THREE.PlaneGeometry(140, 140);
+  const groundMat = new THREE.MeshStandardMaterial({ color: 0xe2e7ee, roughness: 0.96 });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -2.45;
+  ground.receiveShadow = true;
+  scene.add(ground);
+  const grid = new THREE.GridHelper(110, 44, 0xc4ccd6, 0xd4dbe3);
+  grid.position.y = -2.43;
+  scene.add(grid);
+
+  // ---------------- EXACT SLANTED-NORTH GEOMETRY (ft) ----------------
+  // Origin: X=0 house west wall outer-center line (E0), Z=0 north wall intersection with E0
+  // East is +X, South is +Z, Up is +Y (house plinth Y=0, ground Y=-2.45, porch floor Y=-2.0)
+  const SLOPE = -2.5 / 18.42; // drops SOUTH going West, rises NORTH going East
+  const zNorth = (x) => SLOPE * x;
+
+  // Straight pillar line P3(-18.42, 2.5) -> P1(-17.08, 30.0) extended 3' to south edge Z=33.0
+  const xP3 = -18.42, zP3 = 2.5;
+  const xP1 = -17.08, zP1 = 30.0;
+  const xPillarAt = (z) => xP3 + ((z - zP3) / (zP1 - zP3)) * (xP1 - xP3);
+  const xP2 = xPillarAt(15.0);      // -17.81 (17'10" from house wall; 18'0" meas.)
+  const xSouthEdge = xPillarAt(33); // -16.93 (16'11")
+
+  const Y_POR = 8.0, Y_MZ = 7.417, Y_MZS = 7.0, ST = 0.42; // 5" slab
+  const W_BEAM = 0.75; // All beams 9" wide!
+
+  // Editable beam depths (in inches) — defaults match 26 Dec confirmed + provisional table
+  const beamDepths = {
+    'B1': 16, 'B2-N': 16, 'B2-M': 16, 'B2-S': 16, 'B5-W': 16,
+    'B3': 12, 'B4': 12, 'T1': 12,
+    'B5-N': 9, 'B5-E': 9, 'B5-KB': 9.5, 'B5-S': 16, 'B5-SB': 9
+  };
+
+  // Materials
+  const makeMat = (hex, opts) => new THREE.MeshStandardMaterial(Object.assign({ color: hex, roughness: 0.78, metalness: 0.04 }, opts));
+  const matSlabPorch = makeMat(0x8ec5a8);
+  const matSlabS2 = makeMat(0x7eb8dc);
+  const matSlabS3 = makeMat(0xe5c887);
+  const matSlabS4 = makeMat(0xee9d8b, { transparent: true, opacity: 0.92 });
+  const matSlabWalk = makeMat(0x74b898);
+  const matBeamPorch = makeMat(0x2e7d5b);
+  const matBeamUp = makeMat(0xc0392b);
+  const matBeamWall = makeMat(0x64748b);
+  const matBeamConfirmed = makeMat(0x1d4ed8);
+  const matBeamOld = makeMat(0x9ca3af, { transparent: true, opacity: 0.55 });
+  const matCol = makeMat(0x334155);
+  const matWall = makeMat(0xf4efe5, { transparent: true, opacity: 0.34, side: THREE.DoubleSide });
+  const matStair = makeMat(0xb6c0cc);
+  const matDimLine = new THREE.LineBasicMaterial({ color: 0x1d4ed8 });
+  const matDimWarn = new THREE.LineBasicMaterial({ color: 0xd97706 });
+
+  const groups = {
+    s1: new THREE.Group(),
+    hall: new THREE.Group(),
+    s4: new THREE.Group(),
+    s2: new THREE.Group(),
+    s3: new THREE.Group(),
+    'porch-beams': new THREE.Group(),
+    'house-beams': new THREE.Group(),
+    walls: new THREE.Group(),
+    cols: new THREE.Group(),
+    dims: new THREE.Group(),
+  };
+  Object.values(groups).forEach(g => scene.add(g));
+
+  // Helper: extruded polygon slab in XZ plane from y0..y1
+  function addPolySlab(grp, ptsXZ, y0, y1, mat, tag) {
+    const shape = new THREE.Shape();
+    ptsXZ.forEach(([x, z], i) => {
+      if (i === 0) shape.moveTo(x, -z);
+      else shape.lineTo(x, -z);
+    });
+    shape.closePath();
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false });
+    geo.rotateX(-Math.PI / 2);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.y = y0;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData = { tag };
+    grp.add(mesh);
+    // crisp edge outline
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x1f2937, transparent: true, opacity: 0.25 }));
+    mesh.add(edges);
+    return mesh;
+  }
+
+  // Helper: oriented beam box along centerline (x1,z1)->(x2,z2) with width w, topY, depthFt
+  const beamMeshes = {};
+  function addBeam(grp, id, x1, z1, x2, z2, width, topY, depthIn, mat) {
+    const dx = x2 - x1, dz = z2 - z1;
+    const len = Math.hypot(dx, dz);
+    const d = depthIn / 12;
+    const geo = new THREE.BoxGeometry(len, d, width);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set((x1 + x2) / 2, topY - d / 2, (z1 + z2) / 2);
+    mesh.rotation.y = -Math.atan2(dz, dx);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.userData = { beamId: id, topY, len, width, x1, z1, x2, z2 };
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x111827, transparent: true, opacity: 0.35 }));
+    mesh.add(edges);
+    grp.add(mesh);
+    beamMeshes[id] = mesh;
+    return mesh;
+  }
+
+  function updateBeamDepth(id, depthIn) {
+    beamDepths[id] = depthIn;
+    const m = beamMeshes[id];
+    if (!m) return;
+    const { topY, len, width } = m.userData;
+    const d = Math.max(0.25, depthIn / 12);
+    const newGeo = new THREE.BoxGeometry(len, d, width);
+    m.geometry.dispose();
+    m.geometry = newGeo;
+    m.position.y = topY - d / 2;
+    if (m.children[0]) {
+      m.children[0].geometry.dispose();
+      m.children[0].geometry = new THREE.EdgesGeometry(newGeo);
+    }
+  }
+
+  // Helper: vertical column/pillar
+  function addCol(x, z, wx, wz, y0, y1, label) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(wx, y1 - y0, wz), matCol);
+    m.position.set(x, (y0 + y1) / 2, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    groups.cols.add(m);
+    if (label) regLabel(label, x, y0 + 2.2, z, 'lbl', ['all', 'porch-beams', 'house-beams']);
+  }
+
+  // Label projection registry
+  const labels = [];
+  function regLabel(text, x, y, z, cls, scopes) {
+    const el = document.createElement('div');
+    el.className = 'lbl ' + (cls || '');
+    el.textContent = text;
+    labelsLayer.appendChild(el);
+    labels.push({ el, pos: new THREE.Vector3(x, y, z), scopes: scopes || ['all'] });
+  }
+
+  // Dimension line with small cone arrowheads
+  function addDim(x1, y1, z1, x2, y2, z2, text, scopes, cls) {
+    const p1 = new THREE.Vector3(x1, y1, z1);
+    const p2 = new THREE.Vector3(x2, y2, z2);
+    const lineGeo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+    const isWarn = cls === 'warnL';
+    const line = new THREE.Line(lineGeo, isWarn ? matDimWarn : matDimLine);
+    groups.dims.add(line);
+    // Arrow ticks
+    const dir = new THREE.Vector3().subVectors(p2, p1).normalize();
+    const coneColor = isWarn ? 0xd97706 : 0x1d4ed8;
+    const coneGeo = new THREE.ConeGeometry(0.18, 0.55, 6);
+    const coneMat = new THREE.MeshBasicMaterial({ color: coneColor });
+    const q1 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().negate());
+    const q2 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    const a1 = new THREE.Mesh(coneGeo, coneMat); a1.position.copy(p1).addScaledVector(dir, 0.25); a1.quaternion.copy(q1);
+    const a2 = new THREE.Mesh(coneGeo, coneMat); a2.position.copy(p2).addScaledVector(dir, -0.25); a2.quaternion.copy(q2);
+    groups.dims.add(a1, a2);
+    const mid = p1.clone().add(p2).multiplyScalar(0.5);
+    mid.y += 0.45;
+    regLabel(text, mid.x, mid.y, mid.z, cls || 'dimL', scopes);
+  }
+
+  // ---------------- BUILD SLABS ----------------
+  // Porch S1a (north slant to Z=15) & S1b (Z=15 to 33 incl. 3' strip)
+  addPolySlab(groups.s1, [[xP3, zP3], [0, zNorth(0)], [0, 15], [xP2, 15]], Y_POR - ST, Y_POR, matSlabPorch, 'S1a');
+  addPolySlab(groups.s1, [[xP2, 15], [0, 15], [0, 33], [xSouthEdge, 33]], Y_POR - ST, Y_POR, matSlabPorch, 'S1b');
+  // Porch floor pad (-2.0)
+  addPolySlab(groups.walls, [[xP3, zP3], [0, 0], [0, 30], [xP1, 30]], -2.4, -2.0, makeMat(0xcbd5e1), 'PorchFloor');
+
+  // Hall floor reference (+0'0" open to +20)
+  addPolySlab(groups.hall, [[0, zNorth(0)], [12.5, zNorth(12.5)], [12.5, 15], [0, 15]], -0.15, 0.0, makeMat(0xebe4d7), 'HallFloor');
+
+  // XXXX strip (S4) — 3' wide strip at +8'0" north of B3 (Z=12..15)
+  addPolySlab(groups.s4, [[0, 12], [12.5, 12], [12.5, 15], [0, 15]], Y_POR - ST, Y_POR, matSlabS4, 'S4');
+
+  // S2 Kitchen Mezzanine (9' x 15', X=3.5..12.5, Z=15..30) at +7'5"
+  addPolySlab(groups.s2, [[3.5, 15], [12.5, 15], [12.5, 30], [3.5, 30]], Y_MZS, Y_MZ, matSlabS2, 'S2');
+
+  // Stair Landing at +8'0" (X=0..3.5, Z=27.58..30.0)
+  addPolySlab(groups.s2, [[0, 27.58], [3.5, 27.58], [3.5, 30], [0, 30]], Y_POR - ST, Y_POR, matSlabWalk, 'Landing');
+
+  // Walkway piece south of kitchen at +8'0" (6'6" x 3', X=0..6.5, Z=30..33)
+  addPolySlab(groups.s2, [[0, 30], [6.5, 30], [6.5, 33], [0, 33]], Y_POR - ST, Y_POR, matSlabWalk, 'Walkway');
+
+  // Kitchen stair: 13 risers rising southward (Z=15.5 -> 27.58), width 3'6" (X=0..3.5)
+  const risers = 13, zStart = 15.5, zEnd = 27.58, rise = Y_POR / risers, tread = (zEnd - zStart) / (risers - 1);
+  for (let i = 0; i < risers - 1; i++) {
+    const stepTop = (i + 1) * rise;
+    const z0 = zStart + i * tread;
+    const step = new THREE.Mesh(new THREE.BoxGeometry(3.35, stepTop - i * rise + 0.35, tread + 0.05), matStair);
+    step.position.set(1.75, stepTop - (rise + 0.35) / 2, z0 + tread / 2);
+    step.castShadow = true; step.receiveShadow = true;
+    groups.s2.add(step);
+  }
+
+  // S3 Single Slab (13' wide, X=12.5..25.5, slanted north line to S15) at +7'5"
+  addPolySlab(groups.s3, [[12.5, zNorth(12.5)], [25.5, zNorth(25.5)], [25.5, 15], [12.5, 15]], Y_MZS, Y_MZ, matSlabS3, 'S3');
+
+  // ---------------- BUILD COLUMNS & PILLARS ----------------
+  addCol(xP3, zP3, 0.75, 1.0, -2.0, Y_POR - ST, 'P3');
+  addCol(xP2, 15, 0.75, 1.0, -2.0, Y_POR - ST, 'P2');
+  addCol(xP1, zP1, 0.75, 1.0, -2.0, Y_POR - ST, 'P1');
+  addCol(12.5, 15, 0.75, 0.75, 0, Y_POR + 2.5, 'C1');
+
+  // ---------------- BUILD BEAMS (ALL 9" WIDE, LIVE EDITABLE DEPTHS) ----------------
+  // Porch beams
+  addBeam(groups['porch-beams'], 'B1', xP3, zP3, xP1, zP1, W_BEAM, Y_POR, beamDepths['B1'], matBeamPorch);
+  addBeam(groups['porch-beams'], 'B2-N', xP3, zP3, 0, zNorth(0), W_BEAM, Y_POR, beamDepths['B2-N'], matBeamPorch);
+  addBeam(groups['porch-beams'], 'B2-M', xP2, 15, 0, 15, W_BEAM, Y_POR, beamDepths['B2-M'], matBeamPorch);
+  addBeam(groups['porch-beams'], 'B2-S', xP1, 30, 0, 30, W_BEAM, Y_POR, beamDepths['B2-S'], matBeamPorch);
+  addBeam(groups['porch-beams'], 'B5-W', 0, zNorth(0), 0, 30, W_BEAM, Y_POR, beamDepths['B5-W'], matBeamPorch);
+
+  // House upstand beams (soffit 7'0", top 8'0")
+  addBeam(groups['house-beams'], 'B3', 0, 15, 12.5, 15, W_BEAM, Y_POR, beamDepths['B3'], matBeamUp);
+  addBeam(groups['house-beams'], 'B4', 12.5, zNorth(12.5), 12.5, 15, W_BEAM, Y_POR, beamDepths['B4'], matBeamUp);
+  addBeam(groups['house-beams'], 'T1', 3.5, 15, 3.5, 30, W_BEAM, Y_POR, beamDepths['T1'], matBeamUp);
+
+  // House wall bands (B5)
+  addBeam(groups['house-beams'], 'B5-N', 0, zNorth(0), 25.5, zNorth(25.5), W_BEAM, Y_MZ, beamDepths['B5-N'], matBeamWall);
+  addBeam(groups['house-beams'], 'B5-E', 25.5, zNorth(25.5), 25.5, 15, W_BEAM, Y_MZ, beamDepths['B5-E'], matBeamWall);
+  addBeam(groups['house-beams'], 'B5-KB', 12.5, 15, 12.5, 30, W_BEAM, Y_MZ, beamDepths['B5-KB'], matBeamConfirmed); // 9.5" confirmed
+  addBeam(groups['house-beams'], 'B5-S', 0, 30, 12.5, 30, W_BEAM, Y_POR, beamDepths['B5-S'], matBeamConfirmed); // 16" confirmed (same as porch)
+  addBeam(groups['house-beams'], 'B5-SB', 12.5, 15, 25.5, 15, W_BEAM, Y_MZ, beamDepths['B5-SB'], matBeamOld); // cast earlier
+
+  // Ghost masonry walls below (+0 -> soffit)
+  function addWall(x1, z1, x2, z2, y0, y1) {
+    const dx = x2 - x1, dz = z2 - z1, len = Math.hypot(dx, dz);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(len, y1 - y0, 0.72), matWall);
+    m.position.set((x1 + x2) / 2, (y0 + y1) / 2, (z1 + z2) / 2);
+    m.rotation.y = -Math.atan2(dz, dx);
+    groups.walls.add(m);
+  }
+  addWall(0, zNorth(0), 25.5, zNorth(25.5), 0, 6.67);
+  addWall(25.5, zNorth(25.5), 25.5, 15, 0, 6.67);
+  addWall(0, 0, 0, 30, 0, 6.67);
+  addWall(0, 30, 12.5, 30, 0, 6.67);
+  addWall(12.5, 15, 12.5, 30, 0, 6.67);
+  addWall(12.5, 15, 25.5, 15, 0, 6.67);
+
+  // ---------------- LABELS & DIMENSION ARROWS ----------------
+  // Slab labels
+  regLabel('S1a Porch · 249.3 sq ft (+8′0″)', -9.2, Y_POR + 0.6, 8.2, 'lbl', ['all', 's1']);
+  regLabel('S1b Porch + 3′ strip · 312.8 sq ft', -8.8, Y_POR + 0.6, 23.5, 'lbl', ['all', 's1']);
+  regLabel('HALL (open to +20′)', 6.2, 1.4, 6.0, 'lbl', ['all', 'hall']);
+  regLabel('XXXX Strip (S4) · 37.5 sq ft (+8′0″)', 6.2, Y_POR + 0.7, 13.5, 'warnL', ['all', 's4']);
+  regLabel('S2 Kitchen Loft · 135 sq ft (+7′5″)', 8.0, Y_MZ + 0.6, 22.5, 'lbl', ['all', 's2']);
+  regLabel('S3 Single Slab · 229.1 sq ft (+7′5″)', 19.0, Y_MZ + 0.6, 6.5, 'lbl', ['all', 's3']);
+  regLabel('Walkway +8′0″ (6′6″×3′)', 3.25, Y_POR + 0.75, 31.6, 'lbl', ['all', 's2']);
+  regLabel('Landing +8′0″', 1.75, Y_POR + 1.0, 28.8, 'lbl', ['all', 's2']);
+  regLabel('B5-KB · 9½″ (confirmed)', 12.5, Y_MZ + 1.5, 22.5, 'dimL', ['all', 'house-beams', 's2']);
+  regLabel('B5-S · 16″ (porch depth)', 6.2, Y_POR + 1.4, 30.0, 'dimL', ['all', 'house-beams', 's2']);
+  regLabel('B5-SB · Cast earlier (excl.)', 19.0, Y_MZ + 1.2, 15.0, 'warnL', ['all', 'house-beams', 's3']);
+
+  // Dimension lines with arrows
+  addDim(xP3, Y_POR + 0.2, zP3 - 1.2, 0, Y_POR + 0.2, -1.2, 'B2-N 18′7″ (18′6″ meas.)', ['all', 's1', 'porch-beams'], 'dimL');
+  addDim(xP2, Y_POR + 0.2, 14.2, 0, Y_POR + 0.2, 14.2, 'B2-M 17′10″ (18′0″ meas.)', ['all', 's1', 'porch-beams'], 'dimL');
+  addDim(xP1, Y_POR + 0.2, 29.2, 0, Y_POR + 0.2, 29.2, 'B2-S 17′1″ (17′0″ meas.)', ['all', 's1', 'porch-beams'], 'dimL');
+  addDim(xP3 - 1.4, Y_POR + 0.2, zP3, xP1 - 1.4, Y_POR + 0.2, zP1, 'B1 27′6″ (P3–P2–P1)', ['all', 's1', 'porch-beams'], 'dimL');
+  addDim(xSouthEdge - 1.4, Y_POR + 0.2, zP3, xSouthEdge - 1.4, Y_POR + 0.2, 33.0, 'West 30′6″', ['all', 's1'], 'dimL');
+  addDim(1.0, Y_POR + 0.2, 0.0, 1.0, Y_POR + 0.2, 33.0, 'East 33′0″', ['all', 's1'], 'dimL');
+  addDim(0, Y_POR + 0.8, 15.0, 12.5, Y_POR + 0.8, 15.0, 'B3 / Hall 12′6″', ['all', 'hall', 's2', 's4', 'house-beams'], 'beamL');
+  addDim(12.5, Y_MZ + 0.8, zNorth(12.5), 12.5, Y_MZ + 0.8, 15.0, 'B4 ≈16′9″', ['all', 'hall', 's3', 'house-beams'], 'beamL');
+  addDim(12.5, Y_MZ + 0.9, 13.8, 25.5, Y_MZ + 0.9, 13.8, 'S3 width 13′0″', ['all', 's3'], 'dimL');
+  addDim(26.6, Y_MZ + 0.4, zNorth(25.5), 26.6, Y_MZ + 0.4, 15.0, 'B5-E 18′6″ (19′3″ meas. — 9″ gap)', ['all', 's3', 'house-beams'], 'warnL');
+  addDim(0, Y_MZ + 0.6, zNorth(0) - 1.2, 25.5, Y_MZ + 0.6, zNorth(25.5) - 1.2, 'B5-N 25′9″ slant', ['all', 's3', 'hall', 'house-beams'], 'dimL');
+  addDim(3.5, Y_POR + 0.8, 15.0, 3.5, Y_POR + 0.8, 30.0, 'T1 15′0″', ['all', 's2', 'house-beams'], 'beamL');
+  addDim(13.6, Y_MZ + 0.3, 15.0, 13.6, Y_MZ + 0.3, 30.0, 'S2 / B5-KB 15′0″', ['all', 's2', 'house-beams'], 'dimL');
+
+  // ---------------- CAMERA & ORBIT CONTROLS ----------------
+  const PRESETS = {
+    all: { tg: [2, 4, 15], pos: [-34, 34, 48], title: 'All +8 ft Elements', dim: 'Carpet ≈ 973 sq ft · Shuttering ≈ 1,593 sq ft @ ₹43 = ₹68,500', desc: 'Single slanted north line from P3 across B5-N. Straight pillar line P3–P2–P1. B5-KB = 9½″; B5-S = 16″; B5-SB cast earlier.' },
+    s1: { tg: [-9, 7, 16], pos: [-38, 28, 32], title: 'S1a + S1b Porch Roof (+8′0″)', dim: '≈ 562.1 sq ft (S1a 249.3 + S1b 312.8 incl. 3′ strip ≈51)', desc: 'East 33′0″ · Mid ≈32′0″ · West 30′6″. Slightly curved north edge aligned to slanted B2-N.' },
+    hall: { tg: [6.2, 4.5, 7], pos: [2, 22, 29], title: 'Entrance Hall (Open to +20′)', dim: '12′6″ wide · ≈12′ to 13′9″ deep (slanted north)', desc: 'No slab at +8 ft; framed by B3 (12′6″), B4 (≈16′9″) and slanted B5-N.' },
+    s4: { tg: [6.2, 8.0, 13.5], pos: [-6, 17, 25], title: 'XXXX Strip (S4 · Open Question)', dim: '37.5 sq ft (+8′0″ · 3′ strip along B3)', desc: 'Counted as a beam strip (0 carpet) provisionally. If confirmed walkable slab, add ≈32 sq ft carpet.' },
+    s2: { tg: [6.8, 7.2, 23], pos: [-8, 24, 44], title: 'S2 Kitchen Loft, Stair & Walkway', dim: 'S2 135 sq ft (+7′5″) · Carpet 122.9 · Landing & Walkway +8′0″', desc: 'Stair 3′6″ × 12′7″ (13 risers) to +8′0″ landing; walkway 6′6″ × 3′ @ +8′0″ on B5-S (9″×16″).' },
+    s3: { tg: [19, 7.2, 7], pos: [34, 24, 26], title: 'S3 Single Slab (Store + Bath)', dim: '229.1 sq ft · 13′0″ wide · East 18′6″ model (19′3″ meas.)', desc: 'NOT divided into S3b/S3c. 9″ east-wall gap to verify against straight slanted north line.' },
+    'porch-beams': { tg: [-9, 6.8, 16], pos: [-30, 15, 36], title: 'Porch Beams (B1, B2-N/M/S, B5-W)', dim: 'All 9″ wide · 16″ prov. depth (40 mm cover)', desc: 'B2-N 18′6″, B2-M 18′0″ (on S15 line), B2-S 17′0″ (on S30 line), B1 27′6″ on straight P3–P2–P1 line.' },
+    'house-beams': { tg: [11, 7.0, 15], pos: [28, 23, 38], title: 'House Beams (B3, B4, T1 & B5)', dim: 'B5-KB 9½″ · B5-S 16″ · B5-SB excl. (cast earlier)', desc: 'Red = upstands (12″ prov.); Blue = confirmed depths (B5-KB, B5-S); Grey = B5-SB excluded.' },
+  };
+
+  let curFocus = 'all';
+  let showDims = true;
+  let showWalls = true;
+
+  let target = new THREE.Vector3(...PRESETS.all.tg);
+  let goalTarget = target.clone();
+  let sph = { r: 62, theta: -0.68, phi: 0.92 };
+  let goalSph = Object.assign({}, sph);
+
+  function vecToSph(pos, tg) {
+    const d = pos.clone().sub(tg);
+    const r = d.length();
+    return { r, theta: Math.atan2(d.x, d.z), phi: Math.acos(Math.max(-0.99, Math.min(0.99, d.y / r))) };
+  }
+  goalSph = vecToSph(new THREE.Vector3(...PRESETS.all.pos), goalTarget);
+  sph = Object.assign({}, goalSph);
+
+  function applyFocus(key) {
+    curFocus = key;
+    const p = PRESETS[key] || PRESETS.all;
+    document.getElementById('infoTitle').textContent = p.title;
+    document.getElementById('infoDim').textContent = p.dim;
+    document.getElementById('infoDesc').textContent = p.desc;
+    goalTarget.set(...p.tg);
+    goalSph = vecToSph(new THREE.Vector3(...p.pos), goalTarget);
+    document.querySelectorAll('#focusBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.focus === key));
+
+    const map = {
+      all: Object.keys(groups),
+      s1: ['s1', 'porch-beams', 'cols'],
+      hall: ['hall', 's4', 'house-beams', 'cols'],
+      s4: ['s4', 'hall', 's2', 'house-beams'],
+      s2: ['s2', 'house-beams', 's4'],
+      s3: ['s3', 'house-beams', 'cols'],
+      'porch-beams': ['porch-beams', 'cols', 's1'],
+      'house-beams': ['house-beams', 'cols'],
+    };
+    const show = new Set(map[key] || map.all);
+    Object.entries(groups).forEach(([k, g]) => {
+      if (k === 'dims') g.visible = showDims;
+      else if (k === 'walls') g.visible = showWalls && (key === 'all' || key === 'hall' || key === 's2' || key === 's3');
+      else g.visible = show.has(k);
+    });
+  }
+
+  document.querySelectorAll('#focusBtns .btn').forEach(b => b.addEventListener('click', () => applyFocus(b.dataset.focus)));
+  document.getElementById('btnDims').addEventListener('click', (e) => {
+    showDims = !showDims;
+    e.currentTarget.classList.toggle('on', showDims);
+    groups.dims.visible = showDims;
+  });
+  document.getElementById('btnWalls').addEventListener('click', (e) => {
+    showWalls = !showWalls;
+    e.currentTarget.classList.toggle('on', showWalls);
+    applyFocus(curFocus);
+  });
+  document.getElementById('btnReset').addEventListener('click', () => applyFocus('all'));
+
+  // Receive live 27 Dec beam depth updates from React parent
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || ev.data.type !== 'balpur-plus8-depths') return;
+    if (ev.data.depths) {
+      Object.entries(ev.data.depths).forEach(([id, val]) => {
+        const n = Number(val);
+        if (!Number.isNaN(n) && n > 0 && n <= 48) updateBeamDepth(id, n);
+      });
+    }
+    if (typeof ev.data.summary === 'string') {
+      PRESETS.all.dim = ev.data.summary;
+      if (curFocus === 'all') document.getElementById('infoDim').textContent = ev.data.summary;
+    }
+  });
+
+  // Pointer orbit / zoom
+  let dragging = false, lastX = 0, lastY = 0;
+  canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    goalSph.theta -= dx * 0.007;
+    goalSph.phi = Math.max(0.18, Math.min(1.52, goalSph.phi - dy * 0.007));
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    goalSph.r = Math.max(14, Math.min(115, goalSph.r + e.deltaY * 0.04));
+  }, { passive: false });
+
+  function resize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  applyFocus('all');
+
+  const tmp = new THREE.Vector3();
+  let isActive = true;
+  let signaledReady = false;
+  window.addEventListener('message', (ev) => {
+    if (ev.data && ev.data.type === 'balpur-active') {
+      isActive = Boolean(ev.data.active);
+    }
+  });
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isActive) return;
+    target.lerp(goalTarget, 0.12);
+    sph.r += (goalSph.r - sph.r) * 0.12;
+    sph.theta += (goalSph.theta - sph.theta) * 0.12;
+    sph.phi += (goalSph.phi - sph.phi) * 0.12;
+
+    const sx = sph.r * Math.sin(sph.phi) * Math.sin(sph.theta);
+    const sy = sph.r * Math.cos(sph.phi);
+    const sz = sph.r * Math.sin(sph.phi) * Math.cos(sph.theta);
+    camera.position.set(target.x + sx, target.y + sy, target.z + sz);
+    camera.lookAt(target);
+
+    renderer.render(scene, camera);
+    if (!signaledReady) {
+      signaledReady = true;
+      try { window.parent && window.parent.postMessage({ type: 'balpur-ready' }, '*'); } catch (e) {}
+    }
+
+    const w = window.innerWidth, h = window.innerHeight;
+    for (const l of labels) {
+      const visible = showDims && l.scopes.includes(curFocus);
+      if (!visible) { l.el.style.display = 'none'; continue; }
+      tmp.copy(l.pos).project(camera);
+      if (tmp.z < -1 || tmp.z > 1) { l.el.style.display = 'none'; continue; }
+      const x = (tmp.x * 0.5 + 0.5) * w;
+      const y = (-tmp.y * 0.5 + 0.5) * h;
+      l.el.style.display = 'block';
+      l.el.style.left = x + 'px';
+      l.el.style.top = y + 'px';
+    }
+  }
+  animate();
+})();
+</script>
+</body>
+</html>

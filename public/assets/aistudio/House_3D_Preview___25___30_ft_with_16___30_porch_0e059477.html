@@ -570,9 +570,9 @@ band(XW,ZN-T, XE+T,ZN, BAND, MZ);                              // B5 9 x 9 on th
 band(XE,ZN, XE+T,15, BAND, MZ);
 band(12,15, XE,15+T, BAND, MZ);
 band(12,15, 12+T,ZS, BAND, MZ);
-band(XW,ZS, WK[0],ZS+T, BAND, MZ);
-band(WK[1],ZS, 12,ZS+T, BAND, MZ);
-band(WK[0],ZS, WK[1],ZS+T, MZS, MZ);                             // thin slab-edge band above WK (touches 7'0" soffit)
+band(XW,ZS, WK[0],ZS+T, BAND, POR);                              // B5-S 9 x 16, top +8'0" (26 Dec confirmed)
+band(WK[1],ZS, 12,ZS+T, BAND, POR);                              // B5-S 9 x 16, top +8'0" (26 Dec confirmed)
+band(WK[0],ZS, WK[1],ZS+T, MZS, POR);                            // slab-edge band above WK raised to +8'0" walkway top
 // E17 uses hidden beam inside S3 slab (flush 7'0" soffit over continuous jali screen — no hanging B5 band, no S8 pillar)
 band(17+T,8, XE,8+T, BAND, MZ);
 band(XE,15, XE+T,WB[0], BAND, BAND+0.5);                        // existing 6 in band on bedroom outer walls, split around 6'10" WB head
@@ -589,14 +589,13 @@ box(gStruct, 11.625,14.625, 12.375,15.375, 0, TOP, matBand);   // C1 at E12, S15
 box(gSlabs, -16.6,-0.6, XW-T,30.6, POR-ST, POR, matSlab);         // S1 porch roof, +8'0"
 box(gSlabs, 3.5,15, 12,ZS, MZS, MZ, matSlab);                     // S2 kitchen mezzanine, +7'5"
 box(gSlabs, XW,26.04, 3.125,ZS, POR-ST, POR, matSlab);            // stair top landing raised to 8'0" (12 Dec): level with T1's top, the porch-roof door sill and the porch-side band
-band(XW,ZS, 3.125,ZS+T, MZ, POR);                                  // back-wall band raised to 8'0" under the landing
 box(gSlabs, 12,ZN, XE,15, MZS, MZ, matSlab);                      // S3 bath/store mezzanine, +7'5"
 box(gSlabs, XW,12, 12,14.625, POR-ST, POR, matSlab);              // S4 gallery, +8'0"
 box(gSlabs, 12,15, XE,ZS, BED-ST, BED, matSlab);                  // S5 bedroom roof, +11'0"
 // outside walkway: 4 ft cantilevers past the back wall (3'7" clear of the wall face)
 const ZX = 34.4;
 box(gSlabs, -16.6,30.6, XW,ZX, POR-ST, POR, matSlab);             // porch roof extension, +8'0"
-box(gSlabs, XW,ZS+T, 12-5*11/12,ZX, MZS, MZ, matSlab);                    // S2 extension behind the kitchen, +7'5", stops at the foot of the outside stair
+box(gSlabs, XW,ZS+T, 12-5*11/12,ZX, POR-ST, POR, matSlab);               // kitchen-south walkway piece raised to +8'0" (26 Dec confirmed), level with porch 3' strip & stair landing
 box(gSlabs, 12,ZS+T, 16,ZX, BED-ST, BED, matSlab);                // roof landing from the bedroom roof, +11'0"
 const matRoof = M(0xd7d4cc);
 box(gSlabs, XW-T,ZN-T, XE+T,15, TOP-ST, TOP, matRoof);            // roof over north band

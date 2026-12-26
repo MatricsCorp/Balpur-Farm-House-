@@ -1,9 +1,10 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   ArrowUpRight,
   Ban,
+  Calculator,
   Calendar,
   Check,
   CheckSquare,
@@ -26,11 +27,20 @@ import {
 import { EmbeddedStage } from './EmbeddedStage';
 import { TmtTyingGuidePanel } from './TmtTyingGuidePanel';
 import { SlabPipeCastingPlan } from './SlabPipeCastingPlan';
+import { AsBuiltPlus8Panel } from './AsBuiltPlus8Panel';
+import {
+  AsBuiltOverrides,
+  computeAsBuiltTotals,
+  DEFAULT_AS_BUILT_OVERRIDES,
+} from '../data/asBuiltPlus8Data';
 
-type ToolTab = 'pipes' | 'guide' | 'checklist' | 'curing' | 'reference';
+type ToolTab = 'asbuilt' | 'pipes' | 'guide' | 'checklist' | 'curing' | 'reference';
 type ChecklistFilter = 'all' | 'remaining' | 'done';
 
+const ASBUILT_STORAGE_KEY = 'balpur-hub-asbuilt-plus8-v1';
+
 const CONSTRUCTION_MODULES: EmbeddedModuleId[] = [
+  'plus8-3d',
   'rebar-xray',
   'house-3d',
   's3-drawing',
@@ -85,14 +95,45 @@ export function ConstructionPage({
 }: ConstructionPageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [selectedElevationId, setSelectedElevationId] = useState('porch-level');
-  const [activeTab, setActiveTab] = useState<ToolTab>('pipes');
+  const [activeTab, setActiveTab] = useState<ToolTab>('asbuilt');
   const [filter, setFilter] = useState<ChecklistFilter>('all');
   const [confirmResetChecks, setConfirmResetChecks] = useState(false);
   const [confirmResetCuring, setConfirmResetCuring] = useState(false);
+  const [asBuiltOverrides, setAsBuiltOverrides] = useState<AsBuiltOverrides>(() => {
+    try {
+      const raw = window.localStorage.getItem(ASBUILT_STORAGE_KEY);
+      if (!raw) return DEFAULT_AS_BUILT_OVERRIDES;
+      return { ...DEFAULT_AS_BUILT_OVERRIDES, ...JSON.parse(raw) };
+    } catch {
+      return DEFAULT_AS_BUILT_OVERRIDES;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(ASBUILT_STORAGE_KEY, JSON.stringify(asBuiltOverrides));
+    } catch {
+      // ignore storage errors
+    }
+  }, [asBuiltOverrides]);
+
+  const asBuiltTotals = useMemo(
+    () => computeAsBuiltTotals(asBuiltOverrides),
+    [asBuiltOverrides]
+  );
+
+  const plus8Message = useMemo(
+    () => ({
+      type: 'balpur-plus8-depths' as const,
+      depths: asBuiltOverrides.beamDepthsIn,
+      summary: `Carpet ≈ ${Math.round(asBuiltTotals.totalCarpet)} sq ft · Shuttering ≈ ${Math.round(asBuiltTotals.totalShutter).toLocaleString('en-IN')} sq ft @ ₹${asBuiltOverrides.ratePerSqFt} = ₹${asBuiltTotals.totalBill.toLocaleString('en-IN')}`,
+    }),
+    [asBuiltOverrides.beamDepthsIn, asBuiltOverrides.ratePerSqFt, asBuiltTotals]
+  );
 
   const safeModule: EmbeddedModuleId = CONSTRUCTION_MODULES.includes(activeModule)
     ? activeModule
-    : 'rebar-xray';
+    : 'plus8-3d';
 
   const activeZone =
     ELEVATION_ZONES.find((z) => z.id === selectedElevationId) ?? ELEVATION_ZONES[2];
@@ -136,31 +177,31 @@ export function ConstructionPage({
               : 'ठेकेदार, मिस्त्री और स्ट्रक्चरल इंजीनियर दृष्टिकोण'}
           </span>
           <span>·</span>
-          <span>{lang === 'en' ? 'Rev. 12 Dec 2026' : 'संशोधन 12 दिसंबर 2026'}</span>
+          <span>{lang === 'en' ? 'Rev. 26 Dec 2026 (+8 ft Site Measured)' : 'संशोधन 26 दिसंबर 2026 (+8 ft असली माप)'}</span>
         </div>
         <h1 className="font-display text-2xl sm:text-[34px] font-semibold tracking-tight text-[#141619]">
           {lang === 'en' ? 'Construction & Structural RCC' : 'निर्माण व आरसीसी संरचना'}
         </h1>
         <p className="max-w-3xl text-[13.5px] sm:text-[14.5px] text-[#4B5563] leading-relaxed">
           {lang === 'en'
-            ? `Inspect the full 3D house shell and color-coded Fe500 rebar X-ray, print the Hindi 6-sheet joint manual and 13-sheet concreting guide, verify the ${totalCount}-point pre-pour checklist, and track December/PPC curing and prop removal.`
-            : `3D घर और रंग-कोडित Fe500 सरिया X-ray देखें, 6-शीट जोड़ व 13-शीट ढलाई गाइड प्रिंट करें, ${totalCount}-पॉइंट प्री-पोर जांच पूरी करें और दिसंबर/PPC तराई व शटरिंग कैलेंडर ट्रैक करें।`}
+            ? `Inspect the new slanted-north +8 ft As-Built 3D model (25–26 Dec), live carpet area (~973 sq ft) & shuttering bill (₹43/sq ft ≈ ₹68,500), Fe500 rebar X-ray, printable Hindi guides, and ${totalCount}-point checklist.`
+            : `नया तिरछी-उत्तरी-लाइन +8 ft असली 3D मॉडल (25–26 दिसं.), लाइव कारपेट एरिया (~973 sq ft) व शटरिंग बिल (₹43/sq ft ≈ ₹68,500), सरिया X-ray, हिंदी गाइड और ${totalCount}-पॉइंट जांच देखें।`}
         </p>
       </header>
 
-      {/* Open Structural Engineer Verification Notice */}
+      {/* Open As-Built Verification Notice (26–27 Dec 2026) */}
       <section className="rounded-xl border border-[#F59E0B]/45 bg-[#FFFBEB] p-4 sm:p-5 flex items-start gap-3">
         <AlertTriangle className="h-5 w-5 text-[#B45309] shrink-0 mt-0.5" />
         <div className="space-y-1 text-[13px] leading-relaxed text-[#78350F]">
           <div className="font-semibold text-[#92400E]">
             {lang === 'en'
-              ? 'Before Pour or Prop Removal — Engineer Verification Required'
-              : 'ढलाई या बल्ली खोलने से पहले — स्ट्रक्चरल इंजीनियर से अनिवार्य जांच'}
+              ? '26 Dec As-Built Status — Provisional Shuttering Bill Pending 27 Dec Beam Depths'
+              : '26 दिसंबर स्थिति — 27 दिसंबर की असली बीम ऊँचाइयों के बाद अंतिम शटरिंग बिल'}
           </div>
           <p>
             {lang === 'en'
-              ? '1) E17 & S8 Pier: S3 plan & Rebar X-ray still show the 9″ brick wall baseline (no concealed-beam bar schedule yet), and S8 pier (8′+7′ vs 15′ span) is unresolved — keep E17 props intact until engineer clears it. 2) Mandatory C1, T1, S4 & S1 check: Verify C1/T1/S4 steel, confirm S1 porch slab thickness (5″ vs 6″/7″), and maintain 40 mm cover on exposed porch beams B1/B2 (25 mm interior beams).'
-              : '1) E17 व S8 पिलर: S3 ड्राइंग व X-ray में अभी 9″ ईंट दीवार वाला मॉडल है (हिडन बीम सरिया विवरण तय नहीं) और S8 पिलर (8′+7′ बनाम 15′ स्पैन) अनिर्णीत है — इंजीनियर की मंजूरी तक E17 बल्लियां न खोलें। 2) C1, T1, S4 व S1 जांच: C1/T1/S4 सरिया व S1 मोटाई (5″ बनाम 6″/7″) पक्की करें तथा बाहरी बीम B1/B2 में 40 mm कवर रखें।'}
+              ? 'Confirmed: all beams 9″ wide; B5-KB = 9½″ as cast; B5-S = 16″ (porch depth, aligned w/ B2-S); B5-SB cast earlier (excluded); S3 is ONE single slab; walkway & landing flush at +8′0″; rate ₹43/sq ft. Still open: 27 Dec beam depths, XXXX strip (S4) beam vs slab, wall under B4, RCC stair inclusion, and 9″ B5-E gap (19′3″ vs 18′6″).'
+              : 'पुष्ट: सभी बीम 9″ चौड़े; B5-KB = 9½″; B5-S = 16″ (बरामदे बराबर, B2-S सीध में); B5-SB पहले ढला (बाहर); S3 एकल स्लैब; वॉकवे व लैंडिंग +8′0″; दर ₹43/sq ft। बाकी: 27 दिसं. बीम ऊँचाइयाँ, XXXX पट्टी (S4), B4 के नीचे दीवार, RCC सीढ़ी और B5-E का 9″ अंतर।'}
           </p>
         </div>
       </section>
@@ -258,6 +299,7 @@ export function ConstructionPage({
           activeTourId={activeTourId}
           onChangeTour={onChangeTour}
           isPageActive={isPageActive}
+          plus8Message={plus8Message}
         />
       </section>
 
@@ -293,17 +335,17 @@ export function ConstructionPage({
                   </g>
                   <g onClick={() => setSelectedElevationId('porch-level')} className="cursor-pointer">
                     <rect x="24" y="108" width="114" height="18" rx="2" fill={selectedElevationId === 'porch-level' ? '#DBEAFE' : '#DCFCE7'} stroke={selectedElevationId === 'porch-level' ? '#1D4ED8' : '#2E7D5B'} strokeWidth={selectedElevationId === 'porch-level' ? '2' : '1.2'} />
-                    <text x="81" y="120" textAnchor="middle" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill="#1E293B">+8′0″ S1 Porch</text>
-                    <rect x="146" y="106" width="32" height="14" rx="2" fill={selectedElevationId === 'porch-level' ? '#DBEAFE' : '#FEE2E2'} stroke={selectedElevationId === 'porch-level' ? '#1D4ED8' : '#C0392B'} strokeWidth={selectedElevationId === 'porch-level' ? '2' : '1.2'} />
-                    <text x="162" y="116" textAnchor="middle" fontSize="8" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill="#1E293B">S4/T1</text>
+                    <text x="81" y="120" textAnchor="middle" fontSize="9" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill="#1E293B">+8′0″ S1 / Walk / Lnd</text>
+                    <rect x="146" y="106" width="38" height="14" rx="2" fill={selectedElevationId === 'porch-level' ? '#DBEAFE' : '#FEE2E2'} stroke={selectedElevationId === 'porch-level' ? '#1D4ED8' : '#C0392B'} strokeWidth={selectedElevationId === 'porch-level' ? '2' : '1.2'} />
+                    <text x="165" y="116" textAnchor="middle" fontSize="7.6" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill="#1E293B">B5-S/T1</text>
                   </g>
                   <g onClick={() => setSelectedElevationId('mezz-level')} className="cursor-pointer">
                     <rect x="142" y="124" width="102" height="18" rx="2" fill={selectedElevationId === 'mezz-level' ? '#DBEAFE' : '#E0F2FE'} stroke={selectedElevationId === 'mezz-level' ? '#1D4ED8' : '#2E86AB'} strokeWidth={selectedElevationId === 'mezz-level' ? '2' : '1.2'} />
-                    <text x="193" y="136" textAnchor="middle" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill="#1E293B">+7′5″ S2 / S3</text>
+                    <text x="193" y="136" textAnchor="middle" fontSize="8.7" fontWeight="600" fontFamily="JetBrains Mono, monospace" fill="#1E293B">+7′5″ S2 / S3 (1)</text>
                   </g>
                   <g onClick={() => setSelectedElevationId('band-soffit')} className="cursor-pointer">
                     <rect x="138" y="146" width="196" height="15" rx="2" fill={selectedElevationId === 'band-soffit' ? '#DBEAFE' : '#F3F4F6'} stroke={selectedElevationId === 'band-soffit' ? '#1D4ED8' : '#64748B'} strokeWidth={selectedElevationId === 'band-soffit' ? '2' : '1'} />
-                    <text x="236" y="156.5" textAnchor="middle" fontSize="9" fontFamily="JetBrains Mono, monospace" fill="#334155">+6′8″ B5 Wall Band (9×9″ / 9×16″)</text>
+                    <text x="236" y="156.5" textAnchor="middle" fontSize="8.4" fontFamily="JetBrains Mono, monospace" fill="#334155">+6′8″ B5 (KB 9½″ · S 16″)</text>
                   </g>
                   <g onClick={() => setSelectedElevationId('plinth-level')} className="cursor-pointer">
                     <rect x="24" y="186" width="114" height="18" rx="2" fill={selectedElevationId === 'plinth-level' ? '#DBEAFE' : '#F1F5F9'} stroke={selectedElevationId === 'plinth-level' ? '#1D4ED8' : '#64748B'} strokeWidth={selectedElevationId === 'plinth-level' ? '2' : '1'} />
@@ -415,6 +457,18 @@ export function ConstructionPage({
             <button
               type="button"
               role="tab"
+              aria-selected={activeTab === 'asbuilt'}
+              onClick={() => setActiveTab('asbuilt')}
+              className={`inline-flex h-8.5 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                activeTab === 'asbuilt' ? 'bg-[#1D4ED8] text-white' : 'text-[#4B5563] hover:text-[#141619]'
+              }`}
+            >
+              <Calculator className="h-3.5 w-3.5" />
+              {lang === 'en' ? '+8 ft As-Built & Bill' : '+8 ft माप व बिल'}
+            </button>
+            <button
+              type="button"
+              role="tab"
               aria-selected={activeTab === 'pipes'}
               onClick={() => setActiveTab('pipes')}
               className={`inline-flex h-8.5 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
@@ -474,6 +528,16 @@ export function ConstructionPage({
             </button>
           </div>
         </div>
+
+        {/* As-Built +8 ft Site Measurements, Carpet & Shuttering Bill Tab */}
+        {activeTab === 'asbuilt' && (
+          <AsBuiltPlus8Panel
+            lang={lang}
+            overrides={asBuiltOverrides}
+            onChangeOverrides={setAsBuiltOverrides}
+            onOpen3D={(modId) => jumpToStage(modId)}
+          />
+        )}
 
         {/* Slab-Casting Pipe & No-Go Beams Plan Tab */}
         {activeTab === 'pipes' && (

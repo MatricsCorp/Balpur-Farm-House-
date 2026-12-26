@@ -363,7 +363,10 @@ export const BEAM_TYING_SPECS: BeamTyingSpec[] = [
 export const SLAB_TYING_SPECS: SlabTyingSpec[] = [
   {
     id: 'S1',
-    name: { en: 'S1a & S1b · Porch Roof (15 × 16 ft each)', hi: 'S1a व S1b · बरामदा छत (दोनों 15 × 16 फीट)' },
+    name: {
+      en: 'S1a & S1b · Porch Roof (33′/32′/30′6″ · S1a 249 / S1b 313 sf, slanted N)',
+      hi: 'S1a व S1b · बरामदा छत (33′/32′/30′6″ · S1a 249 / S1b 313 sf, तिरछी उत्तर रेखा)',
+    },
     level: '+8′0″',
     main10: {
       dir: { en: 'N–S (along P3–P2–P1)', hi: 'N–S (उत्तर–दक्षिण, B1 के समानांतर)' },
@@ -412,6 +415,10 @@ export const SLAB_TYING_SPECS: SlabTyingSpec[] = [
       dir: { en: 'N–S', hi: 'N–S (उत्तर–दक्षिण)' },
       crank: { en: '2′2″ from both ends', hi: 'दोनों सिरों से 2′2″' },
     },
+    special: {
+      en: '26 Dec site note: S3 is poured as ONE single slab (229.1 sq ft, 13′ wide; B5-SB cast earlier, B5-KB 9½″ deep). Sub-panel bar directions kept for engineer reference.',
+      hi: '26 दिसम्बर साइट नोट: S3 को एक ही स्लैब (229.1 sq ft, 13′ चौड़ा; B5-SB पहले ढला, B5-KB 9½″) के रूप में ढाला गया है। ये दिशाएँ इंजीनियर संदर्भ हेतु रखी हैं।',
+    },
     tourId: 'mezz-band',
   },
   {
@@ -426,6 +433,10 @@ export const SLAB_TYING_SPECS: SlabTyingSpec[] = [
     cross8: {
       dir: { en: 'N–S', hi: 'N–S (उत्तर–दक्षिण)' },
       crank: { en: 'S0 wall: 1′2″ · S8 wall: 2′0″ (crosses 2′5″ into S3c)', hi: 'S0 से: 1′2″ · S8 से: 2′0″ (S3c में 2′5″ पार)' },
+    },
+    special: {
+      en: '26 Dec site note: Part of the single S3 slab (not split on site). Store measured 10′11″ deep; east side 19′3″ meas. vs 18′6″ on straight slant.',
+      hi: '26 दिसम्बर साइट नोट: यह एक ही S3 स्लैब का हिस्सा है। स्टोर गहराई 10′11″ मापी गई; पूर्वी सिरा 19′3″ बनाम 18′6″ तिरछी रेखा।',
     },
     tourId: 'mezz-band',
   },
@@ -443,8 +454,8 @@ export const SLAB_TYING_SPECS: SlabTyingSpec[] = [
       crank: { en: 'E17 edge: 2′0″ · E25 wall: 1′2″ (crosses 2′5″ into S3a)', hi: 'E17 से: 2′0″ · E25 से: 1′2″ (S3a में 2′5″ पार)' },
     },
     special: {
-      en: 'Watch closely! S3c is the only S3 panel where 10 mm main steel runs North–South instead of East–West.',
-      hi: 'ध्यान रखें! S3c अकेला हिस्सा है जहाँ 10 mm मेन सरिया उत्तर–दक्षिण (N–S) बिछेगा।',
+      en: 'Watch closely! S3c is the only S3 zone where 10 mm main steel runs North–South instead of East–West. 26 Dec site note: S3 is poured as ONE continuous slab (229.1 sq ft).',
+      hi: 'ध्यान रखें! S3c अकेला हिस्सा है जहाँ 10 mm मेन सरिया उत्तर–दक्षिण (N–S) बिछेगा। 26 दिसम्बर नोट: साइट पर S3 एक ही लगातार स्लैब (229.1 sq ft) है।',
     },
     rotated: true,
     tourId: 'mezz-band',

@@ -32,7 +32,7 @@ const QuickReferenceDrawer = lazy(() =>
   import('./components/QuickReferenceDrawer').then((m) => ({ default: m.QuickReferenceDrawer }))
 );
 
-const CHECKLIST_TOTAL = 12;
+const CHECKLIST_TOTAL = 13;
 const WIRING_ZONE_TOTAL = 8;
 
 const STORAGE_KEYS = {
@@ -76,7 +76,7 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(() => readStorage<Lang>(STORAGE_KEYS.lang, 'en'));
   const [activePov, setActivePov] = useState<PovId>(getInitialPov);
   const [visitedPovs, setVisitedPovs] = useState<Set<PovId>>(() => new Set([getInitialPov()]));
-  const [constructionModule, setConstructionModule] = useState<EmbeddedModuleId>('rebar-xray');
+  const [constructionModule, setConstructionModule] = useState<EmbeddedModuleId>('plus8-3d');
   const [wiringModule, setWiringModule] = useState<EmbeddedModuleId>('wiring-walk');
   const [waterModule, setWaterModule] = useState<EmbeddedModuleId>('water-walk');
   const [activeTourId, setActiveTourId] = useState<string>('whole');
